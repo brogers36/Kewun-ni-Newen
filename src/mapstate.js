@@ -40,8 +40,15 @@ const PALS={
   metro:{C0:'#14161c',C1:'#2c3038',C2:'#3c424c',C3:'#5a626e',CD:'#22262e'},
   deptoin:{C0:'#2a1c12',C1:'#4a3420',C2:'#6a4c30',C3:'#8a6a44',CD:'#3a2818'},
   ngoycave:{C0:'#10141a',C1:'#242c38',C2:'#323c4a',C3:'#4c5868',CD:'#1c242e'},
+  // Ngoyman ñi lolo: the deeper you go, the more the stone turns from violet to wine to blood
+  ngoyd1:{C0:'#140f1c',C1:'#2a2238',C2:'#3a3048',C3:'#564866',CD:'#241a2e'},
+  ngoyd2:{C0:'#170e1a',C1:'#30203a',C2:'#43304e',C3:'#5e4468',CD:'#2a1628'},
+  ngoyd3:{C0:'#1a0e18',C1:'#361e34',C2:'#4a2a46',C3:'#66405e',CD:'#301422'},
+  ngoyd4:{C0:'#1c0c12',C1:'#3a1a28',C2:'#50263a',C3:'#6c3a4e',CD:'#34101a'},
+  ngoyd5:{C0:'#1e0a0e',C1:'#401822',C2:'#562434',C3:'#74384a',CD:'#3a0c14'},
+  ngoyheart:{C0:'#1a0810',C1:'#3c1424',C2:'#521c34',C3:'#6e2c48',CD:'#2e0a1a'},
   niebla:{G0:'#3a4440',G1:'#4e5a54',G2:'#64726a',G3:'#8a988e',GY:'#708076',GL:'#9aa89e',GM:'#7a8a80',D1:'#5a5a52',D2:'#6e6e64',D3:'#88887c',FR:'#a8b8c0',FY:'#c8d8d0',FW:'#e8f4f0'}};
-const WALLS={ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
+const WALLS={ngoyvio:['#3a2a4c','#6a5480','#54406a','#1e1428','#0c0812'],ngoywine:['#462034','#7a4660','#62324c','#24101c','#10060c'],ngoyblood:['#4c1420','#863046','#6c2236','#280a12','#12040a'],ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
 function applyPal(){Object.assign(PL,PL0);const p=PALS[M.pal];if(p)for(const k in p)PL[k]=C3(p[k])}
 function gtype(ch){if(ch==='~'||ch==='v')return'~';if(ch==='.'||ch===','||ch==='='||ch==='_'||ch==='%'||ch==='"'||ch==='Y'||ch==='b')return ch;if(ch==='T'||ch==='W'||ch==='f')return',';return M.floor}
 function gAt(x,y){if(x<0||y<0||x>=M.w||y>=M.h)return null;return GT[y][x]}

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='e7472e3-202611281253';
+window.KEWUN_BUILD='ccb0485-202611281337';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2455,7 +2455,7 @@ g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gr
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
  signs:{'8,5':[L('','Kiñe wirintungechi kura pi: «Faw umawtuley Ti Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
  ents:[]},
-g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
+g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
  stairs:{to:'g_wulngin',x:8,y:3},
  ents:[{id:'boss',kind:'enemy',x:8,y:8,party:['ngoyman1'],fixed:1,boss:1,final:1,flag:'bossF',
    pre:[N('Aquí la niebla no flota: se acumula, como siglos. En el centro de la sala respira algo enorme que no tiene forma... o que las tiene todas.','Here the fog does not drift: it piles up, like centuries. In the middle of the hall something enormous breathes, something with no shape... or with all of them.'),
@@ -2576,7 +2576,7 @@ const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke ngey; trawün mew dunguke
 const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am ta tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'kütral',es:'fuego',en:'fire'},{m:'wangülen',es:'estrella',en:'star'}]};
 Object.assign(MAPS,{
-fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd1',wall:'ngoyvio',fog:1,
  edges:{left:{to:'g_wulngin',x:8,y:3}},stairs:{to:'fd2',x:1,y:2},
  chests:{'2,8':'piwke','14,8':'lawen1'},
  signs:{'3,2':[N('Una piedra tallada: «de lo menor a lo mayor». Cuatro piedras con números esperan, y la niebla ya empezó a borrarlos.','A carved stone: «from the smallest to the largest». Four numbered stones wait, and the fog has already begun to wear them away.')]},
@@ -2584,12 +2584,12 @@ fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (p
   hint:N('Pista: de lo menor a lo mayor. Lo que va antes de mari o pataka multiplica, y lo que va después suma: «meli mari küla» son cuatro veces diez y tres; «pataka kiñe», cien y uno.','Hint: from smallest to largest. What comes before mari or pataka multiplies, and what comes after adds: «meli mari küla» is four times ten and three; «pataka kiñe», a hundred and one.')},
  ents:[{kind:'enemy',x:3,y:4,party:['ngoyam','ngoyam']},{kind:'enemy',x:12,y:2,party:['kurutoro','ngoyam']},{kind:'enemy',x:10,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:3,y:8,party:['kurutoro','ngoyam']},
   {id:'fmini1',kind:'enemy',x:20,y:9,party:['strelke'],fixed:1,mini:1,flag:'fmini1',pre:FD_PRE.strelke}]},
-fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (piso 2)',en:'The cave of forgetting (floor 2)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (piso 2)',en:'The cave of forgetting (floor 2)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd2',wall:'ngoyvio',fog:1,
  edges:{left:{to:'fd1',x:20,y:10}},stairs:{to:'fd3',x:1,y:2},
  chests:{'5,8':'piwke','9,9':'lawen1'},stones:{'4,1':'ngoyst'},
  ents:[{kind:'enemy',x:4,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:19,y:3,party:['kurutoro','fmewlen']},{kind:'enemy',x:12,y:8,party:['kurutoro','fmewlen','ngoyam']},{kind:'enemy',x:3,y:8,party:['fmewlen','fmewlen']},
   {id:'fmini2',kind:'enemy',x:20,y:8,party:['switra'],fixed:1,mini:1,flag:'fmini2',pre:FD_PRE.switra}]},
-fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd3',wall:'ngoywine',fog:1,
  edges:{left:{to:'fd2',x:20,y:9}},stairs:{to:'fd4',x:1,y:2},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'9,3':KF},
  signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
@@ -2598,14 +2598,14 @@ fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (p
  ents:[{kind:'enemy',x:4,y:2,party:['ngoyam','fmewlen']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:12,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:4,y:8,party:['ngoyam','ngoyam','ngoyam']},
   {id:'fmini3',kind:'enemy',x:20,y:8,party:['scherufe'],fixed:1,mini:1,flag:'fmini3',pre:FD_PRE.scherufe}]}});
 Object.assign(MAPS,{
-fd4:{region:'ngoyman',name:'Ngoyman ñi lolo · 4',g:{es:'La cueva del olvido (piso 4)',en:'The cave of forgetting (floor 4)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+fd4:{region:'ngoyman',name:'Ngoyman ñi lolo · 4',g:{es:'La cueva del olvido (piso 4)',en:'The cave of forgetting (floor 4)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd4',wall:'ngoywine',fog:1,
  edges:{left:{to:'fd3',x:20,y:9}},stairs:{to:'fd5',x:1,y:2},
  chests:{'2,8':'piwke','14,8':'lawen1'},konew:{'7,2':KF4},
  pz:{kind:'N',tiles:{'9,1':{lab:'warangka küla pataka',i:2},'11,4':{lab:'epu warangka',i:3},'13,2':{lab:'kechu pataka',i:0},'15,5':{lab:'warangka',i:1}},
   hint:N('Pista: de lo menor a lo mayor. Warangka es mil y pataka es cien; lo que va antes multiplica y lo que va después suma: «warangka meli pataka» son mil y cuatrocientos.','Hint: from smallest to largest. Warangka is a thousand and pataka a hundred; what comes before multiplies and what comes after adds: «warangka meli pataka» is a thousand four hundred.')},
  ents:[{kind:'enemy',x:3,y:3,party:['ngoyam','ngoyam','fmewlen']},{kind:'enemy',x:12,y:3,party:['kurutoro','ngoyam']},{kind:'enemy',x:19,y:3,party:['fmewlen','fmewlen']},{kind:'enemy',x:11,y:8,party:['kurutoro','fmewlen','ngoyam']},
   {id:'fmini4',kind:'enemy',x:20,y:8,party:['skaleuche'],fixed:1,mini:1,flag:'fmini4',pre:FD_PRE.skaleuche}]},
-fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (piso 5)',en:'The cave of forgetting (floor 5)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (piso 5)',en:'The cave of forgetting (floor 5)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd5',wall:'ngoyblood',fog:1,
  edges:{left:{to:'fd4',x:20,y:9}},stairs:{to:'g_ngoyman',x:8,y:10},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'20,6':KF5},
  signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu frasero.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
@@ -2659,8 +2659,15 @@ const PALS={
   metro:{C0:'#14161c',C1:'#2c3038',C2:'#3c424c',C3:'#5a626e',CD:'#22262e'},
   deptoin:{C0:'#2a1c12',C1:'#4a3420',C2:'#6a4c30',C3:'#8a6a44',CD:'#3a2818'},
   ngoycave:{C0:'#10141a',C1:'#242c38',C2:'#323c4a',C3:'#4c5868',CD:'#1c242e'},
+  // Ngoyman ñi lolo: the deeper you go, the more the stone turns from violet to wine to blood
+  ngoyd1:{C0:'#140f1c',C1:'#2a2238',C2:'#3a3048',C3:'#564866',CD:'#241a2e'},
+  ngoyd2:{C0:'#170e1a',C1:'#30203a',C2:'#43304e',C3:'#5e4468',CD:'#2a1628'},
+  ngoyd3:{C0:'#1a0e18',C1:'#361e34',C2:'#4a2a46',C3:'#66405e',CD:'#301422'},
+  ngoyd4:{C0:'#1c0c12',C1:'#3a1a28',C2:'#50263a',C3:'#6c3a4e',CD:'#34101a'},
+  ngoyd5:{C0:'#1e0a0e',C1:'#401822',C2:'#562434',C3:'#74384a',CD:'#3a0c14'},
+  ngoyheart:{C0:'#1a0810',C1:'#3c1424',C2:'#521c34',C3:'#6e2c48',CD:'#2e0a1a'},
   niebla:{G0:'#3a4440',G1:'#4e5a54',G2:'#64726a',G3:'#8a988e',GY:'#708076',GL:'#9aa89e',GM:'#7a8a80',D1:'#5a5a52',D2:'#6e6e64',D3:'#88887c',FR:'#a8b8c0',FY:'#c8d8d0',FW:'#e8f4f0'}};
-const WALLS={ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
+const WALLS={ngoyvio:['#3a2a4c','#6a5480','#54406a','#1e1428','#0c0812'],ngoywine:['#462034','#7a4660','#62324c','#24101c','#10060c'],ngoyblood:['#4c1420','#863046','#6c2236','#280a12','#12040a'],ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
 function applyPal(){Object.assign(PL,PL0);const p=PALS[M.pal];if(p)for(const k in p)PL[k]=C3(p[k])}
 function gtype(ch){if(ch==='~'||ch==='v')return'~';if(ch==='.'||ch===','||ch==='='||ch==='_'||ch==='%'||ch==='"'||ch==='Y'||ch==='b')return ch;if(ch==='T'||ch==='W'||ch==='f')return',';return M.floor}
 function gAt(x,y){if(x<0||y<0||x>=M.w||y>=M.h)return null;return GT[y][x]}
@@ -7996,12 +8003,21 @@ function renderMap(){
     ell(c,wx,wy,4,2,'rgba(230,255,250,'+(.5+.3*Math.sin(frame/7)).toFixed(2)+')')}
   if(M.bg==='crater'){c.fillStyle=awake(M.region)?'rgba(255,200,120,.05)':'rgba(120,20,0,.18)';c.fillRect(0,VY,LW,VH)}
   if(M.region==='williche'&&!awake('williche')&&!M.dungeon){for(let k=0;k<9;k++){const fx=((k*61+frame*(.15+(k%3)*.08))%(LW+120))-60,fy=VY+((k*47)%LH);ell(c,fx,fy,46+(k%3)*14,14+(k%2)*6,'rgba(220,228,236,.16)')}c.fillStyle='rgba(200,210,220,.10)';c.fillRect(0,VY,LW,VH)}
-  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  const NGD=/^(fd[1-5]|g_ngoyman)$/.test(CUR),ngd=CUR==='g_ngoyman'?6:+(CUR[2]||0);
+  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.32)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  if(NGD){ // veins of crystal in the walls of the cave of forgetting, violet and blood red, breathing slowly
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='%')continue;const r=h2(x,y,77);if(r>.16)continue;
+      const red=h2(x,y,78)<.25+ngd*.1,px=x*T-cx+3+Math.floor(h2(x,y,79)*9),py=y*T-cy+VY+4+Math.floor(h2(x,y,80)*7),pu=.55+.45*Math.sin(frame/40+x*1.7+y*2.3);
+      const col=red?'200,34,58':'164,74,214';ell(c,px+2,py+3,7,5,'rgba('+col+','+(.10*pu)+')');
+      c.fillStyle=red?'#5a0c1c':'#3e1a5c';c.fillRect(px,py+2,2,4);c.fillRect(px+3,py,2,6);c.fillRect(px+5,py+3,2,3);
+      c.fillStyle='rgba('+col+','+(.55+.45*pu)+')';c.fillRect(px+3,py+1,1,3);c.fillRect(px,py+3,1,2);c.fillRect(px+5,py+4,1,1)}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='_'||h2(x,y,81)>.05)continue;   // pools of dim light on the floor
+      const red=h2(x,y,82)<.3+ngd*.1,pu=.5+.5*Math.sin(frame/55+x+y);ell(c,x*T-cx+8,y*T-cy+VY+10,9,4,'rgba('+(red?'150,20,40':'110,50,160')+','+(.12*pu)+')')}}
   if(M.under){c.fillStyle='rgba(20,90,120,.18)';c.fillRect(0,VY,LW,VH);
     for(let k=0;k<10;k++){const bx=(k*53+Math.floor(Math.sin(k*7)*9))%LW,by=VY+VH-((frame*.8+k*47)%(VH+20));c.strokeStyle='rgba(190,240,250,.35)';c.beginPath();c.arc(bx+Math.sin((frame+k*30)/22)*3,by,1+(k%2),0,6.283);c.stroke()}
     for(let k=0;k<3;k++){const sx2=40+k*80+Math.sin(frame/90+k)*10;c.fillStyle='rgba(180,240,255,.05)';c.beginPath();c.moveTo(sx2,VY);c.lineTo(sx2+26,VY);c.lineTo(sx2+60,VY+VH);c.lineTo(sx2+20,VY+VH);c.closePath();c.fill()}}
-  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
-    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle='rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
+  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':NGD?'rgba(130,80,140,.13)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
+    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle=NGD?(k%2?'rgba(170,70,90,.08)':'rgba(150,100,190,.08)'):'rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
   if(M.bg==='cave'||M.bg==='cave2'||M.bg==='cave3'||M.bg==='cave4'){const px=Math.round(P.fx*T-cx+8),py=Math.round(P.fy*T-cy+VY+8);const dm=darkMask();c.drawImage(dm,px-dm.width/2,py-dm.height/2)}
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}

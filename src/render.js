@@ -321,12 +321,21 @@ function renderMap(){
     ell(c,wx,wy,4,2,'rgba(230,255,250,'+(.5+.3*Math.sin(frame/7)).toFixed(2)+')')}
   if(M.bg==='crater'){c.fillStyle=awake(M.region)?'rgba(255,200,120,.05)':'rgba(120,20,0,.18)';c.fillRect(0,VY,LW,VH)}
   if(M.region==='williche'&&!awake('williche')&&!M.dungeon){for(let k=0;k<9;k++){const fx=((k*61+frame*(.15+(k%3)*.08))%(LW+120))-60,fy=VY+((k*47)%LH);ell(c,fx,fy,46+(k%3)*14,14+(k%2)*6,'rgba(220,228,236,.16)')}c.fillStyle='rgba(200,210,220,.10)';c.fillRect(0,VY,LW,VH)}
-  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  const NGD=/^(fd[1-5]|g_ngoyman)$/.test(CUR),ngd=CUR==='g_ngoyman'?6:+(CUR[2]||0);
+  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.32)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  if(NGD){ // veins of crystal in the walls of the cave of forgetting, violet and blood red, breathing slowly
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='%')continue;const r=h2(x,y,77);if(r>.16)continue;
+      const red=h2(x,y,78)<.25+ngd*.1,px=x*T-cx+3+Math.floor(h2(x,y,79)*9),py=y*T-cy+VY+4+Math.floor(h2(x,y,80)*7),pu=.55+.45*Math.sin(frame/40+x*1.7+y*2.3);
+      const col=red?'200,34,58':'164,74,214';ell(c,px+2,py+3,7,5,'rgba('+col+','+(.10*pu)+')');
+      c.fillStyle=red?'#5a0c1c':'#3e1a5c';c.fillRect(px,py+2,2,4);c.fillRect(px+3,py,2,6);c.fillRect(px+5,py+3,2,3);
+      c.fillStyle='rgba('+col+','+(.55+.45*pu)+')';c.fillRect(px+3,py+1,1,3);c.fillRect(px,py+3,1,2);c.fillRect(px+5,py+4,1,1)}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='_'||h2(x,y,81)>.05)continue;   // pools of dim light on the floor
+      const red=h2(x,y,82)<.3+ngd*.1,pu=.5+.5*Math.sin(frame/55+x+y);ell(c,x*T-cx+8,y*T-cy+VY+10,9,4,'rgba('+(red?'150,20,40':'110,50,160')+','+(.12*pu)+')')}}
   if(M.under){c.fillStyle='rgba(20,90,120,.18)';c.fillRect(0,VY,LW,VH);
     for(let k=0;k<10;k++){const bx=(k*53+Math.floor(Math.sin(k*7)*9))%LW,by=VY+VH-((frame*.8+k*47)%(VH+20));c.strokeStyle='rgba(190,240,250,.35)';c.beginPath();c.arc(bx+Math.sin((frame+k*30)/22)*3,by,1+(k%2),0,6.283);c.stroke()}
     for(let k=0;k<3;k++){const sx2=40+k*80+Math.sin(frame/90+k)*10;c.fillStyle='rgba(180,240,255,.05)';c.beginPath();c.moveTo(sx2,VY);c.lineTo(sx2+26,VY);c.lineTo(sx2+60,VY+VH);c.lineTo(sx2+20,VY+VH);c.closePath();c.fill()}}
-  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
-    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle='rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
+  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':NGD?'rgba(130,80,140,.13)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
+    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle=NGD?(k%2?'rgba(170,70,90,.08)':'rgba(150,100,190,.08)'):'rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
   if(M.bg==='cave'||M.bg==='cave2'||M.bg==='cave3'||M.bg==='cave4'){const px=Math.round(P.fx*T-cx+8),py=Math.round(P.fy*T-cy+VY+8);const dm=darkMask();c.drawImage(dm,px-dm.width/2,py-dm.height/2)}
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
