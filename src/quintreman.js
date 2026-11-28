@@ -2,8 +2,8 @@
    Nicolasa and Berta Quintremán (Nov 2026), in homage to the two Pewenche sisters of Ralco Lepoy (Alto Biobío)
    who defended their land and the Biobío river against the Ralco dam in the 1990s.
      · Nicolasa, by the river on the Pewenche road: "Mongeley ti lewfü" (the river is alive).
-       1) learn her answer (amulayan · faw mülekan · tüfa ta taiñ mapu)  2) answer the man with papers for her
-       (amulayay, 3rd person)  3) carry her words to Berta with quotative pi  4) come back to her.
+       1) learn her answer (amutulayan · faw mülekan · tüfa ta taiñ mapu)  2) answer the man with papers for her
+       (amutulayay, 3rd person)  3) carry her words to Berta with quotative pi  4) come back to her.
      · Berta, in the Pewenche lof: piñones for the winter.
        1) ask three old pewen for their ngülliw (eluen)  2) count what you gathered (epu + küla + kechu)  3) bring them to her.
    New Mapudungun is listed in docs/review.md (Quintremán sisters, Nov 28).
@@ -33,30 +33,30 @@ function nicolasaTalk(){const en=S.gloss==='en';
     N('«No me voy a ir. Y los jóvenes también tienen que saber decirlo, en nuestra lengua. ¿Lo aprendes conmigo?»','"I am not leaving. And the young ones must know how to say it too, in our language. Will you learn it with me?"')],()=>
     choose(L(NQ,'','¿Aprendes con ella?','Learn it with her?'),[{m:'May',g:en?'Yes, teach me':'Sí, enséñeme',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
       if(!v)return say([L(NQ,'','«Aquí voy a estar. Yo no me muevo.»','"I will be here. I am not moving."')]);
-      convo([{q:N('«No me voy a ir.»','"I am not going to leave."'),o:['Amulayan.','Amuan.','Amulan.'],a:'Amulayan.',hint:['Amuan es «me voy a ir» y amulan, «no me fui». Para «no me voy a ir» van las dos: amu-la-a-n, amulayan.','Amuan is "I will go" and amulan, "I did not go". For "I will not go" you need both: amu-la-a-n, amulayan.']},
+      convo([{q:N('«No me voy a ir.»','"I am not going to leave."'),o:['Amutulayan.','Amutuan.','Amutulan.'],a:'Amutulayan.',hint:['Amutuan es «me voy a ir» y amutulan, «no me fui». Para «no me voy a ir» van las dos: amutu-la-a-n, amutulayan.','Amutuan is "I will go" and amutulan, "I did not go". For "I will not go" you need both: amutu-la-a-n, amutulayan.']},
         {q:N('«Aquí me quedo.»','"Here I stay."'),o:['Faw mülekan.','Faw müleymi.','Faw mülekey.'],a:'Faw mülekan.',hint:['Habla de sí misma: la -n es «yo». Müleymi es «tú estás» y mülekey, «él o ella está».','She is talking about herself: -n is "I". Müleymi is "you are" and mülekey, "he or she is".']},
         {q:N('«Esta es nuestra tierra.»','"This is our land."'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Tüfa ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Taiñ es «nuestra»; tami es «tu» y tamün, «de ustedes».','Taiñ is "our"; tami is "your" and tamün, "your (plural)".']}],()=>{
         S.flags.nq_l=1;persist();sfx('ok');
-        say([L(NQ,'Amulayan. Faw mülekan. Tüfa ta taiñ mapu.','No me voy a ir. Aquí me quedo. Esta es nuestra tierra.','I am not leaving. Here I stay. This is our land.'),
+        say([L(NQ,'Amutulayan. Faw mülekan. Tüfa ta taiñ mapu.','No me voy a ir. Aquí me quedo. Esta es nuestra tierra.','I am not leaving. Here I stay. This is our land.'),
           N('Por el camino sube un hombre de casco blanco, con una carpeta bajo el brazo.','A man in a white helmet comes up the road, a folder under his arm.')],nqVisit)},'Nicolasa (no me voy)')},true,true))}
 function nqVisit(){
   say([N('El hombre del casco no le habla a Nicolasa: te habla a ti, en castellano. «Tú, joven: explícale a la señora. Le damos una casa nueva, lejos de aquí, y plata. ¿Se va a ir o no?»','The man in the helmet does not speak to Nicolasa: he speaks to you, in Spanish. "You, young one: explain it to the lady. We will give her a new house, far from here, and money. Is she leaving or not?"')],()=>
-    convo([{q:N('Respóndele por ella, en mapudungun: «Ella no se va a ir.»','Answer him for her, in Mapudungun: "She is not going to leave."'),o:['Amulayay.','Amulayan.','Amuay.'],a:'Amulayay.',hint:['Ahora hablas de ella, no de ti: la -y es «ella». Amulayan es «no me voy a ir» y amuay, «se va a ir».','Now you are talking about her, not yourself: -y is "she". Amulayan is "I will not go" and amuay, "she will go".']},
+    convo([{q:N('Respóndele por ella, en mapudungun: «Ella no se va a ir.»','Answer him for her, in Mapudungun: "She is not going to leave."'),o:['Amutulayay.','Amutulayan.','Amutuay.'],a:'Amutulayay.',hint:['Ahora hablas de ella, no de ti: la -y es «ella». Amutulayan es «no me voy a ir» y amutuay, «se va a ir».','Now you are talking about her, not yourself: -y is "she". Amutulayan is "I will not go" and amutuay, "she will go".']},
       {q:N('El hombre golpea la carpeta: «Esta tierra va a ser de la empresa.» Contéstale con las palabras de Nicolasa.','The man taps his folder: "This land is going to belong to the company." Answer with Nicolasa\'s words.'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Fey ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Nicolasa te enseñó «nuestra tierra»: taiñ mapu.','Nicolasa taught you "our land": taiñ mapu.']}],()=>{
       S.flags.nq_m=1;persist();sfx('lvl');
       say([N('El hombre no entiende las palabras, pero entiende la respuesta. Guarda la carpeta sin firma y baja por el camino.','The man does not understand the words, but he understands the answer. He puts the folder away unsigned and goes back down the road.'),
-        L(NQ,'Amulayan. Faw mülekan.','«Van a volver. Y nosotras vamos a seguir aquí.»','"They will come back. And we will still be here."'),
+        L(NQ,'Amutulayan. Faw mülekan.','«Van a volver. Y nosotras vamos a seguir aquí.»','"They will come back. And we will still be here."'),
         N('«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije. Ella también es de no moverse.»','"Go to my lamngen Berta, in the lof, and tell her what I said. She is not one to be moved either."')])},'Nicolasa (el hombre del casco)'))}
 
 /* ---------- Berta: piñones for the winter (and Nicolasa's message) ---------- */
 function bertaTalk(){const en=S.gloss==='en';
   if(S.flags.nq_m&&!S.flags.nq_b){
-    const q={m:'',es:'Cuéntale a Berta lo que dijo Nicolasa.',en:'Tell Berta what Nicolasa said.'},{o,a}={o:['«Amulayan» pi Nicolasa.','«Amulayan» pin Nicolasa.','«Amulayan» piymi Nicolasa.'],a:'«Amulayan» pi Nicolasa.'};
+    const q={m:'',es:'Cuéntale a Berta lo que dijo Nicolasa.',en:'Tell Berta what Nicolasa said.'},{o,a}={o:['«Amutulayan» pi Nicolasa.','«Amutulayan» pin Nicolasa.','«Amutulayan» piymi Nicolasa.'],a:'«Amutulayan» pi Nicolasa.'};
     const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (lo que dijo Nicolasa)',v===a,q,o,a);
       if(v!==a){sfx('bad');return say([N('Lo dijo Nicolasa, no tú ni Berta: pi es «dijo». Pin es «dije» y piymi, «dijiste».','Nicolasa said it, not you or Berta: pi is "said". Pin is "I said" and piymi, "you said".')],ask)}
       S.flags.nq_b=1;persist();sfx('lvl');
-      say([L(S.name,'«Amulayan» pi Nicolasa.','«No me voy a ir», dijo Nicolasa.','"I am not leaving," said Nicolasa.'),
-        L(BQ,'May. Iñche ka amulayan.','«Sí. Yo tampoco me voy a ir.» Berta se arregla el pañuelo y sonríe.','"Yes. I am not leaving either." Berta straightens her headscarf and smiles.'),
+      say([L(S.name,'«Amutulayan» pi Nicolasa.','«No me voy a ir», dijo Nicolasa.','"I am not leaving," said Nicolasa.'),
+        L(BQ,'May. Iñche ka amutulayan.','«Sí. Yo tampoco me voy a ir.» Berta se arregla el pañuelo y sonríe.','"Yes. I am not leaving either." Berta straightens her headscarf and smiles.'),
         N('«Vuelve donde mi hermana y dile que aquí estamos las dos.»','"Go back to my sister and tell her we are both still here."')])},false,true);
     return ask()}
   if(S.flags.bq_d)return say([L(BQ,'Mari mari, '+addr(true)+'!','«Con esos piñones pasamos el invierno. Los pewen viejos se acuerdan de ti.»','"Those piñones will see us through the winter. The old pewen remember you."')].concat(qsNote()));

@@ -622,12 +622,12 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 
 ## Nicolasa y Berta Quintremán (Pewenche rüpü y Pewenche lof), Nov 28
 - ⚠ «Mongeley ti lewfü.» (el río está vivo), frase de Nicolasa.
-- ⚠ «Amulayan.» (no me voy a ir); distractores «Amuan.» (me voy a ir) y «Amulan.» (no me fui / no voy).
+- ✓ «Amutulayan.» (no me voy a ir): Brandon, 28 nov: 'irse' es amutun, no amun. Distractores ⚠ «Amutuan.» (me voy a ir) y «Amutulan.» (no me fui / no me voy).
 - ⚠ «Tüfa ta taiñ mapu.» (esta es nuestra tierra); distractores «Tüfa ta tami mapu.», «Tüfa ta tamün mapu.», «Fey ta tamün mapu.»
 - ⚠ «Faw mülekey.» como distractor (él o ella está aquí) junto a «Faw mülekan.» (ya fijado) y «Faw müleymi.»
-- ⚠ «Amulayay.» (ella no se va a ir), 3.ª persona; distractor «Amuay.»
-- ⚠ «"Amulayan" pi Nicolasa.» (citativo pi: «No me voy a ir», dijo Nicolasa); distractores «pin» (dije) y «piymi» (dijiste).
-- ⚠ «May. Iñche ka amulayan.» (Sí. Yo tampoco me voy a ir), Berta. ¿«ka» sirve aquí para 'tampoco'?
+- ⚠ «Amutulayay.» (ella no se va a ir), 3.ª persona; distractor «Amutuay.»
+- ⚠ «"Amutulayan" pi Nicolasa.» (citativo pi: «No me voy a ir», dijo Nicolasa); distractores «pin» (dije) y «piymi» (dijiste).
+- ⚠ «May. Iñche ka amutulayan.» (Sí. Yo tampoco me voy a ir), Berta. ¿«ka» sirve aquí para 'tampoco'?
 - ⚠ «Pewen, eluen ngülliw.» (pewen, dame piñones); distractores «eluaeyu» (te voy a dar) y «elufiñ» (le di).
 - ⚠ «Chaltu may, pewen.» (gracias, pewen).
 - ⚠ «Tunten ngülliw tuymi?» (¿cuántos piñones juntaste?); respuesta «Mari ngülliw.» (epu + küla + kechu); distractores kechu, meli, pura.
