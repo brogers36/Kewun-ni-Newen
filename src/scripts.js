@@ -235,7 +235,7 @@ function konew(x,y,K){
 let PZ={n:0,lit:new Set()};
 function pzSolved(){return !!S.flags['pz:'+CUR]}
 function wapiReveal(){grid[10][16]='v';S.flags.wapiNpz=1;persist();
-  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche... The lake trembles off the southern beach and the water begins to turn.'),
+  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche mülekelu... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche mülekelu... The lake trembles off the southern beach and the water begins to turn.'),
     N('Un remolino hondo se abre entre las olas, cantando bajito. ¡La entrada al Münche lafken, el mundo bajo el lago, apareció!','A deep whirlpool opens among the waves, softly singing. The entrance to Münche lafken, the world beneath the lake, has appeared!'),praise()])}
 function pzOpen(){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='E')grid[y][x]=M.floor}
 function pzTouch(tx,ty){
@@ -285,6 +285,12 @@ const STONES={
     qs:[{q:N('¿Cómo se dice "dicen que él fue"?','How do you say "they say he went"?'),o:['amuy','amurkey','amuan'],a:'amurkey'},
         {q:N('¿Cómo se dice "dicen que aquí había un walichu"?','How do you say "they say there was a walichu here"?'),o:['müley','mülerkey','mülelay'],a:'mülerkey'},
         {q:N('¿Cómo se dice "¡resulta que tú sabías!"?','How do you say "it turns out you knew!"?'),o:['kimürkeymi','kimimi','kimaymi'],a:'kimürkeymi'}],hq:{q:N('¿Cómo se dice "dicen que ellos (muchos) se fueron"?','How do you say "they say they (many) left"?'),o:['amuyngün','amurkeyngu','amurkeyngün'],a:'amurkeyngün'}},
+  ngoyst:{intro:[L('Kura','Mari mari! Kimimi tami dungun?','¡Hola! ¿Todavía sabes tu idioma?','Hello! Do you still know your language?'),N('Aquí abajo la niebla se lo come todo, hasta las palabras. Respóndeme sin olvidar nada y te abro la puerta.','Down here the fog eats everything, even words. Answer me without forgetting anything and I will open the door.')],
+    qs:[{q:N('¿Cómo se dice «no olvido»?'+rh('ngoyma'),'How do you say «I do not forget»?'+rh('ngoyma')),o:['ngoyman','ngoymalan','ngoymalay'],a:'ngoymalan'},
+        {q:L('Kura','___ chaw','Su padre (de él o de ella).','His or her father.'),o:['tañi','ñi','tami'],a:'ñi'},
+        {q:L('Kura','Iñchiñ ___','Nosotros (muchos) vamos.'+rh('amu'),'We (many) go.'+rh('amu')),o:['amuyu','amuiñ','amuyngün'],a:'amuiñ'},
+        {q:N('¿Cómo se dice «ellos (muchos) no vienen»?'+rh('küpa'),'How do you say «they (many) do not come»?'+rh('küpa')),o:['küpalaiñ','küpayngün','küpalayngün'],a:'küpalayngün'}],
+    hq:{q:N('¿Cómo se dice «no voy a olvidar»?'+rh('ngoyma'),'How do you say «I will not forget»?'+rh('ngoyma')),o:['ngoymalan','ngoymaan','ngoymalayan'],a:'ngoymalayan'}},
   quest:{intro:[L('Kura','Mari mari! Kimimi chem, iney, chew?','¡Hola! ¿Conoces chem, iney, chew?','Hello! Do you know chem, iney, chew?'),N('Completa mis preguntas con la palabra que pregunta y te abro el paso.','Complete my questions with the question word and I will open the way.')],
     qs:[{q:L('Kura','___ pingeymi?','¿Cómo te llamas?','What is your name?'),o:['Chew','Iney','Chem'],a:'Iney'},
         {q:L('Kura','___ tuwimi?','¿De dónde eres?','Where are you from?'),o:['Chew','Chumül','Iney'],a:'Chew'},

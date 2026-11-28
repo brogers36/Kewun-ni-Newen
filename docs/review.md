@@ -596,8 +596,15 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Füta palin müley!** («¡Hay un gran palin!»).
 - ⚠ **Newen wiño** («wiño de fuerza»), el premio del torneo.
 
-## Puzzle hints (stones and braziers), Nov 28
-- ⚠ «Tañi chaw ñi chaw» used for "my father's father" (= tañi laku) in the Witranalwe floor 3 hint. Check the possessive construction.
-- ⚠ «rangi» glossed as "in the middle", explaining rangiantü (Trelke-wekufü floor 3 hint).
-- ⚠ Colour associations in the brazier hints: kallfü / wenu (sky), lig / pire (snow), kelü / mollfüñ (blood), karü / kachu (grass), chod / antü (sun going down), kurü / pun (night).
-- ⚠ «münche» glossed as "what lies beneath" (Wapi lake hint, already used on that puzzle).
+## Puzzle hints (stones and braziers), Nov 28 (confirmed by Brandon)
+- ✓ «Tañi chaw ñi chaw» used for "my father's father" (= tañi laku) in the Witranalwe floor 3 hint. Check the possessive construction.
+- ✓ «rangi» glossed as "in the middle", explaining rangiantü (Trelke-wekufü floor 3 hint).
+- ✓ Colour associations in the brazier hints: kallfü / wenu (sky), lig / pire (snow), kelü / mollfüñ (blood), karü / kachu (grass), chod / antü (sun going down), kurü / pun (night).
+- ✓ «münche mülekelu» = what lies beneath (Brandon, Nov 28). Wapi lake stone label, hint and song line now use it.
+
+## Ngoyman ñi lolo (the dungeon before Ti Fütra Ngoymatulfe), Nov 28
+- ⚠ **Ngoyman ñi lolo** («la cueva del olvido»), name of the three new floors.
+- ⚠ **Trelke-wekufü am, Witranalwe am, Cherufe am, Kaleuche am, Walichu am**: «am» for the fog shades of the five ngen bosses (same use as the existing «ngoyman am»).
+- ⚠ Konew riddle (floor 3): «Pun mew küpakey, antü mew amukey; kiñe mew fücha, kiñe mew pichi. Chem am ta tatey?» Answer küyen; distractors antü, pun, wangülen. Is «kiñe mew ... kiñe mew» right for "sometimes ... sometimes"?
+- ⚠ Speaking stone (floor 2): «Kimimi tami dungun?»; answers ngoymalan («no olvido»), ñi chaw, amuiñ, küpalayngün, and in weichafe mode ngoymalayan («no voy a olvidar»).
+- ⚠ Number stones (floor 1): mari epu (12), epu mari (20), küla mari kechu (35), pataka mari (110); hint examples meli mari küla (43), pataka kiñe (101).

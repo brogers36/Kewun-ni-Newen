@@ -375,6 +375,10 @@ function enemyPhase(){
       if(B.turn%3===2){hitP(e,2.3,{es:': la boca sin fondo se cierra sobre ti',en:': the bottomless mouth closes over you'});hitsFx.push(()=>B.shake=12);continue}
       if(Math.random()<.3&&(S.sp||0)>0){S.sp--;fx.push('Rüf Fütra Ngoymatulfe aspira tus palabras (−✦).');fxe.push('Rüf Fütra Ngoymatulfe breathes in your words (−✦).');hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')})}
       hitP(e,.85);hitP(e,.85,{es:' golpea otra vez',en:' strikes again'});continue}
+    if(ET[e.t].art&&!(e.dreaming||e.hidden)){   // the shades in the cave of forgetting: every third turn they swell with fog and strike hard
+      if(e.tl){e.tl=0;B.tele=false;hitP(e,1.9,{es:' descarga todo su olvido sobre ti',en:' unloads all its forgetting on you'});hitsFx.push(()=>B.shake=12);continue}
+      if(B.turn>0&&B.turn%3===0&&!B.tele){B.tele=true;e.tl=1;fx.push(e.label+' se hincha de niebla, a punto de lanzarse.');fxe.push(e.label+' swells with fog, about to strike.');continue}
+      hitP(e);continue}
     if(e.t==='walichu'){
       if(!e.dreaming&&e.dreamT>0){e.dreamT--;
         if(e.dreamT<=0){e.dreaming=1;fx.push('El Walichu vuelve a envolverse en su sueño gris.');fxe.push('The Walichu wraps itself in its grey dream again.');continue}}

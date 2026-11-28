@@ -320,6 +320,13 @@ const SONGS={
   {w:'sawtooth',v:.07,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 G5 B5 E6 D6 B5 G5 E5 | F#5 A5 D6 F#6 E6 D6 A5 F#5 | G5 A5 B5 C6 B5 A5 G5 E5 | F#5 G5 A5 B5 A#5 B5 D#6 F#6'},
   {w:'square',v:.035,t:'. . E5 . . . G5 . | . . D5 . . . F#5 . | . . C5 . . . E5 . | . . B4 . . . D#5 .'},
   {d:1,v:.5,t:'k k h k s k h k | k k h k s k h h | k k h k s k h k | k k h k s s h h'}]}),
+ // the cave of forgetting: fast and relentless, a phrygian riff that never rests, a lead that climbs and slips back
+ ngoyDun:mkSong({bpm:172,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 F2 E2 E2 G#2 E2 | E2 E2 E2 F2 E2 E2 Bb2 A2 | C2 C2 C2 Db2 C2 C2 E2 C2 | B1 B1 B1 C2 B1 B1 D#2 F#2 | E2 E2 E2 F2 E2 E2 G#2 E2 | D2 D2 D2 Eb2 D2 D2 F2 D2 | C2 C2 C2 Db2 C2 C2 G2 C2 | B1 C2 B1 Bb1 B1 B2 B1 B2'},
+  {w:'sawtooth',v:.065,dist:1,t:'E5 - - F5 - - G#5 - | A5 - G#5 F5 - E5 - - | C5 - - Db5 - - E5 - | D#5 - - - B4 - - - | E5 F5 G#5 B5 - A5 G#5 F5 | G#5 - F5 - E5 - D5 - | C5 Db5 E5 G5 - F5 E5 Db5 | B4 - D#5 - F#5 - B5 -'},
+  {w:'square',v:.032,t:'E4 G#4 B4 E5 B4 G#4 E4 G#4 | F4 A4 C5 F5 C5 A4 F4 A4 | C4 E4 G4 C5 G4 E4 C4 E4 | B3 D#4 F#4 B4 F#4 D#4 B3 D#4'},
+  {w:'sine',v:.12,t:'E6 - - - - - - - | F6 - - - - - - - | E6 - - - - - - - | D#6 - - - - - - -'},
+  {d:1,v:.6,t:'k k s k k k s k | k k s k k s s s'}]}),
  ngoyBattle:mkSong({bpm:184,loop:1,ch:[
   {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 G2 E2 E2 | C2 C2 C2 D2 C2 C2 | E2 E2 E2 G2 E2 E2 | A2 A2 G2 F#2 F2 F2 | E2 E2 E2 G2 E2 E2 | C2 C2 C2 D2 C2 C2 | D2 D2 D2 F2 D2 D2 | B1 B1 B2 B1 B2 B2'},
   {w:'square',v:.11,t:'E6 - B5 E6 - G6 | F#6 - D6 B5 - - | E6 - B5 E6 - G6 | A6 - G6 F#6 - - | . . . . . . | . . . . . . | . . . . . . | . . . . . .'},

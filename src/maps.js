@@ -343,8 +343,8 @@ w_lafken:{region:'williche',name:'Willi lafken',g:{es:'La costa del sur',en:'The
  ents:[{id:'wfishw',kind:'npc',look:'fisherw',fem:1,x:15,y:9,dir:'down',fixed:1,talk:()=>timeTalk(),bub:['Wiya, fachantü, wüle...']},
    {kind:'enemy',x:10,y:4,party:['kowek','kowek','kowek']},{kind:'enemy',x:20,y:8,party:['mawek','kowek']},{kind:'enemy',x:5,y:5,party:['mawek','mawek','mawek']}]},
 w_wapi:{region:'williche',name:'Wapi',
- pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche',i:2}},
-  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche (what lies beneath).'),
+ pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche mülekelu',i:2}},
+  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche mülekelu (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche mülekelu (what lies beneath).'),
   done:()=>wapiReveal(),reveal:{x:16,y:10,ch:'v'}},g:{es:'La isla del lago',en:'The island in the lake'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{up:{to:'w_lof',x:15,y:12}},chests:{'23,6':'piwke'},stones:{'20,4':'du'},digs:{'12,8':{}},dive:{'16,10':'chumpall'},
  ents:[{id:'kurfe',kind:'npc',look:'cook',fem:1,x:11,y:5,dir:'down',fixed:1,talk:()=>kurantuTalk(),bub:['Kurantu!','Mari mari!']},
@@ -615,4 +615,39 @@ MAPS.d1.signs['18,7']=[L('Kura','Kiñe wirintungechi kura pi: «Kallfü, lig, ke
 MAPS.wd1.signs['5,4']=[L('Kura','Kiñe wirintungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Karü, chod, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Karü, chod, kurü». Three braziers wait for their fire.')];
 MAPS.g_wil.signs['8,4']=[L('Kura','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kelü, lig, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kelü, lig, kurü». Three braziers wait for their fire.')];
 MAPS.p_pewen.pz.hint=N('Pista: en pukem cae la pire; en walüng quema el antü; pewü trae los rayen; en rimü se caen las hojas.','Hint: in pukem the pire falls; in walüng the antü burns; pewü brings the rayen; in rimü the leaves fall.');
-MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche is what lies beneath everything.');
+MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche mülekelu es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche mülekelu is what lies beneath everything.');
+
+/* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
+   the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (am) of the five wekufü the hero
+   has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
+const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñe mew fücha, kiñe mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+  opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
+const FD_PRE={
+  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trelke-wekufü... pero gris, hecho de olvido. Ti Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trelke-wekufü... but grey, made of forgetting. Ti Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
+  pair2:[N('Dos sombras te cierran el paso: el Witranalwe y el Cherufe, hechos de niebla. No te reconocen. Ya no recuerdan haber perdido.','Two shades bar your way: the Witranalwe and the Cherufe, made of fog. They do not know you. They no longer remember losing.')],
+  pair3:[N('Frente a la última escalera esperan dos sombras más: el Kaleuche y el Walichu. Detrás de ellas, el olvido respira.','In front of the last stairs wait two more shades: the Kaleuche and the Walichu. Behind them, the forgetting breathes.')]};
+Object.assign(MAPS,{
+fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+ edges:{left:{to:'g_wulngin',x:8,y:3}},stairs:{to:'fd2',x:1,y:2},
+ chests:{'2,8':'piwke','14,8':'lawen1'},
+ signs:{'3,2':[N('Una piedra tallada: «de lo menor a lo mayor». Cuatro piedras con números esperan, y la niebla ya empezó a borrarlos.','A carved stone: «from the smallest to the largest». Four numbered stones wait, and the fog has already begun to wear them away.')]},
+ pz:{kind:'N',tiles:{'8,1':{lab:'küla mari kechu',i:2},'15,2':{lab:'mari epu',i:0},'9,4':{lab:'pataka mari',i:3},'12,5':{lab:'epu mari',i:1}},
+  hint:N('Pista: de lo menor a lo mayor. Lo que va antes de mari o pataka multiplica, y lo que va después suma: «meli mari küla» son cuatro veces diez y tres; «pataka kiñe», cien y uno.','Hint: from smallest to largest. What comes before mari or pataka multiplies, and what comes after adds: «meli mari küla» is four times ten and three; «pataka kiñe», a hundred and one.')},
+ ents:[{kind:'enemy',x:3,y:4,party:['ngoyam','ngoyam']},{kind:'enemy',x:12,y:2,party:['kurutoro','ngoyam']},{kind:'enemy',x:10,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:3,y:8,party:['ngoysum']},
+  {id:'fmini1',kind:'enemy',x:20,y:9,party:['strelke'],fixed:1,mini:1,flag:'fmini1',pre:FD_PRE.strelke}]},
+fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (piso 2)',en:'The cave of forgetting (floor 2)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+ edges:{left:{to:'fd1',x:20,y:10}},stairs:{to:'fd3',x:1,y:2},
+ chests:{'5,8':'piwke','9,9':'lawen1'},stones:{'4,1':'ngoyst'},
+ ents:[{kind:'enemy',x:4,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:19,y:3,party:['kurutoro','fmewlen']},{kind:'enemy',x:12,y:8,party:['ngoysum','ngoyam']},{kind:'enemy',x:3,y:8,party:['fmewlen','fmewlen']},
+  {id:'fmini2',kind:'enemy',x:20,y:8,party:['switra','scherufe'],fixed:1,mini:1,flag:'fmini2',pre:FD_PRE.pair2}]},
+fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoycave',fog:1,
+ edges:{left:{to:'fd2',x:20,y:9}},stairs:{to:'g_ngoyman',x:8,y:9},
+ chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'9,3':KF},
+ signs:{'4,5':[L('Kura','Kiñe wirintungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
+ pz:{kind:'J',tiles:{'3,2':{lab:'chod',col:'#f0d020',i:2},'7,2':{lab:'kurü',col:'#303030',i:0},'2,4':{lab:'kelü',col:'#e83030',i:3},'6,4':{lab:'kallfü',col:'#3c78f0',i:1}},
+  hint:N('Pista: los colores se aprenden mirando. Chod es el color del antü (el sol) cuando ya baja; kelü, el del mollfüñ (la sangre); kurü, el de la pun (la noche); kallfü, el del wenu (el cielo) en un día claro.','Hint: colours are learned by looking. Chod is the colour of the antü (the sun) as it goes down; kelü, of the mollfüñ (the blood); kurü, of the pun (the night); kallfü, of the wenu (the sky) on a clear day.')},
+ ents:[{kind:'enemy',x:4,y:2,party:['ngoyam','fmewlen']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:12,y:8,party:['ngoysum','fmewlen']},{kind:'enemy',x:4,y:8,party:['ngoyam','ngoyam','ngoyam']},
+  {id:'fmini3',kind:'enemy',x:20,y:8,party:['skaleuche','swalichu'],fixed:1,mini:1,flag:'fmini3',pre:FD_PRE.pair3}]}});
+for(const k of ['fd1','fd2','fd3']){const m=MAPS[k];m.rows=MAPROWS[k];m.w=m.rows[0].length;m.h=m.rows.length}
+MAPS.g_wulngin.stairs.to='fd1';MAPS.g_wulngin.stairs.x=1;MAPS.g_wulngin.stairs.y=3;
+MAPS.g_ngoyman.stairs={to:'fd3',x:20,y:9};
