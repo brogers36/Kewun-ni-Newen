@@ -27,7 +27,7 @@ function nicolasaTalk(){const en=S.gloss==='en';
   if(S.flags.nq_m)return say([L(NQ,'','«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije.»','"Go to my lamngen Berta, in the lof, and tell her what I said."')]);
   if(S.flags.nq_l)return nqVisit();
   say([L(NQ,'Mari mari, '+addr(true)+'. Iñche Nicolasa pingen.','«Hola. Me llamo Nicolasa.»','"Hello. My name is Nicolasa."'),
-    N('«Este es el Biobío. Mi chaw me enseñó que el río tiene su ngen, y que en esta tierra descansan nuestros antiguos.»','"This is the Biobío. My chaw taught me that the river has its ngen, and that our ancestors rest in this land."'),
+    N('«Este río baja de la cordillera y pasa por nuestras tierras. Mi chaw me enseñó que tiene su ngen, y que en esta tierra descansan nuestros antiguos.»','"This river comes down from the mountains and runs through our land. My chaw taught me that it has its ngen, and that our ancestors rest in this land."'),
     L(NQ,'Mongeley ti lewfü.','El río está vivo.','The river is alive.'),
     N('«Vinieron unos hombres con papeles. Quieren que nos vayamos, para cerrar el río con un muro de cemento y hacer luz para las ciudades. Hoy vuelven a buscar mi firma.»','"Some men came with papers. They want us to leave, so they can close the river with a cement wall and make light for the cities. Today they are coming back for my signature."'),
     N('«No me voy a ir. Y los jóvenes también tienen que saber decirlo, en nuestra lengua. ¿Lo aprendes conmigo?»','"I am not leaving. And the young ones must know how to say it too, in our language. Will you learn it with me?"')],()=>
