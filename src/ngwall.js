@@ -37,5 +37,7 @@ function ngWall(){
       if(S.hm){S.hp=Math.max(1,S.hp-4);persist();return say([L('Kura','Feyngelay...','Eso no...','Not that...'),N('La muralla te devuelve el golpe: pierdes un piwke. ('+(i+1)+' de '+qs.length+')','The wall strikes back: you lose one piwke. ('+(i+1)+' of '+qs.length+')')],()=>ask(i))}
       say([L('Kura','Feyngelay...','Eso no...','Not that...'),N('Piénsalo otra vez. ('+(i+1)+' de '+qs.length+')','Think again. ('+(i+1)+' of '+qs.length+')')],()=>ask(i))},false,false)}
 }
-(function(){const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='g_ngoyman'){ngwLockStairs();if(S.flags.ngwall)ngwOpen(false)}return r};
+(function(){const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='g_ngoyman'){ngwLockStairs();if(S.flags.ngwall)ngwOpen(false);
+    else if(P.y<=9){P.x=P.fx=8;P.y=P.fy=10}}   /* saves made in this hall before the wall existed (or on its line) come back in front of it */
+    return r};
   const _sb=startBattle;startBattle=function(party,o){if(o&&o.final&&S.flags.ngw_lock){delete S.flags.ngw_lock;ngwLockStairs()}return _sb.apply(this,arguments)}})();

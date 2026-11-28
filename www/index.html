@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='1c40d6b-202611281337';
+window.KEWUN_BUILD='78f6626-202611281438';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -9875,7 +9875,9 @@ function ngWall(){
       if(S.hm){S.hp=Math.max(1,S.hp-4);persist();return say([L('Kura','Feyngelay...','Eso no...','Not that...'),N('La muralla te devuelve el golpe: pierdes un piwke. ('+(i+1)+' de '+qs.length+')','The wall strikes back: you lose one piwke. ('+(i+1)+' of '+qs.length+')')],()=>ask(i))}
       say([L('Kura','Feyngelay...','Eso no...','Not that...'),N('Piénsalo otra vez. ('+(i+1)+' de '+qs.length+')','Think again. ('+(i+1)+' of '+qs.length+')')],()=>ask(i))},false,false)}
 }
-(function(){const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='g_ngoyman'){ngwLockStairs();if(S.flags.ngwall)ngwOpen(false)}return r};
+(function(){const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='g_ngoyman'){ngwLockStairs();if(S.flags.ngwall)ngwOpen(false);
+    else if(P.y<=9){P.x=P.fx=8;P.y=P.fy=10}}   /* saves made in this hall before the wall existed (or on its line) come back in front of it */
+    return r};
   const _sb=startBattle;startBattle=function(party,o){if(o&&o.final&&S.flags.ngw_lock){delete S.flags.ngw_lock;ngwLockStairs()}return _sb.apply(this,arguments)}})();
 
 /* ============================================================
