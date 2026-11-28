@@ -575,7 +575,7 @@ function dynCanvas(ch,f){
     break;}
   case 'J':{const [col,lit]=String(f).split('|');R(c,3,9,10,3,'#6a6a7a');R(c,4,12,2,4,'#4a4a5a');R(c,10,12,2,4,'#4a4a5a');R(c,3,9,10,1,'#9a9aaa');R(c,4,8,8,2,'#2a1a10');
     if(lit==='1'){outline(cvs,'#181018');ell(c,8,5,3.2,4.4,col);ell(c,8,6,2,2.6,'#ffffff');R(c,7,0,2,2,col);return DCACHE[k]=cvs}
-    R(c,6,7,4,1,'#4a3a2a');break}
+    R(c,6,7,4,1,'#4a3a2a');R(c,3,10,10,2,col);R(c,3,10,10,1,'rgba(255,255,255,.25)');R(c,5,7,2,1,col);R(c,9,7,2,1,col);outline(cvs,'#181018');break}   // unlit: a band of its colour and coloured coals, so the colour can be read before the fire
   case 'H':ell(c,8,9,6.5,6.5,'#7a7a8a');ell(c,7,8,5,5,'#9a9aaa');R(c,5,7,2,2,'#2a2a3a');R(c,9,7,2,2,'#2a2a3a');R(c,6,11,4,1,'#2a2a3a');R(c,5,6,2,1,'#c0c0d0');R(c,3,12,4,2,'#3a8a3a');R(c,10,3,3,2,'#3a8a3a');break;
   case 'E':R(c,0,0,16,16,'#6a6a7a');R(c,0,0,16,2,'#a8a8b8');R(c,1,2,14,13,'#7e7e8e');R(c,7,3,2,10,'#3a3a4a');R(c,4,6,8,2,'#3a3a4a');R(c,5,10,6,2,'#3a3a4a');R(c,0,14,16,2,'#4a4a5a');break;
   case '@':ol=null;{const ph=f*.9;for(let ring=0;ring<3;ring++){const rr=6.5-ring*1.8;for(let a=0;a<14;a++){const an=a/14*Math.PI*2+ph*(ring%2?1:-1);if(a%3===ring%3)continue;R(c,8+Math.cos(an)*rr,8+Math.sin(an)*rr*.8,1,1,ring===0?'#c08aff':ring===1?'#7ab8ff':'#ffffff')}}ell(c,8,8,2,1.6,'#e8d8ff');R(c,7,1+(f%2),2,4,'rgba(200,170,255,.7)')}break;

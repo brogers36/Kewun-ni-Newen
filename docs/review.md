@@ -595,3 +595,9 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Füta palin** («gran palin»), el torneo entre los lof. ¿Hay un término tradicional para un palin entre comunidades?
 - ⚠ **Füta palin müley!** («¡Hay un gran palin!»).
 - ⚠ **Newen wiño** («wiño de fuerza»), el premio del torneo.
+
+## Puzzle hints (stones and braziers), Nov 28
+- ⚠ «Tañi chaw ñi chaw» used for "my father's father" (= tañi laku) in the Witranalwe floor 3 hint. Check the possessive construction.
+- ⚠ «rangi» glossed as "in the middle", explaining rangiantü (Trelke-wekufü floor 3 hint).
+- ⚠ Colour associations in the brazier hints: kallfü / wenu (sky), lig / pire (snow), kelü / mollfüñ (blood), karü / kachu (grass), chod / antü (sun going down), kurü / pun (night).
+- ⚠ «münche» glossed as "what lies beneath" (Wapi lake hint, already used on that puzzle).
