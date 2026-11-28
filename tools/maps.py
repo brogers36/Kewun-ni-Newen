@@ -1445,7 +1445,7 @@ for k in ('fd1','fd2','fd3','fd4','fd5'):M[k]=E_[k]
 # a kutral to rest and save at the end of every floor, in a corner off the path to the stairs
 put('fd1',[(21,8,'F')]);put('fd2',[(22,5,'F')]);put('fd3',[(22,5,'F')]);put('fd4',[(22,5,'F')]);put('fd5',[(22,5,'F')])
 # the wall of words across the heart of the fog: it crumbles only after the great grammar review (src/ngwall.js)
-put('g_ngoyman',[(x,6,'E') for x in range(3,15)])
+put('g_ngoyman',[(x,9,'E') for x in range(3,15)])
 open(OUT,'w',encoding='utf-8').write('const MAPROWS='+json.dumps(M,ensure_ascii=False)+';\n')
 for k in ['nd1','nd2','nd3']:
     print(k);[print(i,r) for i,r in enumerate(N[k])]

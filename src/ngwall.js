@@ -11,7 +11,7 @@ const NGW_SETS=['conj','neg','negfut','poss','kin','plur','quest','num2','du','f
 function ngwQuestions(){const out=[];for(const k of NGW_SETS){const st=STONES[k];if(!st||!st.qs||!st.qs.length)continue;
     const pool=S.hm&&st.hq?st.qs.concat([st.hq]):st.qs;out.push(pool[rnd(pool.length)])}
   for(let a=out.length-1;a>0;a--){const b=rnd(a+1);[out[a],out[b]]=[out[b],out[a]]}return out}
-function ngwOpen(anim){const row=6,xs=[];for(let x=0;x<M.w;x++)if(grid[row][x]==='E')xs.push(x);
+function ngwOpen(anim){const row=9,xs=[];for(let x=0;x<M.w;x++)if(grid[row][x]==='E')xs.push(x);
   if(!anim){for(const x of xs)grid[row][x]=M.floor;return}
   const mid=(M.w-1)/2;xs.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid));   // it crumbles from the middle outward
   xs.forEach((x,i)=>setTimeout(()=>{if(CUR!=='g_ngoyman')return;grid[row][x]=M.floor;sfx(i%2?'drag':'hit');if(i===xs.length-1)sfx('shatter')},120*i+200))}
