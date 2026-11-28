@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='4dde96e-202611281615';
+window.KEWUN_BUILD='75c41ce-202611281619';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -9890,16 +9890,30 @@ function ngWall(){
    Nicolasa and Berta Quintremán (Nov 2026), in homage to the two Pewenche sisters of Ralco Lepoy (Alto Biobío)
    who defended their land and the Biobío river against the Ralco dam in the 1990s.
      · Nicolasa, by the river on the Pewenche road: "Mongeley ti lewfü" (the river is alive).
-       1) learn her answer (amutulayan · faw mülekan · tüfa ta taiñ mapu)  2) answer the man with papers for her
+       1) learn her answer (amutulayan · mülekayan faw · tüfa ta taiñ mapu)  2) answer the man with papers for her
        (amutulayay, 3rd person)  3) carry her words to Berta with quotative pi  4) come back to her.
      · Berta, in the Pewenche lof: piñones for the winter.
        1) ask three old pewen for their ngülliw (eluen)  2) count what you gathered (epu + küla + kechu)  3) bring them to her.
    New Mapudungun is listed in docs/review.md (Quintremán sisters, Nov 28).
    ====================================================================== */
 Object.assign(LOOKS,{nicolasa:{t:'F',c:'#26262c',C:'#141418',r:'#3446a8'},berta:{t:'F',c:'#26262c',C:'#141418',r:'#8a2a48'}});
-MAPS.p_rupu.ents.push({id:'nicolasa',kind:'npc',look:'nicolasa',fem:1,x:19,y:3,dir:'down',fixed:1,talk:()=>nicolasaTalk(),bub:['Mongeley ti lewfü.','Faw mülekan.']});
+MAPS.p_rupu.ents.push({id:'nicolasa',kind:'npc',look:'nicolasa',fem:1,x:19,y:3,dir:'down',fixed:1,talk:()=>nicolasaTalk(),bub:['Mongeley ti lewfü.','Mülekayan faw.']});
 MAPS.p_lof.ents.push({id:'berta',kind:'npc',look:'berta',fem:1,x:13,y:4,dir:'down',fixed:1,talk:()=>bertaTalk(),bub:['Mari mari!','Ngülliw...']});
 const QS_PEWEN={'4,12':[1,2],'14,10':[2,3],'22,13':[3,5]};   // the three old pewen: [which, how many ngülliw they give]
+/* the man in the white helmet: walks up the road from the east, talks, and walks back down (classic sprite until his Gemini sheet arrives) */
+LOOKS.casco={t:'M',p:'#b8ae94',P:'#8a8270',b:'#d8e4ee',r:'#f4f4f4',w:'#f4f4f4'};
+let qsCasco=null;
+function nqCome(){if(CUR!=='p_rupu'||qsCasco)return;
+  const t=[[20,4],[21,3],[20,5],[21,4]].find(([x,y])=>!(x===P.x&&y===P.y)&&!entAt(x,y))||[21,5];
+  const e={id:'casco',kind:'npc',look:'casco',x:30,y:7,fx:30,fy:7,ox:30,oy:7,dir:'left',path:[[30,7],[t[0],7],t],pi:1,spd:12,pause:0,cd:0,wait:30,tn:1,ey2:0,hr2:0,bt:0,talk:()=>{if(qsCasco&&qsCasco.st==='talk')nqVisit()}};
+  ents.push(e);qsCasco={e,st:'in',t:0,to:t}}
+function nqLeave(){if(!qsCasco)return;const e=qsCasco.e;qsCasco.st='out';e.path=[[e.x,e.y],[e.x,7],[31,7]];e.pi=1;e.wait=40;e.cd=0}
+(function(){const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);const q=qsCasco;if(!q)return r;
+  if(!ents.includes(q.e)){qsCasco=null;return r}const e=q.e;q.t++;
+  if(q.st==='in'){if(q.t>900&&!active){e.x=e.fx=q.to[0];e.y=e.fy=q.to[1]}
+    if(e.x===q.to[0]&&e.y===q.to[1]&&!active){q.st='talk';delete e.path;e.mv=false;nqVisit()}}
+  else if(q.st==='out'&&e.x===31&&e.y===7){ents=ents.filter(x=>x!==e);qsCasco=null}
+  return r}})();
 const NQ='Nicolasa Quintremán',BQ='Berta Quintremán';
 function qsNote(){if(S.flags.qs_note||!(S.flags.nq_d&&S.flags.bq_d))return [];S.flags.qs_note=1;persist();
   return [N('Nicolasa y Berta Quintremán Calpán, pewenche de Ralco Lepoy, en el Alto Biobío, defendieron su tierra y el río Biobío contra la central Ralco en los años noventa. En el año 2000 recibieron el premio Petra Kelly por su lucha no violenta.',
@@ -9913,7 +9927,7 @@ function nicolasaTalk(){const en=S.gloss==='en';
       L(NQ,'Chaltu may, '+addr(true)+'.','«Así somos las dos: ni el agua ni los papeles nos mueven. Toma, un lawen de mi huerta, y unos ngülliw para el camino.»','"That is how we both are: neither water nor papers will move us. Here, a lawen from my garden, and some ngülliw for the road."'),
       L('','+'+numW(60)+' ngülliw · lawen','Ganas '+numP(60)+' ngülliw y un lawen.','You get '+numP(60)+' ngülliw and a lawen.')].concat(qsNote()))}
   if(S.flags.nq_m)return say([L(NQ,'','«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije.»','"Go to my lamngen Berta, in the lof, and tell her what I said."')]);
-  if(S.flags.nq_l)return nqVisit();
+  if(S.flags.nq_l)return qsCasco?(qsCasco.st==='talk'?nqVisit():say([L(NQ,'','«Ahí viene.»','"Here he comes."')])):say([L(NQ,'','«Ese hombre del casco va a volver. Espéralo conmigo.» Nicolasa mira hacia el camino.','"That man in the helmet will be back. Wait for him with me." Nicolasa looks toward the road.')],nqCome);
   say([L(NQ,'Mari mari, '+addr(true)+'. Iñche Nicolasa pingen.','«Hola. Me llamo Nicolasa.»','"Hello. My name is Nicolasa."'),
     N('«Este río baja de la cordillera y pasa por nuestras tierras. Mi chaw me enseñó que tiene su ngen, y que en esta tierra descansan nuestros antiguos.»','"This river comes down from the mountains and runs through our land. My chaw taught me that it has its ngen, and that our ancestors rest in this land."'),
     L(NQ,'Mongeley ti lewfü.','El río está vivo.','The river is alive.'),
@@ -9922,18 +9936,18 @@ function nicolasaTalk(){const en=S.gloss==='en';
     choose(L(NQ,'','¿Aprendes con ella?','Learn it with her?'),[{m:'May',g:en?'Yes, teach me':'Sí, enséñeme',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
       if(!v)return say([L(NQ,'','«Aquí voy a estar. Yo no me muevo.»','"I will be here. I am not moving."')]);
       convo([{q:N('«No me voy a ir.»','"I am not going to leave."'),o:['Amutulayan.','Amutuan.','Amutulan.'],a:'Amutulayan.',hint:['Amutuan es «me voy a ir» y amutulan, «no me fui». Para «no me voy a ir» van las dos: amutu-la-a-n, amutulayan.','Amutuan is "I will go" and amutulan, "I did not go". For "I will not go" you need both: amutu-la-a-n, amutulayan.']},
-        {q:N('«Aquí me quedo.»','"Here I stay."'),o:['Faw mülekan.','Faw müleymi.','Faw mülekey.'],a:'Faw mülekan.',hint:['Habla de sí misma: la -n es «yo». Müleymi es «tú estás» y mülekey, «él o ella está».','She is talking about herself: -n is "I". Müleymi is "you are" and mülekey, "he or she is".']},
+        {q:N('«Me quedo aquí.»','"I am staying here."'),o:['Mülekayan faw.','Mülekaymi faw.','Amutuan.'],a:'Mülekayan faw.',hint:['Habla de sí misma: la -n es «yo». Mülekaymi es «tú te vas a quedar», y amutuan, «me voy a ir»: justo lo contrario.','She is talking about herself: -n is "I". Mülekaymi is "you will stay", and amutuan, "I will leave": just the opposite.']},
         {q:N('«Esta es nuestra tierra.»','"This is our land."'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Tüfa ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Taiñ es «nuestra»; tami es «tu» y tamün, «de ustedes».','Taiñ is "our"; tami is "your" and tamün, "your (plural)".']}],()=>{
         S.flags.nq_l=1;persist();sfx('ok');
-        say([L(NQ,'Amutulayan. Faw mülekan. Tüfa ta taiñ mapu.','No me voy a ir. Aquí me quedo. Esta es nuestra tierra.','I am not leaving. Here I stay. This is our land.'),
-          N('Por el camino sube un hombre de casco blanco, con una carpeta bajo el brazo.','A man in a white helmet comes up the road, a folder under his arm.')],nqVisit)},'Nicolasa (no me voy)')},true,true))}
-function nqVisit(){
+        say([L(NQ,'Amutulayan. Mülekayan faw. Tüfa ta taiñ mapu.','No me voy a ir. Me quedo aquí. Esta es nuestra tierra.','I am not leaving. I am staying here. This is our land.'),
+          N('Nicolasa mira hacia el camino. «Ahí viene.»','Nicolasa looks toward the road. "Here he comes."')],nqCome)},'Nicolasa (no me voy)')},true,true))}
+function nqVisit(){if(qsCasco)qsCasco.e.dir=qsCasco.e.x>P.x?'left':qsCasco.e.x<P.x?'right':qsCasco.e.y>P.y?'up':'down';
   say([N('El hombre del casco no le habla a Nicolasa: te habla a ti, en castellano. «Tú, joven: explícale a la señora. Le damos una casa nueva, lejos de aquí, y plata. ¿Se va a ir o no?»','The man in the helmet does not speak to Nicolasa: he speaks to you, in Spanish. "You, young one: explain it to the lady. We will give her a new house, far from here, and money. Is she leaving or not?"')],()=>
     convo([{q:N('Respóndele por ella, en mapudungun: «Ella no se va a ir.»','Answer him for her, in Mapudungun: "She is not going to leave."'),o:['Amutulayay.','Amutulayan.','Amutuay.'],a:'Amutulayay.',hint:['Ahora hablas de ella, no de ti: la -y es «ella». Amutulayan es «no me voy a ir» y amutuay, «se va a ir».','Now you are talking about her, not yourself: -y is "she". Amutulayan is "I will not go" and amutuay, "she will go".']},
       {q:N('El hombre golpea la carpeta: «Esta tierra va a ser de la empresa.» Contéstale con las palabras de Nicolasa.','The man taps his folder: "This land is going to belong to the company." Answer with Nicolasa\'s words.'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Fey ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Nicolasa te enseñó «nuestra tierra»: taiñ mapu.','Nicolasa taught you "our land": taiñ mapu.']}],()=>{
-      S.flags.nq_m=1;persist();sfx('lvl');
+      S.flags.nq_m=1;persist();sfx('lvl');nqLeave();
       say([N('El hombre no entiende las palabras, pero entiende la respuesta. Guarda la carpeta sin firma y baja por el camino.','The man does not understand the words, but he understands the answer. He puts the folder away unsigned and goes back down the road.'),
-        L(NQ,'Amutulayan. Faw mülekan.','«Van a volver. Y nosotras vamos a seguir aquí.»','"They will come back. And we will still be here."'),
+        L(NQ,'Amutulayan. Mülekayan faw.','«Van a volver. Y nosotras vamos a seguir aquí.»','"They will come back. And we will still be here."'),
         N('«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije. Ella también es de no moverse.»','"Go to my lamngen Berta, in the lof, and tell her what I said. She is not one to be moved either."')])},'Nicolasa (el hombre del casco)'))}
 
 /* ---------- Berta: piñones for the winter (and Nicolasa's message) ---------- */

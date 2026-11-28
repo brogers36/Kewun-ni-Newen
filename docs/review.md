@@ -624,7 +624,7 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ «Mongeley ti lewfü.» (el río está vivo), frase de Nicolasa.
 - ✓ «Amutulayan.» (no me voy a ir): Brandon, 28 nov: 'irse' es amutun, no amun. Distractores ⚠ «Amutuan.» (me voy a ir) y «Amutulan.» (no me fui / no me voy).
 - ⚠ «Tüfa ta taiñ mapu.» (esta es nuestra tierra); distractores «Tüfa ta tami mapu.», «Tüfa ta tamün mapu.», «Fey ta tamün mapu.»
-- ⚠ «Faw mülekey.» como distractor (él o ella está aquí) junto a «Faw mülekan.» (ya fijado) y «Faw müleymi.»
+- ✓ «Mülekayan faw.» (me quedo aquí): Brandon, 28 nov. Distractor ⚠ «Mülekaymi faw.» (tú te vas a quedar aquí).
 - ⚠ «Amutulayay.» (ella no se va a ir), 3.ª persona; distractor «Amutuay.»
 - ⚠ «"Amutulayan" pi Nicolasa.» (citativo pi: «No me voy a ir», dijo Nicolasa); distractores «pin» (dije) y «piymi» (dijiste).
 - ⚠ «May. Iñche ka amutulayan.» (Sí. Yo tampoco me voy a ir), Berta. ¿«ka» sirve aquí para 'tampoco'?
