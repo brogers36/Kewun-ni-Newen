@@ -322,6 +322,7 @@ function renderMap(){
   if(M.bg==='crater'){c.fillStyle=awake(M.region)?'rgba(255,200,120,.05)':'rgba(120,20,0,.18)';c.fillRect(0,VY,LW,VH)}
   if(M.region==='williche'&&!awake('williche')&&!M.dungeon){for(let k=0;k<9;k++){const fx=((k*61+frame*(.15+(k%3)*.08))%(LW+120))-60,fy=VY+((k*47)%LH);ell(c,fx,fy,46+(k%3)*14,14+(k%2)*6,'rgba(220,228,236,.16)')}c.fillStyle='rgba(200,210,220,.10)';c.fillRect(0,VY,LW,VH)}
   const NGD=/^(fd[1-5]|g_ngoyman)$/.test(CUR),ngd=CUR==='g_ngoyman'?6:+(CUR[2]||0);
+  if(typeof qsDraw==='function')qsDraw(c,cx,cy);
   if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.32)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
   if(NGD){ // veins of crystal in the walls of the cave of forgetting, violet and blood red, breathing slowly
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='%')continue;const r=h2(x,y,77);if(r>.16)continue;

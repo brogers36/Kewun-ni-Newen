@@ -619,3 +619,17 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ «Kimimi tami dungun? Ti Fütra Ngoymatulfe ngoymafi kom dungun.» (¿Todavía sabes tu idioma? El gran olvido hace olvidar todas las palabras). Duda: ¿«ngoymafi» sirve para 'hace olvidar', o mejor un causativo («ngoymalfi»)?
 - ⚠ «Feyngelay...» (eso no) para respuesta equivocada.
 - ⚠ «Feley! Ngoymalaymi tami dungun.» (¡Muy bien! No olvidaste tu idioma.)
+
+## Nicolasa y Berta Quintremán (Pewenche rüpü y Pewenche lof), Nov 28
+- ⚠ «Mongeley ti lewfü.» (el río está vivo), frase de Nicolasa.
+- ⚠ «Amulayan.» (no me voy a ir); distractores «Amuan.» (me voy a ir) y «Amulan.» (no me fui / no voy).
+- ⚠ «Tüfa ta taiñ mapu.» (esta es nuestra tierra); distractores «Tüfa ta tami mapu.», «Tüfa ta tamün mapu.», «Fey ta tamün mapu.»
+- ⚠ «Faw mülekey.» como distractor (él o ella está aquí) junto a «Faw mülekan.» (ya fijado) y «Faw müleymi.»
+- ⚠ «Amulayay.» (ella no se va a ir), 3.ª persona; distractor «Amuay.»
+- ⚠ «"Amulayan" pi Nicolasa.» (citativo pi: «No me voy a ir», dijo Nicolasa); distractores «pin» (dije) y «piymi» (dijiste).
+- ⚠ «May. Iñche ka amulayan.» (Sí. Yo tampoco me voy a ir), Berta. ¿«ka» sirve aquí para 'tampoco'?
+- ⚠ «Pewen, eluen ngülliw.» (pewen, dame piñones); distractores «eluaeyu» (te voy a dar) y «elufiñ» (le di).
+- ⚠ «Chaltu may, pewen.» (gracias, pewen).
+- ⚠ «Tunten ngülliw tuymi?» (¿cuántos piñones juntaste?); respuesta «Mari ngülliw.» (epu + küla + kechu); distractores kechu, meli, pura.
+- ⚠ «Feley!» (¡eso es!) como aprobación de Berta.
+- ⚠ «mültrün» como 'pan de piñón' en el texto castellano de Berta (¿o es solo de trigo? se puede quitar).

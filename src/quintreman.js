@@ -1,0 +1,95 @@
+/* ======================================================================
+   Nicolasa and Berta Quintremán (Nov 2026), in homage to the two Pewenche sisters of Ralco Lepoy (Alto Biobío)
+   who defended their land and the Biobío river against the Ralco dam in the 1990s.
+     · Nicolasa, by the river on the Pewenche road: "Mongeley ti lewfü" (the river is alive).
+       1) learn her answer (amulayan · faw mülekan · tüfa ta taiñ mapu)  2) answer the man with papers for her
+       (amulayay, 3rd person)  3) carry her words to Berta with quotative pi  4) come back to her.
+     · Berta, in the Pewenche lof: piñones for the winter.
+       1) ask three old pewen for their ngülliw (eluen)  2) count what you gathered (epu + küla + kechu)  3) bring them to her.
+   New Mapudungun is listed in docs/review.md (Quintremán sisters, Nov 28).
+   ====================================================================== */
+Object.assign(LOOKS,{nicolasa:{t:'F',c:'#26262c',C:'#141418',r:'#3446a8'},berta:{t:'F',c:'#26262c',C:'#141418',r:'#8a2a48'}});
+MAPS.p_rupu.ents.push({id:'nicolasa',kind:'npc',look:'nicolasa',fem:1,x:19,y:3,dir:'down',fixed:1,talk:()=>nicolasaTalk(),bub:['Mongeley ti lewfü.','Faw mülekan.']});
+MAPS.p_lof.ents.push({id:'berta',kind:'npc',look:'berta',fem:1,x:13,y:4,dir:'down',fixed:1,talk:()=>bertaTalk(),bub:['Mari mari!','Ngülliw...']});
+const QS_PEWEN={'4,12':[1,2],'14,10':[2,3],'22,13':[3,5]};   // the three old pewen: [which, how many ngülliw they give]
+const NQ='Nicolasa Quintremán',BQ='Berta Quintremán';
+function qsNote(){if(S.flags.qs_note||!(S.flags.nq_d&&S.flags.bq_d))return [];S.flags.qs_note=1;persist();
+  return [N('Nicolasa y Berta Quintremán Calpán, pewenche de Ralco Lepoy, en el Alto Biobío, defendieron su tierra y el río Biobío contra la central Ralco en los años noventa. En el año 2000 recibieron el premio Petra Kelly por su lucha no violenta.',
+    'Nicolasa and Berta Quintremán Calpán, Pewenche women of Ralco Lepoy in Alto Biobío, defended their land and the Biobío river against the Ralco dam in the 1990s. In 2000 they received the Petra Kelly Prize for their nonviolent struggle.')]}
+
+/* ---------- Nicolasa: the river is alive ---------- */
+function nicolasaTalk(){const en=S.gloss==='en';
+  if(S.flags.nq_d)return say([L(NQ,'Mongeley ti lewfü, '+addr(true)+'.','«El río está vivo. Mientras alguien lo diga en mapudungun, va a seguir vivo.»','"The river is alive. As long as someone says it in Mapudungun, it will stay alive."')].concat(qsNote()));
+  if(S.flags.nq_b){S.flags.nq_d=1;S.gold+=60;S.items.lawen=(S.items.lawen||0)+1;persist();sfx('lvl');
+    return say([N('Nicolasa escucha lo que dijo Berta y se ríe bajito, mirando el agua.','Nicolasa hears what Berta said and laughs softly, looking at the water.'),
+      L(NQ,'Chaltu may, '+addr(true)+'.','«Así somos las dos: ni el agua ni los papeles nos mueven. Toma, un lawen de mi huerta, y unos ngülliw para el camino.»','"That is how we both are: neither water nor papers will move us. Here, a lawen from my garden, and some ngülliw for the road."'),
+      L('','+'+numW(60)+' ngülliw · lawen','Ganas '+numP(60)+' ngülliw y un lawen.','You get '+numP(60)+' ngülliw and a lawen.')].concat(qsNote()))}
+  if(S.flags.nq_m)return say([L(NQ,'','«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije.»','"Go to my lamngen Berta, in the lof, and tell her what I said."')]);
+  if(S.flags.nq_l)return nqVisit();
+  say([L(NQ,'Mari mari, '+addr(true)+'. Iñche Nicolasa pingen.','«Hola. Me llamo Nicolasa.»','"Hello. My name is Nicolasa."'),
+    N('«Este es el Biobío. Mi chaw me enseñó que el río tiene su ngen, y que en esta tierra descansan nuestros antiguos.»','"This is the Biobío. My chaw taught me that the river has its ngen, and that our ancestors rest in this land."'),
+    L(NQ,'Mongeley ti lewfü.','El río está vivo.','The river is alive.'),
+    N('«Vinieron unos hombres con papeles. Quieren que nos vayamos, para cerrar el río con un muro de cemento y hacer luz para las ciudades. Hoy vuelven a buscar mi firma.»','"Some men came with papers. They want us to leave, so they can close the river with a cement wall and make light for the cities. Today they are coming back for my signature."'),
+    N('«No me voy a ir. Y los jóvenes también tienen que saber decirlo, en nuestra lengua. ¿Lo aprendes conmigo?»','"I am not leaving. And the young ones must know how to say it too, in our language. Will you learn it with me?"')],()=>
+    choose(L(NQ,'','¿Aprendes con ella?','Learn it with her?'),[{m:'May',g:en?'Yes, teach me':'Sí, enséñeme',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
+      if(!v)return say([L(NQ,'','«Aquí voy a estar. Yo no me muevo.»','"I will be here. I am not moving."')]);
+      convo([{q:N('«No me voy a ir.»','"I am not going to leave."'),o:['Amulayan.','Amuan.','Amulan.'],a:'Amulayan.',hint:['Amuan es «me voy a ir» y amulan, «no me fui». Para «no me voy a ir» van las dos: amu-la-a-n, amulayan.','Amuan is "I will go" and amulan, "I did not go". For "I will not go" you need both: amu-la-a-n, amulayan.']},
+        {q:N('«Aquí me quedo.»','"Here I stay."'),o:['Faw mülekan.','Faw müleymi.','Faw mülekey.'],a:'Faw mülekan.',hint:['Habla de sí misma: la -n es «yo». Müleymi es «tú estás» y mülekey, «él o ella está».','She is talking about herself: -n is "I". Müleymi is "you are" and mülekey, "he or she is".']},
+        {q:N('«Esta es nuestra tierra.»','"This is our land."'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Tüfa ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Taiñ es «nuestra»; tami es «tu» y tamün, «de ustedes».','Taiñ is "our"; tami is "your" and tamün, "your (plural)".']}],()=>{
+        S.flags.nq_l=1;persist();sfx('ok');
+        say([L(NQ,'Amulayan. Faw mülekan. Tüfa ta taiñ mapu.','No me voy a ir. Aquí me quedo. Esta es nuestra tierra.','I am not leaving. Here I stay. This is our land.'),
+          N('Por el camino sube un hombre de casco blanco, con una carpeta bajo el brazo.','A man in a white helmet comes up the road, a folder under his arm.')],nqVisit)},'Nicolasa (no me voy)')},true,true))}
+function nqVisit(){
+  say([N('El hombre del casco no le habla a Nicolasa: te habla a ti, en castellano. «Tú, joven: explícale a la señora. Le damos una casa nueva, lejos de aquí, y plata. ¿Se va a ir o no?»','The man in the helmet does not speak to Nicolasa: he speaks to you, in Spanish. "You, young one: explain it to the lady. We will give her a new house, far from here, and money. Is she leaving or not?"')],()=>
+    convo([{q:N('Respóndele por ella, en mapudungun: «Ella no se va a ir.»','Answer him for her, in Mapudungun: "She is not going to leave."'),o:['Amulayay.','Amulayan.','Amuay.'],a:'Amulayay.',hint:['Ahora hablas de ella, no de ti: la -y es «ella». Amulayan es «no me voy a ir» y amuay, «se va a ir».','Now you are talking about her, not yourself: -y is "she". Amulayan is "I will not go" and amuay, "she will go".']},
+      {q:N('El hombre golpea la carpeta: «Esta tierra va a ser de la empresa.» Contéstale con las palabras de Nicolasa.','The man taps his folder: "This land is going to belong to the company." Answer with Nicolasa\'s words.'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Fey ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Nicolasa te enseñó «nuestra tierra»: taiñ mapu.','Nicolasa taught you "our land": taiñ mapu.']}],()=>{
+      S.flags.nq_m=1;persist();sfx('lvl');
+      say([N('El hombre no entiende las palabras, pero entiende la respuesta. Guarda la carpeta sin firma y baja por el camino.','The man does not understand the words, but he understands the answer. He puts the folder away unsigned and goes back down the road.'),
+        L(NQ,'Amulayan. Faw mülekan.','«Van a volver. Y nosotras vamos a seguir aquí.»','"They will come back. And we will still be here."'),
+        N('«Anda donde mi lamngen Berta, en el lof, y cuéntale lo que dije. Ella también es de no moverse.»','"Go to my lamngen Berta, in the lof, and tell her what I said. She is not one to be moved either."')])},'Nicolasa (el hombre del casco)'))}
+
+/* ---------- Berta: piñones for the winter (and Nicolasa's message) ---------- */
+function bertaTalk(){const en=S.gloss==='en';
+  if(S.flags.nq_m&&!S.flags.nq_b){
+    const q={m:'',es:'Cuéntale a Berta lo que dijo Nicolasa.',en:'Tell Berta what Nicolasa said.'},{o,a}={o:['«Amulayan» pi Nicolasa.','«Amulayan» pin Nicolasa.','«Amulayan» piymi Nicolasa.'],a:'«Amulayan» pi Nicolasa.'};
+    const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (lo que dijo Nicolasa)',v===a,q,o,a);
+      if(v!==a){sfx('bad');return say([N('Lo dijo Nicolasa, no tú ni Berta: pi es «dijo». Pin es «dije» y piymi, «dijiste».','Nicolasa said it, not you or Berta: pi is "said". Pin is "I said" and piymi, "you said".')],ask)}
+      S.flags.nq_b=1;persist();sfx('lvl');
+      say([L(S.name,'«Amulayan» pi Nicolasa.','«No me voy a ir», dijo Nicolasa.','"I am not leaving," said Nicolasa.'),
+        L(BQ,'May. Iñche ka amulayan.','«Sí. Yo tampoco me voy a ir.» Berta se arregla el pañuelo y sonríe.','"Yes. I am not leaving either." Berta straightens her headscarf and smiles.'),
+        N('«Vuelve donde mi hermana y dile que aquí estamos las dos.»','"Go back to my sister and tell her we are both still here."')])},false,true);
+    return ask()}
+  if(S.flags.bq_d)return say([L(BQ,'Mari mari, '+addr(true)+'!','«Con esos piñones pasamos el invierno. Los pewen viejos se acuerdan de ti.»','"Those piñones will see us through the winter. The old pewen remember you."')].concat(qsNote()));
+  if(S.flags.bq_q){const got=[1,2,3].filter(k=>S.flags['bq_t'+k]).length;
+    if(got<3)return say([L(BQ,'','«Te faltan pewen: son tres, viejos y grandes, en el bosque de pewenes. Llevas '+numP(got)+'. Pídeles bien.»','"You are missing some pewen: there are three, old and tall, in the pewen forest. You have '+numP(got)+'. Ask them properly."')]);
+    const q={m:'Tunten ngülliw tuymi?',es:'¿Cuántos piñones juntaste?',en:'How many piñones did you gather?'},{o,a}={o:['Mari ngülliw.','Kechu ngülliw.','Meli ngülliw.','Pura ngülliw.'],a:'Mari ngülliw.'};
+    const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (contar piñones)',v===a,q,o,a);
+      if(v!==a){sfx('bad');return say([L(BQ,'','«Cuéntalos otra vez: epu, más küla, más kechu.»','"Count them again: epu, plus küla, plus kechu."')],ask)}
+      S.flags.bq_d=1;S.gold+=50;S.items.kofke=(S.items.kofke||0)+2;persist();sfx('lvl');
+      say([L(S.name,'Mari ngülliw.','Diez piñones.','Ten piñones.'),
+        L(BQ,'Feley! Chaltu may, '+addr(true)+'.','«¡Eso es! Los pongo a cocer en el fogón, y con los del año pasado hice mültrün. Toma: pan de piñón, y unos ngülliw para el camino.»','"That\'s right! I will boil them on the fire, and with last year\'s I made mültrün. Here: piñón bread, and some ngülliw for the road."'),
+        L('','+'+numW(50)+' ngülliw · epu kofke','Ganas '+numP(50)+' ngülliw y dos panes.','You get '+numP(50)+' ngülliw and two loaves of bread.')].concat(qsNote()))},false,true);
+    return ask()}
+  say([L(BQ,'Mari mari, '+addr(true)+'. Iñche Berta pingen.','«Hola. Me llamo Berta. Soy la hermana mayor de Nicolasa, la que vive junto al río.»','"Hello. My name is Berta. I am the older sister of Nicolasa, who lives by the river."'),
+    N('«Se viene el invierno, y en invierno los pewenche vivimos del ngülliw, el piñón del pewen. Pero al pewen no se le saca nada sin pedirle permiso.»','"Winter is coming, and in winter we Pewenche live on ngülliw, the seed of the pewen. But you take nothing from a pewen without asking its permission."'),
+    N('«En el bosque de pewenes hay tres pewen viejos, más viejos que mi abuela. ¿Me traes piñones de ellos? Pídeselos bien, en mapudungun.»','"In the pewen forest there are three old pewen, older than my grandmother. Will you bring me piñones from them? Ask them properly, in Mapudungun."')],()=>
+    choose(L(BQ,'','¿Vas por los piñones?','Will you fetch the piñones?'),[{m:'May',g:en?'Yes, I will go':'Sí, voy',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
+      if(!v)return say([L(BQ,'','«Ya. Aquí te espero, con el fogón prendido.»','"Fine. I will wait for you here, with the fire lit."')]);
+      S.flags.bq_q=1;persist();
+      say([L(BQ,'Chaltu may!','«Los vas a reconocer: brillan un poco, como si te estuvieran esperando. Y cuenta bien lo que te den.»','"You will know them: they shine a little, as if they were waiting for you. And count well what they give you."')])},true,true))}
+function qsTile(tx,ty){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return false;const t=QS_PEWEN[tx+','+ty];if(!t)return false;
+  const [k,n]=t;if(S.flags['bq_t'+k]){say([N('Este pewen ya te dio sus piñones.','This pewen has already given you its piñones.')]);return true}
+  const q={m:'',es:'Un pewen viejo, enorme. Le pides piñones.',en:'An old, enormous pewen. You ask it for piñones.'},{o,a}={o:['Pewen, eluen ngülliw.','Pewen, eluaeyu ngülliw.','Pewen, elufiñ ngülliw.'],a:'Pewen, eluen ngülliw.'};
+  const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (pedir al pewen)',v===a,q,o,a);
+    if(v!==a){sfx('bad');return say([N(v==='Pewen, eluaeyu ngülliw.'?'Le ofreciste piñones al pewen: eluaeyu es «te voy a dar». Para pedir: eluen, «dame».':'Elufiñ es «le di»: cuenta algo que ya pasó. Para pedir: eluen, «dame».',
+      v==='Pewen, eluaeyu ngülliw.'?'You offered the pewen piñones: eluaeyu is "I will give you". To ask: eluen, "give me".':'Elufiñ is "I gave him": it tells of something already done. To ask: eluen, "give me".')],ask)}
+    S.flags['bq_t'+k]=1;persist();sfx('ok');
+    say([L(S.name,'Pewen, eluen ngülliw.','Pewen, dame piñones.','Pewen, give me piñones.'),
+      N('Las ramas se mueven sin viento y caen piñones a tus pies. Recoges '+numW(n)+' ngülliw.','The branches move without wind and piñones fall at your feet. You gather '+numW(n)+' ngülliw.'),
+      L(S.name,'Chaltu may, pewen.','Gracias, pewen.','Thank you, pewen.')])},false,true);
+  ask();return true}
+function qsDraw(c,cx,cy){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return;
+  for(const key in QS_PEWEN){const [k]=QS_PEWEN[key];if(S.flags['bq_t'+k])continue;const [x,y]=key.split(',').map(Number),px=x*T-cx+8,py=y*T-cy+VY+2;
+    ell(c,px,py,11,9,'rgba(255,230,140,'+(.14+.08*Math.sin(frame/25)).toFixed(3)+')');
+    for(let j=0;j<6;j++){const a=frame/30+j*1.047,r=8+Math.sin(frame/20+j)*2,al=.55+.45*Math.sin(frame/15+j*2);
+      c.fillStyle='rgba(255,240,160,'+al.toFixed(2)+')';const sx=Math.round(px+Math.cos(a)*r),sy=Math.round(py+Math.sin(a)*r*.7);c.fillRect(sx,sy,2,2);if(j%2)c.fillRect(sx-1,sy,4,1)}}}

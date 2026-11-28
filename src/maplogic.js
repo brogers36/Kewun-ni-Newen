@@ -113,6 +113,7 @@ function interact(){
   if(dv&&!(dv.req&&!S.flags[dv.req])&&!S.flags['dig:'+CUR+':'+dk]&&(!inB(tx,ty)||WALK.has(grid[ty][tx])||grid[ty][tx]==='T'||grid[ty][tx]==='#'||grid[ty][tx]==='~'))return digFind(dk,dv);
   if(!inB(tx,ty))return;
   const c=grid[ty][tx],k=tx+','+ty;
+  if(typeof qsTile==='function'&&qsTile(tx,ty))return;
   if(c==='F')return fireSave();
   if(c==='I'&&M.signs&&M.signs[k])return typeof M.signs[k]==='function'?M.signs[k]():say(M.signs[k]);
   if(c==='C')return openChest(tx,ty,M.chests&&M.chests[k]);
