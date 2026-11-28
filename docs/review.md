@@ -608,3 +608,9 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ Konew riddle (floor 3): «Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?» Answer küyen. «Kiñeke mew» = sometimes (Brandon; was «kiñe mew»).
 - ✓ Speaking stone (floor 2): «Kimimi tami dungun?»; answers ngoymalan («no olvido»), ñi chaw, amuiñ, küpalayngün, and in weichafe mode ngoymalayan («no voy a olvidar»).
 - ✓ Number stones (floor 1): mari epu (12), epu mari (20), küla mari kechu (35), pataka mari (110); hint examples meli mari küla (43), pataka kiñe (101).
+
+## Ngoyman ñi lolo floors 4 and 5, Nov 28
+- ⚠ Konew riddle (floor 4): «Machi ñi piwke ngey; trawün mew dungukey, welu kewün ngelay. Chem am ta tatey?» Answer kultrung; distractors trutruka, pifilka, kaskawilla.
+- ⚠ Konew riddle (floor 5): «Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am ta tatey?» Answer antü; distractors küyen, kütral, wangülen.
+- ⚠ Number stones (floor 4): kechu pataka (500), warangka (1000), warangka küla pataka (1300), epu warangka (2000); hint example warangka meli pataka (1400).
+- ⚠ Five-brazier sign (floor 5): «Müley tami lüpümafiel kechu frasero» (same pattern as the three- and four-brazier signs).

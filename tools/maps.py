@@ -1412,14 +1412,36 @@ E_['fd2']=[''.join(r) for r in g]
 # fd3: four braziers (the colour words) open the stone door; a konew bars the hall; Kaleuche am and Walichu am guard the last stairs
 g=grid24()
 carve(g,1,1,8,5);carve(g,0,2,1,1)                              # brazier hall
-g[2][3]='J';g[2][7]='J';g[4][2]='J';g[4][6]='J';g[5][4]='I'
+g[2][3]='J';g[2][7]='J';g[4][2]='J';g[4][6]='J';g[5][8]='I'   # the sign stands in the corner, clear of the doorway below
 g[3][9]='K';carve(g,10,1,7,5)                                  # konew, middle hall
 g[3][17]='E';carve(g,18,1,5,5)                                 # stone door, inner hall
 carve(g,20,6,1,2);g[8][20]='_';g[9][20]='S'                    # the minibosses on (20,8)
 carve(g,13,6,1,1);carve(g,10,7,7,3);g[8][15]='C'
 carve(g,4,6,1,1);carve(g,1,7,6,3);g[8][2]='C'
 E_['fd3']=[''.join(r) for r in g]
-for k in ('fd1','fd2','fd3'):M[k]=E_[k]
+# fd4: a konew bars the hall of the number stones; the stones open the stone door; two blocks onto two plates raise the gate; Kaleuche am below
+g=grid24()
+carve(g,1,1,6,4);carve(g,0,2,1,1)                              # entrance room
+g[2][7]='K';carve(g,8,1,8,5)                                   # konew, hall of the number stones
+g[1][9]='N';g[4][11]='N';g[2][13]='N';g[5][15]='N'
+g[3][16]='E';carve(g,17,1,6,5)                                 # stone door, block room
+g[2][18]='O';g[4][18]='B';g[4][21]='O';g[2][21]='B'
+g[6][20]='G';g[7][20]='_';g[8][20]='_';g[9][20]='S'            # gate; the miniboss on (20,8)
+carve(g,3,5,1,1);carve(g,1,6,6,4);g[8][2]='C'
+carve(g,11,6,1,1);carve(g,8,7,8,3);g[8][14]='C'
+E_['fd4']=[''.join(r) for r in g]
+# fd5: five braziers open the stone door; two blocks onto two plates raise the gate; a konew bars the last stairs; Walichu am guards them
+g=grid24()
+carve(g,1,1,8,5);carve(g,0,2,1,1)                              # brazier hall
+g[2][2]='J';g[2][5]='J';g[2][8]='J';g[4][3]='J';g[4][6]='J';g[5][8]='I'
+g[3][9]='E';carve(g,10,1,7,5)                                  # stone door, block hall
+g[2][12]='O';g[4][12]='B';g[4][15]='O';g[2][15]='B'
+g[3][17]='G';carve(g,18,1,5,5)                                 # gate, last hall
+g[6][20]='K';g[7][20]='_';g[8][20]='_';g[9][20]='S'            # konew; the miniboss on (20,8)
+carve(g,4,6,1,1);carve(g,1,7,6,3);g[8][2]='C'
+carve(g,13,6,1,1);carve(g,10,7,7,3);g[8][15]='C'
+E_['fd5']=[''.join(r) for r in g]
+for k in ('fd1','fd2','fd3','fd4','fd5'):M[k]=E_[k]
 open(OUT,'w',encoding='utf-8').write('const MAPROWS='+json.dumps(M,ensure_ascii=False)+';\n')
 for k in ['nd1','nd2','nd3']:
     print(k);[print(i,r) for i,r in enumerate(N[k])]
