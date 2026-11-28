@@ -602,9 +602,9 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ Colour associations in the brazier hints: kallfü / wenu (sky), lig / pire (snow), kelü / mollfüñ (blood), karü / kachu (grass), chod / antü (sun going down), kurü / pun (night).
 - ✓ «münche mülekelu» = what lies beneath (Brandon, Nov 28). Wapi lake stone label, hint and song line now use it.
 
-## Ngoyman ñi lolo (the dungeon before Ti Fütra Ngoymatulfe), Nov 28
-- ⚠ **Ngoyman ñi lolo** («la cueva del olvido»), name of the three new floors.
-- ⚠ **Trelke-wekufü am, Witranalwe am, Cherufe am, Kaleuche am, Walichu am**: «am» for the fog shades of the five ngen bosses (same use as the existing «ngoyman am»).
-- ⚠ Konew riddle (floor 3): «Pun mew küpakey, antü mew amukey; kiñe mew fücha, kiñe mew pichi. Chem am ta tatey?» Answer küyen; distractors antü, pun, wangülen. Is «kiñe mew ... kiñe mew» right for "sometimes ... sometimes"?
-- ⚠ Speaking stone (floor 2): «Kimimi tami dungun?»; answers ngoymalan («no olvido»), ñi chaw, amuiñ, küpalayngün, and in weichafe mode ngoymalayan («no voy a olvidar»).
-- ⚠ Number stones (floor 1): mari epu (12), epu mari (20), küla mari kechu (35), pataka mari (110); hint examples meli mari küla (43), pataka kiñe (101).
+## Ngoyman ñi lolo (the dungeon before Ti Fütra Ngoymatulfe), Nov 28 (confirmed by Brandon)
+- ✓ **Ngoyman ñi lolo** («la cueva del olvido»), name of the three new floors.
+- ✓ **Trelke-wekufü am, Witranalwe am, Cherufe am, Kaleuche am, Walichu am**: «am» for the fog shades of the five ngen bosses (same use as the existing «ngoyman am»).
+- ✓ Konew riddle (floor 3): «Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?» Answer küyen. «Kiñeke mew» = sometimes (Brandon; was «kiñe mew»).
+- ✓ Speaking stone (floor 2): «Kimimi tami dungun?»; answers ngoymalan («no olvido»), ñi chaw, amuiñ, küpalayngün, and in weichafe mode ngoymalayan («no voy a olvidar»).
+- ✓ Number stones (floor 1): mari epu (12), epu mari (20), küla mari kechu (35), pataka mari (110); hint examples meli mari küla (43), pataka kiñe (101).

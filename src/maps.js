@@ -620,7 +620,7 @@ MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
    the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (am) of the five wekufü the hero
    has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
-const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñe mew fücha, kiñe mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
 const FD_PRE={
   strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trelke-wekufü... pero gris, hecho de olvido. Ti Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trelke-wekufü... but grey, made of forgetting. Ti Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
