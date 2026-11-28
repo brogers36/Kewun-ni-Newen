@@ -604,7 +604,7 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 
 ## Ngoyman ñi lolo (the dungeon before Ti Fütra Ngoymatulfe), Nov 28 (confirmed by Brandon)
 - ✓ **Ngoyman ñi lolo** («la cueva del olvido»), name of the three new floors.
-- ✓ **Trelke-wekufü am, Witranalwe am, Cherufe am, Kaleuche am, Walichu am**: «am» for the fog shades of the five ngen bosses (same use as the existing «ngoyman am»).
+- ✓ **Trelke-wekufü ñi püllü, Witranalwe ñi püllü, Cherufe ñi püllü, Kaleuche ñi püllü, Walichu ñi püllü** (Brandon, Nov 28: «püllü» for spirit, replacing «am»; «ngoyman am» is now «ngoyman ñi püllü»). Was: **… am**: «am» for the fog shades of the five ngen bosses (same use as the existing «ngoyman am»).
 - ✓ Konew riddle (floor 3): «Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?» Answer küyen. «Kiñeke mew» = sometimes (Brandon; was «kiñe mew»).
 - ✓ Speaking stone (floor 2): «Kimimi tami dungun?»; answers ngoymalan («no olvido»), ñi chaw, amuiñ, küpalayngün, and in weichafe mode ngoymalayan («no voy a olvidar»).
 - ✓ Number stones (floor 1): mari epu (12), epu mari (20), küla mari kechu (35), pataka mari (110); hint examples meli mari küla (43), pataka kiñe (101).
@@ -614,3 +614,8 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ Konew riddle (floor 5): «Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am ta tatey?» Answer antü; distractors küyen, kütral, wangülen.
 - ⚠ Number stones (floor 4): kechu pataka (500), warangka (1000), warangka küla pataka (1300), epu warangka (2000); hint example warangka meli pataka (1400).
 - ⚠ Five-brazier sign (floor 5): «Müley tami lüpümafiel kechu frasero» (same pattern as the three- and four-brazier signs).
+
+## Muralla de palabras (g_ngoyman, Nov 28)
+- ⚠ «Kimimi tami dungun? Ti Fütra Ngoymatulfe ngoymafi kom dungun.» (¿Todavía sabes tu idioma? El gran olvido hace olvidar todas las palabras). Duda: ¿«ngoymafi» sirve para 'hace olvidar', o mejor un causativo («ngoymalfi»)?
+- ⚠ «Feyngelay...» (eso no) para respuesta equivocada.
+- ⚠ «Feley! Ngoymalaymi tami dungun.» (¡Muy bien! No olvidaste tu idioma.)

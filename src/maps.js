@@ -618,7 +618,7 @@ MAPS.p_pewen.pz.hint=N('Pista: en pukem cae la pire; en walüng quema el antü; 
 MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche mülekelu es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche mülekelu is what lies beneath everything.');
 
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
-   the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (am) of the five wekufü the hero
+   the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero
    has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
 const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
@@ -672,4 +672,4 @@ fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (p
   {id:'fmini5',kind:'enemy',x:20,y:8,party:['swalichu'],fixed:1,mini:1,flag:'fmini5',pre:FD_PRE.swalichu}]}});
 for(const k of ['fd1','fd2','fd3','fd4','fd5']){const m=MAPS[k];m.rows=MAPROWS[k];m.w=m.rows[0].length;m.h=m.rows.length}
 MAPS.g_wulngin.stairs.to='fd1';MAPS.g_wulngin.stairs.x=1;MAPS.g_wulngin.stairs.y=3;
-MAPS.g_ngoyman.stairs={to:'fd5',x:20,y:9};
+MAPS.g_ngoyman.stairs={to:'fd5',x:20,y:9};MAPS.g_ngoyman.song='ngoyHeart';

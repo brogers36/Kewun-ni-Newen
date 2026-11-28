@@ -44,6 +44,7 @@ function tryMove(d){
   if(M.doors&&M.doors[nx+','+ny]&&d==='up'){const D=M.doors[nx+','+ny];if(D.req&&!S.flags[D.req]){if(!P.bump){P.bump=1;say(D.reqMsg)}return}sfx('door');loadMap(D.to,D.x,D.y);return}
   if(c==='B')return pushBlock(nx,ny,dx,dy);
   if(c==='L')return unlock(nx,ny);
+  if(c==='E'&&CUR==='g_ngoyman'&&typeof ngWallBump==='function'){if(!P.bump){P.bump=1;ngWallBump()}return}
   if(c==='E'){if(!P.bump){P.bump=1;say([N('Una puerta de piedra tallada. No se mueve: algo cerca debe abrirla.','A carved stone door. It will not move: something nearby must open it.')])}return}
   if(c==='G'){if(!P.bump){P.bump=1;sfx('bad');say([N('Una reja de hierro cierra el paso. Quizás alguna losa del suelo la abre.','An iron gate blocks the way. Perhaps a stone plate on the floor opens it.')])}return}
   P.bump=0;
@@ -120,6 +121,7 @@ function interact(){
   if(c==='L')return unlock(tx,ty);
   if((c==='N'||c==='J')&&M.pz&&M.pz.tiles[k])return pzTouch(tx,ty);
   if(c==='H'&&M.stones&&M.stones[k])return stoneTalk(M.stones[k]);
+  if(c==='E'&&CUR==='g_ngoyman'&&typeof ngWall==='function')return ngWall();
   if(c==='E')return say([N('Una puerta de piedra tallada. Algo cerca debe abrirla.','A carved stone door. Something nearby must open it.')]);
   if(c==='B')return pullBlock(tx,ty,dx,dy);
   if(c==='V')return say([L('','Mari mari · Kiñe, epu, küla','Una pizarra con palabras en mapudungun: "hola" y "uno, dos, tres".','A board with words in Mapudungun: "hello" and "one, two, three".')]);
