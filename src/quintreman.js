@@ -12,18 +12,18 @@ Object.assign(LOOKS,{nicolasa:{t:'F',c:'#26262c',C:'#141418',r:'#3446a8'},berta:
 MAPS.p_rupu.ents.push({id:'nicolasa',kind:'npc',look:'nicolasa',fem:1,x:19,y:3,dir:'down',fixed:1,talk:()=>nicolasaTalk(),bub:['Mongeley ti lewfü.','Mülekayan faw.']});
 MAPS.p_lof.ents.push({id:'berta',kind:'npc',look:'berta',fem:1,x:13,y:4,dir:'down',fixed:1,talk:()=>bertaTalk(),bub:['Mari mari!','Ngülliw...']});
 const QS_PEWEN={'4,12':[1,2],'14,10':[2,3],'22,13':[3,5]};   // the three old pewen: [which, how many ngülliw they give]
-/* the man in the white helmet: walks up the road from the east, talks, and walks back down (classic sprite until his Gemini sheet arrives) */
-LOOKS.casco={t:'M',p:'#b8ae94',P:'#8a8270',b:'#d8e4ee',r:'#f4f4f4',w:'#f4f4f4'};
+/* the man in the white helmet (Gemini sheet, Nov 28): walks up the road from the east, holds out his folder while he talks, and walks back down */
+LOOKS.casco={t:'M',p:'#b8ae94',P:'#8a8270',b:'#d8e4ee',r:'#f4f4f4',w:'#f4f4f4'};LOOKS.casco_t=LOOKS.casco;   // casco_t: holding out his folder (row 4 of his sheet)
 let qsCasco=null;
 function nqCome(){if(CUR!=='p_rupu'||qsCasco)return;
   const t=[[20,4],[21,3],[20,5],[21,4]].find(([x,y])=>!(x===P.x&&y===P.y)&&!entAt(x,y))||[21,5];
   const e={id:'casco',kind:'npc',look:'casco',x:30,y:7,fx:30,fy:7,ox:30,oy:7,dir:'left',path:[[30,7],[t[0],7],t],pi:1,spd:12,pause:0,cd:0,wait:30,tn:1,ey2:0,hr2:0,bt:0,talk:()=>{if(qsCasco&&qsCasco.st==='talk')nqVisit()}};
   ents.push(e);qsCasco={e,st:'in',t:0,to:t}}
-function nqLeave(){if(!qsCasco)return;const e=qsCasco.e;qsCasco.st='out';e.path=[[e.x,e.y],[e.x,7],[31,7]];e.pi=1;e.wait=40;e.cd=0}
+function nqLeave(){if(!qsCasco)return;const e=qsCasco.e;qsCasco.st='out';e.look='casco';e.path=[[e.x,e.y],[e.x,7],[31,7]];e.pi=1;e.wait=40;e.cd=0}
 (function(){const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);const q=qsCasco;if(!q)return r;
   if(!ents.includes(q.e)){qsCasco=null;return r}const e=q.e;q.t++;
   if(q.st==='in'){if(q.t>900&&!active){e.x=e.fx=q.to[0];e.y=e.fy=q.to[1]}
-    if(e.x===q.to[0]&&e.y===q.to[1]&&!active){q.st='talk';delete e.path;e.mv=false;nqVisit()}}
+    if(e.x===q.to[0]&&e.y===q.to[1]&&!active){q.st='talk';delete e.path;e.mv=false;e.look='casco_t';nqVisit()}}
   else if(q.st==='out'&&e.x===31&&e.y===7){ents=ents.filter(x=>x!==e);qsCasco=null}
   return r}})();
 const NQ='Nicolasa Quintremán',BQ='Berta Quintremán';
