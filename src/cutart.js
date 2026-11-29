@@ -34,9 +34,40 @@ const MOOD={
   gold:{sky:['#2a3a78','#3c5a9e','#5a86c0','#8ab0d4','#d8c8a8','#f8d890','#ffe8b0'],sun:null,far:'#5a6eac',farRim:'#a8b8e0',far2:'#4a5a98',volc:['#7a88c4','#5a68a8','#ffffff'],hill:'#3a7040',hillRim:'#68a85a',tree:'#1e4a26',hill2:'#2a5a30',sea:['#5aa0e4','#4a88d4','#3a70c0','#2c5aa8'],sand:'#f4dca0',foam:'#ffffff',sand2:'#d8bc80'}};
 MOOD.dusk.stars=1;
 /* painted backdrops (tools/cut_paint.py) when they have loaded; the flat layers stay as the fallback */
-function paintedLayer(pk){const im=PBGI[pk];return caLayer('p_'+pk,LW,LH,(c,w)=>c.drawImage(im,Math.round((w-im.naturalWidth)/2),0))}
+/* The Nov 29 repaints put the beach and the pavement lower in the frame than the letterbox leaves visible, so in the
+   cutscenes each one is lifted a little (its top rows sit under the top bar); the rows that open at the bottom are filled
+   with a mirror of the ground. */
+const CUTLIFT={cut_dawn:20,cut_grey:20,cut_dusk:20,cut_gold:20,cutcity_dawn:30};
+function cutLift(pk){return (typeof PAINTBG!=='undefined'&&PAINTBG[pk]&&PAINTBG[pk].v2&&CUTLIFT[pk])||0}
+function paintedLayer(pk){const im=PBGI[pk],dy=cutLift(pk);return caLayer('p_'+pk,LW,LH,(c,w,h)=>{const x=Math.round((w-im.naturalWidth)/2);c.drawImage(im,x,-dy);
+  if(dy){c.save();c.translate(0,h);c.scale(1,-1);c.drawImage(im,0,h-dy,im.naturalWidth,dy,x,0,im.naturalWidth,dy);c.restore()}
+  if(dy&&pk==='cutcity_dawn'){ // a near pavement for the people and the mural wall to stand on
+    R(c,0,173,w,1,'#e9e2ee');R(c,0,174,w,2,'#8f88a6');R(c,0,176,w,h-176,'#b7b0c8');
+    for(let yy=176;yy<h;yy++)for(let xx=0;xx<w;xx++){const n=h2(xx,yy,57);if(n<.07)R(c,xx,yy,1,1,'#aaa3bd');else if(n>.95)R(c,xx,yy,1,1,'#c4bdd4')}
+    for(let xx=-20;xx<w+40;xx+=34)for(let yy=176;yy<h;yy++)R(c,Math.round(xx-(yy-176)*.5),yy,1,1,'rgba(120,112,146,.5)');R(c,0,190,w,1,'rgba(120,112,146,.4)')}})}
+/* the shoreline of the repainted Wallmapu at screen column x (it runs downhill to the left) */
+function cutShore(x,pk){return 195-.075*(x-Math.round((LW-400)/2))-cutLift(pk||'cut_dawn')}
+/* people, rukas and creatures tinted toward the painted scene they stand in (same idea as the battle blend) */
+const CTONE={},CTINT=new WeakMap();
+function cutTone(pk){if(CTONE[pk])return CTONE[pk];const im=PBGI[pk];if(!(im&&PAINTBG[pk]&&PAINTBG[pk].v2))return CTONE[pk]={skip:1};
+  try{const [cv,c]=mk(100,56);c.drawImage(im,0,0,100,56);const d=c.getImageData(0,0,100,56).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}r/=n;g/=n;b/=n;
+    const mx=Math.max(r,g,b,1),L=(r*.3+g*.59+b*.11)/255;return CTONE[pk]={r,g,b,tr:r/mx,tg:g/mx,tb:b/mx,bf:Math.max(.8,Math.min(1.03,.7+L*.6))}}catch(e){return CTONE[pk]={skip:1}}}
+function cutTint(src,pk){if(!src||!src.width||typeof PAINTBG==='undefined')return src;const tn=cutTone(pk);if(tn.skip)return src;
+  let m=CTINT.get(src);if(!m){m={};CTINT.set(src,m)}if(m[pk])return m[pk];
+  const W=src.width,H=src.height,[cv,c]=mk(W,H);c.drawImage(src,0,0);
+  try{const id=c.getImageData(0,0,W,H),d=id.data,s=.26,A=(x,y)=>x<0||y<0||x>=W||y>=H?0:d[(y*W+x)*4+3];const soft=[];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<40)continue;let r=d[i],g=d[i+1],b=d[i+2];
+      r*=((1-s)+s*tn.tr)*tn.bf;g*=((1-s)+s*tn.tg)*tn.bf;b*=((1-s)+s*tn.tb)*tn.bf;
+      if(r*.3+g*.59+b*.11<44){r=r*.62+tn.r*.11;g=g*.62+tn.g*.11;b=b*.62+tn.b*.11}
+      d[i]=r;d[i+1]=g;d[i+2]=b;if(!(A(x-1,y)>40&&A(x+1,y)>40&&A(x,y-1)>40&&A(x,y+1)>40))soft.push(i)}
+    for(const i of soft)d[i+3]=Math.round(d[i+3]*.74);c.putImageData(id,0,0)}catch(e){return src}
+  return m[pk]=cv}
+/* the lake lapping the sand, and light on the water, for the repainted Wallmapu */
+function cutWater(c,pk,F,col){if(!cutLift(pk))return;const dy=cutLift(pk);
+  for(let k=0;k<22;k++){const y=118-dy+((k*7)%52),x=((k*67+Math.floor(F*.25))%LW);if((F+k*11)%52<12)R(c,x,y,2+(k%3),1,col||'rgba(255,255,255,.5)')}
+  for(let x=0;x<LW;x+=2){const y=Math.round(cutShore(x,pk)-4+Math.sin(x/13+F/28)*1.4);R(c,x,y,2,1,'rgba(255,255,255,'+((x>>1)%3?.34:.2)+')')}}
 function landLayer(mood){if(typeof paintedBG==='function'&&paintedBG('cut_'+mood))return paintedLayer('cut_'+mood);return caLayer('land_'+mood,LW,LH,(c,w,h)=>{const P=Object.assign({},MOOD[mood]);if(mood==='dawn')P.sun=[w-60,128];if(mood==='gold')P.sun=[w-70,118];if(mood==='dusk')P.sun=[w-50,132];caLand(c,w,h,P)})}
-function caRukas(c,list,t,smoke){for(const [x,y,s] of list){const rk=rukaCanvas(3,2);const W2=rk.cvs.width*s,H2=rk.cvs.height*s;ell(c,x+W2/2,y+H2-2,W2*.45,4,'rgba(0,0,0,.28)');c.drawImage(rk.cvs,x,y,W2,H2);
+function caRukas(c,list,t,smoke,pk){for(const [x,y,s] of list){const rk=rukaCanvas(3,2);const W2=rk.cvs.width*s,H2=rk.cvs.height*s;ell(c,x+W2/2,y+H2-2,W2*.45,4,'rgba(0,0,0,.28)');c.drawImage(pk?cutTint(rk.cvs,pk):rk.cvs,x,y,W2,H2);
   if(smoke)for(let k=0;k<6;k++){const a=((t+k*22+x)%150)/150;ell(c,x+(rk.smoke[0]+rk.ox)*s+Math.sin(a*6+k)*3,y+(rk.smoke[1]+rk.oy)*s-a*40,2+a*6,2+a*5,'rgba(215,215,225,'+(.45-a*.42)+')')}}}
 function caFire(c,x,y,t,s){s=s||1;
   for(const [r,a] of [[46,.06],[30,.09],[18,.14]])ell(c,x,y-6*s,r*s,r*.55*s,'rgba(255,180,80,'+(a*(.85+.15*Math.sin(t/7)))+')');
@@ -82,24 +113,25 @@ function renderCut(){
   if(i===0){ // the old Wallmapu: smoke over the rukas, people around a fire, the ngen faintly watching
     c.drawImage(landLayer('dawn'),0,0);
     for(let k=0;k<4;k++){const x=LW*.55+k*22-(frame*.015)%10;c.fillStyle='rgba(255,230,170,'+(.05+.02*Math.sin(frame/40+k))+')';c.beginPath();c.moveTo(x,0);c.lineTo(x+14,0);c.lineTo(x-40,LH);c.lineTo(x-58,LH);c.closePath();c.fill()}
-    c.globalAlpha=.2+.06*Math.sin(frame/30);drawNgen(c,LW*.2,142,1.4,frame);drawNgen(c,LW*.84,112,1.1,frame+20,'pewen');c.globalAlpha=1;
-    caRukas(c,[[LW*.08,150,1.1],[LW*.62,152,1]],frame,true);
+    cutWater(c,'cut_dawn',frame,'rgba(255,214,206,.55)');
+    c.globalAlpha=(cutLift('cut_dawn')?.34:.2)+.06*Math.sin(frame/30);drawNgen(c,LW*.2,142,1.4,frame);drawNgen(c,LW*.84,112,1.1,frame+20,'pewen');c.globalAlpha=1;
+    caRukas(c,[[LW*.08,150,1.1],[LW*.62,152,1]],frame,true,'cut_dawn');
     caFire(c,LW*.42,180,frame,1.2);
     const ppl=[['kuku','right',LW*.42-34],['lonko','right',LW*.42-20],['weaver','left',LW*.42+12],['child','left',LW*.42+24]];
-    for(const [lk,d,x] of ppl){const s=ctCharSprite(lk,d,0,true);ell(c,x+9,181,7,2,'rgba(0,0,0,.3)');c.drawImage(s,x,182-s.height)}
+    for(const [lk,d,x] of ppl){const s=cutTint(ctCharSprite(lk,d,0,true),'cut_dawn');ell(c,x+9,181,7,2,'rgba(0,0,0,.3)');c.drawImage(s,x,182-s.height)}
     for(let k=0;k<3;k++){const bx=((frame*.22+k*90)%(LW+40))-20,by=36+k*12+Math.sin(frame/22+k)*3;condor(c,bx,by,Math.sin(frame/12+k))}
     caWords(['mari mari','lafken','mawida','ngen','kümey'],frame,120,6,'255,240,200',11)}
   else if(i===1){ // silence: the colour drains, people leave toward the city's glow, the fog rolls in
     const a=Math.min(1,t/260);c.drawImage(landLayer('dawn'),0,0);c.globalAlpha=a;c.drawImage(landLayer('grey'),0,0);c.globalAlpha=1;
     const gl=c.createRadialGradient(LW-10,150,4,LW-10,150,80);gl.addColorStop(0,'rgba(255,210,140,.35)');gl.addColorStop(1,'rgba(255,210,140,0)');c.fillStyle=gl;c.fillRect(LW-100,70,110,160);
-    caRukas(c,[[LW*.08,150,1.1],[LW*.62,152,1]],frame,a<.5);
-    for(let k=0;k<4;k++){const x=LW*.3+((t*.35+k*26)%(LW*.75)),s=ctCharSprite(['walker','cook','child','kona'][k],'right',Math.floor(frame/8+k)%4);c.globalAlpha=Math.max(0,1-(x-LW*.3)/(LW*.72));c.drawImage(s,x,183-s.height);c.globalAlpha=1}
+    caRukas(c,[[LW*.08,150,1.1],[LW*.62,152,1]],frame,a<.5,a<.5?'cut_dawn':'cut_grey');
+    for(let k=0;k<4;k++){const x=LW*.3+((t*.35+k*26)%(LW*.75)),s=cutTint(ctCharSprite(['walker','cook','child','kona'][k],'right',Math.floor(frame/8+k)%4),a<.5?'cut_dawn':'cut_grey');c.globalAlpha=Math.max(0,1-(x-LW*.3)/(LW*.72));c.drawImage(s,x,183-s.height);c.globalAlpha=1}
     caFog(c,frame,.4+a*.6);
     if(t>120){c.globalAlpha=Math.min(.35,(t-120)/400);const ng=enemyCanvas('ngoyman1',100,Math.floor(frame/20)%2);c.drawImage(ng,LW*.15,40,ng.width*1.4,ng.height*1.4);c.globalAlpha=1}}
   else if(i===2){ // Santiago at night: you, on a balcony in the rain, with a few words of your kuku's
     c.drawImage(cityLayer('night'),0,0);if(!paintedBG('cutcity_night')){ell(c,LW*.82,35,11,11,'#f4f0d8');ell(c,LW*.82+4,32,9,9,'#0c0a24')}
-    for(let k=0;k<3;k++){const x=((frame*1.2+k*170)%(LW+60))-30;R(c,x,196,10,3,'#f0e0a0');R(c,x+10,197,2,1,'#fff');R(c,x-2,197,2,1,'#e04040')}
-    {const hs=cutChar(heroLook(),'up',0);ell(c,ox+128,178,hs.width*.5,3,'rgba(0,0,0,.35)');c.drawImage(hs,ox+128-hs.width/2,178-hs.height)}
+    {const v2=cutTone('cutcity_night').skip?0:1,cy=v2?152:196;for(let k=0;k<3;k++){const x=((frame*1.2+k*170)%(LW+60))-30;if(v2)ell(c,x+16,cy+2,14,3,'rgba(255,236,170,.16)');R(c,x,cy,10,3,v2?'#2a2c40':'#f0e0a0');R(c,x+10,cy+1,2,1,'#fff');R(c,x-2,cy+1,2,1,'#e04040')}}
+    {const hs=cutTint(cutChar(heroLook(),'up',0),'cutcity_night');ell(c,ox+128,178,hs.width*.5,3,'rgba(0,0,0,.35)');c.drawImage(hs,ox+128-hs.width/2,178-hs.height)}
     R(c,ox+60,160,136,3,'#4a4668');R(c,ox+60,160,136,1,'#6a6690');for(let k=0;k<17;k++)R(c,ox+62+k*8,163,1,17,'#3a3656');R(c,ox+60,180,136,2,'#4a4668');
     for(let k=0;k<70;k++){const rx=(k*53+frame*2.6)%(LW+30)-15,ry=(k*91+frame*5.2)%LH;R(c,rx,ry,1,7,'rgba(170,190,230,.33)');R(c,rx,ry+5,1,2,'rgba(210,225,250,.45)')}
     if(frame%300<4){c.fillStyle='rgba(205,215,255,.22)';c.fillRect(0,0,LW,LH)}
@@ -116,8 +148,8 @@ function renderCut(){
   else{ // the kuku calls from the coast at dusk
     c.drawImage(landLayer('dusk'),0,0);
     for(let k=0;k<12;k++){const fx2=20+(k*37)%(LW-40)+Math.sin(frame/30+k*2)*8,fy2=120+(k*23)%80+Math.sin(frame/19+k)*5;if((frame+k*25)%80<55){R(c,fx2,fy2,1,1,'#ffe9a0');ell(c,fx2,fy2,2.5,2.5,'rgba(255,230,140,.18)')}}
-    caRukas(c,[[LW*.6,112,1.6]],frame,true);caFire(c,LW*.5,180,frame,1.8);
-    const ks=cutChar('kuku','down',0);ell(c,LW*.3+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,LW*.3,182-ks.height*2,ks.width*2,ks.height*2);
+    cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');caRukas(c,[[LW*.6,112,1.6]],frame,true,'cut_dusk');caFire(c,LW*.5,180,frame,1.8);
+    const ks=cutTint(cutChar('kuku','down',0),'cut_dusk');ell(c,LW*.3+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,LW*.3,182-ks.height*2,ks.width*2,ks.height*2);
     OV.push(()=>txt('Küpange!',LW*.3+ks.width,44+Math.sin(frame/12)*2,'rgba(255,236,180,.9)',16,'center'))}
   cutFx(c,i===2||i===3);caXfadeDraw(c);caLetterbox(c,t);
 }
@@ -128,10 +160,11 @@ function renderEndCut(){
     caFog(c,frame*3,Math.max(0,1-a*1.1),t%2?1:-1);
     const gr=c.createLinearGradient(0,0,0,LH);gr.addColorStop(0,'rgba(255,214,130,'+(a*.2)+')');gr.addColorStop(1,'rgba(255,170,90,'+(a*.06)+')');c.fillStyle=gr;c.fillRect(0,0,LW,LH);
     for(let k=0;k<6;k++){const x=LW*(.15+k*.14);c.fillStyle='rgba(255,236,180,'+(a*.07)+')';c.beginPath();c.moveTo(x,0);c.lineTo(x+16,0);c.lineTo(x-30,LH);c.lineTo(x-50,LH);c.closePath();c.fill()}
+    if(a>.6){c.globalAlpha=(a-.6)/.4;cutWater(c,'cut_gold',frame);c.globalAlpha=1}
     caWords(['mari mari','chaltu may','küpange','newen','kümey','pewkayal','mapu','lafken','mawida','pewen','kürüf','kimün'],frame,150,14,'255,244,200',11)}
   else if(i===1){ // the five ngen bow together
-    c.drawImage(landLayer('gold'),0,0);const names=[undefined,'mawida','pewen','kuruf','lelfun'],epu=S&&S.flags.epu_won,sp=epu?.155:.19,x0=epu?.09:.12;
-    if(epu){const x=LW*(x0+5*sp),ec=enemyCanvas('epunamun',ET.epunamun.bs,Math.floor(frame/20)%2),bow=Math.max(0,Math.sin((frame-50)/40))>.9?3:0;
+    c.drawImage(landLayer('gold'),0,0);cutWater(c,'cut_gold',frame);const names=[undefined,'mawida','pewen','kuruf','lelfun'],epu=S&&S.flags.epu_won,sp=epu?.155:.19,x0=epu?.09:.12;
+    if(epu){const x=LW*(x0+5*sp),ec=cutTint(enemyCanvas('epunamun',ET.epunamun.bs,Math.floor(frame/20)%2),'cut_gold'),bow=Math.max(0,Math.sin((frame-50)/40))>.9?3:0;
       for(const [r,al] of [[30,.08],[20,.12]])ell(c,x,150,r,r*.4,'rgba(255,120,100,'+al+')');ell(c,x,167,ec.width*.35,3,'rgba(0,0,0,.25)');c.drawImage(ec,Math.round(x-ec.width/2),167-ec.height+bow)}
     for(let k=0;k<5;k++){const x=LW*(x0+k*sp),bow=Math.max(0,Math.sin((frame-k*10)/40))>.9?3:0,bob=Math.sin(frame/22+k)*2;
       for(const [r,al] of [[30,.08],[20,.12]])ell(c,x,150,r,r*.4,'rgba(255,240,190,'+al+')');drawNgen(c,x,166+bob+bow,1.8,frame+k*7,names[k])}
@@ -144,14 +177,14 @@ function renderEndCut(){
     const cols=['#3870b8','#38a058','#e0a030','#c84848'];for(let k=0;k<4;k++)R(c,mx+4+k*(mw-8)/4,169,(mw-8)/4-3,8,cols[k]);
     OV.push(()=>txt('MAPU',mx+mw/2,175,'#ffffff',12,'center'));
     const ppl=[['walker','left',.62],['childf','left',.68],['cook','right',.5],['kona','right',.9]];
-    for(const [lk,d,fx] of ppl){const s=ctCharSprite(lk,d,Math.floor(frame/9)%4);c.drawImage(s,LW*fx,183-s.height)}
+    for(const [lk,d,fx] of ppl){const s=cutTint(ctCharSprite(lk,d,Math.floor(frame/9)%4),'cutcity_dawn');ell(c,LW*fx+s.width/2,183,s.width*.4,2,'rgba(0,0,0,.28)');c.drawImage(s,LW*fx,183-s.height)}
     caWords(['mari mari','chaltu','küpange','newen','kümey','pewkayal','mapu','che'],frame,180,8,'255,240,190',12)}
   else{ // home, by the fire, with the kuku
     c.drawImage(landLayer('dusk'),0,0);
-    const fade=Math.min(1,t/400);c.fillStyle='rgba(8,6,24,'+(fade*.35)+')';c.fillRect(0,0,LW,LH);
+    const fade=Math.min(1,t/400);cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');c.fillStyle='rgba(8,6,24,'+(fade*(cutLift('cut_dusk')?.1:.35))+')';c.fillRect(0,0,LW,LH);
     for(let k=0;k<50;k++)if((frame+k*11)%70<60)R(c,(k*97)%LW,(k*37)%80,1,1,'rgba(255,255,255,'+(fade*.9)+')');
-    caRukas(c,[[LW*.70,104,1.6]],frame,true);caFire(c,LW*.47,180,frame,2);
-    const hs=cutChar(heroLook(),'right',0),ks=cutChar('kuku','left',0),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
+    caRukas(c,[[LW*.70,104,1.6]],frame,true,'cut_dusk');caFire(c,LW*.47,180,frame,2);
+    const hs=cutTint(cutChar(heroLook(),'right',0),'cut_dusk'),ks=cutTint(cutChar('kuku','left',0),'cut_dusk'),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
     ell(c,hx2+hs.width,182,hs.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(hs,hx2,182-hs.height*2,hs.width*2,hs.height*2);
     ell(c,kx2+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,kx2,182-ks.height*2,ks.width*2,ks.height*2);
     for(let k=0;k<9;k++){const a2=((frame+k*18)%130)/130;ell(c,LW*.47+Math.sin(a2*7+k)*10,168-a2*110,1.5,1.5,'rgba(255,230,150,'+(1-a2)*.8+')')}
@@ -241,13 +274,13 @@ function drawLanScene(c,L){
 /* the title screen: the painted Lafkenche dusk (volcano, lake, beach) with a little life in it */
 function titleLand(c,F){
   if(!(typeof paintedBG==='function'&&paintedBG('cut_dusk')))return paintLand(c,F,false);
-  const im=PBGI.cut_dusk,ox=Math.round(Math.max(LW-400,Math.min(0,LW/2-255)));c.drawImage(im,ox,0);   // the volcano in the middle of the screen
-  c.save();c.globalCompositeOperation='screen';c.fillStyle='rgba(70,52,70,.22)';c.fillRect(0,0,LW,LH);c.restore();   // a little more light
+  const v2=PAINTBG.cut_dusk.v2,im=PBGI.cut_dusk,ox=Math.round(Math.max(LW-400,Math.min(0,LW/2-255)));c.drawImage(im,ox,0);   // the volcano in the middle of the screen
+  c.save();c.globalCompositeOperation='screen';c.fillStyle=v2?'rgba(86,70,104,.34)':'rgba(70,52,70,.22)';c.fillRect(0,0,LW,LH);c.restore();   // a little more light
   for(let k=0;k<22;k++)if((F+k*23)%70<9)R(c,(k*89+13)%LW,(k*37)%44+2,1,1,'#fff8e8');                 // stars blinking
-  for(let k=0;k<9;k++){const a=((F*.5+k*26)%230)/230,x=255+ox+a*34+Math.sin(a*5+k)*3,y=44-a*44;          // the volcano breathes a thin plume
+  for(let k=0;k<9;k++){const a=((F*.5+k*26)%230)/230,x=255+ox+a*34+Math.sin(a*5+k)*3,y=(v2?50:44)-a*44;          // the volcano breathes a thin plume
     ell(c,x,y,2+a*7,1.5+a*4,'rgba(150,120,150,'+(.38-a*.34)+')')}
-  for(let k=0;k<26;k++){const y=141+((k*5)%22),x=((k*67+Math.floor(F*.3))%LW);if((F+k*11)%48<10)R(c,x,y,2+(k%3),1,k%2?'#ffd0a0':'#c8b0e8')}   // light on the water
-  for(let x=0;x<LW;x+=2){const y=165+Math.round(Math.sin(x/11+F/26)*1.3);R(c,x,y,2,1,(x>>1)%3?'rgba(240,220,230,.7)':'rgba(200,180,210,.6)')}  // the lake lapping the sand
+  for(let k=0;k<26;k++){const y=(v2?120:141)+((k*5)%(v2?48:22)),x=((k*67+Math.floor(F*.3))%LW);if((F+k*11)%48<10)R(c,x,y,2+(k%3),1,k%2?'#ffd0a0':'#c8b0e8')}   // light on the water
+  for(let x=0;x<LW;x+=2){const y=(v2?Math.round(191-.075*(x-ox)):165)+Math.round(Math.sin(x/11+F/26)*1.3);R(c,x,y,2,1,(x>>1)%3?'rgba(240,220,230,.7)':'rgba(200,180,210,.6)')}  // the lake lapping the sand
   for(let i=0;i<2;i++){const bx=Math.round((F*.22+i*190)%(LW+30)-15),by=Math.round(70+i*13+Math.sin(F/21+i)*3),f=Math.sin(F/6+i)>0?1:0;
     R(c,bx-1,by,3,1,'#1a1428');R(c,bx-4,by-f,3,1,'#1a1428');R(c,bx+2,by-f,3,1,'#1a1428')}
 }
