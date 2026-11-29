@@ -197,7 +197,7 @@ function renderMap(){
     else if(e.kind==='animal'){const ac=animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
     else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
-      ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');
+      if(e.final)ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');else{const sw=Math.max(sz/3,Math.min(cvs.width*.36,20));ell(c,sx+8,sy+15,sw,Math.max(2,sw*.22),'rgba(0,0,0,.22)');ell(c,sx+8,sy+15,sw*.6,Math.max(1.5,sw*.13),'rgba(0,0,0,.2)')}   // ground shadow as wide as the creature
       if(e.final){const cxp=sx+8,cyp=sy+16-Math.round(cvs.height/2),loom=Math.round(Math.sin(frame/34)*2);
         ell(c,cxp,sy+15,cvs.width*.75,7,'rgba(14,18,8,.55)');ell(c,cxp,sy+15,cvs.width*.5,4,'rgba(26,32,14,.5)');
         for(const [r,a] of [[1.35,.34],[1.0,.24],[.68,.16]])ell(c,cxp,cyp+loom,cvs.width*.72*r,cvs.height*.58*r,'rgba(3,5,2,'+a+')');
