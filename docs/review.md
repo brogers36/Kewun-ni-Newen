@@ -655,3 +655,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ Traducciones al castellano e inglés de las 12 líneas (mías): p. ej. *lefi … furi mew* «corrió por la espalda», *ünafi … ñi trarin* «mordió sus amarras», *wenüyngeyngu* «fueron amigos»; *pangi* traducido «puma».
 - ⚠ **Chem dungu?** «¿Qué cuentas?» (saludo del lonko antes del menú) y **Dunguaiñ** «Conversemos» (opción del menú).
 - ⚠ **Dewü pi: «Pangi, iykilen!» Chem pi?** «¿Qué dijo?» (pregunta del quiz).
+- ✓ **Kisu ta ngünewkelaiñ tüfachi mapu mew.** «No nos gobernamos solos en esta tierra» (frase de Brandon; el lonko la dice al cerrar el epew).
