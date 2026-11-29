@@ -370,12 +370,16 @@ function kukuLof(){
   say([L('Kuku','Kümey, '+nm()+'!','¡Bien, '+nm()+'!','Good, '+nm()+'!'),L('Kuku','Inaltu kütral mew ürkütunge.','Descansa junto al kütral.','Rest by the fire.'),
     N('Mira el lof: aquí se teje, se cocina, se juega palin y los niños aprenden mapudungun. Habla con todos.','Look around the lof: people weave, cook, play palin, and the children learn Mapudungun here. Talk to everyone.')]);
 }
-function lonkoTalk(){
+function lonkoTalk(skipMenu){
   if(S.flags.mql_laf&&!S.flags.mqd_laf)return say([L('Lonko','Machi ñi dungu.','Lo de la machi.','The machi\'s errand.'),N('«¿Las hojas? El foye viejo, en Fotra mapu: el árbol solo entre los dos brazos de agua, florecido. Párate a su pie por el norte y pídele permiso.»','"The leaves? The old foye, in Fotra mapu: the lone tree between the two arms of water, in bloom. Stand at its north foot and ask its leave."')]);
   if(S.flags.mq_laf&&!S.flags.mql_laf){S.flags.mql_laf=1;persist();sfx('lvl');
     return say([L('Lonko','Machi ñi dungu? Kümey.','¿Un encargo de la machi? Bien.','An errand from the machi? Good.'),
       N('«El foye viejo crece en Fotra mapu, los pantanos: un árbol solo, entre dos brazos de agua. Párate a su pie, por el lado norte, y pídele permiso antes de sacar una sola hoja. Llevas mi palabra.» La machi y el lonko cuidan juntos el lof: ella con el lawen, él con la palabra.','"The old foye grows in Fotra mapu, the marshes: a lone tree between two arms of water. Stand at its foot, on the north side, and ask its leave before taking a single leaf. You carry my word." The machi and the lonko look after the lof together: she with the remedies, he with the word.'),
       L('Lonko','Amupunge, '+nm()+'.','Ve, '+nm()+'.','Go, '+nm()+'.')]);}
+  if(S.flags.pentukun&&!S.flags.epew_pangi)return say([L('Lonko','Mari mari, '+nm()+'.','Hola, '+nm()+'.','Hello, '+nm()+'.')],()=>pangiEpew(null));
+  if(S.flags.pentukun&&S.flags.epew_pangi&&skipMenu!==true&&!(S.flags.mql_laf&&!S.flags.mqd_laf)&&!(S.flags.mq_laf&&!S.flags.mql_laf)){const en=S.gloss==='en';
+    return choose(L('Lonko','Mari mari, '+nm()+'. Chem dungu?','Hola, '+nm()+'. ¿Qué cuentas?','Hello, '+nm()+'. What news?'),
+      [{m:'Dunguaiñ',g:en?'Talk':'Conversar',v:0},{m:'Pangi ka dewü',g:en?'Hear the epew again':'Oír el epew otra vez',v:1}],v=>{if(v)pangiEpew(null,true);else lonkoTalk(true)},true,true)}
   if(S.flags.pentukun){
     const ls=[L('Lonko','Mari mari, '+nm()+'.','Hola, '+nm()+'.','Hello, '+nm()+'.')];
     if(S.flags.ngen)ls.push(L('Lonko','Ngen-lafken nepey. Chaltu may!','Ngen-lafken despertó. ¡Gracias!','Ngen-lafken has woken up. Thank you!'),
@@ -431,8 +435,41 @@ function runPentukun(practice){
       N('El trelke-wekufü lo tiene envuelto en el fondo de la laguna, más allá de las dunas y del monte. Por eso el mar está callado.','The trelke-wekufü has it wrapped up at the bottom of the lagoon, beyond the dunes and the forest. That is why the sea is silent.'),
       L('Lonko','Umawtu- kimeltueyu.','Te enseño umawtu- ("dormir").','I teach you umawtu- ("sleep").'),
       N('Con umawtunge, umawtumu o umawtumün haces dormir a los wekufü. Recibiste umawtu- y dos külon.','With umawtunge, umawtumu or umawtumün you put the wekufü to sleep. You received umawtu- and two külon.'),
-      L('Lonko','Amupunge, '+nm()+'. Pewkayal!','Ve, '+nm()+'. ¡Hasta luego!','Go, '+nm()+'. See you later!')]);
+      ],()=>pangiEpew(()=>say([L('Lonko','Amupunge, '+nm()+'. Pewkayal!','Ve, '+nm()+'. ¡Hasta luego!','Go, '+nm()+'. See you later!')])));
   }
+}
+/* ---------- Epew: Pangi ka dewü (Nov 29). The first lonko tells it after your pentukuwün, as the lesson of the whole
+   journey: the smallest can make the biggest difference. Saves already past the pentukuwün hear it the next time they
+   talk to the lonko; afterwards he tells it again on request. At the very end the kuku answers it: «Mañumeyu, pichi dewü». ---------- */
+const PANGI_EPEW=[
+  L('Lonko','Kiñe antü, kiñe pangi umawtuy mawida mew.','Un día, un pangi (un puma) se quedó dormido en el monte.','One day, a pangi (a puma) fell asleep in the forest.'),
+  L('Lonko','Kiñe pichi dewü lefi pangi ñi furi mew.','Un ratoncito corrió por la espalda del pangi.','A little mouse ran across the puma\'s back.'),
+  L('Lonko','Pangi trepey ka nüfi dewü.','El pangi despertó y atrapó al ratón.','The puma woke up and caught the mouse.'),
+  L('Lonko','Dewü pi: «Pangi, iykilen! Kiñe antü kelluaeyu.»','El ratón dijo: «¡Pangi, no me comas! Un día te ayudaré.»','The mouse said: "Puma, don\'t eat me! One day I will help you."'),
+  L('Lonko','Pangi ayey ka amulfi dewü.','El pangi se rió y dejó ir al ratón.','The puma laughed and let the mouse go.'),
+  L('Lonko','Kiñe antü, kiñe wentru trarifi pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
+  L('Lonko','Pangi wirari.','El pangi gritó.','The puma roared.'),
+  L('Lonko','Dewü allkütufi ka küpay.','El ratón lo oyó y vino.','The mouse heard him and came.'),
+  L('Lonko','Dewü ünafi pangi ñi trarin.','El ratón mordió las amarras del pangi.','The mouse gnawed through the puma\'s bonds.'),
+  L('Lonko','Pangi tripay ka lefi mawida mew.','El pangi salió y corrió al monte.','The puma got free and ran to the forest.'),
+  L('Lonko','Pangi pi: «Mañumeyu, pichi dewü.»','El pangi dijo: «Te lo agradezco, ratoncito.»','The puma said: "Thank you, little mouse."'),
+  L('Lonko','Fey mew, pangi ka dewü wenüyngeyngu.','Desde entonces, el pangi y el ratón fueron amigos.','From then on, the puma and the mouse were friends.')];
+function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
+  if(typeof playSong==='function')playSong('intro');
+  const back=()=>{if(typeof playSong==='function'&&typeof mapSong==='function'&&mode==='map')playSong(mapSong())};
+  say([again?N('El lonko sonríe y vuelve a contarlo, con las mismas palabras de siempre.','The lonko smiles and tells it again, in the same words as always.')
+       :N('El lonko atiza el kütral. «Antes de que te vayas, escucha un epew. Me lo contó mi kuku, a ella el suyo.»','The lonko stirs the kütral. "Before you go, listen to an epew. My kuku told it to me, and hers to her."'),
+     L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse')].concat(PANGI_EPEW,[
+     N('«Tú eres pequeño, '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."')]),
+    ()=>{back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
+  const QS=[{q:L('Lonko','Dewü pi: «Pangi, iykilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
+    {q:N('¿Quién soltó las amarras del pangi?','Who untied the puma\'s bonds?'),o:['el dewü','el wentru','el pangi'],a:'el dewü'},
+    {q:L('Lonko','Mañumeyu, pichi dewü.','¿Qué significa?','What does it mean?'),o:['Te lo agradezco, ratoncito.','Ven, ratoncito.','Corre, ratoncito.'],a:'Te lo agradezco, ratoncito.'}];
+  function ask(i){if(i>=QS.length){S.flags.epew_pangi_q=1;S.xp+=6;persist();sfx('lvl');
+      return say([N('El lonko asiente despacio. «Kümey. Ya lo llevas contigo.» +6 kimün.','The lonko nods slowly. "Good. Now you carry it with you." +6 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();done&&done()})}
+    const q=QS[i],opts=q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
+    choose(q.q,opts,v=>{if(trk('epew',v,q)){sfx('ok');ask(i+1)}
+      else{sfx('bad');say([N('«Mm. Escucha otra vez.» La respuesta era: '+q.a,'"Mm. Listen again." The answer was: '+(OPT_EN[q.a]||q.a))],()=>ask(i))}},false,true)}
 }
 
 /* ================= NAGCHE ================= */

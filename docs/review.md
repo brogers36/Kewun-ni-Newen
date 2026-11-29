@@ -648,3 +648,10 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Tüfachi chaway elueyu.** 'Te doy estos chaway' (mío, sobre el modelo de «Kiñe chillka elueyu»): verificar.
 - ✓ (29 nov) **kelluntukufiel** (antes *kelluntukafiel*, luego *kelluntukuafiel*) en «Feypieyu tañi kelluntukuafiel eymi tami weichan mu!» (Brandon).
 - ⚠ Desglose provisional de *kelluntukufiel*: kellu-ntuku-fiel ('ayudar' + -(n)tuku- + nominalizador objetivo); revisar glosas.
+
+## Epew «Pangi ka dewü» (29 nov)
+- ✓ Las 12 líneas del epew, tal como las dio Brandon (las cuenta el primer lonko después del pentukuwün; luego se puede volver a oír).
+- ✓ **Mañumeyu, pichi dewü.** La kuku lo dice en la escena final (frase de Brandon).
+- ⚠ Traducciones al castellano e inglés de las 12 líneas (mías): p. ej. *lefi … furi mew* «corrió por la espalda», *ünafi … ñi trarin* «mordió sus amarras», *wenüyngeyngu* «fueron amigos»; *pangi* traducido «puma».
+- ⚠ **Chem dungu?** «¿Qué cuentas?» (saludo del lonko antes del menú) y **Dunguaiñ** «Conversemos» (opción del menú).
+- ⚠ **Dewü pi: «Pangi, iykilen!» Chem pi?** «¿Qué dijo?» (pregunta del quiz).
