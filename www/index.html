@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='b4dcc36-202611291118';
+window.KEWUN_BUILD='73105dd-202611291133';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -3393,9 +3393,12 @@ function introAfterTut(){
     N('Cuenta siempre a los wekufü antes de hablarles. Y tu newen no vuelve solo: descansa junto a cada kütral que encuentres.','Always count the wekufü before you speak to them. And your newen does not come back on its own: rest by every kütral you find.'),
     L('Kuku','Kiñe chillka elueyu.','Te doy un chillka, un libro.','I give you a chillka, a book.'),
     N('En el chillka están las terminaciones de los verbos, la negación, el futuro, los números y los colores. Ábrelo en el menú (M), y también cuando una piedra te haga una pregunta. No trae las respuestas: trae los patrones para que las descubras.','The chillka holds verb endings, negation, the future, numbers and colours. Open it from the menu (M), and also whenever a stone asks you a question. It does not hold the answers: it holds the patterns so you can discover them.'),
+    L('Kuku','Tüfachi chaway elueyu.','Te doy estos chaway (aros de plata).','I give you these chaway (silver earrings).'),
+    L('Kuku','Dumiñ mew pelomtuñmakeaeymew rüpü.','Te alumbrarán el camino en la oscuridad.','They will light the way for you in the dark.'),
+    N('Recibiste los chaway de tu kuku. En las cuevas y otros lugares oscuros, su luz te rodea.','You received your kuku\'s chaway. In caves and other dark places, their light surrounds you.'),
     L('Kuku','Lof mew amuaymi. Lonko mew dungunge.','Ve al lof. Habla con el lonko.','Go to the lof. Speak with the lonko.'),
     L('Kuku','Pewkayal!','¡Hasta luego!','See you later!')
-  ],()=>{learnRoot('küpa');S.flags.intro=1;persist()});
+  ],()=>{learnRoot('küpa');S.flags.intro=1;S.gear.chaway=1;persist()});
 }
 function kukuRupu(){say([L('Kuku','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','Hello, '+nm()+'!'),
   L('Kuku','Kiñe: amutunge. Epu: amutumu. Küla: amutumün.','Uno: amutunge. Dos: amutumu. Tres (o más): amutumün.','One: amutunge. Two: amutumu. Three (or more): amutumün.'),
@@ -10094,6 +10097,26 @@ function owAnimal(e){const t=e.look;if(!animNew(t))return null;
 function animBig(t,good,flip){if(!animNew(t))return null;return good?animFrame(t,'b','I',[0,0,1,2,2,2,1,3][Math.floor(frame/26)%8],flip):animFrame(t,'b','I',0,flip)}
 (function(){const _as=animalStep;animalStep=function(e){const x=e.x,y=e.y,r=_as.apply(this,arguments);
   if(e.x!==x||e.y!==y){e.wd=e.x>x?'right':e.x<x?'left':e.y>y?'down':'up';e.mvT=frame}return r}})();
+
+/* ======================================================================
+   Chaway (Nov 29): the kuku gives the hero her silver chaway after the fight tutorial:
+   "Dumiñ mew pelomtuñmakeaeymew rüpü" (they will light the way for you in the dark).
+   In every dungeon a soft light surrounds the hero. Saves already past the tutorial get the chaway on load.
+   ====================================================================== */
+GEAR.chaway={m:'chaway',es:'los chaway de plata de tu kuku: te alumbran el camino en los lugares oscuros',en:"your kuku's silver chaway: they light your way in dark places",p:0,hide:1};
+function chawayOn(){return !!(S&&S.gear&&S.gear.chaway)}
+(function(){
+  const _lm=loadMap;loadMap=function(){if(S&&S.flags&&S.flags.intro&&S.gear&&!S.gear.chaway)S.gear.chaway=1;return _lm.apply(this,arguments)};
+  const _hud=drawHUD;drawHUD=function(c){
+    if(mode==='map'&&M&&M.dungeon&&M.bg!=='metro'&&chawayOn()&&typeof P!=='undefined'&&typeof CAM!=='undefined'){
+      const px=Math.round(P.fx*T-CAM.x+8),py=Math.round(P.fy*T-CAM.y+VY+5),pu=.92+.08*Math.sin(frame/26),r=62*pu;
+      c.save();c.beginPath();c.rect(0,VY,LW,VH);c.clip();c.globalCompositeOperation='lighter';
+      const g=c.createRadialGradient(px,py,3,px,py,r);g.addColorStop(0,'rgba(255,244,214,'+(.30*pu).toFixed(3)+')');g.addColorStop(.35,'rgba(236,226,210,.15)');g.addColorStop(.7,'rgba(200,206,230,.05)');g.addColorStop(1,'rgba(200,206,230,0)');
+      c.fillStyle=g;c.fillRect(px-r,py-r,r*2,r*2);
+      // the two chaway catch the light now and then
+      if(P.dir!=='up')for(const s of [-1,1]){const k=(frame+(s>0?37:0))%90;if(k<10)R(c,px+s*4,py-7,1,1,'rgba(255,255,255,'+(1-k/10).toFixed(2)+')')}
+      c.restore()}
+    return _hud.apply(this,arguments)}})();
 
 /* ======================================================================
    Cosmetic touch-ups (Nov 28). Nothing here changes layout, colours or gameplay.

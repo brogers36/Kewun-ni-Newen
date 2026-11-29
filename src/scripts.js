@@ -23,9 +23,12 @@ function introAfterTut(){
     N('Cuenta siempre a los wekufü antes de hablarles. Y tu newen no vuelve solo: descansa junto a cada kütral que encuentres.','Always count the wekufü before you speak to them. And your newen does not come back on its own: rest by every kütral you find.'),
     L('Kuku','Kiñe chillka elueyu.','Te doy un chillka, un libro.','I give you a chillka, a book.'),
     N('En el chillka están las terminaciones de los verbos, la negación, el futuro, los números y los colores. Ábrelo en el menú (M), y también cuando una piedra te haga una pregunta. No trae las respuestas: trae los patrones para que las descubras.','The chillka holds verb endings, negation, the future, numbers and colours. Open it from the menu (M), and also whenever a stone asks you a question. It does not hold the answers: it holds the patterns so you can discover them.'),
+    L('Kuku','Tüfachi chaway elueyu.','Te doy estos chaway (aros de plata).','I give you these chaway (silver earrings).'),
+    L('Kuku','Dumiñ mew pelomtuñmakeaeymew rüpü.','Te alumbrarán el camino en la oscuridad.','They will light the way for you in the dark.'),
+    N('Recibiste los chaway de tu kuku. En las cuevas y otros lugares oscuros, su luz te rodea.','You received your kuku\'s chaway. In caves and other dark places, their light surrounds you.'),
     L('Kuku','Lof mew amuaymi. Lonko mew dungunge.','Ve al lof. Habla con el lonko.','Go to the lof. Speak with the lonko.'),
     L('Kuku','Pewkayal!','¡Hasta luego!','See you later!')
-  ],()=>{learnRoot('küpa');S.flags.intro=1;persist()});
+  ],()=>{learnRoot('küpa');S.flags.intro=1;S.gear.chaway=1;persist()});
 }
 function kukuRupu(){say([L('Kuku','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','Hello, '+nm()+'!'),
   L('Kuku','Kiñe: amutunge. Epu: amutumu. Küla: amutumün.','Uno: amutunge. Dos: amutumu. Tres (o más): amutumün.','One: amutunge. Two: amutumu. Three (or more): amutumün.'),

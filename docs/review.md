@@ -641,3 +641,8 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ «Ellangechi tami trarilonko!», antes «Elangechi» (Brandon, 28 nov).
 - ✓ «Pengekel-» es raíz lexicalizada (Brandon, 28 nov); «nükengel-» probablemente también: el konew «Pengekelafiyiñ, nükengelafiyiñ...» queda como está.
 - ⚠ Pendientes de la revisión: kuyum / kuyüm; weychafe (2) / weichafe (20); miawmiawpai / -pay; Rütralen; chumkawnorume; iyüdkülechi.
+
+
+## Chaway de la kuku (29 nov)
+- ✓ **Dumiñ mew pelomtuñmakeaeymew rüpü.** 'Te alumbrarán el camino en la oscuridad' (frase de Brandon).
+- ⚠ **Tüfachi chaway elueyu.** 'Te doy estos chaway' (mío, sobre el modelo de «Kiñe chillka elueyu»): verificar.
