@@ -28,21 +28,40 @@ function endCutLines(){const n=nm();return[
    N('El trariwe en tu cintura brilla una última vez: cinco tierras, una sola lengua viva. Mientras alguien la hable, el gran olvido no podrá volver.','The trariwe at your waist glows one last time: five lands, one living language. As long as someone speaks it, the great forgetting cannot return.'),
    N('AFPUY · FIN','AFPUY · THE END')]
 ];}
-function startEndCut(){$('ui').classList.add('cutm');mode='cut';ECUT={i:0,t:0,L:endCutLines()};$('skip').style.display='block';AU.name=null;playSong('ending');nextEndCut()}
+function startEndCut(){$('ui').classList.add('cutm');mode='cut';ECUT={i:0,t:0,L:endCutLines()};credVideo();$('skip').style.display='block';AU.name=null;playSong('ending');nextEndCut()}
 function nextEndCut(){if(!ECUT)return;if(ECUT.i>=ECUT.L.length)return endEndCut();ECUT.t=0;const ls=ECUT.L[ECUT.i];say(ls,()=>{if(!ECUT)return;ECUT.i++;nextEndCut()})}
-/* the end credits: a film ("Kelluaeyu") that plays once the ending is over, with its own skip button */
-function playCredits(done){gcEvent('creditos','Créditos finales');
-  let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();done()};
-  const ov=document.createElement('div');ov.id='credits';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
-  const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
+/* the end credits: a film ("Kelluaeyu") that plays once the ending is over, with its own skip button.
+   Nov 29: made to start by itself on PC, iPhone and Android. The video is created and starts loading when the ending
+   cutscene begins; the first tap or key during the cutscene "unlocks" it (a silent play and pause inside the gesture,
+   which browsers and the app's web view require before a video may play on its own later). A black poster hides the
+   grey play button phones draw while a video loads. If sound is still refused it plays muted with a 🔊 button, and only
+   if even that is refused (iPhone Low Power Mode) does it ask for one tap. */
+let CREDV=null;
+function credVideo(){if(CREDV)return CREDV;
+  if(!document.getElementById('credcss')){const st=document.createElement('style');st.id='credcss';st.textContent='#credits video::-webkit-media-controls,#credits video::-webkit-media-controls-start-playback-button,#credv::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}';document.head.appendChild(st)}
+  const v=document.createElement('video');v.id='credv';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.controls=false;v.disablePictureInPicture=true;
+  v.poster='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
   for(const u of ['ending.mp4?v=9','../www/ending.mp4?v=8']){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
+  try{v.load()}catch(e){}return CREDV=v}
+function credUnlock(){const v=credVideo();if(v._unl||v._go)return;v._unl=1;v.muted=true;
+  try{const p=v.play();if(p&&p.then)p.then(()=>{if(!v._go){v.pause();try{v.currentTime=0}catch(e){}}v.muted=false}).catch(()=>{v._unl=0;v.muted=false});else{v.pause();v.muted=false}}catch(e){v._unl=0}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>{if(typeof ECUT!=='undefined'&&ECUT)credUnlock()},true));
+function playCredits(done){gcEvent('creditos','Créditos finales');
+  let fin=false;const v=credVideo();v._go=1;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();CREDV=null;done()};
+  const en=(S&&S.gloss==='en')||LANG==='en';
+  const ov=document.createElement('div');ov.id='credits';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
   v.lastElementChild.addEventListener('error',end);v.addEventListener('ended',end);
-  const sk=document.createElement('button');sk.textContent=((S&&S.gloss==='en')||LANG==='en')?'Skip ▶':'Saltar ▶';
-  sk.style.cssText='position:absolute;right:14px;bottom:14px;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.75';
-  sk.onclick=e=>{e.stopPropagation();end()};
-  ov.appendChild(v);ov.appendChild(sk);document.body.appendChild(ov);
+  const btn=(t,css)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='position:absolute;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;'+css;return b};
+  const sk=btn(en?'Skip ▶':'Saltar ▶','right:14px;bottom:14px;padding:8px 14px;opacity:.75');sk.onclick=e=>{e.stopPropagation();end()};
+  const snd=btn('🔊','left:14px;bottom:14px;padding:8px 12px;display:none');snd.onclick=e=>{e.stopPropagation();v.muted=false;v.play().catch(()=>{});snd.style.display='none'};
+  const tap=btn(en?'▶  Tap to watch':'▶  Toca para ver','left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;font-size:18px;display:none');
+  const go=()=>{tap.style.display='none';v.muted=false;v.play().catch(()=>{v.muted=true;snd.style.display='';v.play().catch(()=>{})})};
+  tap.onclick=e=>{e.stopPropagation();go()};
+  ov.appendChild(v);ov.appendChild(sk);ov.appendChild(snd);ov.appendChild(tap);document.body.appendChild(ov);
   if(typeof playSong==='function')playSong(null);if(typeof stopAmb==='function')stopAmb();mode='credits';
-  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(end)});   // if sound is refused, it still plays, silent
+  try{v.currentTime=0}catch(e){}v.muted=false;
+  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;snd.style.display='';const p2=v.play();if(p2&&p2.catch)p2.catch(()=>{v.muted=false;snd.style.display='none';tap.style.display=''})});
 }
 function endEndCut(){$('ui').classList.remove('cutm');ECUT=null;$('skip').style.display='none';
   playCredits(endEndCut2)}

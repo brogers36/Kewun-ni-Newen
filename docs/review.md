@@ -646,3 +646,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 ## Chaway de la kuku (29 nov)
 - ✓ **Dumiñ mew pelomtuñmakeaeymew rüpü.** 'Te alumbrarán el camino en la oscuridad' (frase de Brandon).
 - ⚠ **Tüfachi chaway elueyu.** 'Te doy estos chaway' (mío, sobre el modelo de «Kiñe chillka elueyu»): verificar.
+- ✓ (29 nov) **kelluntukuafiel** (antes *kelluntukafiel*, error de escritura) en «Feypieyu tañi kelluntukuafiel eymi tami weichan mu!» (Brandon).
+- ⚠ Desglose provisional de *kelluntukuafiel*: kellu-ntuku-a-fiel ('ayudar' + -(n)tuku- + futuro + nominalizador objetivo); revisar glosas.

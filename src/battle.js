@@ -548,11 +548,11 @@ function ngoyStage(n){
       N('Füta Dumiñ: la gran oscuridad del olvido. Hasta el suelo parece olvidar que existe.','Füta Dumiñ: the great darkness of the forgetting. Even the ground seems to forget it exists.')]
     :[L('','Wefürkey rüf Fütra Ngoymatulfe, awem!','¡Apareció el verdadero Fütra Ngoymatulfe! ¡Rayos!','The true Fütra Ngoymatulfe has appeared. Awem!'),N('La noche se parte como un telón podrido. Detrás estaba esperando lo que el olvido es de verdad: una corona de niebla como astas, una boca como cueva sin fondo, un ojo enorme que ya no recuerda la luz.','The night splits like a rotten curtain. Behind it waited what the forgetting truly is: a crown of fog like antlers, a mouth like a bottomless cave, one enormous eye that no longer remembers the light.'),
       N('Rüf Fütra Ngoymatulfe: el verdadero gran olvido. Ya no quedan velos.','Rüf Fütra Ngoymatulfe: the true great forgetting. There are no veils left.')];
-  if(n===5&&S.flags.epu_won){S.hp=maxHP();S.sp=SPMAX;e.hp-=15;
-    ls.push(N('Entonces una lanza cruza la niebla y se clava en el coloso (−15). El Epunamun aparece a tu lado, con las dos caras de frente al olvido.','Then a spear crosses the fog and sinks into the colossus (−15). The Epunamun appears at your side, both faces turned to the forgetting.'),
-      L('Epunamun','Feypieyu tañi kelluntukafiel eymi tami weichan mu!','¡Te dije que te ayudaría en tu pelea!','I told you I would help you in your fight!'),
+  if(n===5&&S.flags.epu_won){S.hp=maxHP();S.sp=SPMAX;const sd=Math.round(e.max*.15);   // Nov 29: the spear is animated (src/epuspear.js) and hits harder (was 15)
+    ls.push(Object.assign(N('Entonces una lanza cruza la niebla y se clava en el gran olvido (−'+sd+'). El Epunamun aparece a tu lado, con las dos caras de frente al olvido.','Then a spear crosses the fog and sinks into the great forgetting (−'+sd+'). The Epunamun appears at your side, both faces turned to the forgetting.'),{fx:()=>epuSpear(e,sd)}),
+      L('Epunamun','Feypieyu tañi kelluntukuafiel eymi tami weichan mu!','¡Te dije que te ayudaría en tu pelea!','I told you I would help you in your fight!'),
       N('Su newen te llena de nuevo: piwke y palabras al máximo.','His newen fills you again: hearts and words restored.'))}
-  say(ls,battleMenu);
+  say(ls,()=>{if(B&&B.spear&&!B.spear.hit)epuSpearHit();battleMenu()});
 }
 function bossSweep(){
   if((B.o.final||B.o.chain==='llufu'||B.o.sflag==='yewen_won')&&aliveE().length&&!aliveE().some(x=>ET[x.t].boss)){
