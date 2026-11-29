@@ -735,6 +735,7 @@ function renderBattle(){
    const g=dLin(0,0,0,LH);g.addColorStop(0,dark?'rgba(80,90,130,.5)':'rgba(150,140,120,.4)');g.addColorStop(.55,'rgba(128,128,128,0)');g.addColorStop(1,'rgba(50,40,80,.5)');g.fill(c,0,0,LW,LH);
    c.globalCompositeOperation='source-over';if(!dark){const hz=dLin(0,LH*.36,0,LH*.56);hz.addColorStop(0,'rgba(235,240,255,0)');hz.addColorStop(.5,'rgba(235,240,255,.12)');hz.addColorStop(1,'rgba(235,240,255,0)');hz.fill(c,0,LH*.36,LW,LH*.2)}
    c.restore()}}
+  if(typeof battleTouch==='function')battleTouch(c);
   const ngoyUp=B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead);
   if(ngoyUp){const br=.34+.07*Math.sin(frame/37);
     c.fillStyle='rgba(4,6,4,'+br.toFixed(2)+')';c.fillRect(0,0,LW,LH);
