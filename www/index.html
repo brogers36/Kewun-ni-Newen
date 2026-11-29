@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='699ee09-202611282249';
+window.KEWUN_BUILD='5a69c39-202611282258';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -8253,7 +8253,9 @@ function greyify(cvs){const c=cvs.getContext('2d'),d=c.getImageData(0,0,cvs.widt
 const PBGI={};if(typeof PAINTBG!=='undefined')for(const k in PAINTBG){const im=new Image();im.src=PAINTBG[k].src;PBGI[k]=im}
 const paintedBG=a=>!!(PBGI[a]&&PBGI[a].complete&&PBGI[a].naturalWidth);
 function buildBG(area){
-  if(paintedBG(area)){const [cv,c]=mk(LW,LH),im=PBGI[area];c.drawImage(im,Math.round((LW-im.naturalWidth)/2),0);if(typeof realBG==='function'&&!/^cut/.test(area))realBG(c,area);return cv}
+  if(paintedBG(area)){const [cv,c]=mk(LW,LH),im=PBGI[area],bx=Math.round((LW-im.naturalWidth)/2),gs=typeof BGSHIFT!=='undefined'&&PAINTBG[area].v2&&BGSHIFT[String(area).split('@')[0]];
+    if(gs){const [dy,g]=gs,W=im.naturalWidth,H=im.naturalHeight;c.imageSmoothingEnabled=false;c.drawImage(im,0,dy,W,g-dy,bx,0,W,g-dy);c.drawImage(im,0,g,W,H-g,bx,g-dy,W,H-g+dy)}   // lift the scene so its open ground meets the fighters' feet
+    else c.drawImage(im,bx,0);if(typeof realBG==='function'&&!/^cut/.test(area))realBG(c,area);return cv}
   if(area.startsWith&&area.startsWith('fog:'))return greyify(buildBG(area.slice(4)));
   if(area==='cave2'||area==='cave3'||area==='cave4'||area==='cave5')return buildBGraw(area);
   const cvs=buildBGraw(area);lushBG(cvs,area);polishBG(cvs,area);return cvs;
@@ -8410,7 +8412,7 @@ function renderBattle(){
   c.save();c.translate(sh,0);
   const pa=B.area.replace('fog:',''),painted=!!PBGI[pa];
   if(!BG[B.area]||BG[B.area].width!==LW){const bg=buildBG(B.area);if(!painted||paintedBG(pa))BG[B.area]=bg;else{c.drawImage(bg,0,0)}}
-  if(BG[B.area])c.drawImage(BG[B.area],0,0);if(painted&&paintedBG(pa)){animPainted(c,pa.split('@')[0]);if(B.area!==pa)for(let k=0;k<6;k++){const fx=((k*83+frame*.4)%(LW+120))-60;for(let d=0;d<5;d++)R(c,Math.round(fx+d*7),70+k*16+(d%2),46-d*8,2,'rgba(200,206,216,.14)')}}else animBG(B.area);
+  if(BG[B.area])c.drawImage(BG[B.area],0,0);if(painted&&paintedBG(pa)){const gs2=typeof BGSHIFT!=='undefined'&&PAINTBG[pa].v2&&BGSHIFT[pa.split('@')[0]];if(gs2){c.save();c.translate(0,-gs2[0])}animPainted(c,pa.split('@')[0]);if(gs2)c.restore();if(B.area!==pa)for(let k=0;k<6;k++){const fx=((k*83+frame*.4)%(LW+120))-60;for(let d=0;d<5;d++)R(c,Math.round(fx+d*7),70+k*16+(d%2),46-d*8,2,'rgba(200,206,216,.14)')}}else animBG(B.area);
   if(B.wx)wxBattle(c,B.wx);
   if(B.grey)ngBattleGrey(c);
   {// battle grade: soft-light contrast on the backdrop, a little haze where sky meets land, so the fighters pop off it
@@ -8436,10 +8438,10 @@ function renderBattle(){
     const grd=al.filter(x=>!ET[x.t].boss&&!flyer(x)),fls=al.filter(flyer),gi=grd.indexOf(e),fi=fls.indexOf(e);
     if(bossI<0&&tall){cx=Math.round(8+(LW-78)*(i+1)/(n+1));bse=138}
     else if(bossI<0&&fls.length&&grd.length){ // triangle: ground stack low-left, flyers up and to the right
-      if(fi>=0){cx=112+fi*Math.max(34,sz+10);bse=100}
-      else{const m=Math.max(1,grd.length-1),sp=Math.min(14,Math.round(14/m));cx=36+gi*22;bse=(grd.length===1?138:126)+gi*sp}}   // feet stay on the ground
+      if(fi>=0){cx=(grd.length>1?64:112)+fi*Math.max(40,sz+12);bse=grd.length>1?84:100}
+      else{const m=Math.max(1,grd.length-1),sp=Math.min(14,Math.round(14/m));cx=36+gi*Math.min(44,Math.round(120/m));bse=(grd.length===1?138:126)+gi*sp}}   // feet stay on the ground
     else if(bossI<0&&fls.length){cx=36+fi*Math.max(34,sz+10);bse=122+(fi%2)*22} // all airborne: a V across the sky
-    else if(bossI<0){const m=Math.max(1,n-1),sp=Math.min(14,Math.round(14/m));cx=(n===1?60:34)+i*Math.min(30,Math.round(96/m));bse=(n===1?138:126)+i*sp}   // a staggered line on the ground, back to front
+    else if(bossI<0){const m=Math.max(1,n-1),sp=Math.min(14,Math.round(14/m));cx=(n===1?60:34)+i*Math.min(52,Math.round(150/m));bse=(n===1?138:126)+i*sp}   // a staggered line on the ground, back to front
     else if(ET[e.t].boss){cx=Math.max(72,Math.round(cvs.width/2)-(e.t==='llufu3'?18:/^llufu/.test(e.t)&&cvs.width>150?4:cvs.width>160?-2:12));bse=138}   // very wide bosses step in so their far edge stays on screen
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
@@ -10100,6 +10102,10 @@ function sceneTint(src,key){if(!B||!src||!src.width)return src;const base=String
 (function(){const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const r=_ec.apply(this,arguments);
     return (mode==='battle'&&B&&ET[t]&&size===ET[t].bs)?sceneTint(r,'e'+t+'_'+fr):r};
   const _hb=ctCharSpriteBig;ctCharSpriteBig=function(look,dir,fr){const r=_hb.apply(this,arguments);return (mode==='battle'&&B)?sceneTint(r,'h'+look+dir+fr):r}})();
+
+/* 5) Where each repainted backdrop's open ground begins (Nov 28): [rows to lift the scene, ground line in the painting]. buildBG lifts the
+      scene by that much and stretches the ground below the line, so fighters stand on the ground and not on fences, walls, water or rails. */
+const BGSHIFT={field:[12,148],lagoon:[6,140],metro:[36,156],blocks:[14,150]};
 
 /* ============================================================
    BOOT

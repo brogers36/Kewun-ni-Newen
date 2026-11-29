@@ -77,3 +77,7 @@ function sceneTint(src,key){if(!B||!src||!src.width)return src;const base=String
 (function(){const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const r=_ec.apply(this,arguments);
     return (mode==='battle'&&B&&ET[t]&&size===ET[t].bs)?sceneTint(r,'e'+t+'_'+fr):r};
   const _hb=ctCharSpriteBig;ctCharSpriteBig=function(look,dir,fr){const r=_hb.apply(this,arguments);return (mode==='battle'&&B)?sceneTint(r,'h'+look+dir+fr):r}})();
+
+/* 5) Where each repainted backdrop's open ground begins (Nov 28): [rows to lift the scene, ground line in the painting]. buildBG lifts the
+      scene by that much and stretches the ground below the line, so fighters stand on the ground and not on fences, walls, water or rails. */
+const BGSHIFT={field:[12,148],lagoon:[6,140],metro:[36,156],blocks:[14,150]};
