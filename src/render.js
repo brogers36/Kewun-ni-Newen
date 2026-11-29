@@ -127,7 +127,7 @@ function renderMap(){
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
   c.drawImage(LAYERS[wf],-cx,VY-cy);
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
-  const glows=[];
+  const glows=[],LABP=[];
   // pulsing markers on real map exits, so openings read through the scenery
   {const pulse=.45+.3*Math.sin(frame/14);c.fillStyle='rgba(255,236,140,'+pulse+')';
    const tri=(tx2,ty2,d)=>{const X=tx2*T-cx+8,Y=ty2*T-cy+VY+8;c.save();c.translate(X,Y);
@@ -146,7 +146,9 @@ function renderMap(){
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
     if((ch==='N'||ch==='J')&&M.pz){const kk=x+','+y,t=M.pz.tiles[kk];if(t){const lit=PZ.lit.has(kk);ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');
       c.drawImage(dynCanvas(ch,ch==='N'?(lit?1:0):t.col+'|'+(lit?1:0)),X,Y);if(lit)glows.push([X+8,Y+6]);
-      if(ch==='N'&&Math.abs(x-P.x)+Math.abs(y-P.y)<7)OV.push(()=>txt(t.lab,X+8,Y-2,'#e0f4ff',12,'center'));continue}}   // braziers show only their colour, not the word
+      if(ch==='N'&&Math.abs(x-P.x)+Math.abs(y-P.y)<7){ // long labels (kiñe warangka...) are stacked at three heights so they do not run into each other
+        const ks=Object.keys(M.pz.tiles),long=ks.some(q=>M.pz.tiles[q].lab.length>8),rk=long?ks.map(q=>+q.split(',')[0]).sort((a,b)=>a-b).indexOf(x)%3:0,ly=Y-2-rk*9,lw=Math.round(t.lab.length*3.7)+6;
+        if(long)LABP.push([Math.round(X+8-lw/2),ly-7,lw,9,X+8,ly+2,Y-2-ly]);OV.push(()=>txt(t.lab,X+8,ly,'#e0f4ff',12,'center'))}continue}}   // braziers show only their colour, not the word
     if(ch==='A'){drawWarpRing(c,X+8,Y+9);continue}
     if(ch==='I'&&M.metroGate&&x===M.metroGate.x+M.metroGate.w&&y===M.metroGate.y)continue;
     if(ch==='Ł'){const id=M.tablets&&M.tablets[x+','+y],lit=id&&S.flags['tab_'+id];drawTablet(c,X,Y,lit);if(lit)glows.push([X+8,Y-2]);continue}
@@ -234,6 +236,7 @@ function renderMap(){
   for(let k=0;k<26;k++){const wx=Math.floor(h2(k,frame>>3,91)*LW),wy=Math.floor(h2(k,frame>>3,92)*LH),mx=Math.floor((wx+cx)/T),my=Math.floor((wy-VY+cy)/T);
     if(inB(mx,my)&&grid[my][mx]==='~'&&WD[my][mx]>1){const a=(frame%8)<4;R(c,wx,wy,1,1,M.lava?'#fff0a0':'#f4faff');if(a){R(c,wx-1,wy,1,1,'rgba(220,240,255,.7)');R(c,wx+1,wy,1,1,'rgba(220,240,255,.7)')}}}
   for(const [gx,gy] of glows)for(const [r,a] of [[24,.05],[16,.07],[10,.08]])ell(c,gx,gy,r,r*.8,'rgba(255,170,80,'+a+')');
+  for(const [px,py,pw,ph,sx2,sy2,sh2] of LABP){R(c,px,py,pw,ph,'rgba(8,14,30,.72)');if(sh2>0)R(c,sx2,sy2,1,sh2,'rgba(224,244,255,.5)')}   // plates behind the stacked puzzle-stone labels
   if(CUR==='w_trayen'){ // the trayen: water falling down the gorge, not a river
     for(let ty=0;ty<grid.length;ty++)for(let tx=9;tx<=13;tx++){if(grid[ty][tx]!=='~')continue;
       const X=tx*T-cx,Y=ty*T-cy+VY;if(X<-T||X>LW||Y<VY-T||Y>VY+VH)continue;

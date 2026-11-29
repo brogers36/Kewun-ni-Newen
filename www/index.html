@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='28ad4d1-202611291038';
+window.KEWUN_BUILD='b82e7ef-202611291114';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2428,30 +2428,35 @@ ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:'La tierra del olvido: el um
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:'La costa robada',en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
  edges:{right:{to:'ngoyman',x:1,y:6},left:{to:'g_nag',x:30,y:7}},konew:{'24,3':K18},dive:{'6,10':'piwke'},digs:{'15,8':{}},
- ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kellumuchi!']},
-   {kind:'enemy',x:16,y:3,party:['nidol','ngoyam']},{kind:'enemy',x:24,y:8,party:['piwichen','nidol']},{kind:'enemy',x:8,y:8,party:['ngoyam','ngoyam','piwichen']}]},
+ ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kelluen!']},
+   {kind:'enemy',x:16,y:3,party:['nidol','ngoyam']},{kind:'enemy',x:24,y:8,party:['piwichen','nidol']},{kind:'enemy',x:8,y:8,party:['ngoyam','ngoyam','piwichen']},
+   {kind:'enemy',x:13,y:5,party:['nidol', 'piwichen']},{kind:'enemy',x:5,y:1,party:['piwichen', 'ngoyam', 'ngoyam']},{kind:'enemy',x:18,y:1,party:['nidol', 'nidol', 'piwichen']}]},
 g_nag:{region:'ngoyman',name:'Ngoyman lelfün',g:{es:'Los llanos robados',en:'The stolen lowlands'},floor:',',bg:'field',song:'ngoy',pal:'ngoynag',trees:'koyam',fog:1,
  tablets:{'25,10':'rakizuam'},
  edges:{right:{to:'g_lafken',x:1,y:7},left:{to:'g_pewen',x:30,y:7}},chests:{'6,3':'mawgift','28,2':'piwke'},digs:{'24,10':{}},
- ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kellumuchi!']},
-   {kind:'enemy',x:10,y:3,party:['fkolokolo','ngoyam']},{kind:'enemy',x:25,y:8,party:['nguruvilu','fkolokolo']},{kind:'enemy',x:13,y:9,party:['ngoyam','nguruvilu','fkolokolo']}]},
+ ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kelluen!']},
+   {kind:'enemy',x:10,y:3,party:['fkolokolo','ngoyam']},{kind:'enemy',x:25,y:8,party:['nguruvilu','fkolokolo']},{kind:'enemy',x:13,y:9,party:['ngoyam','nguruvilu','fkolokolo']},
+   {kind:'enemy',x:25,y:1,party:['fkolokolo', 'nguruvilu']},{kind:'enemy',x:12,y:5,party:['nguruvilu', 'ngoyam', 'ngoyam']},{kind:'enemy',x:18,y:11,party:['fkolokolo', 'fkolokolo', 'nguruvilu']}]},
 g_pewen:{region:'ngoyman',name:'Ngoyman pire',g:{es:'La cordillera robada',en:'The stolen heights'},floor:'.',bg:'mount',song:'ngoy',pal:'ngoypew',trees:'pewen',fog:1,
  edges:{right:{to:'g_nag',x:1,y:7},left:{to:'g_wil',x:30,y:7}},chests:{'28,2':'puelgift'},digs:{'14,9':{}},
  pz:{kind:'N',tiles:{'22,3':{lab:'kiñe warangka',i:0},'24,3':{lab:'epu warangka',i:1},'26,3':{lab:'kechu warangka',i:2}}},
  signs:{'22,5':[N('Una piedra tallada: «de lo menor a lo mayor». Tres piedras heladas esperan.','A carved stone: «from the smallest to the largest». Three frozen stones wait.')]},
- ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kellumuchi!']},
-   {kind:'enemy',x:12,y:3,party:['fkura','ngoyam']},{kind:'enemy',x:26,y:9,party:['nirivilu','fkura']},{kind:'enemy',x:16,y:10,party:['fkura','nirivilu','ngoyam']}]},
+ ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kelluen!']},
+   {kind:'enemy',x:12,y:3,party:['fkura','ngoyam']},{kind:'enemy',x:26,y:9,party:['nirivilu','fkura']},{kind:'enemy',x:16,y:10,party:['fkura','nirivilu','ngoyam']},
+   {kind:'enemy',x:10,y:1,party:['fkura', 'nirivilu']},{kind:'enemy',x:17,y:2,party:['nirivilu', 'ngoyam', 'ngoyam']},{kind:'enemy',x:3,y:2,party:['fkura', 'fkura', 'nirivilu']}]},
 g_wil:{region:'ngoyman',name:'Ngoyman mawida',g:{es:'El bosque robado',en:'The stolen rainforest'},floor:',',bg:'rainforest',song:'ngoy',pal:'ngoywil',trees:'lawal',fog:1,
  edges:{right:{to:'g_pewen',x:1,y:7},left:{to:'g_puel',x:30,y:7}},chests:{'27,9':'numgift'},
  pz:{kind:'J',tiles:{'6,3':{lab:'kelü',col:'#d84040',i:0},'8,3':{lab:'lig',col:'#f0ead8',i:1},'10,3':{lab:'kurü',col:'#303030',i:2}}},
  signs:{'8,4':[L('','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada dice: «rojo, blanco, negro». Tienes que encender tres braseros.','A carved stone says: «red, white, black». You have to light three braziers.')]},
- ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kellumuchi!']},
-   {kind:'enemy',x:11,y:8,party:['kamawetu','ngoyam']},{kind:'enemy',x:23,y:3,party:['basilisko','kamawetu']},{kind:'enemy',x:5,y:10,party:['ngoyam','basilisko','kamawetu']}]},
+ ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kelluen!']},
+   {kind:'enemy',x:11,y:8,party:['kamawetu','ngoyam']},{kind:'enemy',x:23,y:3,party:['basilisko','kamawetu']},{kind:'enemy',x:5,y:10,party:['ngoyam','basilisko','kamawetu']},
+   {kind:'enemy',x:19,y:2,party:['kamawetu', 'basilisko']},{kind:'enemy',x:14,y:1,party:['basilisko', 'ngoyam', 'ngoyam']},{kind:'enemy',x:22,y:6,party:['kamawetu', 'kamawetu', 'basilisko']}]},
 g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The stolen plain'},floor:',',bg:'pampa',song:'ngoy',pal:'ngoypuel',trees:'chacay',fog:1,
  edges:{right:{to:'g_wil',x:1,y:7},left:{to:'g_wulngin',x:16,y:7}},digs:{'6,9':{}},
  sbt:{t:['22,8','23,8','24,8','22,9','23,9','24,9'],boss:'kalku',flag:'sb6',req:'gm_all'},
- ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kellumuchi!']},
-   {kind:'enemy',x:16,y:3,party:['fmewlen','ngoyam']},{kind:'enemy',x:26,y:4,party:['kurutoro','fmewlen']},{kind:'enemy',x:14,y:10,party:['kurutoro','ngoyam','fmewlen']}]},
+ ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kelluen!']},
+   {kind:'enemy',x:16,y:3,party:['fmewlen','ngoyam']},{kind:'enemy',x:26,y:4,party:['kurutoro','fmewlen']},{kind:'enemy',x:14,y:10,party:['kurutoro','ngoyam','fmewlen']},
+   {kind:'enemy',x:27,y:1,party:['fmewlen', 'kurutoro']},{kind:'enemy',x:3,y:5,party:['kurutoro', 'ngoyam', 'ngoyam']},{kind:'enemy',x:19,y:2,party:['fmewlen', 'fmewlen', 'kurutoro']}]},
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
  edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
@@ -7812,7 +7817,7 @@ function renderMap(){
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
   c.drawImage(LAYERS[wf],-cx,VY-cy);
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
-  const glows=[];
+  const glows=[],LABP=[];
   // pulsing markers on real map exits, so openings read through the scenery
   {const pulse=.45+.3*Math.sin(frame/14);c.fillStyle='rgba(255,236,140,'+pulse+')';
    const tri=(tx2,ty2,d)=>{const X=tx2*T-cx+8,Y=ty2*T-cy+VY+8;c.save();c.translate(X,Y);
@@ -7831,7 +7836,9 @@ function renderMap(){
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
     if((ch==='N'||ch==='J')&&M.pz){const kk=x+','+y,t=M.pz.tiles[kk];if(t){const lit=PZ.lit.has(kk);ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');
       c.drawImage(dynCanvas(ch,ch==='N'?(lit?1:0):t.col+'|'+(lit?1:0)),X,Y);if(lit)glows.push([X+8,Y+6]);
-      if(ch==='N'&&Math.abs(x-P.x)+Math.abs(y-P.y)<7)OV.push(()=>txt(t.lab,X+8,Y-2,'#e0f4ff',12,'center'));continue}}   // braziers show only their colour, not the word
+      if(ch==='N'&&Math.abs(x-P.x)+Math.abs(y-P.y)<7){ // long labels (kiñe warangka...) are stacked at three heights so they do not run into each other
+        const ks=Object.keys(M.pz.tiles),long=ks.some(q=>M.pz.tiles[q].lab.length>8),rk=long?ks.map(q=>+q.split(',')[0]).sort((a,b)=>a-b).indexOf(x)%3:0,ly=Y-2-rk*9,lw=Math.round(t.lab.length*3.7)+6;
+        if(long)LABP.push([Math.round(X+8-lw/2),ly-7,lw,9,X+8,ly+2,Y-2-ly]);OV.push(()=>txt(t.lab,X+8,ly,'#e0f4ff',12,'center'))}continue}}   // braziers show only their colour, not the word
     if(ch==='A'){drawWarpRing(c,X+8,Y+9);continue}
     if(ch==='I'&&M.metroGate&&x===M.metroGate.x+M.metroGate.w&&y===M.metroGate.y)continue;
     if(ch==='Ł'){const id=M.tablets&&M.tablets[x+','+y],lit=id&&S.flags['tab_'+id];drawTablet(c,X,Y,lit);if(lit)glows.push([X+8,Y-2]);continue}
@@ -7919,6 +7926,7 @@ function renderMap(){
   for(let k=0;k<26;k++){const wx=Math.floor(h2(k,frame>>3,91)*LW),wy=Math.floor(h2(k,frame>>3,92)*LH),mx=Math.floor((wx+cx)/T),my=Math.floor((wy-VY+cy)/T);
     if(inB(mx,my)&&grid[my][mx]==='~'&&WD[my][mx]>1){const a=(frame%8)<4;R(c,wx,wy,1,1,M.lava?'#fff0a0':'#f4faff');if(a){R(c,wx-1,wy,1,1,'rgba(220,240,255,.7)');R(c,wx+1,wy,1,1,'rgba(220,240,255,.7)')}}}
   for(const [gx,gy] of glows)for(const [r,a] of [[24,.05],[16,.07],[10,.08]])ell(c,gx,gy,r,r*.8,'rgba(255,170,80,'+a+')');
+  for(const [px,py,pw,ph,sx2,sy2,sh2] of LABP){R(c,px,py,pw,ph,'rgba(8,14,30,.72)');if(sh2>0)R(c,sx2,sy2,1,sh2,'rgba(224,244,255,.5)')}   // plates behind the stacked puzzle-stone labels
   if(CUR==='w_trayen'){ // the trayen: water falling down the gorge, not a river
     for(let ty=0;ty<grid.length;ty++)for(let tx=9;tx<=13;tx++){if(grid[ty][tx]!=='~')continue;
       const X=tx*T-cx,Y=ty*T-cy+VY;if(X<-T||X>LW||Y<VY-T||Y>VY+VH)continue;
