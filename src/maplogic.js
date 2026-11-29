@@ -278,7 +278,7 @@ function palEnd(){
    long press = pause menu */
 (function(){
   const wrap=$('wrap');
-  const onUI=e=>e.target.closest&&e.target.closest('#menu,#dlg,#title,#skip,#pad,button');
+  const onUI=e=>e.target.closest&&e.target.closest('#menu,#dlg,#desgp,#title,#skip,#pad,button');
   let tid=null,x0=0,y0=0,t0=0,moved=0,two=0,lp=null;
   let lastA=0;
   const stop=()=>{held.up=held.down=held.left=held.right=0};
@@ -325,7 +325,7 @@ function palEnd(){
         lastA=Date.now();
         // handled here: cancel the click the browser would synthesize afterwards, which could land on a
         // menu that has just opened under the finger and pick an option before the player sees it
-        if(active){if(active.kind==='say'){if(e.cancelable)e.preventDefault();active.a()}}
+        if(active){if(active.kind==='say'||active.kind==='desg'){if(e.cancelable)e.preventDefault();active.a()}}
         else if(mode==='map'){if(e.cancelable)e.preventDefault();interact()}
         else if(mode==='palin'&&PG){if(e.cancelable)e.preventDefault();palinSwing()}
       }
