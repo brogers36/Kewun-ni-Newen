@@ -195,7 +195,7 @@ function renderMap(){
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
       if(e.bub&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
     else if(e.kind==='animal'){const ac=animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
-    else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
+    else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
       ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');
       if(e.final){const cxp=sx+8,cyp=sy+16-Math.round(cvs.height/2),loom=Math.round(Math.sin(frame/34)*2);
@@ -217,7 +217,7 @@ function renderMap(){
   for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
     const bx=e.x,by=e.y+1;
     if(by<M.h&&grid[by][bx]==='T'){
-      const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
+      const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
       c.globalAlpha=.5;c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
