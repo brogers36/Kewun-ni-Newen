@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='763d154-202611291250';
+window.KEWUN_BUILD='25c9265-202611291254';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -8513,7 +8513,7 @@ function renderBattle(){
         else adx=Math.round(22*L/8)}
       else ly=Math.round(Math.sin(Math.min(16,L)/16*Math.PI)*10)}
     if(e.hit>0&&!e._dh){e._dh=1;if(gnd)battleDust(cx,y+cvs.height-3,4,0)}else if(!(e.hit>0))e._dh=0;
-    e._cx=cx;e._y=y;e._bse=bse;const inDef=B.defA&&B.defA.e===e;
+    e._cx=cx;e._y=y;e._bse=bse;e._cvs=cvs;e._ly=ly;const inDef=B.defA&&B.defA.e===e;
     if(e.t==='ngamlef'&&!e.dead&&!inDef)ngamThread(c,cx,y+ly,cvs);
     const lfx=B.lanFx&&B.lanFx.e===e?B.lanFx:null;
     if(lfx&&!inDef)drawLanPortal(c,lfx,cx,y,cvs);
@@ -10147,28 +10147,50 @@ function chawayOn(){return !!(S&&S.gear&&S.gear.chaway)}
 
 /* ======================================================================
    Epunamun's spear (Nov 29): in the last form of the final battle, if you beat the Epunamun, his second spear flies in
-   from the upper right (the hero's side), trailing light, and sinks into Rüf Fütra Ngoymatulfe: flash, shake, a big damage number,
-   then it quivers in the wound and fades. Damage is 15% of the form's newen (was a flat 15).
+   from the upper right (the hero's side), trailing light, and runs Rüf Fütra Ngoymatulfe through: the head drives into
+   the body and comes out the far side, the part inside the body is hidden by it (masked with the boss's own silhouette),
+   with dark wounds where it goes in and out. Flash, shake, a big damage number; it quivers and fades.
+   Damage is 15% of the form's newen (was a flat 15).
    ====================================================================== */
 function epuSpear(e,d){if(!B)return;B.spear={e,d,t:0,hit:0}}
 function epuSpearHit(){const sp=B&&B.spear;if(!sp||sp.hit)return;sp.hit=1;const e=sp.e;e.hp=Math.max(1,e.hp-sp.d);e.hit=16;
   B.flash=16;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90);const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
-function drawSpear(c,x,y,ang,al){c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(ang);if(Math.cos(ang)<0)c.scale(1,-1);
-  // shaft (coligüe-dark wood), iron head, red and black tassel of the Epunamun
-  c.fillStyle='#2a160a';c.fillRect(-62,-2,58,4);c.fillStyle='#7a4a22';c.fillRect(-62,-1,58,2);c.fillStyle='#b07a40';c.fillRect(-62,-1,58,1);
-  c.fillStyle='#1c1c22';c.beginPath();c.moveTo(-5,-4);c.lineTo(12,0);c.lineTo(-5,4);c.closePath();c.fill();
-  c.fillStyle='#d6dce6';c.beginPath();c.moveTo(-4,-3);c.lineTo(10,0);c.lineTo(-4,3);c.closePath();c.fill();c.fillStyle='#ffffff';c.fillRect(-2,-1,8,1);
-  c.fillStyle='#c22a1e';c.fillRect(-8,-3,3,6);c.fillStyle='#1a0c0c';c.fillRect(-9,-3,1,6);
-  for(let k=0;k<4;k++){c.fillStyle=k%2?'#1a0c0c':'#d23624';c.fillRect(-14-k,2+k*2,2,5)}
+/* a spear lying along +x with its point at (0,0) and its butt at (-len,0) */
+function drawSpear(c,x,y,ang,al,len){len=len||70;c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(ang);if(Math.cos(ang)<0)c.scale(1,-1);
+  c.fillStyle='#2a160a';c.fillRect(-len,-2,len-16,4);c.fillStyle='#7a4a22';c.fillRect(-len,-1,len-16,2);c.fillStyle='#b07a40';c.fillRect(-len,-1,len-16,1);
+  c.fillStyle='#1c1c22';c.beginPath();c.moveTo(-17,-4);c.lineTo(0,0);c.lineTo(-17,4);c.closePath();c.fill();
+  c.fillStyle='#d6dce6';c.beginPath();c.moveTo(-16,-3);c.lineTo(-2,0);c.lineTo(-16,3);c.closePath();c.fill();c.fillStyle='#ffffff';c.fillRect(-14,-1,8,1);
+  c.fillStyle='#c22a1e';c.fillRect(-20,-3,3,6);c.fillStyle='#1a0c0c';c.fillRect(-21,-3,1,6);
+  for(let k=0;k<4;k++){c.fillStyle=k%2?'#1a0c0c':'#d23624';c.fillRect(-26-k,2+k*2,2,5)}
   c.restore()}
-(function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const sp=B&&B.spear;if(!sp||sp.t>130)return r;
-  const c=lx,e=sp.e,p=epos(e),tx=p.x-6,ty=p.y-6,F=18,sx=LW+40,sy=-10;sp.t++;
-  if(sp.t<=F){const k=sp.t/F,x=sx+(tx-sx)*k,y=sy+(ty-sy)*k-Math.sin(k*Math.PI)*16;
-    c.save();c.globalCompositeOperation='lighter';for(let q=1;q<6;q++){const k2=Math.max(0,k-q*.05),x2=sx+(tx-sx)*k2,y2=sy+(ty-sy)*k2-Math.sin(k2*Math.PI)*16;c.fillStyle='rgba(255,214,140,'+(.32-q*.05)+')';c.fillRect(Math.round(x2)-6,Math.round(y2)-1,12,2)}c.restore();
-    drawSpear(c,Math.round(x),Math.round(y),Math.atan2(ty-sy,tx-sx)+(.5-k)*.35,1);if(sp.t===F)epuSpearHit()}
-  else{const k=sp.t-F,al=k>80?Math.max(0,1-(k-80)/30):1,wob=k<24?Math.sin(k*1.3)*(24-k)/24*.12:0;
-    if(k<10){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(tx,ty,2,tx,ty,40);g.addColorStop(0,'rgba(255,236,180,'+(.7*(1-k/10))+')');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(tx-40,ty-40,80,80);c.restore()}
-    drawSpear(c,tx,ty,Math.atan2(ty-sy,tx-sx)+wob,al)}
+/* the boss's silhouette on screen, as an alpha mask the size of the battle screen */
+let SPMASK=null;
+function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e._cx+'|'+e._y+'|'+(e._ly||0)+'|'+(cv.__id||(cv.__id=Math.random()));
+  if(SPMASK&&SPMASK.k===k)return SPMASK;const [m,g]=mk(LW,LH);g.save();g.scale(-1,1);g.drawImage(cv,-(e._cx+Math.ceil(cv.width/2)),e._y+(e._ly||0));g.restore();
+  const d=g.getImageData(0,0,LW,LH).data;return SPMASK={k,m,a:(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=LW||y>=LH?0:d[(y*LW+x)*4+3]}}}
+(function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const sp=B&&B.spear;if(!sp||sp.t>140)return r;
+  const c=lx,e=sp.e,p=epos(e),F=18,sx=LW+40,sy=-10,M=spearMask(e);sp.t++;
+  // aim at the body: the middle of the silhouette, a little above centre
+  const tx=e._cx!=null?e._cx:p.x,ty=e._y!=null&&e._cvs?Math.round(e._y+e._cvs.height*.42):p.y;
+  const ang=Math.atan2(ty-sy,tx-sx),ux=Math.cos(ang),uy=Math.sin(ang);
+  // where the line enters and leaves the body
+  if(!sp.geo&&M){let a=0;while(a<200&&M.a(tx-ux*a,ty-uy*a)>40)a++;let b=0;while(b<260&&M.a(tx+ux*b,ty+uy*b)>40)b++;
+    sp.geo={inX:tx-ux*a,inY:ty-uy*a,outX:tx+ux*b,outY:ty+uy*b}}
+  const G=sp.geo||{inX:tx,inY:ty,outX:tx,outY:ty};
+  if(sp.t<=F){const k=sp.t/F,x=sx+(G.inX-sx)*k,y=sy+(G.inY-sy)*k-Math.sin(k*Math.PI)*16;
+    c.save();c.globalCompositeOperation='lighter';for(let q=1;q<6;q++){const k2=Math.max(0,k-q*.05),x2=sx+(G.inX-sx)*k2,y2=sy+(G.inY-sy)*k2-Math.sin(k2*Math.PI)*16;c.fillStyle='rgba(255,214,140,'+(.32-q*.05)+')';c.fillRect(Math.round(x2)-6,Math.round(y2)-1,12,2)}c.restore();
+    drawSpear(c,Math.round(x),Math.round(y),ang+(.5-k)*.35,1);if(sp.t===F)epuSpearHit();return r}
+  // through the body: the point travels from the entry to past the exit in a few frames, then stays; the shaft stays outside on our side
+  const k=sp.t-F,pen=Math.min(1,k/7),thru=Math.hypot(G.outX-G.inX,G.outY-G.inY),poke=22,tipD=pen*(thru+poke),
+        wob=k>7&&k<30?Math.sin(k*1.3)*(30-k)/23*.05:0,al=k>95?Math.max(0,1-(k-95)/30):1;
+  const tipX=G.inX+ux*tipD,tipY=G.inY+uy*tipD,len=tipD+54;
+  const [sc,sg]=mk(LW,LH);drawSpear(sg,Math.round(tipX),Math.round(tipY),ang+wob,1,len);
+  if(M){sg.globalCompositeOperation='destination-out';sg.drawImage(M.m,0,0)}   // the body hides the part of the spear inside it
+  // dark wounds where it goes in and comes out, leaking fog
+  const wound=(x,y)=>{ell(c,x,y,3,4,'rgba(20,10,24,'+(.75*al)+')');for(let q=0;q<3;q++){const f=((frame+q*17)%40)/40;ell(c,x+Math.sin(q*2+frame/9)*3,y-f*12,1.5+f*3,1.5+f*2,'rgba(150,140,170,'+((1-f)*.35*al).toFixed(2)+')')}};
+  if(k>1)wound(G.inX,G.inY);if(tipD>thru)wound(G.outX,G.outY);
+  c.save();c.globalAlpha=al;c.drawImage(sc,0,0);c.restore();
+  if(k<10){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(G.inX,G.inY,2,G.inX,G.inY,40);g.addColorStop(0,'rgba(255,236,180,'+(.7*(1-k/10))+')');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(G.inX-40,G.inY-40,80,80);c.restore()}
   return r}})();
 
 /* ======================================================================
