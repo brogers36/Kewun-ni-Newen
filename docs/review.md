@@ -633,3 +633,11 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ «Tunten ngülliw tuymi?» (¿cuántos piñones juntaste?); respuesta «Mari ngülliw.» (epu + küla + kechu); distractores kechu, meli, pura.
 - ⚠ «Feley!» (¡eso es!) como aprobación de Berta.
 - ⚠ «mültrün» como 'pan de piñón' en el texto castellano de Berta (¿o es solo de trigo? se puede quitar).
+
+## Revisión con el parser 181a y el corpus gold v52 (Nov 28)
+- ✓ **«comer» es i-, no iya-** (Brandon, 28 nov, tras la revisión con el parser): iken (suelo comer), ilan (no como), iy (él/ella come), imün (ustedes comen), ilaiñ (no comemos), ilayaiñ (no comeremos), ipan (vine a comer). «iyan» y «Fewla iyaymi?» quedan como futuro (i-ya-n). Formas nuevas derivadas ⚠: imi, imu, ingün, imen, iyaiñ (distractores).
+- ✓ «Eymi... ngoymangeaymi.» (serás olvidado), antes «ngoyaymi» (Brandon, 28 nov).
+- ✓ «Ti Fütra Ngoymatulfe ngoymalfi kom dungun.» (hace olvidar), antes «ngoymafi» (Brandon, 28 nov).
+- ✓ «Ellangechi tami trarilonko!», antes «Elangechi» (Brandon, 28 nov).
+- ✓ «Pengekel-» es raíz lexicalizada (Brandon, 28 nov); «nükengel-» probablemente también: el konew «Pengekelafiyiñ, nükengelafiyiñ...» queda como está.
+- ⚠ Pendientes de la revisión: kuyum / kuyüm; weychafe (2) / weichafe (20); miawmiawpai / -pay; Rütralen; chumkawnorume; iyüdkülechi.

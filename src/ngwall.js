@@ -21,7 +21,7 @@ function ngWallBump(){say([N('Una muralla de piedras talladas cierra la sala de 
 function ngWall(){
   if(S.flags.ngwall)return;
   const qs=ngwQuestions();let miss=0;
-  const intro=[L('Kura','Kimimi tami dungun? Ti Fütra Ngoymatulfe ngoymafi kom dungun.','¿Todavía sabes tu idioma? Ti Fütra Ngoymatulfe hace olvidar todas las palabras.','Do you still know your language? Ti Fütra Ngoymatulfe makes every word forgotten.'),
+  const intro=[L('Kura','Kimimi tami dungun? Ti Fütra Ngoymatulfe ngoymalfi kom dungun.','¿Todavía sabes tu idioma? Ti Fütra Ngoymatulfe hace olvidar todas las palabras.','Do you still know your language? Ti Fütra Ngoymatulfe makes every word forgotten.'),
     N('La muralla te pregunta todo lo que aprendiste en el camino: '+qs.length+' preguntas. Si las respondes todas, se derrumba.','The wall asks you everything you learned on the road: '+qs.length+' questions. Answer them all and it will fall.')];
   if(S.hm)intro.push(N('Eres weichafe: cada respuesta equivocada te quitará un piwke, y desde ahora la niebla no te dejará recuperarte ni volver atrás antes de la pelea.','You are a weichafe: every wrong answer will take one piwke, and from now on the fog will not let you recover or turn back before the fight.'));
   say(intro,()=>{if(S.hm){S.flags.ngw_lock=1;ngwLockStairs();persist()}ask(0)});

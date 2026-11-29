@@ -226,7 +226,7 @@ function tornoTalk(n){
   const B=n===1?{q:{es:'El torniquete pide una palabra para dejarte pasar: «nosotros dos iremos».',en:'The turnstile asks for a word to let you through: "we two will go".'},
       slots:[[{m:'amu-',v:'amu'},{m:'küpa-',v:'küpa'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-ymi',v:'ymi'}]],target:'amuayu'}
     :{q:{es:'Otro torniquete: «no fui».',en:'Another turnstile: "I did not go".'},
-      slots:[[{m:'amu-',v:'amu'},{m:'iya-',v:'iya'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-y',v:'y'}]],target:'amulan'};
+      slots:[[{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-y',v:'y'}]],target:'amulan'};
   say([N('Un torniquete viejo. En la pantallita, en vez de «pase su tarjeta», dice: «arma la palabra».','An old turnstile. On its little screen, instead of "tap your card", it says: "build the word".')],()=>buildVerb(B,(ok,got)=>{
     if(!ok){sfx('bad');return say([N('Armaste «'+got+'». La luz sigue roja.','You built "'+got+'". The light stays red.')])}
     S.flags['torno'+n]=1;persist();sfx('door');ents=ents.filter(e=>e.id!=='torno'+n);
