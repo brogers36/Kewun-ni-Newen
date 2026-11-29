@@ -29,3 +29,29 @@ function battleTouch(c){const ar=B.area||'',dark=/cave|deep|crater|fog:|waria/.t
   if(!dark&&!B.wx&&!B.grey){for(let k=0;k<9;k++){const sp=.12+(k%3)*.05,px=((k*71+frame*sp)%(LW+20))-10,py=40+((k*53)%110)+Math.sin(frame/50+k*1.7)*6,al=.10+.10*Math.sin(frame/33+k*2.1);
     if(al>.02){c.fillStyle='rgba(255,246,214,'+al.toFixed(2)+')';c.fillRect(Math.round(px),Math.round(py),1,1);if(k%4===0)c.fillRect(Math.round(px)+1,Math.round(py),1,1)}}}
   const v=dRad(LW/2,LH*.5,LH*.42,LW/2,LH*.5,LW*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,dark?'rgba(0,0,10,.30)':'rgba(8,6,24,.22)');v.fill(c,0,0,LW,LH)}
+
+/* 3) Battle backdrops, more realistic (Nov 28, Brandon: they may change only toward realism). realBG() runs once on each
+      painted backdrop when it is built: the sky pales toward the horizon, far terrain sits in aerial haze, the ground
+      darkens toward the viewer, light falls from the upper left, and a fine grain breaks up flat bands of colour.
+      Composition, colours and every painted object stay where they were. Nature scenes only get the full pass;
+      caves, the crater, the sea floor and the city get the grain alone. */
+const REALHZ={coast:[76,'day'],field:[98,'day'],mount:[92,'day'],pampa:[96,'day'],forest:[118,'shade'],rainforest:[104,'grey'],fjord:[98,'grey'],lagoon:[98,'night']};
+function realBG(c,area){const W=LW,H=LH,base=String(area).split('@')[0],cfg=REALHZ[base];
+  const lin=(y0,y1,stops)=>{const g=c.createLinearGradient(0,y0,0,y1);for(const [o,col] of stops)g.addColorStop(o,col);return g};
+  c.save();
+  if(cfg){const [hz,mood]=cfg;
+    const glow={day:'255,244,224',grey:'226,232,236',night:'120,140,196',shade:'190,214,170'}[mood],ga={day:.22,grey:.15,night:.14,shade:.08}[mood];
+    const haze={day:'206,220,240',grey:'198,208,214',night:'70,86,130',shade:'120,160,120'}[mood],ha={day:.15,grey:.16,night:.14,shade:.10}[mood];
+    // the sky pales toward the horizon
+    c.globalCompositeOperation='screen';c.fillStyle=lin(hz-70,hz,[[0,'rgba('+glow+',0)'],[1,'rgba('+glow+','+ga+')']]);c.fillRect(0,Math.max(0,hz-70),W,Math.min(70,hz));
+    // aerial haze where land meets sky: far things lose contrast
+    c.globalCompositeOperation='source-over';c.fillStyle=lin(hz-24,hz+8,[[0,'rgba('+haze+',0)'],[.75,'rgba('+haze+','+ha+')'],[1,'rgba('+haze+',0)']]);c.fillRect(0,hz-24,W,32);
+    // the ground darkens and deepens toward the viewer
+    c.globalCompositeOperation='multiply';c.fillStyle=lin(hz,H,[[0,'rgb(255,255,255)'],[.45,'rgb(238,236,240)'],[1,'rgb(178,172,192)']]);c.fillRect(0,hz,W,H-hz);
+    // light from the upper left, cool shade lower right
+    c.globalCompositeOperation='soft-light';
+    let r=c.createRadialGradient(W*.12,0,10,W*.12,0,W*.9);r.addColorStop(0,mood==='night'?'rgba(150,170,230,.22)':'rgba(255,238,196,.34)');r.addColorStop(1,'rgba(128,128,128,0)');c.fillStyle=r;c.fillRect(0,0,W,H);
+    r=c.createRadialGradient(W,H,10,W,H,W*.8);r.addColorStop(0,'rgba(30,30,80,.30)');r.addColorStop(1,'rgba(128,128,128,0)');c.fillStyle=r;c.fillRect(0,0,W,H)}
+  c.restore();
+  // fine grain (fixed pattern, so it does not shimmer)
+  try{const id=c.getImageData(0,0,W,H),d=id.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,n=Math.round((h2(x,y,91)-.5)*7);d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}catch(e){}}
