@@ -1171,14 +1171,13 @@ function animPainted(c,a){const G2=PAINTBG[a].geo||{},ox=Math.round((LW-400)/2),
   if(a==='coast'){const sx=G2.sun[0]+ox;
     for(let k=0;k<22;k++){const y=G2.hz+3+((k*7)%(G2.sh-G2.hz-8)),sp=6+(y-G2.hz)*1.4,x=Math.round(sx+Math.sin(k*2.3+F/40)*sp);if((F+k*11)%34<14){R(c,x,y,2+(k%3),1,k%2?'#fff4d8':'#e6f6ff')}}
     for(let k=0;k<30;k++){const x=((k*53+Math.floor(F*.35))%LW),y=G2.hz+6+((k*29)%(G2.sh-G2.hz-10));if((F+k*9)%60<10)R(c,x,y,3,1,'#a8daf0')}
-    for(let x=0;x<LW;x+=2){const y=G2.sh-1+Math.round(Math.sin((x-ox)/9+F/24)*1.4);R(c,x,y,2,1,(x>>1)%3?'#eef9ff':'#c8e4f0')}
     for(let i=0;i<2;i++){const bx=Math.round((F*.25+i*170)%(LW+30)-15),by=Math.round(30+i*14+Math.sin(F/20+i)*3),f=Math.sin(F/6+i)>0?1:0;R(c,bx-1,by,3,1,'#f4f4f8');R(c,bx-4,by-f,3,1,'#f4f4f8');R(c,bx+2,by-f,3,1,'#f4f4f8')}}
   else if(a==='field'){motes(18,'#fff4b0',90,200,.15,-.08,60);
     for(let i=0;i<2;i++){const bx=Math.round((F*.3+i*190)%(LW+30)-15),by=Math.round(36+i*16+Math.sin(F/22+i)*3),f=Math.sin(F/6+i)>0?1:0;R(c,bx-1,by,3,1,'#24304a');R(c,bx-4,by-f,3,1,'#24304a');R(c,bx+2,by-f,3,1,'#24304a')}}
   else if(a==='forest'){motes(16,'#fff6b8',30,170,.06,-.05,50);motes(6,'#7aa848',0,200,.2,.45,0)}
   else if(a==='mount'){motes(40,'#ffffff',0,224,.25,.6,0);motes(14,'#d8e4f4',0,224,.15,.4,0)}
   else if(a==='crater'||a==='cave3'){motes(26,'#ffb040',0,200,.1,-.5,40);motes(10,'#ff7020',0,200,.15,-.35,30);
-    if(a==='crater')for(let k=0;k<26;k++){const x=((k*61+Math.floor(F*.4))%LW),y=104+((k*5)%14);if((F+k*7)%40<14)R(c,x,y,3,1,'#ffe08a')}}
+    if(a==='crater')for(let k=0;k<26;k++){const x=ox+70+((k*61+Math.floor(F*.4))%265),y=113+((k*5)%10);if((F+k*7)%40<14)R(c,x,y,3,1,'#ffe08a')}}
   else if(a==='rainforest'||a==='fjord'){for(let k=0;k<46;k++){const x=((k*29-Math.floor(F*.7))%LW+LW)%LW,y=Math.floor((k*47+F*3.2)%LH);R(c,x,y,1,3,a==='fjord'?'rgba(170,190,210,.55)':'rgba(200,220,236,.55)')}
     for(let k=0;k<3;k++){const x=((F*.18+k*140)%(LW+120))-60;for(let d=0;d<4;d++)R(c,Math.round(x+d*9),96+k*6+(d%2),40-d*8,1,'rgba(200,210,220,.18)')}}
   else if(a==='pampa'){motes(30,'#f4e2a0',100,210,1.3,.05,0);motes(10,'#fff8dc',100,210,1.8,.02,0)}
@@ -1187,17 +1186,15 @@ function animPainted(c,a){const G2=PAINTBG[a].geo||{},ox=Math.round((LW-400)/2),
   else if(a==='deep'){for(let k=0;k<20;k++){const x=(k*41+Math.round(Math.sin((F+k*20)/18)*3))%LW,y=LH-((F*1.1+k*43)%(LH+20));c.fillStyle='rgba(200,240,250,.5)';c.fillRect(x,Math.round(y),1+(k%2),1+(k%2))}
     motes(12,'#9ad8e0',0,120,.1,.05,60)}
   else if(/^cave/.test(a)){motes(14,a==='cave4'?'#9ae0d0':'#e8d0a0',20,200,.05,-.04,50);
-    for(const tx of [70,330]){const x=tx+ox,fl=(F>>2)%3;R(c,x-1,56-fl,4,2,'#ffb04a');R(c,x,54-fl,2,2,'#ffe08a')}
+    for(const tx of [144,254]){const x=tx+ox,fl=(F>>2)%3;R(c,x-1,89-fl,3,2,'#ffb04a');R(c,x,87-fl,2,2,'#ffe08a')}
     const dy=Math.floor(F*1.4)%110;R(c,140+ox,dy,1,3,'#9ad0f0');R(c,262+ox,(dy+55)%110,1,3,'#9ad0f0')}
   else if(a==='metro'){if((F>>3)%37===0)R(c,0,0,LW,LH,'rgba(255,255,255,.05)');            // a tube that flickers now and then
-    const tx=((F*3)%(LW*3))-LW;if(tx>-60&&tx<LW){c.fillStyle='rgba(255,240,190,.10)';c.fillRect(ox+18,34,56,46)}          // a train's lights sweeping the tunnel
+    const tx=((F*3)%(LW*3))-LW;if(tx>-60&&tx<LW){c.fillStyle='rgba(255,240,190,.10)';c.fillRect(ox+2,40,72,70)}          // a train's lights sweeping the tunnel
     motes(10,'#c8ccd6',20,140,.06,.03,60)}
-  else if(a==='feria'){motes(14,'#fff4d0',60,200,.12,-.04,50);
-    for(let k=0;k<5;k++){const cx=[40,128,212,300,384][k]+ox,sw=Math.round(Math.sin(F/26+k)*1.2);R(c,cx-30,62+sw,60,1,'rgba(0,0,0,.18)')}}
-  else if(a==='blocks'){for(let k=0;k<6;k++)if(((F>>5)+k*7)%23===0)R(c,ox+[30,74,300,344,322,52][k],[36,56,28,48,68,76][k],12,9,'rgba(255,214,130,.35)');
-    motes(10,'#ffe0a0',80,200,.05,-.03,40)}
+  else if(a==='feria'){motes(14,'#fff4d0',60,200,.12,-.04,50);}
+  else if(a==='blocks'){motes(10,'#ffe0a0',80,200,.05,-.03,40)}
   else if(a==='waria'){for(let k=0;k<26;k++){const x=((k*37+Math.floor(F*.5))%LW),y=Math.floor((k*53+F*2.6)%LH);R(c,x,y,1,2,'rgba(190,200,220,.4)')}
-    const hx2=((F*2)%(LW+80))-40;R(c,Math.round(hx2),152,4,2,'#fff4c0');R(c,Math.round(hx2)+18,152,4,2,'#fff4c0');R(c,Math.round(LW-hx2*.8),158,4,2,'#ff4030')}
+    const hx2=((F*2)%(LW+80))-40;R(c,Math.round(hx2),172,4,2,'#fff4c0');R(c,Math.round(hx2)+18,172,4,2,'#fff4c0');R(c,Math.round(LW-hx2*.8),182,4,2,'#ff4030')}
 }
 
 /* little puffs of dust kicked up in battle */

@@ -35,7 +35,7 @@ function battleTouch(c){const ar=B.area||'',dark=/cave|deep|crater|fog:|waria/.t
       darkens toward the viewer, light falls from the upper left, and a fine grain breaks up flat bands of colour.
       Composition, colours and every painted object stay where they were. Nature scenes only get the full pass;
       caves, the crater, the sea floor and the city get the grain alone. */
-const REALHZ={coast:[76,'day'],field:[98,'day'],mount:[92,'day'],pampa:[96,'day'],forest:[118,'shade'],rainforest:[104,'grey'],fjord:[98,'grey'],lagoon:[98,'night']};
+const REALHZ={};   // the Gemini repaints (Nov 28) carry their own light and haze: only the grain is added now
 function realBG(c,area){const W=LW,H=LH,base=String(area).split('@')[0],cfg=REALHZ[base];
   const lin=(y0,y1,stops)=>{const g=c.createLinearGradient(0,y0,0,y1);for(const [o,col] of stops)g.addColorStop(o,col);return g};
   c.save();
@@ -54,4 +54,26 @@ function realBG(c,area){const W=LW,H=LH,base=String(area).split('@')[0],cfg=REAL
     r=c.createRadialGradient(W,H,10,W,H,W*.8);r.addColorStop(0,'rgba(30,30,80,.30)');r.addColorStop(1,'rgba(128,128,128,0)');c.fillStyle=r;c.fillRect(0,0,W,H)}
   c.restore();
   // fine grain (fixed pattern, so it does not shimmer)
-  try{const id=c.getImageData(0,0,W,H),d=id.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,n=Math.round((h2(x,y,91)-.5)*7);d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}catch(e){}}
+  try{const id=c.getImageData(0,0,W,H),d=id.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,n=Math.round((h2(x,y,91)-.5)*4);d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}catch(e){}}
+
+
+/* 4) Fighters blended into the repainted backdrops (Nov 28). In battle, each enemy and the hero is tinted a little toward
+      the backdrop's overall colour and brightness, black outlines lean toward the scene's shadow colour, and the outer
+      pixel of the silhouette is softened so sprites stop reading as cut-outs. Cached per backdrop; battle only. */
+const TONE={},TINTC={};
+function sceneTone(){const a=B.area,cv=BG[a];if(!cv)return null;if(TONE[a])return TONE[a];
+  try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=28){r+=d[i];g+=d[i+1];b+=d[i+2];n++}r/=n;g/=n;b/=n;
+    const mx=Math.max(r,g,b,1),L=(r*.3+g*.59+b*.11)/255;return TONE[a]={r,g,b,tr:r/mx,tg:g/mx,tb:b/mx,bf:Math.max(.84,Math.min(1.03,.7+L*.6))}}catch(e){return TONE[a]={skip:1}}}
+function sceneTint(src,key){if(!B||!src||!src.width)return src;const base=String(B.area).replace('fog:','');if(!(typeof PAINTBG!=='undefined'&&PAINTBG[base]&&PAINTBG[base].v2))return src;
+  const tn=sceneTone();if(!tn||tn.skip)return src;const k=B.area+'|'+key;if(TINTC[k])return TINTC[k];
+  const W=src.width,H=src.height,[cv,c]=mk(W,H);c.drawImage(src,0,0);
+  try{const id=c.getImageData(0,0,W,H),d=id.data,s=.24,A=(x,y)=>x<0||y<0||x>=W||y>=H?0:d[(y*W+x)*4+3];const soft=[];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<40)continue;let r=d[i],g=d[i+1],b=d[i+2];
+      if(!(r>226&&g>226&&b>226)){r*=((1-s)+s*tn.tr)*tn.bf;g*=((1-s)+s*tn.tg)*tn.bf;b*=((1-s)+s*tn.tb)*tn.bf;
+        if(r*.3+g*.59+b*.11<44){r=r*.62+tn.r*.11;g=g*.62+tn.g*.11;b=b*.62+tn.b*.11}}
+      d[i]=r;d[i+1]=g;d[i+2]=b;if(!(A(x-1,y)>40&&A(x+1,y)>40&&A(x,y-1)>40&&A(x,y+1)>40))soft.push(i)}
+    for(const i of soft)d[i+3]=Math.round(d[i+3]*.74);c.putImageData(id,0,0)}catch(e){return src}
+  return TINTC[k]=cv}
+(function(){const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const r=_ec.apply(this,arguments);
+    return (mode==='battle'&&B&&ET[t]&&size===ET[t].bs)?sceneTint(r,'e'+t+'_'+fr):r};
+  const _hb=ctCharSpriteBig;ctCharSpriteBig=function(look,dir,fr){const r=_hb.apply(this,arguments);return (mode==='battle'&&B)?sceneTint(r,'h'+look+dir+fr):r}})();
