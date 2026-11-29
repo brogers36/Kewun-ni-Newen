@@ -234,7 +234,9 @@ function drawLanScene(c,L){
   c.restore();
   caRukas(c,[[LW*.04,92,1.2],[LW*.70,96,1.1]],frame,!!good);
   if(!good){c.save();c.globalAlpha=a*.55;caRukas(c,[[LW*.04,92,1.2],[LW*.70,96,1.1]],frame,false);c.restore();caFog(c,frame*2,.38)}
-  if(LD.an){const ac=animalCanvas(LD.an,good?Math.floor(frame/14)%2:0,'right'),ag=good?ac:lanGrey(ac),ax=LW*.82,ay=146;ell(c,ax+ac.width,ay,ac.width*.7,3,'rgba(0,0,0,.25)');c.drawImage(ag,ax,ay-ac.height*2,ac.width*2,ac.height*2)}
+  if(LD.an){const nb=typeof animBig==='function'&&animBig(LD.an,good,true),ax=LW*.82,ay=146;
+    if(nb){const ag=good?nb:lanGrey(nb);ell(c,ax+nb.width/2,ay,nb.width*.36,3,'rgba(0,0,0,.25)');c.drawImage(ag,Math.round(ax),ay-nb.height)}
+    else{const ac=animalCanvas(LD.an,good?Math.floor(frame/14)%2:0,'right'),ag=good?ac:lanGrey(ac);ell(c,ax+ac.width,ay,ac.width*.7,3,'rgba(0,0,0,.25)');c.drawImage(ag,ax,ay-ac.height*2,ac.width*2,ac.height*2)}}
   caFire(c,LW*.5,138,frame,good?1.5:.45);
   if(!good){for(let k=0;k<3;k++)ell(c,LW*.5+Math.sin(frame/20+k)*3,128-k*7-(frame/3+k*9)%14,2+k,2+k,'rgba(150,150,160,.35)')}
   // the people of the lof around the fire
