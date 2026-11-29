@@ -44,7 +44,7 @@ function say(lines,cb){
     let rv=dlg.querySelector('.rv');if(!rv){rv=document.createElement('button');rv.className='rv';rv.textContent='?';dlg.appendChild(rv)}
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}
-    const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();desgOpen(dw)};
+    const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen(dw)};
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();};
   active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
@@ -59,10 +59,12 @@ function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div
   for(const [w,d] of list){const gl=[d.r[en?1:0]].concat(d.m.map(x=>x[en?1:0]));
     h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span><em>'+(i?'-':'')+esc(GR(p))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div></div>')}
   if(list.some(x=>!x[1].ok))h.push('<div class="dnote">⚠ '+(en?'not yet reviewed':'sin revisar todavía')+'</div>');
-  pn.innerHTML=h.join('');pn.style.display='block';sfx('move');
+  h.push('<div style="position:absolute;right:8px;top:4px;font:bold 1.1em ui-monospace,monospace;color:#c8f0d8;cursor:pointer">✕</div>');
+  pn.innerHTML=h.join('');pn.style.display='block';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
   const prev=active,close=()=>{pn.style.display='none';active=prev};
   active={kind:'desg',a:close,b:close};pn.onclick=e=>{e.stopPropagation();close()}}
-dlg.addEventListener('click',()=>{if(active&&active.kind==='say'&&performance.now()-SAYT>180)active.a()});
+dlg.addEventListener('click',()=>{if(active&&active.kind==='desg'){active.a();return}if(active&&active.kind==='say'&&performance.now()-SAYT>180)active.a()});
+document.addEventListener('click',e=>{if(active&&active.kind==='desg'&&!(e.target.closest&&e.target.closest('#dlg,#desgp')))active.a()},true);   // a click anywhere else closes the word breakdown too
 /* answer options written in Spanish (meaning quizzes): shown in English when the gloss is English; the value stays the same */
 const OPT_EN={"Estoy en la casa.": "I am at home.", "Voy a la casa.": "I am going home.", "Mi casa es grande.": "My house is big.", "el pie": "the foot", "la mano": "the hand", "la oreja": "the ear", "ayer": "yesterday", "mañana": "tomorrow", "ahora": "now", "antiguo": "long ago", "Ayer fui.": "I went yesterday.", "Mañana iré.": "I will go tomorrow.", "Ahora voy.": "I am going now.", "el puma": "the puma", "el ñandú": "the rhea", "el cóndor": "the condor", "Estoy triste.": "I am sad.", "Estoy feliz.": "I am happy.", "Estoy cansado.": "I am tired.", "Yo canto.": "I sing.", "Tú cantas.": "You sing.", "Él o ella canta.": "He or she sings.", "Mi mamá y yo trabajamos.": "My mom and I work.", "Mi mamá trabaja.": "My mom works.", "Ellas dos trabajan.": "The two of them work.", "¿Cuántos años tienes?": "How old are you?", "¿Dónde vives?": "Where do you live?", "¿Cómo te llamas?": "What is your name?", "¿Dónde?": "Where?", "¿Cuándo?": "When?", "¿Quién?": "Who?", "De noche suelo dormir.": "I usually sleep at night.", "Anoche dormí.": "I slept last night.", "Esta noche dormiré.": "I will sleep tonight.", "Solía hablar mapudungun.": "He or she used to speak Mapudungun.", "Habla mapudungun ahora.": "He or she speaks Mapudungun now.", "Hablará mapudungun.": "He or she will speak Mapudungun.", "Nuestro lof.": "Our lof.", "Tu lof.": "Your lof.", "Su lof.": "His or her lof.", "Está durmiendo.": "He or she is sleeping.", "Va a dormir.": "He or she is going to sleep.", "Duerme siempre.": "He or she always sleeps.", "Ayer vi un ñandú.": "I saw a rhea yesterday.", "Mañana veré un ñandú.": "I will see a rhea tomorrow.", "Hoy veo dos ñandúes.": "Today I see two rheas."};
 const optTxt=m=>{const en=(typeof S!=='undefined'&&S&&S.gloss)?S.gloss==='en':(typeof LANG!=='undefined'&&LANG==='en');return en&&OPT_EN[m]?OPT_EN[m]:GRm(m)};

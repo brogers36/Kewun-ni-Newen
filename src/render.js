@@ -763,7 +763,7 @@ function renderBattle(){
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
-    const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun');   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
+    const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun'||/^(wallipen|trawko|chadikura|yewen)$/.test(e.t));   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
     let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
     if(Tt.fly&&!Tt.boss&&y<2)y=2+Math.round(Math.sin(frame/9+i)*2);   // flyers hover high but never leave the top of the screen
@@ -850,6 +850,7 @@ function renderBattle(){
       c.save();
       c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(138+hb-hh),hw,hh);
       c.restore();
+      if(typeof sandFeet==='function')sandFeet(c,hx+hw/2,138,hw);
       if(B.heroA>10){c.save();c.globalCompositeOperation='lighter';
         c.strokeStyle='rgba(255,250,210,'+((B.heroA-10)/6*.8).toFixed(2)+')';c.lineWidth=2;
         c.beginPath();c.arc(hx-4,132+hb,10,Math.PI-0.9,Math.PI+1.2);c.stroke();c.restore()}

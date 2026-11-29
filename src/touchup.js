@@ -80,4 +80,11 @@ function sceneTint(src,key){if(!B||!src||!src.width)return src;const base=String
 
 /* 5) Where each repainted backdrop's open ground begins (Nov 28): [rows to lift the scene, ground line in the painting]. buildBG lifts the
       scene by that much and stretches the ground below the line, so fighters stand on the ground and not on fences, walls, water or rails. */
-const BGSHIFT={field:[12,148],lagoon:[6,140],metro:[36,156],blocks:[14,150]};
+const BGSHIFT={forest:[26,160],deep:[16,142],field:[12,148],lagoon:[6,140],metro:[36,156],blocks:[14,150]};
+
+/* 6) On the lake bed the hero's feet sink a little into the sand: a darker contact shadow and a low drift of sand over the toes, in the sand's own colour. */
+const SANDC={};
+function sandFeet(c,x,y,w){if(!B||String(B.area).replace('fog:','').split('@')[0]!=='deep')return;const cv=BG[B.area];if(!cv)return;
+  let col=SANDC[B.area];if(!col){try{const d=cv.getContext('2d').getImageData(Math.max(0,Math.round(x)-20),y+5,40,1).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}col=SANDC[B.area]=[r/40|0,g/40|0,b/40|0]}catch(e){col=SANDC[B.area]=[170,170,140]}}
+  ell(c,x,y+1,w*.5,3.4,'rgba(10,30,34,.30)');
+  ell(c,x-w*.22,y,w*.16,1.6,'rgba('+col.map(v=>Math.min(255,v+14)).join(',')+',.9)');ell(c,x+w*.2,y,w*.14,1.4,'rgba('+col.map(v=>Math.max(0,v-18)).join(',')+',.9)')}
