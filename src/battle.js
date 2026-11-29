@@ -550,7 +550,7 @@ function ngoyStage(n){
       N('Rüf Fütra Ngoymatulfe: el verdadero gran olvido. Ya no quedan velos.','Rüf Fütra Ngoymatulfe: the true great forgetting. There are no veils left.')];
   if(n===5&&S.flags.epu_won){S.hp=maxHP();S.sp=SPMAX;const sd=Math.round(e.max*.15);   // Nov 29: the spear is animated (src/epuspear.js) and hits harder (was 15)
     ls.push(Object.assign(N('Entonces una lanza cruza la niebla y se clava en el gran olvido (−'+sd+'). El Epunamun aparece a tu lado, con las dos caras de frente al olvido.','Then a spear crosses the fog and sinks into the great forgetting (−'+sd+'). The Epunamun appears at your side, both faces turned to the forgetting.'),{fx:()=>epuSpear(e,sd)}),
-      L('Epunamun','Feypieyu tañi kelluntukuafiel eymi tami weichan mu!','¡Te dije que te ayudaría en tu pelea!','I told you I would help you in your fight!'),
+      L('Epunamun','Feypieyu tañi kelluntukufiel eymi tami weichan mu!','¡Te dije que te ayudaría en tu pelea!','I told you I would help you in your fight!'),
       N('Su newen te llena de nuevo: piwke y palabras al máximo.','His newen fills you again: hearts and words restored.'))}
   say(ls,()=>{if(B&&B.spear&&!B.spear.hit)epuSpearHit();battleMenu()});
 }
