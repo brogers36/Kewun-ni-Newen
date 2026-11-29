@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='28f22d0-202611291114';
+window.KEWUN_BUILD='f3c5e02-202611291118';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2667,14 +2667,14 @@ const PALS={
   deptoin:{C0:'#2a1c12',C1:'#4a3420',C2:'#6a4c30',C3:'#8a6a44',CD:'#3a2818'},
   ngoycave:{C0:'#10141a',C1:'#242c38',C2:'#323c4a',C3:'#4c5868',CD:'#1c242e'},
   // Ngoyman ñi lolo: the deeper you go, the more the stone turns from violet to wine to blood
-  ngoyd1:{C0:'#140f1c',C1:'#2a2238',C2:'#3a3048',C3:'#564866',CD:'#241a2e'},
-  ngoyd2:{C0:'#170e1a',C1:'#30203a',C2:'#43304e',C3:'#5e4468',CD:'#2a1628'},
-  ngoyd3:{C0:'#1a0e18',C1:'#361e34',C2:'#4a2a46',C3:'#66405e',CD:'#301422'},
-  ngoyd4:{C0:'#1c0c12',C1:'#3a1a28',C2:'#50263a',C3:'#6c3a4e',CD:'#34101a'},
-  ngoyd5:{C0:'#1e0a0e',C1:'#401822',C2:'#562434',C3:'#74384a',CD:'#3a0c14'},
-  ngoyheart:{C0:'#1a0810',C1:'#3c1424',C2:'#521c34',C3:'#6e2c48',CD:'#2e0a1a'},
+  ngoyd1:{C0:'#262031',C1:'#433956',C2:'#594b6b',C3:'#7e6b93',CD:'#3c2e49'},
+  ngoyd2:{C0:'#2a1e2e',C1:'#4b3659',C2:'#644b73',C3:'#886695',CD:'#432941'},
+  ngoyd3:{C0:'#2e1e2c',C1:'#533451',C2:'#6e4368',C3:'#936088',CD:'#4b2639'},
+  ngoyd4:{C0:'#311c24',C1:'#592e41',C2:'#763e59',C3:'#9b5973',CD:'#51212e'},
+  ngoyd5:{C0:'#34191e',C1:'#602c39',C2:'#7e3c51',C3:'#a5566e',CD:'#591c26'},
+  ngoyheart:{C0:'#2e1721',C1:'#5b263c',C2:'#783151',C3:'#9d466b',CD:'#49192e'},
   niebla:{G0:'#3a4440',G1:'#4e5a54',G2:'#64726a',G3:'#8a988e',GY:'#708076',GL:'#9aa89e',GM:'#7a8a80',D1:'#5a5a52',D2:'#6e6e64',D3:'#88887c',FR:'#a8b8c0',FY:'#c8d8d0',FW:'#e8f4f0'}};
-const WALLS={ngoyvio:['#3a2a4c','#6a5480','#54406a','#1e1428','#0c0812'],ngoywine:['#462034','#7a4660','#62324c','#24101c','#10060c'],ngoyblood:['#4c1420','#863046','#6c2236','#280a12','#12040a'],ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
+const WALLS={ngoyvio:['#4f3b65','#896ea4','#6e5689','#2d2039','#17121e'],ngoywine:['#5d2f47','#9d5d7d','#804565','#341c2a','#1c0f17'],ngoyblood:['#65202f','#ab435d','#8c314a','#39141e','#1e0d14'],ruka:['#6a4a26','#9a7444','#84603a','#3a2812','#140c04'],williche:['#34464e','#5e7a84','#4a626a','#1c2a30','#0a1214'],lafken:['#5a4430','#8a7058','#78604a','#3c2c20','#201810'],pewenche:['#2e2224','#5a4448','#463438','#1a1214','#0a0606'],puelmapu:['#4a3a22','#7a6240','#604c30','#2a2012','#120c04'],ngoyman:['#2e3a4a','#54667e','#425264','#1a222e','#0a0e14'],chumpall:['#0e4a56','#2a8a9a','#1a6a7a','#062a34','#02141a'],santiago:['#7e7e88','#b2b2bc','#9898a2','#44444e','#1c1c22'],nagche:['#3c4c3e','#6e8a68','#5a7058','#243026','#0e160e'],metro:['#c8ccd2','#e8ecf0','#d8dce2','#a0a6ae','#5a6068'],depto:['#d8c8a8','#efe4cc','#e2d4b8','#b8a688','#6a5a44']};
 function applyPal(){Object.assign(PL,PL0);const p=PALS[M.pal];if(p)for(const k in p)PL[k]=C3(p[k])}
 function gtype(ch){if(ch==='~'||ch==='v')return'~';if(ch==='.'||ch===','||ch==='='||ch==='_'||ch==='%'||ch==='"'||ch==='Y'||ch==='b')return ch;if(ch==='T'||ch==='W'||ch==='f')return',';return M.floor}
 function gAt(x,y){if(x<0||y<0||x>=M.w||y>=M.h)return null;return GT[y][x]}
@@ -8016,7 +8016,7 @@ function renderMap(){
   if(M.region==='williche'&&!awake('williche')&&!M.dungeon){for(let k=0;k<9;k++){const fx=((k*61+frame*(.15+(k%3)*.08))%(LW+120))-60,fy=VY+((k*47)%LH);ell(c,fx,fy,46+(k%3)*14,14+(k%2)*6,'rgba(220,228,236,.16)')}c.fillStyle='rgba(200,210,220,.10)';c.fillRect(0,VY,LW,VH)}
   const NGD=/^(fd[1-5]|g_ngoyman)$/.test(CUR),ngd=CUR==='g_ngoyman'?6:+(CUR[2]||0);
   if(typeof qsDraw==='function')qsDraw(c,cx,cy);
-  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.32)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.17)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
   if(NGD){ // veins of crystal in the walls of the cave of forgetting, violet and blood red, breathing slowly
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='%')continue;const r=h2(x,y,77);if(r>.16)continue;
       const red=h2(x,y,78)<.25+ngd*.1,px=x*T-cx+3+Math.floor(h2(x,y,79)*9),py=y*T-cy+VY+4+Math.floor(h2(x,y,80)*7),pu=.55+.45*Math.sin(frame/40+x*1.7+y*2.3);
