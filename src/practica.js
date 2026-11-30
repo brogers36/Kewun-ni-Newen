@@ -206,69 +206,106 @@ openKim=function(){const en=enL(),n=missList().length,b=Object.keys(S.beaten||{}
 /* ---------- 4. Kuyfi lawal: the family on the branches of an old alerce ---------- */
 const KIN_NODES={   // x,y in a 320×230 drawing; side: f father, m mother
   laku:[62,38,'f','el papá de tu papá','your father\'s father'],kuku:[118,30,'f','la mamá de tu papá','your father\'s mother'],
-  cheche:[202,30,'m','el papá de tu mamá','your mother\'s father'],chuchu:[258,38,'m','la mamá de tu mamá','your mother\'s mother'],
+  cheche:[202,30,'m','el papá de tu mamá (también chedki)','your mother\'s father (also chedki)'],chuchu:[258,38,'m','la mamá de tu mamá','your mother\'s mother'],
   malle:[34,92,'f','el hermano de tu papá','your father\'s brother'],palu:[78,110,'f','la hermana de tu papá','your father\'s sister'],
   chaw:[116,86,'f','tu papá','your father'],ñuke:[204,86,'m','tu mamá','your mother'],
   weku:[286,92,'m','el hermano de tu mamá','your mother\'s brother'],ñukentu:[242,110,'m','la hermana de tu mamá','your mother\'s sister'],
-  peñi:[110,150,'s','tu hermano (lo dice un hombre)','your brother (a man says it)'],lamngen:[210,150,'s','tu hermana; o tu hermano, si lo dice una mujer','your sister; or your brother, if a woman says it'],
-  fotüm:[118,212,'c','hijo (lo dice el papá)','son (the father says it)'],ñawe:[160,218,'c','hija (lo dice el papá)','daughter (the father says it)'],püñeñ:[202,212,'c','hijo o hija (lo dice la mamá)','son or daughter (the mother says it)']};
+  peñi:[110,150,'s','tu hermano (lo dice un hombre)','your brother (a man says it)'],lamngen:[210,150,'s','tu hermana (la dicen hombres y mujeres; una mujer también dice deya)','your sister (men and women say it; a woman also says deya)'],
+  müna:[30,146,'f','tu primo o prima (hijo de tus tíos)','your cousin (your aunts\' and uncles\' child)'],müna2:[290,146,'m','tu primo o prima (hijo de tus tíos)','your cousin (your aunts\' and uncles\' child)'],
+  fotüm:[128,212,'c','hijo (lo dice el papá)','son (the father says it)'],ñawe:[192,212,'c','hija (lo dice el papá)','daughter (the father says it)'],
+  'wentru püñeñ':[116,212,'c','hijo (lo dice la mamá)','son (the mother says it)'],'domo püñeñ':[204,212,'c','hija (lo dice la mamá)','daughter (the mother says it)']};
+const kinLab=k=>k==='müna2'?'müna':k;
+function kinShown(k){const f=!!S.fem;if(k==='peñi')return !f;if(k==='fotüm'||k==='ñawe')return !f;if(k==='wentru püñeñ'||k==='domo püñeñ')return f;return true}
 function kinSvg(hi){const en=enL(),me=S.name||'';const n=k=>KIN_NODES[k];
   const br=(a,b,w)=>{const A=typeof a==='string'?n(a):a,Bn=typeof b==='string'?n(b):b;return '<path d="M'+A[0]+' '+A[1]+' Q'+((A[0]+Bn[0])/2)+' '+(Math.min(A[1],Bn[1])-8)+' '+Bn[0]+' '+Bn[1]+'" stroke="#6b3a1f" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'};
   const trunk=[160,168];let s='<svg viewBox="0 0 320 236" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">';
   s+='<ellipse cx="160" cy="70" rx="150" ry="62" fill="#1f4a2a" opacity=".55"/><ellipse cx="160" cy="58" rx="120" ry="46" fill="#2c6236" opacity=".5"/>';
   s+='<path d="M148 230 L152 150 Q160 120 168 150 L172 230 Z" fill="#7a3a22"/><path d="M160 232 L160 150" stroke="#5a2414" stroke-width="3"/>';
   for(const k of ['chaw','peñi'])s+=br(trunk,k,k==='chaw'?7:4);for(const k of ['ñuke','lamngen'])s+=br(trunk,k,k==='ñuke'?7:4);
-  for(const k of ['laku','kuku','malle','palu'])s+=br('chaw',k,4);for(const k of ['cheche','chuchu','weku','ñukentu'])s+=br('ñuke',k,4);
-  for(const k of ['fotüm','ñawe','püñeñ'])s+='<path d="M160 232 Q'+n(k)[0]+' 236 '+n(k)[0]+' '+(n(k)[1]+4)+'" stroke="#8a5a3a" stroke-width="2" fill="none" stroke-dasharray="3 3"/>';
+  for(const k of ['laku','kuku','malle','palu'])s+=br('chaw',k,4);for(const k of ['cheche','chuchu','weku','ñukentu'])s+=br('ñuke',k,4);s+=br('malle','müna',3)+br('palu','müna',3)+br('weku','müna2',3)+br('ñukentu','müna2',3);
+  for(const k of (S.fem?['wentru püñeñ','domo püñeñ']:['fotüm','ñawe']))s+='<path d="M160 232 Q'+n(k)[0]+' 236 '+n(k)[0]+' '+(n(k)[1]+4)+'" stroke="#8a5a3a" stroke-width="2" fill="none" stroke-dasharray="3 3"/>';
   s+='<rect x="128" y="160" width="64" height="16" rx="4" fill="#ffe48a" stroke="#000"/><text x="160" y="172" text-anchor="middle" font-size="10" font-weight="bold" fill="#3a2000">'+esc(me||'iñche')+'</text>';
-  for(const k in KIN_NODES){const [x,y,side]=n(k),on=hi&&(hi===k||(Array.isArray(hi)&&hi.includes(k)));
+  for(const k in KIN_NODES){if(!kinShown(k))continue;const [x,y,side]=n(k),on=hi&&(hi===k||(Array.isArray(hi)&&hi.includes(k)));
     const fill=side==='f'?'#cfe8ff':side==='m'?'#ffd6e8':side==='s'?'#e8ffd0':'#fff4c8';
-    const lab=GR(k),w=Math.max(30,lab.length*6.2+10)+(on?6:0),h=on?22:18;s+='<g'+(on?' class="kon"':'')+'><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+h/2+'" fill="'+(on?'#fff6a0':fill)+'" stroke="'+(on?'#ffb000':'#1a2a10')+'" stroke-width="'+(on?3:1.5)+'"/>'+
-      '<text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1a1a1a">'+esc(GR(k))+'</text></g>'}
+    const lab=GR(kinLab(k)),w=Math.max(30,lab.length*6.2+10)+(on?6:0),h=on?22:18;s+='<g'+(on?' class="kon"':'')+'><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+h/2+'" fill="'+(on?'#fff6a0':fill)+'" stroke="'+(on?'#ffb000':'#1a2a10')+'" stroke-width="'+(on?3:1.5)+'"/>'+
+      '<text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1a1a1a">'+esc(lab)+'</text></g>'}
   s+='<text x="8" y="14" font-size="9" fill="#cfe8ff">'+(en?'father\'s side':'lado del papá')+'</text><text x="312" y="14" text-anchor="end" font-size="9" fill="#ffd6e8">'+(en?'mother\'s side':'lado de la mamá')+'</text>';
-  if(hi&&!Array.isArray(hi)&&KIN_NODES[hi])s+='<text x="160" y="132" text-anchor="middle" font-size="10" fill="#fff8d0">'+esc(GR(hi))+' = '+esc(KIN_NODES[hi][en?4:3])+'</text>';
+  if(hi&&!Array.isArray(hi)&&KIN_NODES[hi])s+='<text x="160" y="132" text-anchor="middle" font-size="10" fill="#fff8d0">'+esc(GR(kinLab(hi)))+' = '+esc(KIN_NODES[hi][en?4:3])+'</text>';
   return s+'</svg>'}
 function kinPanel(hi){let pn=document.getElementById('kinp');if(!pn){pn=document.createElement('div');pn.id='kinp';pn.className='box';dlg.parentNode.appendChild(pn)}
   pn.innerHTML=kinSvg(hi);pn.style.display='block'}
 function kinHide(){const pn=document.getElementById('kinp');if(pn)pn.style.display='none'}
 function kinLine(k,m,es,en){const l=L('Kuyfi lawal',m,es,en);l.fx=()=>kinPanel(k);return l}
 function kinTreeShow(after,back){const male=!S.fem,en=enL();
-  const ls=[kinLine(null,'Tami pu che müley tañi chang mew.','Tu familia está en mis ramas.','Your family is on my branches.'),
+  const ls=[kinLine(null,'Nageltulelu müley tami pu che.','Tu gente está aquí, colgando de mis ramas.','Your people are here, hanging from my branches.'),
     kinLine(['chaw','ñuke'],'Tami chaw, tami ñuke.','Abajo, las dos ramas grandes: tu chaw (papá) y tu ñuke (mamá).','Low down, the two big branches: your chaw (father) and your ñuke (mother).'),
     kinLine('laku','Tami chaw ñi chaw: laku.','Arriba, del lado de tu papá, su papá: laku.','Up on your father\'s side, his father: laku.'),
     kinLine('kuku','Tami chaw ñi ñuke: kuku.','Y la mamá de tu papá: kuku.','And your father\'s mother: kuku.'),
-    kinLine('cheche','Tami ñuke ñi chaw: cheche.','Del lado de tu mamá, su papá: cheche.','On your mother\'s side, her father: cheche.'),
+    kinLine('cheche','Tami ñuke ñi chaw: cheche.','Del lado de tu mamá, su papá: cheche (también se dice chedki).','On your mother\'s side, her father: cheche (also chedki).'),
     kinLine('chuchu','Tami ñuke ñi ñuke: chuchu.','Y la mamá de tu mamá: chuchu.','And your mother\'s mother: chuchu.'),
     kinLine('malle','Tami chaw ñi peñi: malle.','El hermano de tu papá es tu malle.','Your father\'s brother is your malle.'),
     kinLine('palu','Tami chaw ñi lamngen: palu.','La hermana de tu papá es tu palu.','Your father\'s sister is your palu.'),
     kinLine('weku','Tami ñuke ñi peñi: weku.','El hermano de tu mamá es tu weku.','Your mother\'s brother is your weku.'),
     kinLine('ñukentu','Tami ñuke ñi lamngen: ñukentu.','Y la hermana de tu mamá es tu ñukentu.','And your mother\'s sister is your ñukentu.'),
-    kinLine(male?['peñi','lamngen']:'lamngen',male?'Tami peñi, tami lamngen.':'Kom tami pu lamngen.',
-      male?'Cerca del tronco, tus hermanos. Tú eres hombre: a tu hermano le dices peñi, y a tu hermana, lamngen.':'Cerca del tronco, tus hermanos. Tú eres mujer: a todos tus hermanos y hermanas les dices lamngen.',
-      male?'Near the trunk, your siblings. You are a man: you call your brother peñi, and your sister lamngen.':'Near the trunk, your siblings. You are a woman: you call all your brothers and sisters lamngen.'),
-    kinLine(['fotüm','ñawe','püñeñ'],'Fotüm, ñawe, püñeñ.','Y las semillas al pie del tronco, los hijos que vendrán: el papá dice fotüm a su hijo y ñawe a su hija; la mamá dice püñeñ a su hijo o hija.','And the seeds at the foot of the trunk, the children to come: a father calls his son fotüm and his daughter ñawe; a mother calls her son or daughter püñeñ.')];
+    kinLine(['malle','palu','weku','ñukentu'],'Malle, palu, weku, ñukentu.','Estas palabras van y vuelven: tu malle también te dice malle a ti, y tu palu, palu. Solo tu weku te dice choküm.','These words go both ways: your malle also calls you malle, and your palu calls you palu. Only your weku calls you choküm.'),
+    kinLine(['müna','müna2'],'Tami pu müna.','En las ramas de tus tíos, sus hijos: tus müna (primos). Ellos también te dicen müna.','On your aunts\' and uncles\' branches, their children: your müna (cousins). They call you müna too.'),
+    kinLine(male?['peñi','lamngen']:'lamngen',male?'Tami peñi, tami lamngen.':'Tami lamngen, tami deya.',
+      male?'Cerca del tronco, tus hermanos. Tú eres hombre: a tu hermano le dices peñi, y a tu hermana, lamngen.':'Cerca del tronco, tus hermanos. Tú eres mujer: a tu hermana le dices lamngen o deya.',
+      male?'Near the trunk, your siblings. You are a man: you call your brother peñi, and your sister lamngen.':'Near the trunk, your siblings. You are a woman: you call your sister lamngen or deya.'),
+    male?kinLine(['fotüm','ñawe'],'Fotüm, ñawe.','Y las semillas al pie del tronco, los hijos que vendrán: tú, como papá, dirás fotüm a tu hijo y ñawe a tu hija. Una mamá dice püñeñ.','And the seeds at the foot of the trunk, the children to come: as a father, you will call your son fotüm and your daughter ñawe. A mother says püñeñ.')
+      :kinLine(['wentru püñeñ','domo püñeñ'],'Tami pu püñeñ.','Y las semillas al pie del tronco, los hijos que vendrán: tú, como mamá, dirás püñeñ: wentru püñeñ a tu hijo, domo püñeñ a tu hija. Un papá dice fotüm y ñawe.','And the seeds at the foot of the trunk, the children to come: as a mother, you will say püñeñ: wentru püñeñ for your son, domo püñeñ for your daughter. A father says fotüm and ñawe.')];
   say(ls,()=>{kinHide();(after||back||(()=>{}))()})}
 function kinTree(){const en=enL();
   const hi=[L('Kuyfi lawal','Mari mari, '+nm()+'.','Un lawal enorme, más viejo que todos los lof, abre dos ojos tranquilos en la corteza.','A huge lawal, older than every lof, opens two calm eyes in its bark.'),
-    L('Kuyfi lawal','Kimniefimi tami pu che?','¿Conoces a tu familia? He visto crecer a muchas. Mira mis ramas.','Do you know your family? I have watched many of them grow. Look at my branches.')];
+    L('Kuyfi lawal','Kimniefimi am tami tuwün? Kimniefimi tami pu che?','¿Conoces de dónde vienes? ¿Conoces a tu gente?','Do you know where you come from? Do you know your people?')];
   if(S.flags.kinTree)return say([L('Kuyfi lawal','Mari mari, '+nm()+'.','Las ramas se mueven sin viento. ¿Repasamos tu familia, o me preguntas tú?','The branches move without wind. Shall we go over your family, or will you quiz yourself?')],()=>
-    choose({m:'Kuyfi lawal',es:'¿Qué haces?',en:'What do you do?'},[{m:en?'Go over it again':'Repasar otra vez',v:'r'},{m:en?'Answer its questions':'Responder sus preguntas',v:'q'},{m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
-      if(v==='r')kinTreeShow();else if(v==='q')kinQuiz()},true));
+    choose({m:'Kuyfi lawal',es:'¿Qué haces?',en:'What do you do?'},[{m:en?'Go over it again':'Repasar otra vez',v:'r'},{m:en?'Answer its questions':'Responder sus preguntas',v:'q'},{m:en?'Family by marriage':'Familia política',g:en?'In-laws: llalla, nanüng, ngillañ...':'Suegros y cuñados: llalla, nanüng, ngillañ...',v:'p'},{m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
+      if(v==='r')kinTreeShow();else if(v==='q')kinQuiz();else if(v==='p')kinInlaw()},true));
   say(hi,()=>kinTreeShow(()=>kinQuiz(true)))}
 function kinQuiz(first){const en=enL(),male=!S.fem;
   const pool=[['laku','Tami chaw ñi chaw: ___'],['kuku','Tami chaw ñi ñuke: ___'],['cheche','Tami ñuke ñi chaw: ___'],['chuchu','Tami ñuke ñi ñuke: ___'],
-    ['malle','Tami chaw ñi peñi: ___'],['palu','Tami chaw ñi lamngen: ___'],['weku','Tami ñuke ñi peñi: ___'],['ñukentu','Tami ñuke ñi lamngen: ___']];
-  const qs=shuf(pool).slice(0,4);let ok=0;
+    ['malle','Tami chaw ñi peñi: ___'],['palu','Tami chaw ñi lamngen: ___'],['weku','Tami ñuke ñi peñi: ___'],['ñukentu','Tami ñuke ñi lamngen: ___'],['müna','Tami ___']];
+  const qs=shuf(pool).slice(0,4).concat([shuf(KIN_POSS)[0]]);let ok=0;
   say([L('Kuyfi lawal','Fewla eymi.','Ahora tú. Te muestro una rama: dime su nombre.','Now you. I point to a branch: tell me its name.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){kinHide();const gift=first&&!S.flags.kinTree;S.flags.kinTree=1;S.xp+=ok+(gift?4:0);if(gift)S.items.kulon=(S.items.kulon||0)+2;persist();
-      return say([L('Kuyfi lawal',ok>=3?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 4. '+(ok>=3?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos külon (maqui) de sus ramas.':''),
-        ok+' of 4. '+(ok>=3?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two külon (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
-    const [k,m]=qs[i],others=shuf(Object.keys(KIN_NODES).filter(x=>x!==k&&'fm'.includes(KIN_NODES[x][2]))).slice(0,2);kinPanel([k]);
+      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 5. '+(ok>=4?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos külon (maqui) de sus ramas.':''),
+        ok+' of 5. '+(ok>=4?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two külon (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
+    if(qs[i].poss)return askPoss(i,qs[i]);
+    const [k,m]=qs[i],others=shuf(Object.keys(KIN_NODES).filter(x=>x!==k&&x!=='müna2'&&'fm'.includes(KIN_NODES[x][2]))).slice(0,2);kinPanel([k]);
     const pn=document.getElementById('kinp');if(pn)pn.innerHTML=kinSvg([k]).replace('>'+esc(GR(k))+'<','>?<');
     choose({m,es:KIN_NODES[k][3].replace(/^./,c=>c.toUpperCase())+'.',en:KIN_NODES[k][4].replace(/^./,c=>c.toUpperCase())+'.'},shuf([k].concat(others)).map(o=>({m:o,v:o})),v=>{
       const good=v===k;track('familia (lawal)',good);if(good){ok++;sfx('ok');kinPanel(k);return say([L('Kuyfi lawal','Feley.','Así es.','That is right.')],()=>ask(i+1))}
-      sfx('bad');kinPanel(k);say([L('Kuyfi lawal','Feyngelay.','No. Mira: '+k+', '+KIN_NODES[k][3]+'.','No. Look: '+k+', '+KIN_NODES[k][4]+'.')],()=>ask(i+1))},false,false)}}
+      sfx('bad');kinPanel(k);say([L('Kuyfi lawal','Feyngelay.','No. Mira: '+k+', '+KIN_NODES[k][3]+'.','No. Look: '+k+', '+KIN_NODES[k][4]+'.')],()=>ask(i+1))},false,false)}
+  function askPoss(i,q){const node=KIN_NODES[q.k]?q.k:null;kinPanel(node);
+    const opts=shuf([q.p].concat(shuf(['tañi','tami','tayu','taiñ','tamu','tamün'].filter(x=>x!==q.p)).slice(0,2)));
+    choose({m:'___ '+q.k.replace('müna2','müna'),es:q.es,en:q.en},opts.map(o=>({m:o,v:o})),v=>{const good=v===q.p;track('familia (lawal)',good);track('posesivos: tañi, tayu, taiñ...',good);
+      const full=q.p.replace(/^./,c=>c.toUpperCase())+' '+q.k+'.';
+      if(good){ok++;sfx('ok');return say([L('Kuyfi lawal','Feley. '+full,q.es,q.en)],()=>ask(i+1))}
+      sfx('bad');say([L('Kuyfi lawal','Feyngelay. '+full,q.es+' (tañi mi · tami tu · tayu de nosotros dos · taiñ nuestro · tamu de ustedes dos · tamün de ustedes)',q.en+' (tañi my · tami your · tayu our, of us two · taiñ our · tamu your, of you two · tamün your, of you all)')],()=>ask(i+1))},false,false)}}
+/* possessives with kin words, from the Manual de Aprendizaje del Idioma Mapuche (Brandon, Nov 30) */
+const KIN_POSS=[{poss:1,p:'tañi',k:'chaw',es:'Mi padre.',en:'My father.'},{poss:1,p:'tañi',k:'ñuke',es:'Mi madre.',en:'My mother.'},
+  {poss:1,p:'tayu',k:'müna',es:'Nuestro primo (de nosotros dos).',en:'Our cousin (of us two).'},{poss:1,p:'tayu',k:'malle',es:'Nuestro tío paterno (de nosotros dos).',en:'Our paternal uncle (of us two).'},
+  {poss:1,p:'taiñ',k:'palu',es:'Nuestra tía paterna.',en:'Our paternal aunt.'},{poss:1,p:'taiñ',k:'weku',es:'Nuestro tío materno.',en:'Our maternal uncle.'},
+  {poss:1,p:'tamu',k:'chuchu',es:'Su abuela materna (de ustedes dos).',en:'Your maternal grandmother (of you two).'},{poss:1,p:'tamu',k:'cheche',es:'Su abuelo materno (de ustedes dos).',en:'Your maternal grandfather (of you two).'},
+  {poss:1,p:'tamün',k:'kuku',es:'Su abuela paterna (de ustedes).',en:'Your paternal grandmother (of you all).'},{poss:1,p:'tamün',k:'laku',es:'Su abuelo paterno (de ustedes).',en:'Your paternal grandfather (of you all).'}];
+/* family by marriage, from the same manual: a short lesson and quiz, no tree */
+const KIN_INLAW=[['llalla','suegra / yerno (lo dicen hombres y mujeres; recíproco)','mother-in-law / son-in-law (men and women; reciprocal)'],
+  ['nanüng','suegra / nuera (lo dice la mujer; recíproco)','mother-in-law / daughter-in-law (a woman says it; reciprocal)'],
+  ['chedkuy','suegro / yerno (lo dice el hombre; recíproco)','father-in-law / son-in-law (a man says it; reciprocal)'],
+  ['püñmo','suegro / nuera (lo dicen hombres y mujeres; recíproco)','father-in-law / daughter-in-law (men and women; reciprocal)'],
+  ['ngillañ','cuñado (lo dice el hombre; recíproco)','brother-in-law (a man says it; reciprocal)'],
+  ['fillka','cuñado o cuñada (recíproco)','brother- or sister-in-law (reciprocal)'],['ñadu','cuñada (recíproco)','sister-in-law (reciprocal)'],
+  ['kürun','cuñado o cuñada (recíproco)','brother- or sister-in-law (reciprocal)']];
+function kinInlaw(){const en=enL();kinHide();
+  const ls=[L('Kuyfi lawal','Kurewün mew ka müley pu che.','Cuando alguien se casa, llega más familia. Estas palabras casi siempre van y vuelven: las dos personas se dicen lo mismo.','When someone marries, more family arrives. These words almost always go both ways: both people call each other the same.')]
+    .concat(KIN_INLAW.map(t=>N('«'+t[0]+'»: '+t[1]+'.','"'+t[0]+'": '+t[2]+'.')));
+  say(ls,()=>{const qs=shuf(KIN_INLAW).slice(0,3);let ok=0;(function ask(i){
+    if(i>=qs.length)return say([L('Kuyfi lawal',ok>=2?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 3.',ok+' of 3.')]);
+    const t=qs[i],mean=x=>x[1].split(' (')[0].split(/ \/ | o /),tm=mean(t),others=shuf(KIN_INLAW.filter(x=>x!==t&&!mean(x).some(w=>tm.includes(w)))).slice(0,2);
+    choose({m:'___',es:t[1].replace(/^./,c=>c.toUpperCase())+'.',en:t[2].replace(/^./,c=>c.toUpperCase())+'.'},shuf([t].concat(others)).map(o=>({m:o[0],v:o[0]})),v=>{
+      const good=v===t[0];track('familia política (lawal)',good);if(good){ok++;sfx('ok');return say([L('Kuyfi lawal','Feley.','Así es.','That is right.')],()=>ask(i+1))}
+      sfx('bad');say([L('Kuyfi lawal','Feyngelay.','Era '+t[0]+': '+t[1]+'.','It was '+t[0]+': '+t[2]+'.')],()=>ask(i+1))},false,false)})(0)})}
 /* the tree on the map: a tall alerce with two slow-blinking eyes */
 (function(){const _dc=drawChar;drawChar=function(c,look,sx,sy){if(look!=='kuyfilawal')return _dc.apply(this,arguments);
   const tr=treeCanvas(1,'lawal'),w=tr.width*2,h=tr.height*2,x=sx+8-w/2,y=sy+16-h;c.imageSmoothingEnabled=false;
@@ -277,4 +314,4 @@ function kinQuiz(first){const en=enL(),male=!S.fem;
   if(!bl){R(c,sx+4,ey,3,3,'#fff2b0');R(c,sx+10,ey,3,3,'#fff2b0');R(c,sx+5,ey+1,1,1,'#2a1408');R(c,sx+11,ey+1,1,1,'#2a1408')}else{R(c,sx+4,ey+1,3,1,'#2a1408');R(c,sx+10,ey+1,3,1,'#2a1408')}
   R(c,sx+6,ey+6,5,1,'#2a1408');R(c,sx+7,ey+7,3,1,'#2a1408');
   c.globalAlpha=.07+.05*Math.sin(frame/24);ell(c,sx+8,sy-30,22,18,'#fff6c8');c.globalAlpha=1}})();
-MAPS.w_mawida.ents.push({id:'kuyfilawal',kind:'npc',look:'kuyfilawal',x:18,y:2,dir:'down',fixed:1,talk:()=>kinTree(),bub:['Kimniefimi tami pu che?','Mari mari...']});
+MAPS.w_mawida.ents.push({id:'kuyfilawal',kind:'npc',look:'kuyfilawal',x:18,y:2,dir:'down',fixed:1,talk:()=>kinTree(),bub:['Kimniefimi am tami tuwün?','Kimniefimi tami pu che?']});
