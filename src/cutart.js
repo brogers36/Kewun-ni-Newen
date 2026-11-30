@@ -235,8 +235,10 @@ function drawLanScene(c,L){
       c.beginPath();c.moveTo(bx,0);c.lineTo(bx+w,0);c.lineTo(bx+w+40,LH*.8);c.lineTo(bx+30-w*.3,LH*.8);c.closePath();c.fill()}}
   else{const g=c.createLinearGradient(0,0,0,LH*.55);g.addColorStop(0,'rgba(60,64,84,.55)');g.addColorStop(1,'rgba(60,64,84,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH*.55)}
   c.restore();
-  caRukas(c,[[LW*.04,92,1.2],[LW*.70,96,1.1]],frame,!!good);
-  if(!good){c.save();c.globalAlpha=a*.55;caRukas(c,[[LW*.04,92,1.2],[LW*.70,96,1.1]],frame,false);c.restore();caFog(c,frame*2,.38)}
+  // Nov 29: the two rukas stand just behind the people and a little taller than them (they were shorter)
+  const rkh=rukaCanvas(3,2).cvs.height,rsc=lanBig('lof_lonko','right',0).height*1.25/rkh,RK=[[LW*.01,Math.round(139-rkh*rsc),rsc],[LW*.71,Math.round(140-rkh*rsc*.95),rsc*.95]];
+  caRukas(c,RK,frame,!!good);
+  if(!good){c.save();c.globalAlpha=a*.55;caRukas(c,RK,frame,false);c.restore();caFog(c,frame*2,.38)}
   if(LD.an){const nb=typeof animBig==='function'&&animBig(LD.an,good,true),ax=LW*.82,ay=146;
     if(nb){const ag=good?nb:lanGrey(nb);ell(c,ax+nb.width/2,ay,nb.width*.36,3,'rgba(0,0,0,.25)');c.drawImage(ag,Math.round(ax),ay-nb.height)}
     else{const ac=animalCanvas(LD.an,good?Math.floor(frame/14)%2:0,'right'),ag=good?ac:lanGrey(ac);ell(c,ax+ac.width,ay,ac.width*.7,3,'rgba(0,0,0,.25)');c.drawImage(ag,ax,ay-ac.height*2,ac.width*2,ac.height*2)}}
