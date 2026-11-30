@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='a905533-202611301652';
+window.KEWUN_BUILD='9dcac6c-202611301659';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -3667,9 +3667,9 @@ const STONES={
         {q:N('¿Cómo se dice "ella no viene"?','How do you say "she does not come"?'),o:['küpalay','küpay','küpalan'],a:'küpalay'},
         {q:N('¿Cómo se dice "no sé"?','How do you say "I do not know"?'),o:['kimün','kimlay','kimlan'],a:'kimlan'}],hq:{q:N('¿Cómo se dice "no vamos" (nosotros, muchos)?','How do you say "we do not go" (we, many)?'),o:['amuiñ','amulaiñ','amulayngün'],a:'amulaiñ'}},
   poss:{intro:[L('Kura','Mari mari! Kura ngen, welu dunguken.','¡Hola! Soy una piedra, pero hablo.','Hello! I am a stone, but I speak.'),N('¿De quién es? Completa con la palabra correcta y te abro el paso.','Whose is it? Fill in the right word and I will open the way.')],
-    qs:[{q:L('Kura','___ ruka','Mi casa.','My house.'),o:['tami','ñi','tañi'],a:'tañi'},
+    qs:[{q:L('Kura','___ ruka','Mi casa.','My house.'),o:['tami','taiñ','tañi'],a:'tañi'},
         {q:L('Kura','___ kawellu','Tu caballo.','Your horse.'),o:['tañi','tami','ñi'],a:'tami'},
-        {q:L('Kura','___ trewa','Su perro (de él o de ella).','His / her dog.'),o:['ñi','tañi','tami'],a:'ñi'}],hq:{q:L('Kura','___ ruka','Nuestra casa (de muchos).','Our house (of many).'),o:['tañi','tayiñ','tami'],a:'tayiñ'}},
+        {q:L('Kura','___ trewa','Su perro (de él o de ella).','His / her dog.'),o:['ñi','taiñ','tami'],a:'ñi'}],hq:{q:L('Kura','___ ruka','Nuestra casa (de muchos).','Our house (of many).'),o:['tañi','tayiñ','tami'],a:'tayiñ'}},
   kin:{intro:[L('Kura','Mari mari! Kimniefimi tami pu che?','¡Hola! ¿Conoces a tu familia?','Hello! Do you know your family?'),N('Di quién es cada uno y te abro el paso.','Say who each one is and I will open the way.')],
     qs:[{q:L('Kura','Tañi chaw ñi ñuke: ___','La mamá de mi papá.','My father\'s mother.'),o:['chuchu','kuku','laku'],a:'kuku'},
         {q:L('Kura','Tañi ñuke ñi ñuke: ___','La mamá de mi mamá.','My mother\'s mother.'),o:['kuku','cheche','chuchu'],a:'chuchu'},
@@ -3691,7 +3691,7 @@ const STONES={
         {q:N('¿Cómo se dice "¡resulta que tú sabías!"?','How do you say "it turns out you knew!"?'),o:['kimürkeymi','kimimi','kimaymi'],a:'kimürkeymi'}],hq:{q:N('¿Cómo se dice "dicen que ellos (muchos) se fueron"?','How do you say "they say they (many) left"?'),o:['amuyngün','amurkeyngu','amurkeyngün'],a:'amurkeyngün'}},
   ngoyst:{intro:[L('Kura','Mari mari! Kimimi tami dungun?','¡Hola! ¿Todavía sabes tu idioma?','Hello! Do you still know your language?'),N('Aquí abajo la niebla se lo come todo, hasta las palabras. Respóndeme sin olvidar nada y te abro la puerta.','Down here the fog eats everything, even words. Answer me without forgetting anything and I will open the door.')],
     qs:[{q:N('¿Cómo se dice «no olvido»?'+rh('ngoyma'),'How do you say «I do not forget»?'+rh('ngoyma')),o:['ngoyman','ngoymalan','ngoymalay'],a:'ngoymalan'},
-        {q:L('Kura','___ chaw','Su padre (de él o de ella).','His or her father.'),o:['tañi','ñi','tami'],a:'ñi'},
+        {q:L('Kura','___ chaw','Su padre (de él o de ella).','His or her father.'),o:['tamün','ñi','tami'],a:'ñi'},
         {q:L('Kura','Iñchiñ ___','Nosotros (muchos) vamos.'+rh('amu'),'We (many) go.'+rh('amu')),o:['amuyu','amuiñ','amuyngün'],a:'amuiñ'},
         {q:N('¿Cómo se dice «ellos (muchos) no vienen»?'+rh('küpa'),'How do you say «they (many) do not come»?'+rh('küpa')),o:['küpalaiñ','küpayngün','küpalayngün'],a:'küpalayngün'}],
     hq:{q:N('¿Cómo se dice «no voy a olvidar»?'+rh('ngoyma'),'How do you say «I will not forget»?'+rh('ngoyma')),o:['ngoymalan','ngoymaan','ngoymalayan'],a:'ngoymalayan'}},
@@ -3885,7 +3885,7 @@ function chuchuTalk(){
       L('Chuchu','Na küme mi küpan!','¡Qué bien que viniste!','How good that you came!'),
       L('Chuchu','Tüfa tañi ruka.','Esta es mi casa.','This is my house.'),
       L('Chuchu','Tüfa tami kofke.','Este es tu pan.','This is your bread.'),
-      N('Tu chuchu te da un kofke. Fíjate: tañi = mi, tami = tu. Y ñi = su (de él o de ella). Tu chillka lo explica en «Tañi, tami, ñi».','Your chuchu gives you a kofke. Notice: tañi = my, tami = your. And ñi = his / her. Your chillka explains it under «Tañi, tami, ñi».'),
+      N('Tu chuchu te da un kofke. Fíjate: tañi = mi, tami = tu. Y ñi = su (de él o de ella). Tañi también puede ser «su»: el contexto lo aclara. Tu chillka lo explica en «Tañi, tami, ñi».','Your chuchu gives you a kofke. Notice: tañi = my, tami = your. And ñi = his / her. Tañi can also mean «his / her»: context makes it clear. Your chillka explains it under «Tañi, tami, ñi».'),
       L('Chuchu','Lonko mew amunge. Kütral mew inaltuley.','Ve donde el lonko. Está junto al kütral.','Go to the lonko. He is by the fire.')]);}
   const ls=[L('Chuchu','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','Hello, '+nm()+'!')];
   if(S.flags.ngen2)ls.push(L('Chuchu','Ngen-mawida nepey! Ayüwün.','¡Ngen-mawida despertó! Estoy feliz.','Ngen-mawida has woken up! I am happy.'));
@@ -5268,6 +5268,7 @@ const TRAWUN2={
   L('Pu che','Tañi ruka! Tami ruka! Ñi ruka!','(Todos repiten.)','(Everyone repeats.)'),
   {q:N('¿Cómo se dice «tu casa»?','How do you say "your house"?'),o:['tañi ruka','tami ruka','ñi ruka'],a:'tami ruka',why:N('tami es «tu»: tami ruka.','tami is "your": tami ruka.')},
   N('Cuando hablan rápido, muchos acortan: «ñi ruka» por tañi ruka, «mi ruka» por tami ruka. Ojo: ñi puede ser «mi» o «su»; se entiende por el contexto.','When people talk fast, many shorten them: "ñi ruka" for tañi ruka, "mi ruka" for tami ruka. Careful: ñi can mean "my" or "his/her"; context makes it clear.'),
+  N('Y tañi también: «tañi chaw» puede ser «mi papá» o «su papá». Quién habla y de quién se habla lo aclaran.','And tañi too: "tañi chaw" can be "my father" or "his / her father". Who is talking, and about whom, makes it clear.'),
   N('Para «nosotros» y «ustedes» también cuenta el número de personas, como en los verbos.','For "we" and "you all" the number of people counts too, as with verbs.'),
   L('@','Taiñ lof. Tamün lof.','Nuestro lof (de tres o más). El lof de ustedes (tres o más).','Our lof (three or more). Your lof (three or more of you).'),
   N('¿Te acuerdas de lo que te dice la gente cuando te manda su newen? «Werkülewaiñ taiñ newen»: te enviaremos nuestra fuerza.','Remember what the people say when they send you their newen? "Werkülewaiñ taiñ newen": we will send you our strength.'),
@@ -5278,7 +5279,7 @@ const TRAWUN2={
   N('Y para preguntar el nombre, no se usa un posesivo: se pregunta «¿cómo te dicen?».','And to ask someone\'s name you do not use a possessive: you ask "what are you called?".'),
   L('@','Iney pingeymi am? Iñche Ñanku pingen.','¿Cómo te llamas? Yo me llamo Ñanku.','What is your name? My name is Ñanku.'),
   {q:L('@','Iney pingeymi am?','Te preguntan tu nombre.','They ask your name.'),o:['Iñche @ pingen.','Eymi @ pingeymi.','Fey @ pingey.'],a:'Iñche @ pingen.',why:N('Hablas de ti: iñche … pingen.','You are talking about yourself: iñche … pingen.')}],
-  sum:[L('','tañi · tami · ñi · taiñ · tamün','mi · tu · su · nuestro · de ustedes','my · your · his/her · our · your (pl.)'),L('','Iney pingeymi am? · Iñche ... pingen','¿Cómo te llamas? · Yo me llamo ...','What is your name? · My name is ...')]},
+  sum:[L('','tañi · tami · ñi · taiñ · tamün','mi (o su) · tu · su (o mi) · nuestro · de ustedes','my (or his/her) · your · his/her (or my) · our · your (pl.)'),L('','Iney pingeymi am? · Iñche ... pingen','¿Cómo te llamas? · Yo me llamo ...','What is your name? · My name is ...')]},
  n_lof:{t:N('Tunten? Los números y nie- (tener)','Tunten? Numbers and nie- (to have)'),steps:[
   N('Hoy contamos. Del uno al diez:','Today we count. From one to ten:'),
   L('@','Kiñe, epu, küla, meli, kechu.','Uno, dos, tres, cuatro, cinco.','One, two, three, four, five.'),
@@ -5309,12 +5310,12 @@ const TRAWUN2={
   {q:N('La mamá de tu papá es tu...','Your father\'s mother is your...'),o:['kuku','chuchu','ñuke'],a:'kuku',why:N('Lado del papá, abuela: kuku.','Father\'s side, grandmother: kuku.')},
   {q:N('La mamá de tu mamá es tu...','Your mother\'s mother is your...'),o:['chuchu','kuku','laku'],a:'chuchu',why:N('Lado de la mamá, abuela: chuchu.','Mother\'s side, grandmother: chuchu.')},
   N('Y algo bonito: el nieto le dice laku al abuelo, y el abuelo también le dice laku al nieto. La palabra va y vuelve.','And something lovely: a grandson calls his grandfather laku, and the grandfather calls his grandson laku too. The word goes both ways.'),
-  N('Entre hermanos: los hombres le dicen peñi a un hermano y lamngen a una hermana. Las mujeres les dicen lamngen a todos.','Between siblings: men call a brother peñi and a sister lamngen. Women call all of them lamngen.'),
-  {q:N('Una mujer le habla a su hermano. Le dice...','A woman speaks to her brother. She calls him...'),o:['lamngen','peñi','chaw'],a:'lamngen',why:N('Las mujeres dicen lamngen a todos sus hermanos.','Women say lamngen to all their siblings.')},
+  N('Entre hermanos: los hombres le dicen peñi a un hermano y lamngen a una hermana. Las mujeres le dicen lamngen (o deya) a una hermana, y wentru lamngen a un hermano.','Between siblings: men call a brother peñi and a sister lamngen. Women call a sister lamngen (or deya), and a brother wentru lamngen.'),
+  {q:N('Una mujer le habla a su hermano. Le dice...','A woman speaks to her brother. She calls him...'),o:['wentru lamngen','peñi','chaw'],a:'wentru lamngen',why:N('Una mujer le dice wentru lamngen a su hermano; peñi lo dice un hombre.','A woman calls her brother wentru lamngen; peñi is what a man says.')},
   N('Y los hijos: el papá dice fotüm a su hijo y ñawe a su hija; la mamá dice püñeñ a su hijo o hija.','And children: a father calls his son fotüm and his daughter ñawe; a mother calls her son or daughter püñeñ.'),
   L('@','Tañi ñawe Rayen pingey.','(Dice el papá:) Mi hija se llama Rayen.','(The father says:) My daughter is called Rayen.'),
   {q:N('Una mamá habla de su hijo:','A mother speaks about her son:'),o:['tañi püñeñ','tañi fotüm','tañi ñawe'],a:'tañi püñeñ',why:N('Para la mamá, hijo o hija es püñeñ.','For a mother, son or daughter is püñeñ.')}],
-  sum:[L('','chaw · ñuke · laku · kuku · cheche · chuchu','papá · mamá · abuelo y abuela paternos · abuelo y abuela maternos','father · mother · paternal grandparents · maternal grandparents'),L('','peñi · lamngen · fotüm · ñawe · püñeñ','hermano (de hombre) · hermana o hermano · hijo y hija (del papá) · hijo o hija (de la mamá)','brother (of a man) · sister or sibling · son and daughter (of a father) · child (of a mother)')]},
+  sum:[L('','chaw · ñuke · laku · kuku · cheche · chuchu','papá · mamá · abuelo y abuela paternos · abuelo y abuela maternos','father · mother · paternal grandparents · maternal grandparents'),L('','peñi · lamngen · wentru lamngen · fotüm · ñawe · püñeñ','hermano (de hombre) · hermana · hermano (de mujer) · hijo y hija (del papá) · hijo o hija (de la mamá)','brother (of a man) · sister · brother (of a woman) · son and daughter (of a father) · child (of a mother)')]},
  w_lof:{t:N('-le- y -küle-: lo que está pasando','-le- and -küle-: what is going on'),steps:[
   N('Para decir que algo está pasando ahora, o que alguien está en un estado, se agrega -le- al verbo.','To say something is going on now, or that someone is in a state, you add -le- to the verb.'),
   L('@','Anülen.','Estoy sentado (anü-, sentarse).','I am sitting (anü-, sit down).'),
@@ -5546,6 +5547,7 @@ const BOOK={
   poss:{m:'Tañi, tami, ñi',es:'¿De quién es?',en:'Whose is it?',lines:[
     N('Estas palabras van antes del sustantivo y dicen de quién es.','These words go before the noun and say whose it is.'),
     L('','tañi chillka · tami chillka · ñi chillka','mi libro · tu libro · su libro (de él o de ella)','my book · your book · his / her book'),
+    N('Tañi también puede ser «su», y ñi también «mi»: el contexto lo aclara.','Tañi can also mean «his / her», and ñi can also mean «my»: context makes it clear.'),
     L('','taiñ chillka · tamün chillka','nuestro libro · el libro de ustedes','our book · your (plural) book')]},
   plur:{m:'Pu ...',es:'Dos y muchos',en:'Two and many',lines:[
     N('pu va antes del sustantivo cuando son muchas personas o animales.','pu goes before the noun when there are many people or animals.'),
@@ -10336,7 +10338,7 @@ function enL(){return S&&S.gloss==='en'}
 const STONE_RULE={
   conj:['La terminación dice quién lo hace: -n yo, -ymi tú, -y él o ella (después de consonante: -ün, -imi, -i).','The ending says who does it: -n I, -ymi you, -y he or she (after a consonant: -ün, -imi, -i).'],
   neg:['-la- niega el verbo: amun «voy» → amulan «no voy».','-la- negates the verb: amun "I go" → amulan "I do not go".'],
-  poss:['tañi = mi, tami = tu, ñi = su; para «nuestro» de muchos, tayiñ.','tañi = my, tami = your, ñi = his or her; for "our" (many), tayiñ.'],
+  poss:['tañi = mi (o su, según el contexto), tami = tu, ñi = su; para «nuestro» de muchos, tayiñ.','tañi = my (or his / her, by context), tami = your, ñi = his or her; for "our" (many), tayiñ.'],
   kin:['Lado del papá: laku (su papá) y kuku (su mamá). Lado de la mamá: cheche (su papá) y chuchu (su mamá).','Father\'s side: laku (his father) and kuku (his mother). Mother\'s side: cheche (her father) and chuchu (her mother).'],
   negfut:['No + futuro: -la- + -a- = -laya-. amulayan «no iré».','Not + future: -la- + -a- = -laya-. amulayan "I will not go".'],
   dirmo:['-me- = ir allá a hacer algo; -pa- = venir acá a hacer algo: ipan «vine a comer».','-me- = go over there to do something; -pa- = come here to do something: ipan "I came here to eat".'],
@@ -10533,8 +10535,9 @@ const KIN_NODES={   // x,y in a 320×230 drawing; side: f father, m mother
   müna:[30,146,'f','tu primo o prima (hijo de tus tíos)','your cousin (your aunts\' and uncles\' child)'],müna2:[290,146,'m','tu primo o prima (hijo de tus tíos)','your cousin (your aunts\' and uncles\' child)'],
   fotüm:[128,212,'c','hijo (lo dice el papá)','son (the father says it)'],ñawe:[192,212,'c','hija (lo dice el papá)','daughter (the father says it)'],
   'wentru püñeñ':[116,212,'c','hijo (lo dice la mamá)','son (the mother says it)'],'domo püñeñ':[204,212,'c','hija (lo dice la mamá)','daughter (the mother says it)']};
-const kinLab=k=>k==='müna2'?'müna':k;
-function kinShown(k){const f=!!S.fem;if(k==='peñi')return !f;if(k==='fotüm'||k==='ñawe')return !f;if(k==='wentru püñeñ'||k==='domo püñeñ')return f;return true}
+const kinLab=k=>k==='müna2'?'müna':k==='peñi'&&S.fem?'wentru lamngen':k;
+const kinGl=(k,en)=>k==='peñi'&&S.fem?(en?'your brother (a woman says it)':'tu hermano (lo dice una mujer)'):KIN_NODES[k][en?4:3];
+function kinShown(k){const f=!!S.fem;if(k==='fotüm'||k==='ñawe')return !f;if(k==='wentru püñeñ'||k==='domo püñeñ')return f;return true}
 function kinSvg(hi){const en=enL(),me=S.name||'';const n=k=>KIN_NODES[k];
   const br=(a,b,w)=>{const A=typeof a==='string'?n(a):a,Bn=typeof b==='string'?n(b):b;return '<path d="M'+A[0]+' '+A[1]+' Q'+((A[0]+Bn[0])/2)+' '+(Math.min(A[1],Bn[1])-8)+' '+Bn[0]+' '+Bn[1]+'" stroke="#6b3a1f" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'};
   const trunk=[160,168];let s='<svg viewBox="0 0 320 236" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">';
@@ -10549,7 +10552,7 @@ function kinSvg(hi){const en=enL(),me=S.name||'';const n=k=>KIN_NODES[k];
     const lab=GR(kinLab(k)),w=Math.max(30,lab.length*6.2+10)+(on?6:0),h=on?22:18;s+='<g'+(on?' class="kon"':'')+'><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+h/2+'" fill="'+(on?'#fff6a0':fill)+'" stroke="'+(on?'#ffb000':'#1a2a10')+'" stroke-width="'+(on?3:1.5)+'"/>'+
       '<text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1a1a1a">'+esc(lab)+'</text></g>'}
   s+='<text x="8" y="14" font-size="9" fill="#cfe8ff">'+(en?'father\'s side':'lado del papá')+'</text><text x="312" y="14" text-anchor="end" font-size="9" fill="#ffd6e8">'+(en?'mother\'s side':'lado de la mamá')+'</text>';
-  if(hi&&!Array.isArray(hi)&&KIN_NODES[hi])s+='<text x="160" y="132" text-anchor="middle" font-size="10" fill="#fff8d0">'+esc(GR(kinLab(hi)))+' = '+esc(KIN_NODES[hi][en?4:3])+'</text>';
+  if(hi&&!Array.isArray(hi)&&KIN_NODES[hi])s+='<text x="160" y="132" text-anchor="middle" font-size="10" fill="#fff8d0">'+esc(GR(kinLab(hi)))+' = '+esc(kinGl(hi,en))+'</text>';
   return s+'</svg>'}
 function kinPanel(hi){let pn=document.getElementById('kinp');if(!pn){pn=document.createElement('div');pn.id='kinp';pn.className='box';dlg.parentNode.appendChild(pn)}
   pn.innerHTML=kinSvg(hi);pn.style.display='block'}
@@ -10568,9 +10571,9 @@ function kinTreeShow(after,back){const male=!S.fem,en=enL();
     kinLine('ñukentu','Tami ñuke ñi lamngen: ñukentu.','Y la hermana de tu mamá es tu ñukentu.','And your mother\'s sister is your ñukentu.'),
     kinLine(['malle','palu','weku','ñukentu'],'Malle, palu, weku, ñukentu.','Estas palabras van y vuelven: tu malle también te dice malle a ti, y tu palu, palu. Solo tu weku te dice choküm.','These words go both ways: your malle also calls you malle, and your palu calls you palu. Only your weku calls you choküm.'),
     kinLine(['müna','müna2'],'Tami pu müna.','En las ramas de tus tíos, sus hijos: tus müna (primos). Ellos también te dicen müna.','On your aunts\' and uncles\' branches, their children: your müna (cousins). They call you müna too.'),
-    kinLine(male?['peñi','lamngen']:'lamngen',male?'Tami peñi, tami lamngen.':'Tami lamngen, tami deya.',
-      male?'Cerca del tronco, tus hermanos. Tú eres hombre: a tu hermano le dices peñi, y a tu hermana, lamngen.':'Cerca del tronco, tus hermanos. Tú eres mujer: a tu hermana le dices lamngen o deya.',
-      male?'Near the trunk, your siblings. You are a man: you call your brother peñi, and your sister lamngen.':'Near the trunk, your siblings. You are a woman: you call your sister lamngen or deya.'),
+    kinLine(['peñi','lamngen'],male?'Tami peñi, tami lamngen.':'Tami wentru lamngen, tami lamngen.',
+      male?'Cerca del tronco, tus hermanos. Tú eres hombre: a tu hermano le dices peñi, y a tu hermana, lamngen.':'Cerca del tronco, tus hermanos. Tú eres mujer: a tu hermano le dices wentru lamngen, y a tu hermana, lamngen o deya.',
+      male?'Near the trunk, your siblings. You are a man: you call your brother peñi, and your sister lamngen.':'Near the trunk, your siblings. You are a woman: you call your brother wentru lamngen, and your sister lamngen or deya.'),
     male?kinLine(['fotüm','ñawe'],'Fotüm, ñawe.','Y las semillas al pie del tronco, los hijos que vendrán: tú, como papá, dirás fotüm a tu hijo y ñawe a tu hija. Una mamá dice püñeñ.','And the seeds at the foot of the trunk, the children to come: as a father, you will call your son fotüm and your daughter ñawe. A mother says püñeñ.')
       :kinLine(['wentru püñeñ','domo püñeñ'],'Tami pu püñeñ.','Y las semillas al pie del tronco, los hijos que vendrán: tú, como mamá, dirás püñeñ: wentru püñeñ a tu hijo, domo püñeñ a tu hija. Un papá dice fotüm y ñawe.','And the seeds at the foot of the trunk, the children to come: as a mother, you will say püñeñ: wentru püñeñ for your son, domo püñeñ for your daughter. A father says fotüm and ñawe.')];
   say(ls,()=>{kinHide();(after||back||(()=>{}))()})}
@@ -10601,7 +10604,7 @@ function kinQuiz(first){const en=enL(),male=!S.fem;
     choose({m:'___ '+q.k.replace('müna2','müna'),es:q.es,en:q.en},opts.map(o=>({m:o,v:o})),v=>{const good=v===q.p;track('familia (lawal)',good);track('posesivos: tañi, tayu, taiñ...',good);
       const full=q.p.replace(/^./,c=>c.toUpperCase())+' '+q.k+'.';
       if(good){ok++;sfx('ok');return say([L('Kuyfi lawal','Feley. '+full,q.es,q.en)],()=>ask(i+1))}
-      sfx('bad');say([L('Kuyfi lawal','Feyngelay. '+full,q.es+' (tañi mi · tami tu · tayu de nosotros dos · taiñ nuestro · tamu de ustedes dos · tamün de ustedes)',q.en+' (tañi my · tami your · tayu our, of us two · taiñ our · tamu your, of you two · tamün your, of you all)')],()=>ask(i+1))},false,false)}}
+      sfx('bad');say([L('Kuyfi lawal','Feyngelay. '+full,q.es+' (tañi mi o su · tami tu · tayu de nosotros dos · taiñ nuestro · tamu de ustedes dos · tamün de ustedes)',q.en+' (tañi my or his/her · tami your · tayu our, of us two · taiñ our · tamu your, of you two · tamün your, of you all)')],()=>ask(i+1))},false,false)}}
 /* possessives with kin words, from the Manual de Aprendizaje del Idioma Mapuche (Brandon, Nov 30) */
 const KIN_POSS=[{poss:1,p:'tañi',k:'chaw',es:'Mi padre.',en:'My father.'},{poss:1,p:'tañi',k:'ñuke',es:'Mi madre.',en:'My mother.'},
   {poss:1,p:'tayu',k:'müna',es:'Nuestro primo (de nosotros dos).',en:'Our cousin (of us two).'},{poss:1,p:'tayu',k:'malle',es:'Nuestro tío paterno (de nosotros dos).',en:'Our paternal uncle (of us two).'},
@@ -10634,6 +10637,10 @@ function kinInlaw(){const en=enL();kinHide();
   R(c,sx+6,ey+6,5,1,'#2a1408');R(c,sx+7,ey+7,3,1,'#2a1408');
   c.globalAlpha=.07+.05*Math.sin(frame/24);ell(c,sx+8,sy-30,22,18,'#fff6c8');c.globalAlpha=1}})();
 MAPS.w_mawida.ents.push({id:'kuyfilawal',kind:'npc',look:'kuyfilawal',x:18,y:2,dir:'down',fixed:1,talk:()=>kinTree(),bub:['Kimniefimi am tami tuwün?','Kimniefimi tami pu che?']});
+/* nd3 stone puzzle (Brandon, Nov 30): the youngest stone is the player, so a father's word: fotüm for a boy, ñawe for a girl */
+(function(){const t=MAPS.nd3&&MAPS.nd3.pz&&MAPS.nd3.pz.tiles['16,1'];if(t)Object.defineProperty(t,'lab',{get:()=>S&&S.fem?'ñawe':'fotüm',configurable:true});
+  const h=MAPS.nd3&&MAPS.nd3.pz;if(h)h.hint={get es(){return 'Pista: de joven a viejo. «Tañi chaw ñi chaw» es mi laku, el chaw de mi chaw. Y para tu chaw, tú eres su '+(S&&S.fem?'ñawe (su hija).':'fotüm (su hijo).')},
+    get en(){return 'Hint: from young to old. «Tañi chaw ñi chaw» is my laku, the chaw of my chaw. And to your chaw, you are his '+(S&&S.fem?'ñawe (his daughter).':'fotüm (his son).')}}})();
 
 /* ======================================================================
    Contra (Nov 30): sometimes a wekufü talks back when you tell it to go away.

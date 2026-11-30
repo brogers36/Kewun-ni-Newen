@@ -163,6 +163,7 @@ const BOOK={
   poss:{m:'Tañi, tami, ñi',es:'¿De quién es?',en:'Whose is it?',lines:[
     N('Estas palabras van antes del sustantivo y dicen de quién es.','These words go before the noun and say whose it is.'),
     L('','tañi chillka · tami chillka · ñi chillka','mi libro · tu libro · su libro (de él o de ella)','my book · your book · his / her book'),
+    N('Tañi también puede ser «su», y ñi también «mi»: el contexto lo aclara.','Tañi can also mean «his / her», and ñi can also mean «my»: context makes it clear.'),
     L('','taiñ chillka · tamün chillka','nuestro libro · el libro de ustedes','our book · your (plural) book')]},
   plur:{m:'Pu ...',es:'Dos y muchos',en:'Two and many',lines:[
     N('pu va antes del sustantivo cuando son muchas personas o animales.','pu goes before the noun when there are many people or animals.'),
