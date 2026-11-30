@@ -665,3 +665,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Nov 30) ✓ Brandon: **wirintungechi → wirintukungechi** en todas las piedras talladas (14 en maps.js: «Kiñe wirintukungechi kura pi: …»). ⚠ Desglose provisorio: wiri-ntuku-nge-chi 'rayar · -ntuku- · pasiva · -chi adjetivizador' ('tallado, grabado'); revisar en la página de revisión.
 
 - (Nov 30) ✓ Brandon: en el desglose, la raíz **pi-** se glosa 'decir' / 'say' (antes el parser decía «sin configuración personal»): 11 palabras (pingey, pingen, pingeymi, pingerken, pi, pikey, pingeyu, pimi, pikeyngün, pin, pingekey). También corregí el inglés de -nge- 'pasiva / agente', que decía VERBALIZER, a 'passive/agent'. ⚠ pireley quedó como estaba: el parser lo analiza pi-r-el-e-y, pero en el juego es pire-le-y 'está nevando'.
+
+- (Nov 30) ✓ Brandon: **mawünley → mawünküley** (la tejedora de Pire: «Makuñ ngürekalen. Mawünküley ka wütreley!»). El desglose de mawünküley ya existía en la hoja (se usa en otros diálogos); no hizo falta cambiarlo.
