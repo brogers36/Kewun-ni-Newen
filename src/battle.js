@@ -826,7 +826,7 @@ function lanKewun(e){
     say([N('La última palabra sale de ti clara y fuerte. El hechizo se quiebra.','The last word leaves you clear and strong. The spell shatters.'),
       N('Lejos, en '+lanName({lof:lofP},false)+', la gente sale de sus ruka. Las ruka, el kütral y las personas empiezan a brillar.','Far away, in '+lanName({lof:lofP},true)+', people come out of their rukas. The rukas, the kütral and the people begin to glow.'),
       N('«¡Sentimos que estás venciendo a Ti Fütra Ngoymatulfe!», gritan todos.','"We can feel you overcoming Ti Fütra Ngoymatulfe!" they all shout.'),
-      L('Pu che','Werkülewaiñ taiñ newen!','¡Te enviamos nuestra fuerza!','We send you our strength!'),
+      L('Pu che','Werkülewaiñ taiñ newen!','¡Te enviaremos nuestra fuerza!','We will send you our strength!'),
       ...(S.flags.epew_pangi?[L('Pu che','Kisu ta ngünewkelaiñ tüfachi mapu mew!','¡No nos gobernamos solos en esta tierra!','We do not govern ourselves alone on this earth!')]:[]),
       Object.assign(N('El newen del lof te llega en un río de luz: recuperas todos tus piwke, y tus manos sostienen dos wiño a la vez.','The lof\'s newen reaches you in a river of light: all your hearts return, and your hands hold two wiño at once.'),{fx:()=>{B.lanScene=null;S.hp=maxHP();sfx('heal');spark(60,30,'#ffe890',30)}})],
       ()=>{B.lanScene=null;S.hp=maxHP();B.lanBoon=1;battleMenu()})}

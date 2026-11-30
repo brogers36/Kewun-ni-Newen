@@ -1869,7 +1869,7 @@ const TRAWUN2={
   N('Cuando hablan rápido, muchos acortan: «ñi ruka» por tañi ruka, «mi ruka» por tami ruka. Ojo: ñi puede ser «mi» o «su»; se entiende por el contexto.','When people talk fast, many shorten them: "ñi ruka" for tañi ruka, "mi ruka" for tami ruka. Careful: ñi can mean "my" or "his/her"; context makes it clear.'),
   N('Para «nosotros» y «ustedes» también cuenta el número de personas, como en los verbos.','For "we" and "you all" the number of people counts too, as with verbs.'),
   L('@','Taiñ lof. Tamün lof.','Nuestro lof (de tres o más). El lof de ustedes (tres o más).','Our lof (three or more). Your lof (three or more of you).'),
-  N('¿Te acuerdas de lo que te dice la gente cuando te manda su newen? «Werkülewaiñ taiñ newen»: te enviamos nuestra fuerza.','Remember what the people say when they send you their newen? "Werkülewaiñ taiñ newen": we send you our strength.'),
+  N('¿Te acuerdas de lo que te dice la gente cuando te manda su newen? «Werkülewaiñ taiñ newen»: te enviaremos nuestra fuerza.','Remember what the people say when they send you their newen? "Werkülewaiñ taiñ newen": we will send you our strength.'),
   {q:L('@','Taiñ lof.','¿Qué quiere decir?','What does it mean?'),o:['Nuestro lof.','Tu lof.','Su lof.'],a:'Nuestro lof.',why:N('taiñ es «nuestro» (de tres o más).','taiñ is "our" (of three or more).')},
   N('Con la familia se usa todo el tiempo. Chaw es «papá» y ñuke es «mamá».','It is used all the time with family. Chaw is "father" and ñuke is "mother".'),
   L('@','Tañi chaw Lienlaf pingey. Tañi ñuke Rayen pingey.','Mi papá se llama Lienlaf. Mi mamá se llama Rayen.','My father is called Lienlaf. My mother is called Rayen.'),
