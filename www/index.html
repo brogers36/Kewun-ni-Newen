@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='20d3ceb-202611291704';
+window.KEWUN_BUILD='aa996bc-202611292107';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -3360,7 +3360,7 @@ function credVideo(){if(CREDV)return CREDV;
   const v=document.createElement('video');v.id='credv';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.controls=false;v.disablePictureInPicture=true;
   v.poster='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
-  for(const u of ['ending.mp4?v=9','../www/ending.mp4?v=8']){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
+  for(const u of ['ending.mp4?v=10','../www/ending.mp4?v=8']){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
   try{v.load()}catch(e){}return CREDV=v}
 function credUnlock(){const v=credVideo();if(v._unl||v._go)return;v._unl=1;v.muted=true;
   try{const p=v.play();if(p&&p.then)p.then(()=>{if(!v._go){v.pause();try{v.currentTime=0}catch(e){}}v.muted=false}).catch(()=>{v._unl=0;v.muted=false});else{v.pause();v.muted=false}}catch(e){v._unl=0}}
@@ -9446,6 +9446,9 @@ function cutWater(c,pk,F,col){if(!cutLift(pk))return;const dy=cutLift(pk);
   for(let k=0;k<22;k++){const y=118-dy+((k*7)%52),x=((k*67+Math.floor(F*.25))%LW);if((F+k*11)%52<12)R(c,x,y,2+(k%3),1,col||'rgba(255,255,255,.5)')}
   for(let x=0;x<LW;x+=2){const y=Math.round(cutShore(x,pk)-4+Math.sin(x/13+F/28)*1.4);R(c,x,y,2,1,'rgba(255,255,255,'+((x>>1)%3?.34:.2)+')')}}
 function landLayer(mood){if(typeof paintedBG==='function'&&paintedBG('cut_'+mood))return paintedLayer('cut_'+mood);return caLayer('land_'+mood,LW,LH,(c,w,h)=>{const P=Object.assign({},MOOD[mood]);if(mood==='dawn')P.sun=[w-60,128];if(mood==='gold')P.sun=[w-70,118];if(mood==='dusk')P.sun=[w-50,132];caLand(c,w,h,P)})}
+/* Nov 29: in the close fireside shots the people are drawn at double size, so the ruka beside them is scaled to stand
+   a third taller than the kuku (it used to be about half her height); x is its left edge, gy the ground line */
+function bigRuka(x,gy){const rk=rukaCanvas(3,2).cvs,kh=cutChar('kuku','left',0).height*2,sc=kh*1.08/rk.height;return [x,Math.round(gy-rk.height*sc),sc]}
 function caRukas(c,list,t,smoke,pk){for(const [x,y,s] of list){const rk=rukaCanvas(3,2);const W2=rk.cvs.width*s,H2=rk.cvs.height*s;ell(c,x+W2/2,y+H2-2,W2*.45,4,'rgba(0,0,0,.28)');c.drawImage(pk?cutTint(rk.cvs,pk):rk.cvs,x,y,W2,H2);
   if(smoke)for(let k=0;k<6;k++){const a=((t+k*22+x)%150)/150;ell(c,x+(rk.smoke[0]+rk.ox)*s+Math.sin(a*6+k)*3,y+(rk.smoke[1]+rk.oy)*s-a*40,2+a*6,2+a*5,'rgba(215,215,225,'+(.45-a*.42)+')')}}}
 function caFire(c,x,y,t,s){s=s||1;
@@ -9527,7 +9530,7 @@ function renderCut(){
   else{ // the kuku calls from the coast at dusk
     c.drawImage(landLayer('dusk'),0,0);
     for(let k=0;k<12;k++){const fx2=20+(k*37)%(LW-40)+Math.sin(frame/30+k*2)*8,fy2=120+(k*23)%80+Math.sin(frame/19+k)*5;if((frame+k*25)%80<55){R(c,fx2,fy2,1,1,'#ffe9a0');ell(c,fx2,fy2,2.5,2.5,'rgba(255,230,140,.18)')}}
-    cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');caRukas(c,[[LW*.6,112,1.6]],frame,true,'cut_dusk');caFire(c,LW*.5,180,frame,1.8);
+    cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');caRukas(c,[bigRuka(LW*.64,175)],frame,true,'cut_dusk');caFire(c,LW*.5,180,frame,1.8);
     const ks=cutTint(cutChar('kuku','down',0),'cut_dusk');ell(c,LW*.3+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,LW*.3,182-ks.height*2,ks.width*2,ks.height*2);
     OV.push(()=>txt('Küpange!',LW*.3+ks.width,44+Math.sin(frame/12)*2,'rgba(255,236,180,.9)',16,'center'))}
   cutFx(c,i===2||i===3);caXfadeDraw(c);caLetterbox(c,t);
@@ -9562,7 +9565,7 @@ function renderEndCut(){
     c.drawImage(landLayer('dusk'),0,0);
     const fade=Math.min(1,t/400);cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');c.fillStyle='rgba(8,6,24,'+(fade*(cutLift('cut_dusk')?.1:.35))+')';c.fillRect(0,0,LW,LH);
     for(let k=0;k<50;k++)if((frame+k*11)%70<60)R(c,(k*97)%LW,(k*37)%80,1,1,'rgba(255,255,255,'+(fade*.9)+')');
-    caRukas(c,[[LW*.70,104,1.6]],frame,true,'cut_dusk');caFire(c,LW*.47,180,frame,2);
+    caRukas(c,[bigRuka(LW*.72,175)],frame,true,'cut_dusk');caFire(c,LW*.47,180,frame,2);
     const hs=cutTint(cutChar(heroLook(),'right',0),'cut_dusk'),ks=cutTint(cutChar('kuku','left',0),'cut_dusk'),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
     ell(c,hx2+hs.width,182,hs.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(hs,hx2,182-hs.height*2,hs.width*2,hs.height*2);
     ell(c,kx2+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,kx2,182-ks.height*2,ks.width*2,ks.height*2);
