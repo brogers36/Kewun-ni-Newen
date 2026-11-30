@@ -455,16 +455,16 @@ const PANGI_EPEW=[
   L('Lonko','Pangi pi: «Mañumeyu, pichi dewü.»','El pangi dijo: «Te lo agradezco, ratoncito.»','The puma said: "Thank you, little mouse."'),
   L('Lonko','Fey mew, pangi ka dewü wenüyngeyngu.','Desde entonces, el pangi y el ratón fueron amigos.','From then on, the puma and the mouse were friends.')];
 function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
-  if(typeof playSong==='function')playSong('intro');
+  if(typeof playSong==='function')playSong(SONGS.pangiDewu?'pangiDewu':'intro');
   const back=()=>{if(typeof playSong==='function'&&typeof mapSong==='function'&&mode==='map')playSong(mapSong())};
   say([again?N('El lonko sonríe y vuelve a contarlo, con las mismas palabras de siempre.','The lonko smiles and tells it again, in the same words as always.')
        :N('El lonko atiza el kütral. «Antes de que te vayas, escucha un epew. Me lo contó mi kuku, a ella el suyo.»','The lonko stirs the kütral. "Before you go, listen to an epew. My kuku told it to me, and hers to her."'),
-     L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse')].concat(PANGI_EPEW,[
-     N('«Tú eres '+GA('pequeño','pequeña')+', '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),
+     Object.assign(L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse'),{fx:()=>{if(typeof epewPanel==='function')epewPanel(0)}})].concat(PANGI_EPEW.map((l,i)=>Object.assign({},l,{fx:()=>{if(typeof epewPanel==='function')epewPanel(EPEW_LINE_PANEL[i])}})),[
+     Object.assign(N('«Tú eres '+GA('pequeño','pequeña')+', '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),{fx:()=>{if(typeof epewEnd==='function')epewEnd()}}),
      N('«Y mira: el pangi, el más fuerte del monte, no pudo soltarse solo. Necesitó al más chico. Nadie pasa por la vida solo: nos necesitamos unos a otros.»','"And look: the pangi, the strongest in the forest, could not free itself alone. It needed the smallest one. No one gets through life alone: we need one another."'),
      L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.'),
      L('Lonko','Eymi ta dewü reke. Wechengefulmi rume nga, fentren fütake dungu pepi dewmayafimi petu tati.','Eres como el ratón. Aunque eres joven, todavía puedes realizar muchas cosas grandes e importantes, po.','You are like the mouse. Even though you are young, you can still accomplish many great and important things.')]),
-    ()=>{back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
+    ()=>{EPEWV=null;back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
   const QS=[{q:L('Lonko','Dewü pi: «Pangi, iykilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
     {q:N('¿Quién soltó las amarras del pangi?','Who untied the puma\'s bonds?'),o:['el dewü','el wentru','el pangi'],a:'el dewü'},
     {q:L('Lonko','Mañumeyu, pichi dewü.','¿Qué significa?','What does it mean?'),o:['Te lo agradezco, ratoncito.','Ven, ratoncito.','Corre, ratoncito.'],a:'Te lo agradezco, ratoncito.'},
