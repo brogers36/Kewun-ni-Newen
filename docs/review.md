@@ -663,3 +663,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Nov 30) ✓ Brandon: **pewkayal → pewkayael** en todo el juego (despedidas, opciones de quiz, palabras flotantes de las escenas). ⚠ Desglose provisorio en Kewun_desglose.xlsx: pe-w-ka-ya-el 'ver · recíproco · continuativo · no realizado · nominalizador objetivo'; revisar en la página de revisión (#44).
 
 - (Nov 30) ✓ Brandon: **wirintungechi → wirintukungechi** en todas las piedras talladas (14 en maps.js: «Kiñe wirintukungechi kura pi: …»). ⚠ Desglose provisorio: wiri-ntuku-nge-chi 'rayar · -ntuku- · pasiva · -chi adjetivizador' ('tallado, grabado'); revisar en la página de revisión.
+
+- (Nov 30) ✓ Brandon: en el desglose, la raíz **pi-** se glosa 'decir' / 'say' (antes el parser decía «sin configuración personal»): 11 palabras (pingey, pingen, pingeymi, pingerken, pi, pikey, pingeyu, pimi, pikeyngün, pin, pingekey). También corregí el inglés de -nge- 'pasiva / agente', que decía VERBALIZER, a 'passive/agent'. ⚠ pireley quedó como estaba: el parser lo analiza pi-r-el-e-y, pero en el juego es pire-le-y 'está nevando'.
