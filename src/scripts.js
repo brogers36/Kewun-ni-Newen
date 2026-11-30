@@ -27,7 +27,7 @@ function introAfterTut(){
     L('Kuku','Dumiñ mew pelomtuñmakeaeymew rüpü.','Te alumbrarán el camino en la oscuridad.','They will light the way for you in the dark.'),
     N('Recibiste los chaway de tu kuku. En las cuevas y otros lugares oscuros, su luz te rodea.','You received your kuku\'s chaway. In caves and other dark places, their light surrounds you.'),
     L('Kuku','Lof mew amuaymi. Lonko mew dungunge.','Ve al lof. Habla con el lonko.','Go to the lof. Speak with the lonko.'),
-    L('Kuku','Pewkayal!','¡Hasta luego!','See you later!')
+    L('Kuku','Pewkayael!','¡Hasta luego!','See you later!')
   ],()=>{learnRoot('küpa');S.flags.intro=1;S.gear.chaway=1;persist()});
 }
 function kukuRupu(){say([L('Kuku','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','Hello, '+nm()+'!'),
@@ -88,7 +88,7 @@ function kidTalk(i){
 }
 function walkerTalk(){say([
   [L('Wentru','Mari mari, '+addr(false)+'.','Hola, '+addr(false)+'.','Hello, '+addr(false)+'.'),L('Wentru','Mamüll yelen ruka mew.','Llevo leña a la casa.','I am carrying firewood home.'),L('Wentru','Mawünay.','Va a llover.','It is going to rain.')],
-  [L('Wentru','Küdawken fachantü.','Hoy estoy trabajando.','Today I am working.'),L('Wentru','Pewkayal!','¡Hasta luego!','See you later!')],
+  [L('Wentru','Küdawken fachantü.','Hoy estoy trabajando.','Today I am working.'),L('Wentru','Pewkayael!','¡Hasta luego!','See you later!')],
   [L('Wentru','Mawün ayülafiñ.','No me gusta la lluvia.','I do not like the rain.'),L('Wentru','Ruka mew amutuan.','Me voy a la casa.','I am heading home.')]][rot('walker',3)])}
 function runnerTalk(){say([L('Pichi domo','Ayüwün!','¡Qué contenta estoy!','I am so happy!'),N('La niña sigue corriendo en círculos, riéndose.','The girl keeps running in circles, laughing.')])}
 function dogTalk(){sfx('ok');say([L('','Trewa','Un trewa (perro) mueve la cola y te huele la mano.','A trewa (dog) wags its tail and sniffs your hand.')])}
@@ -126,7 +126,7 @@ function childTalk(){
         [{m:'challwa',g:'pez / fish',v:1},{m:'mañke',g:'cóndor / condor',v:0},{m:'pewen',g:'araucaria',v:0},{m:'kuyüm',g:'arena / sand',v:0}],v=>{
           if(v){S.flags.childk=1;S.items.kulon++;persist();sfx('pick');say([praise(),L('Pichiche','Challwa! Kiñe külon elueyu.','¡Pez! Te doy un külon.','Fish! I give you a külon.')])}
           else{sfx('bad');say([N('Mm, no. Piensa en el mar...','Hmm, no. Think of the sea...')])}},false,false)})
-  }else say([L('Pichiche','Pewkayal!','¡Chao!','Bye!')]);
+  }else say([L('Pichiche','Pewkayael!','¡Chao!','Bye!')]);
 }
 function pescadoraTalk(){
   if(!S.roots.includes('nagtu')){
@@ -153,9 +153,9 @@ function shop(where){
     const opts=[];
     for(const k in ITEMS)opts.push({m:ITEMS[k].m+'  ·  '+ITEMS[k].p,g:numW(ITEMS[k].p)+' ngülliw · '+G(ITEMS[k]),v:'i:'+k});
     for(const k in GEAR){if(GEAR[k].hide)continue;opts.push({m:GEAR[k].m+'  ·  '+GEAR[k].p,g:S.gear[k]&&!S.hm?(S.gloss==='en'?'(already yours)':'(ya lo tienes)'):numW(GEAR[k].p)+' ngülliw · '+G(GEAR[k])+(S.gear[k]?(S.gloss==='en'?' · you have ':' · tienes ')+numP(+S.gear[k]):''),v:'g:'+k,dis:!!S.gear[k]&&!S.hm})}   // master and weichafe mode: these can be bought again and stack
-    opts.push({m:'Pewkayal',g:S.gloss==='en'?'See you later (leave)':'Hasta luego (salir)',v:'x'});
+    opts.push({m:'Pewkayael',g:S.gloss==='en'?'See you later (leave)':'Hasta luego (salir)',v:'x'});
     choose({es:'Tienes '+numP(S.gold)+' ngülliw.',en:'You have '+numP(S.gold)+' ngülliw.'},opts,v=>{
-      if(v===null||v==='x')return say([L('Ngillakafe','Pewkayal!','¡Hasta luego!','See you later!')]);
+      if(v===null||v==='x')return say([L('Ngillakafe','Pewkayael!','¡Hasta luego!','See you later!')]);
       const [t,k]=v.split(':'),it=t==='i'?ITEMS[k]:GEAR[k];
       if(S.gold<it.p){sfx('bad');return say([N('No te alcanzan los ngülliw. Te faltan '+numP(it.p-S.gold)+'.','You do not have enough ngülliw. You need '+numP(it.p-S.gold)+' more.')],list)}
       const en=S.gloss==='en';
@@ -399,7 +399,7 @@ function runPentukun(practice){
   const steps=[
     {q:L(sp,'Mari mari!','¡Hola! (Contesta el saludo.)','Hello! (Answer the greeting.)'),
      ex:N('Primero, el saludo. Se contesta con el mismo saludo y el nombre o el título de la persona: "Mari mari, lonko!"','First, the greeting. You answer with the same greeting and the person\'s name or title: "Mari mari, lonko!"'),
-     o:[{m:'Mari mari, lonko!',es:'¡Hola, lonko!',en:'Hello, lonko!',ok:1},{m:'Pewkayal!',es:'¡Hasta luego!',en:'See you later!'},{m:'Chaltu may!',es:'¡Gracias!',en:'Thank you!'}]},
+     o:[{m:'Mari mari, lonko!',es:'¡Hola, lonko!',en:'Hello, lonko!',ok:1},{m:'Pewkayael!',es:'¡Hasta luego!',en:'See you later!'},{m:'Chaltu may!',es:'¡Gracias!',en:'Thank you!'}]},
     {q:L(sp,'Chumleymi?','¿Cómo estás?','How are you?'),
      ex:N('Luego te pregunta cómo estás. "Kümelen" es "estoy bien", y "Eymi kay?" devuelve la pregunta: "¿y tú?".','Then you are asked how you are. "Kümelen" means "I am well", and "Eymi kay?" returns the question: "and you?".'),
      o:[{m:'Kümelen. Eymi kay?',es:'Estoy bien. ¿Y tú?',en:'I am well. And you?',ok:1},{m:'Iñche pingen.',es:'Yo me llamo... (incompleto)',en:'My name is... (incomplete)'},{m:'Amunge!',es:'¡Vete!',en:'Go away!'}]},
@@ -435,7 +435,7 @@ function runPentukun(practice){
       N('El trelke-wekufü lo tiene envuelto en el fondo de la laguna, más allá de las dunas y del monte. Por eso el mar está callado.','The trelke-wekufü has it wrapped up at the bottom of the lagoon, beyond the dunes and the forest. That is why the sea is silent.'),
       L('Lonko','Umawtu- kimeltueyu.','Te enseño umawtu- ("dormir").','I teach you umawtu- ("sleep").'),
       N('Con umawtunge, umawtumu o umawtumün haces dormir a los wekufü. Recibiste umawtu- y dos külon.','With umawtunge, umawtumu or umawtumün you put the wekufü to sleep. You received umawtu- and two külon.'),
-      ],()=>pangiEpew(()=>say([L('Lonko','Amupunge, '+nm()+'. Pewkayal!','Ve, '+nm()+'. ¡Hasta luego!','Go, '+nm()+'. See you later!')])));
+      ],()=>pangiEpew(()=>say([L('Lonko','Amupunge, '+nm()+'. Pewkayael!','Ve, '+nm()+'. ¡Hasta luego!','Go, '+nm()+'. See you later!')])));
   }
 }
 /* ---------- Epew: Pangi ka dewü (Nov 29). The first lonko tells it after your pentukuwün, as the lesson of the whole
@@ -585,7 +585,7 @@ function awarTalk(){
       if(!S.flags.awar){S.flags.awar=1;S.gold+=10;sfx('pick');ls.push(L('','Mari ngülliw!','Los niños te regalan mari (10) ngülliw por jugar.','The children give you mari (10) ngülliw for playing.'))}
       if(pts>=5&&!S.flags.awar2){S.flags.awar2=1;S.gold+=30;sfx('lvl');ls.push(L('Pichiche','Awarkudefe ngeymi!','¡Eres awarkudefe, campeón del awarkuden! Küla mari (30) ngülliw de premio.','You are an awarkudefe, an awarkuden champion! Küla mari (30) ngülliw as a prize.'))}
       persist();
-      say(ls,()=>choose({es:'¿Otra vez?',en:'Again?'},[{m:'Ka kiñe rupa',g:en?'Once more':'Otra vez',v:1},{m:'Pewkayal',g:en?'See you later':'Hasta luego',v:0}],v=>{if(v)game()},true,true));
+      say(ls,()=>choose({es:'¿Otra vez?',en:'Again?'},[{m:'Ka kiñe rupa',g:en?'Once more':'Otra vez',v:1},{m:'Pewkayael',g:en?'See you later':'Hasta luego',v:0}],v=>{if(v)game()},true,true));
     }
   }
 }
@@ -609,7 +609,7 @@ const ANIM={kawellu:{es:'caballo',en:'horse',a:'el',u:'un'},waka:{es:'vaca',en:'
 function animalTalk(e){
   const a=ANIM[e.look],en=S.gloss==='en';
   if(!e.herd||!S.flags.herd_task||S.flags.herd)return say([L('',e.look[0].toUpperCase()+e.look.slice(1),Ua(a)+' '+e.look+' ('+a.es+') te mira y sigue comiendo pasto.','A '+e.look+' ('+a.en+') looks at you and keeps grazing.')]);
-  choose(L('',e.look,'¿Qué le dices '+(a.a==='el'?'al':'a la')+' '+e.look+'?','What do you say to the '+e.look+'?'),[{m:'Küpange!',g:S.hints?(en?'Come!':'¡Ven!'):'',v:'k'},{m:'Amutunge!',g:S.hints?(en?'Go away!':'¡Vete!'):'',v:'a'},{m:'Pewkayal',g:en?'(leave it)':'(dejarlo)',v:'x'}],v=>{
+  choose(L('',e.look,'¿Qué le dices '+(a.a==='el'?'al':'a la')+' '+e.look+'?','What do you say to the '+e.look+'?'),[{m:'Küpange!',g:S.hints?(en?'Come!':'¡Ven!'):'',v:'k'},{m:'Amutunge!',g:S.hints?(en?'Go away!':'¡Vete!'):'',v:'a'},{m:'Pewkayael',g:en?'(leave it)':'(dejarlo)',v:'x'}],v=>{
     if(v==='k'){
       if(e.look==='ofisa'){sfx('bad');return say([N('La ofisa te sigue un poco... pero el wentru dijo «Ofisa nielan»: no tiene ovejas. La dejas volver con su rebaño.','The sheep follows you a little... but the man said «Ofisa nielan»: he has no sheep. You let it go back to its flock.')])}
       S.flags[e.flag]=1;ents=ents.filter(x=>x!==e);persist();sfx('pick');
@@ -956,7 +956,7 @@ function shepTalk(){
   say([L('Pichi domo','Mari mari, '+addr(true)+'! Weñimkefiñ ofisa.','¡Hola! Yo cuido ovejas.','Hello! I take care of sheep.'),
     N('Desde que llegó el Witranalwe no me salen las cuentas. ¿Me ayudas a contarlas? Están todas en el corral.','Since the Witranalwe came I keep losing count. Will you help me count them? They are all in the pen.')],ask);
   function ask(){const o=['kechu','kayu','regle','pura'].map(m=>({m,v:m}));for(let a=3;a>0;a--){const b=rnd(a+1);[o[a],o[b]]=[o[b],o[a]]}
-    choose(L('Pichi domo','Chumten ofisa nien?','¿Cuántas ovejas tengo?','How many sheep do I have?'),o.concat([{m:'Pewkayal',g:en?'(count first)':'(contar primero)',v:'x'}]),v=>{
+    choose(L('Pichi domo','Chumten ofisa nien?','¿Cuántas ovejas tengo?','How many sheep do I have?'),o.concat([{m:'Pewkayael',g:en?'(count first)':'(contar primero)',v:'x'}]),v=>{
       if(!v||v==='x')return;
       if(v==='kayu'){S.flags.sheep=1;S.items.kulon+=2;S.gold+=20;persist();sfx('lvl');
         return say([praise(),L('Pichi domo','Kayu ofisa! Chaltu may!','¡Seis ovejas! ¡Gracias!','Six sheep! Thank you!'),L('','Epu külon · epu mari ngülliw','Te da dos külon y epu mari (20) ngülliw.','She gives you two külon and epu mari (20) ngülliw.')])}
@@ -1054,7 +1054,7 @@ function arrieroTalk(){
       L('Wentru','Chaltu may! Kümey ngülliw!','¡Gracias! ¡Qué ricos piñones!','Thank you! What good pewen nuts!'),
       L('Wentru','Allkütunge: pewen mapu mew, epu fütra pewen müley, willi püle rüpü mew.','Escucha: en el bosque hay dos pewenes gemelos, al sur del camino.','Listen: in the forest there are two twin pewen trees, south of the road.'),
       N('«Mis caballos siempre escarban justo entre esos dos árboles. Algo brilla ahí abajo. Busca justo en medio.»','"My horses always paw at the ground right between those two trees. Something shines down there. Search right in the middle."')]);}
-  if(S.flags.pew_ke)return say([L('Wentru','Kawelltuken. Pewkayal!','Yo ando a caballo (siempre, de costumbre). ¡Hasta luego!','I ride on horseback (always, as a habit). See you later!')]);
+  if(S.flags.pew_ke)return say([L('Wentru','Kawelltuken. Pewkayael!','Yo ando a caballo (siempre, de costumbre). ¡Hasta luego!','I ride on horseback (always, as a habit). See you later!')]);
   const qs=[{q:L('Wentru','Pu pewenche ___','Los pewenche comen piñones (siempre, de costumbre).'+rh('ngülliwtu'),'The Pewenche eat pewen nuts (always, as a habit).'+rh('ngülliwtu')),o:['ngülliwtuyngün','ngülliwtukeyngün','ngülliwtukey'],a:'ngülliwtukeyngün'},
     {q:L('Wentru','Iñche ___','Yo hablo mapudungun (siempre, de costumbre).'+rh('mapudungu'),'I speak Mapudungun (always, as a habit).'+rh('mapudungu')),o:['mapudungun','mapudunguken','mapudungukey'],a:'mapudunguken'},
     {q:L('Wentru','Eymi ___','Tú andas a caballo (siempre, de costumbre).'+rh('kawelltu'),'You ride on horseback (always, as a habit).'+rh('kawelltu')),o:['kawelltuymi','kawelltukeymi','kawelltuken'],a:'kawelltukeymi'}];
@@ -1144,7 +1144,7 @@ function wFisherTalk(){
 }
 function timeTalk(){
   const en=S.gloss==='en';
-  if(S.flags.wil_time)return say([L('Challwafe','Wüle ka challwatumean. Pewkayal!','Mañana vuelvo a pescar. ¡Hasta luego!','Tomorrow I will fish again. See you later!')]);
+  if(S.flags.wil_time)return say([L('Challwafe','Wüle ka challwatumean. Pewkayael!','Mañana vuelvo a pescar. ¡Hasta luego!','Tomorrow I will fish again. See you later!')]);
   const qs=[{q:L('Challwafe','Wiya iñche ___','Ayer pesqué.'+rh('challwatu'),'Yesterday I fished.'+rh('challwatu')),o:['challwatuan','challwatun','challwatuy'],a:'challwatun'},
     {q:L('Challwafe','Wüle iñche ___','Mañana pescaré.'+rh('challwatu'),'Tomorrow I will fish.'+rh('challwatu')),o:['challwatun','challwatuy','challwatuan'],a:'challwatuan'},
     {q:L('Challwafe','Fachantü eymi ___','Hoy viniste.'+rh('küpa'),'Today you came.'+rh('küpa')),o:['küpaymi','küpayaymi','küpan'],a:'küpaymi'}];
@@ -1281,7 +1281,7 @@ function kusheTalk(){
 }
 function mallinTalk(){
   const en=S.gloss==='en';
-  if(S.flags.puel_mallin)return say([L('Challwafe','Wüle ka yepayan ko. Pewkayal!','Mañana vengo a buscar agua otra vez. ¡Hasta luego!','Tomorrow I will come for water again. See you later!')]);
+  if(S.flags.puel_mallin)return say([L('Challwafe','Wüle ka yepayan ko. Pewkayael!','Mañana vengo a buscar agua otra vez. ¡Hasta luego!','Tomorrow I will come for water again. See you later!')]);
   const qs=[{q:L('Challwafe','Wiya ___','Ayer fui a pescar (allá, y volví).'+rh('challwatu'),'Yesterday I went fishing (over there, and came back).'+rh('challwatu')),o:['challwatun','challwatumen','challwatupan'],a:'challwatumen'},
     {q:L('Challwafe','Ko ___','Vine a buscar agua (hacia acá).'+rh('ye'),'I came here to fetch water.'+rh('ye')),o:['yemen','yepan','yen'],a:'yepan'},
     {q:L('Challwafe','Wüle ___','Mañana iré a buscar (allá).'+rh('kintu'),'Tomorrow I will go looking (over there).'+rh('kintu')),o:['kintupayan','kintumean','kintuan'],a:'kintumean'}];
@@ -1370,8 +1370,8 @@ function gLafTalk(){
     [L('Pichiche','K-kelluen...','A-ayúdame...','H-help me...'),
      N('Un niño lafkenche está envuelto en hilos de niebla. Sus palabras se están borrando: ayúdalo a recordarlas y la niebla lo soltará.','A Lafkenche child is wrapped in threads of fog. His words are being erased: help him remember them and the fog will let him go.')],
     [{q:L('Pichiche','Chumleymi? ...Chem pin?','Si te preguntan "¿cómo estás?", ¿qué respondes?','If they ask "how are you?", what do you answer?'),o:['Kümelen','Kümeleymi','Kümeley'],a:'Kümelen'},
-     {q:L('Pichiche','Chumngechi pingekey "gracias"?','¿Cómo se dice "gracias"?','How do you say "thank you"?'),o:['chaltu may','mari mari','pewkayal'],a:'chaltu may'},
-     {q:L('Pichiche','Chumngechi pingekey "hasta luego"?','¿Cómo se dice "hasta luego"?','How do you say "see you later"?'),o:['pewkayal','mari mari','fey no'],a:'pewkayal'}],
+     {q:L('Pichiche','Chumngechi pingekey "gracias"?','¿Cómo se dice "gracias"?','How do you say "thank you"?'),o:['chaltu may','mari mari','pewkayael'],a:'chaltu may'},
+     {q:L('Pichiche','Chumngechi pingekey "hasta luego"?','¿Cómo se dice "hasta luego"?','How do you say "see you later"?'),o:['pewkayael','mari mari','fey no'],a:'pewkayael'}],
     'el niño','the child','Antes de irse te deja epu kofke y meli mari (40) ngülliw.','Before leaving he gives you two kofke and meli mari (40) ngülliw.',
     ()=>{S.items.kofke+=2;S.gold+=40});
 }
@@ -1539,7 +1539,7 @@ function stPaseoTalk(){
   const en=S.gloss==='en',v=rot('spaseo',3);
   if(v===0)return say([L('Wariache','Mari mari... ¿se dice así? Me da no sé qué decirlo en la calle.','Mari mari... ¿se dice así? Me da no sé qué decirlo en la calle.','Mari mari... is that right? It feels odd saying it out loud in the street.'),N('Mira para los lados antes de decirlo. Eso también es el yewen.','He looks around before saying it. That, too, is the yewen.')]);
   if(v===1)return say([L('Wariache','Mi apellido es mapuche, pero yo nunca aprendí. Mi mamá decía que no servía para nada en Santiago.','Mi apellido es mapuche, pero yo nunca aprendí. Mi mamá decía que no servía para nada en Santiago.','My surname is Mapuche, but I never learned. My mom said it was no use in Santiago.'),N('«Ahora en la plaza hay un letrero... y me dieron ganas.»','"Now there is a sign in the plaza... and it made me want to."')]);
-  return say([L('Wariache','Pewkayal!','¡Hasta luego! (pewkayal: nos vemos)','See you! (pewkayal: see you later)'),N('Lo dice rápido y sigue caminando, pero sonríe.','He says it fast and keeps walking, but he is smiling.')]);
+  return say([L('Wariache','Pewkayael!','¡Hasta luego! (pewkayael: nos vemos)','See you! (pewkayael: see you later)'),N('Lo dice rápido y sigue caminando, pero sonríe.','He says it fast and keeps walking, but he is smiling.')]);
 }
 function stFeriaTalk(){
   const en=S.gloss==='en',v=rot('sferia',3);
@@ -1602,7 +1602,7 @@ function stAbuelaTalk(){
 function stLiderTalk(){
   const en=S.gloss==='en';
   if(S.flags.st4)return say([L('Longko waria','Trawün müley! Kom pu che küpay.','¡Hay encuentro! Viene toda la gente.','There is a gathering! Everyone is coming.'),N('La ruka urbana está llena: clases, telar, palin en la cancha de al lado. El werken anota nombres y nombres.','The urban ruka is full: classes, weaving, palin on the field next door. The werken writes down name after name.')]);
-  const qs=[{q:N('Para abrir el trawün ante toda la gente, ¿qué se dice?','To open the gathering before everyone, what do you say?'),o:['Mari mari kom pu che','Pewkayal','Fey no'],a:'Mari mari kom pu che'},
+  const qs=[{q:N('Para abrir el trawün ante toda la gente, ¿qué se dice?','To open the gathering before everyone, what do you say?'),o:['Mari mari kom pu che','Pewkayael','Fey no'],a:'Mari mari kom pu che'},
     {q:N('Para dar las gracias a los que vinieron:','To thank those who came:'),o:['Chaltu may pu che','Amutunge','Kümelen'],a:'Chaltu may pu che'},
     {q:N('Para invitarlos a hablar, uno por uno:','To invite them to speak, one by one:'),o:['Dungunge, chaltu','Umawtunge','Lefnge'],a:'Dungunge, chaltu'}];
   say([L('Longko waria','Mari mari. Estamos organizando un trawün, un gran encuentro.','Mari mari. Estamos organizando un trawün, un gran encuentro.','Mari mari. We are organizing a trawün, a great gathering.'),
@@ -1631,9 +1631,9 @@ const TABLETS={
   saludo:{t:N('Saludar y despedirse','Greeting and leaving'),lines:[
     L('','Mari mari!','Hola (a una persona o a muchas).','Hello (to one person or to many).'),
     L('','Chumleymi? · Kümelen, eymi kay?','¿Cómo estás? · Estoy bien, ¿y tú?','How are you? · I am well, and you?'),
-    L('','Chaltu may! · Pewkayal!','¡Gracias! · ¡Hasta luego!','Thank you! · See you later!')],
-   qs:[{q:L('','Chumleymi?','Te preguntan esto. ¿Qué respondes?','Someone asks you this. What do you answer?'),o:['Kümelen, eymi kay?','Pewkayal!','Mari mari pingen'],a:'Kümelen, eymi kay?'},
-       {q:N('¿Cómo das las gracias?','How do you say thank you?'),o:['Chumleymi?','Chaltu may!','Pewkayal!'],a:'Chaltu may!'}]},
+    L('','Chaltu may! · Pewkayael!','¡Gracias! · ¡Hasta luego!','Thank you! · See you later!')],
+   qs:[{q:L('','Chumleymi?','Te preguntan esto. ¿Qué respondes?','Someone asks you this. What do you answer?'),o:['Kümelen, eymi kay?','Pewkayael!','Mari mari pingen'],a:'Kümelen, eymi kay?'},
+       {q:N('¿Cómo das las gracias?','How do you say thank you?'),o:['Chumleymi?','Chaltu may!','Pewkayael!'],a:'Chaltu may!'}]},
   mew:{t:N('Dónde: mew','Where: mew'),lines:[
     N('mew va después del nombre del lugar: dice dónde estás o adónde vas.','mew comes after the place: it says where you are or where you go.'),
     L('','ruka mew · lafken mew · mawida mew','en la casa · en el mar · en el monte','at home · at the sea · in the forest'),
@@ -1688,7 +1688,7 @@ function tabletTalk(id){
 /* ---------- Nütramkan: a young visitor in every lof who wants to practise talking ---------- */
 const NUTK={
   lof:{who:'Rayen',set:[
-    {q:L('Rayen','Mari mari!','Te saluda.','She greets you.'),o:['Mari mari!','Pewkayal!','Chaltu may!'],a:'Mari mari!'},
+    {q:L('Rayen','Mari mari!','Te saluda.','She greets you.'),o:['Mari mari!','Pewkayael!','Chaltu may!'],a:'Mari mari!'},
     {q:L('Rayen','Chumleymi?','¿Cómo estás?','How are you?'),o:['Kümelen, eymi kay?','Fewla.','Ruka mew.'],a:'Kümelen, eymi kay?'},
     {q:L('Rayen','Iney pingeymi am?','¿Cómo te llamas?','What is your name?'),o:['Iñche @ pingen.','Kümelen.','Lafken mew.'],a:'Iñche @ pingen.'}]},
   n_lof:{who:'Kallfü',set:[
@@ -1722,17 +1722,17 @@ const NUTK2={
     {q:L('Rayen','Iney pingey tami ñuke?','¿Cómo se llama tu mamá?','What is your mother called?'),o:['Tañi ñuke Kallfüray pingey.','Tami ñuke Kallfüray pingey.','Tañi ñuke Kallfüray pingen.'],a:'Tañi ñuke Kallfüray pingey.'},
     {q:L('Rayen','Chew müley tami kuku?','¿Dónde está tu abuela (paterna)?','Where is your (paternal) grandmother?'),o:['Ruka mew müley.','Ruka mew amuan.','Ruka pingey.'],a:'Ruka mew müley.'},
     {q:L('Rayen','Iney am tami chuchu?','¿Quién es tu chuchu?','Who is your chuchu?'),o:['Tañi ñuke ñi ñuke.','Tañi chaw ñi ñuke.','Tañi ñuke ñi chaw.'],a:'Tañi ñuke ñi ñuke.'},
-    {q:L('Rayen','Pewkayal, @!','¡Hasta luego!','See you later!'),o:['Pewkayal!','Mari mari!','Kümelen.'],a:'Pewkayal!'}],
+    {q:L('Rayen','Pewkayael, @!','¡Hasta luego!','See you later!'),o:['Pewkayael!','Mari mari!','Kümelen.'],a:'Pewkayael!'}],
   w_lof:[
     {q:L('Millanao','Mawünküley?','¿Está lloviendo?','Is it raining?'),o:['May, mawünküley.','May, mawünkülen.','Mawün pingey.'],a:'May, mawünküley.'},
-    {q:L('Millanao','Anünge, @.','Siéntate.','Sit down.'),o:['Chaltu may.','Pewkayal.','Anüy.'],a:'Chaltu may.'},
+    {q:L('Millanao','Anünge, @.','Siéntate.','Sit down.'),o:['Chaltu may.','Pewkayael.','Anüy.'],a:'Chaltu may.'},
     {q:L('Millanao','Küdawküleymi?','¿Estás trabajando?','Are you working?'),o:['May, küdawkülen.','May, küdawküley.','Küdaw pingen.'],a:'May, küdawkülen.'},
     {q:L('Millanao','Umawtuley tami kuku?','¿Tu abuela está durmiendo?','Is your grandmother sleeping?'),o:['May, umawtuley.','May, umawtulen.','Umawtu pingey.'],a:'May, umawtuley.'}],
   e_lof:[
     {q:L('Nawel','Chumül akuymi?','¿Cuándo llegaste?','When did you arrive?'),o:['Wiya akun.','Wüle akuan.','Wiya akuy.'],a:'Wiya akun.'},
     {q:L('Nawel','Chumül amuaymi?','¿Cuándo te vas?','When will you leave?'),o:['Wüle amuan.','Wiya amun.','Wüle amuay.'],a:'Wüle amuan.'},
     {q:L('Nawel','Fewla iyaymi?','¿Vas a comer ahora?','Will you eat now?'),o:['Wüla müten.','Wiya.','Kuyfi.'],a:'Wüla müten.'},
-    {q:L('Nawel','Pewkayal, @!','¡Hasta luego!','See you later!'),o:['Pewkayal!','Mari mari!','Fewla.'],a:'Pewkayal!'}]};
+    {q:L('Nawel','Pewkayael, @!','¡Hasta luego!','See you later!'),o:['Pewkayael!','Mari mari!','Fewla.'],a:'Pewkayael!'}]};
 function nutkTalk(lofId){
   const first=!!S.flags['ntk_'+lofId],two=first&&NUTK2[lofId];
   let D=NUTK[lofId],fl='ntk_'+lofId,done=first;const nm=S.name;
@@ -1742,7 +1742,7 @@ function nutkTalk(lofId){
   say([L(D.who,'Mari mari! Nütramkayaiñ?','¡Hola! ¿Conversamos? Estoy aprendiendo y quiero practicar.','Hello! Shall we talk? I am learning and I want to practise.')],()=>{
     choose(L('','Nütramkayaiñ?','¿Conversas con '+D.who+'?','Talk with '+D.who+'?'),[{m:'May',g:S.gloss==='en'?'Yes, let us talk':'Sí, conversemos',v:1},{m:'Wüla feman',g:S.gloss==='en'?'Later':'Después',v:0}],v=>{if(v)step(0)},true,true)});
   function step(i){
-    if(i>=D.set.length){const ls=[L(D.who,'Kümey! Pewkayal!','¡Muy bien! ¡Hasta luego!','Very good! See you later!')];
+    if(i>=D.set.length){const ls=[L(D.who,'Kümey! Pewkayael!','¡Muy bien! ¡Hasta luego!','Very good! See you later!')];
       if(!done){S.flags[fl]=1;S.gold+=15;S.xp+=6;sfx('lvl');ls.push(N('+15 ngülliw · +6 kimün.','+15 ngülliw · +6 kimün.'));
         if(fl.startsWith('ntk2_')&&Object.keys(NUTK2).every(k=>S.flags['ntk2_'+k])&&!S.flags.ntk2_all){S.flags.ntk2_all=1;S.items.mate=(S.items.mate||0)+3;ls.push(N('Conversaste dos veces en los cinco lof. Te regalan tres mate más.','You have talked twice in all five lof. They give you three more mate.'))}
         const all=Object.keys(NUTK).every(k=>S.flags['ntk_'+k]);
@@ -1965,7 +1965,7 @@ function trawunTalk(id){
     choose(sub(Q.q),opts,v=>{track('trawün',v===Q.a,Q.q,Q.o.map(o=>o.replace('@',S.name)),Q.a.replace('@',S.name));if(v===Q.a){sfx('ok');say([L(who,'Kümey!','¡Muy bien!','Very good!'),Q.why],cb)}
       else{sfx('bad');say([L(who,'Kangelu...','Casi...','Almost...'),Q.why,N('Inténtalo de nuevo.','Try again.')],()=>ask(Q,cb))}},false,true)}
   function finish(){
-    const ls=[L(who,'Fey tati. Pewkayal!','Eso es todo por hoy. ¡Hasta luego!','That is all for today. See you later!'),N('Lo que aprendiste quedó escrito en tu chillka:','What you learned is now written in your chillka:')].concat(D.sum);
+    const ls=[L(who,'Fey tati. Pewkayael!','Eso es todo por hoy. ¡Hasta luego!','That is all for today. See you later!'),N('Lo que aprendiste quedó escrito en tu chillka:','What you learned is now written in your chillka:')].concat(D.sum);
     if(!done){S.flags[fl]=1;S.xp+=10;S.gold+=20;sfx('lvl');ls.push(N('+10 kimün · +20 ngülliw.','+10 kimün · +20 ngülliw.'));
       if(fl.startsWith('trw2_')&&TRW_IDS.every(k=>S.flags['trw2_'+k])&&!S.flags.trw2_all){S.flags.trw2_all=1;S.items.mate=(S.items.mate||0)+5;ls.push(N('Tomaste las segundas lecciones de los cinco trawün. Los kimeltuchefe te regalan cinco mate más.','You took the second lessons of all five trawün. The kimeltuchefe give you five more mate.'))}
       if(TRW_IDS.every(k=>S.flags['trw_'+k])&&!S.flags.trw_all){S.flags.trw_all=1;S.items.mate=(S.items.mate||0)+5;ls.push(N('Tomaste las lecciones de los cinco trawün. Los kimeltuchefe te regalan cinco mate: «Sigue aprendiendo, siempre».','You took the lessons of all five trawün. The kimeltuchefe give you five mate: "Keep learning, always."'))}

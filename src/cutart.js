@@ -164,7 +164,7 @@ function renderEndCut(){
     const gr=c.createLinearGradient(0,0,0,LH);gr.addColorStop(0,'rgba(255,214,130,'+(a*.2)+')');gr.addColorStop(1,'rgba(255,170,90,'+(a*.06)+')');c.fillStyle=gr;c.fillRect(0,0,LW,LH);
     for(let k=0;k<6;k++){const x=LW*(.15+k*.14);c.fillStyle='rgba(255,236,180,'+(a*.07)+')';c.beginPath();c.moveTo(x,0);c.lineTo(x+16,0);c.lineTo(x-30,LH);c.lineTo(x-50,LH);c.closePath();c.fill()}
     if(a>.6){c.globalAlpha=(a-.6)/.4;cutWater(c,'cut_gold',frame);c.globalAlpha=1}
-    caWords(['mari mari','chaltu may','küpange','newen','kümey','pewkayal','mapu','lafken','mawida','pewen','kürüf','kimün'],frame,150,14,'255,244,200',11)}
+    caWords(['mari mari','chaltu may','küpange','newen','kümey','pewkayael','mapu','lafken','mawida','pewen','kürüf','kimün'],frame,150,14,'255,244,200',11)}
   else if(i===1){ // the five ngen bow together
     c.drawImage(landLayer('gold'),0,0);cutWater(c,'cut_gold',frame);const names=[undefined,'mawida','pewen','kuruf','lelfun'],epu=S&&S.flags.epu_won,sp=epu?.155:.19,x0=epu?.09:.12;
     if(epu){const x=LW*(x0+5*sp),ec=cutTint(enemyCanvas('epunamun',ET.epunamun.bs,Math.floor(frame/20)%2),'cut_gold'),bow=Math.max(0,Math.sin((frame-50)/40))>.9?3:0;
@@ -181,7 +181,7 @@ function renderEndCut(){
     OV.push(()=>txt('MAPU',mx+mw/2,175,'#ffffff',12,'center'));
     const ppl=[['walker','left',.62],['childf','left',.68],['cook','right',.5],['kona','right',.9]];
     for(const [lk,d,fx] of ppl){const s=cutTint(ctCharSprite(lk,d,Math.floor(frame/9)%4),'cutcity_dawn');ell(c,LW*fx+s.width/2,183,s.width*.4,2,'rgba(0,0,0,.28)');c.drawImage(s,LW*fx,183-s.height)}
-    caWords(['mari mari','chaltu','küpange','newen','kümey','pewkayal','mapu','che'],frame,180,8,'255,240,190',12)}
+    caWords(['mari mari','chaltu','küpange','newen','kümey','pewkayael','mapu','che'],frame,180,8,'255,240,190',12)}
   else{ // home, by the fire, with the kuku
     c.drawImage(landLayer('dusk'),0,0);
     const fade=Math.min(1,t/400);cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');c.fillStyle='rgba(8,6,24,'+(fade*(cutLift('cut_dusk')?.1:.35))+')';c.fillRect(0,0,LW,LH);
@@ -266,7 +266,7 @@ function drawLanScene(c,L){
     for(let k=0;k<30;k++){const p=((frame*1.4+k*29)%160)/160;R(c,Math.round(LW*.5+Math.sin(k*1.3+p*5)*90*(1-p)+p*LW*.42),Math.round(136-p*124),k%3?2:1,k%3?2:1,'rgba(255,236,160,'+(1-p).toFixed(2)+')')}
     const g2=c.createRadialGradient(LW*.5,130,10,LW*.5,130,LW*.7);g2.addColorStop(0,'rgba(255,220,140,.18)');g2.addColorStop(1,'rgba(255,200,100,0)');c.fillStyle=g2;c.fillRect(0,0,LW,LH);c.restore()}
   else{ // Mapudungun words crumbling and falling into the fog, ash in the air
-    const W=['mari mari','chumleymi','kümelen','chaltu may','pewkayal','newen','ruka','lafken','mapu'];
+    const W=['mari mari','chumleymi','kümelen','chaltu may','pewkayael','newen','ruka','lafken','mapu'];
     for(let k=0;k<W.length;k++){const p=((frame*.6+k*37)%180)/180,x=LW*(.1+.8*((k*41)%W.length)/W.length)+Math.sin(p*9+k)*3,y=24+p*90;
       const cut=Math.floor(W[k].length*Math.max(0,p-.35)/.65),w=W[k].slice(0,W[k].length-cut);   // the words lose their letters as they fall
       if(w)OV.push(()=>txt(w,x,y,'rgba(220,224,236,'+(Math.max(0,.85-p)).toFixed(2)+')',11,'center'))}

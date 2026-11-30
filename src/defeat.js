@@ -209,7 +209,7 @@ function drawNgoy(c,A,D){const Q=A.Q,t=A.t,al=dFade(A);
   if(t<80){const a=t/75,r=4+a*12+Math.sin(t)*1.5,ex=X+A.ex,ey=Y+A.ey;const g=c.createRadialGradient(ex,ey,0,ex,ey,r);g.addColorStop(0,'rgba(255,255,240,.95)');g.addColorStop(.4,'rgba(255,120,60,'+(.5+a*.4)+')');g.addColorStop(1,'rgba(255,60,30,0)');c.fillStyle=g;c.beginPath();c.arc(ex,ey,r,0,6.283);c.fill()}
   drawFX(c,A,al);
   for(const p of A.fx)if(p.k==='n'){c.globalAlpha=Math.min(1,p.l/30)*al;defNote(c,Math.round(p.x),Math.round(p.y),p.col);c.globalAlpha=1}
-  if(t>=230&&t<330){const w=t<280?'Mari mari':'Pewkayal',tt=(t-230)%50,wa=Math.min(1,tt/10)*Math.max(0,1-(tt-34)/16);
+  if(t>=230&&t<330){const w=t<280?'Mari mari':'Pewkayael',tt=(t-230)%50,wa=Math.min(1,tt/10)*Math.max(0,1-(tt-34)/16);
     OV.push(()=>{ctx.save();ctx.globalAlpha=wa*al;txt(w,A.x0+Q.W/2+(t<280?-16:16),A.gy-44-tt*.35,'#fff6d8',12,'center');ctx.restore()})}}
 
 /* ---------- Ngamleftripael ---------- */

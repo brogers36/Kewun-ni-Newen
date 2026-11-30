@@ -267,7 +267,7 @@ function dinnerTalk(){
         after:[L('Pichikeche','Küpayu!','¡Vamos!','Coming!')]},
       {q:N('Que se sienten los dos.','Tell the two of them to sit down.'),o:['Anümu!','Anünge!','Anümün!'],a:'Anümu!',hint:['A dos personas: -mu.','To two people: -mu.']},
       {q:N('Pide el pan.','Ask for the bread.'),o:['Elumuen kofke.','Kofke pingen.','Kofketuan.'],a:'Elumuen kofke.',hint:['Pides que te den algo: elumuen, «dame».','You are asking to be given something: elumuen, "give me".']},
-      {q:N('La comida estaba rica. Da las gracias.','The food was good. Say thank you.'),o:['Chaltu may.','Pewkayal.','Mari mari.'],a:'Chaltu may.'}],()=>{
+      {q:N('La comida estaba rica. Da las gracias.','The food was good. Say thank you.'),o:['Chaltu may.','Pewkayael.','Mari mari.'],a:'Chaltu may.'}],()=>{
       S.flags.cena_ok=1;swCheck();persist();sfx('lvl');
       say([N('Los niños se ríen y repiten «küpamu, anümu» toda la cena, mandándose entre ellos. La mamá te guiña un ojo.','The children laugh and repeat "küpamu, anümu" all through dinner, bossing each other around. The mother winks at you.'),
         L('Ñuke','Fillantü!','¡Todos los días!','Every day!')].concat(S.flags.tel_ok?[N('Abajo, en el patio, algo enorme y gris se acomoda y bosteza.','Down in the courtyard, something huge and grey settles in and yawns.')]:[]))},'cena en mapudungun'))}

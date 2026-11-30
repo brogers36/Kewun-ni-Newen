@@ -335,7 +335,7 @@ function trafkintuTalk(){
           S.gold-=price;S.items[it]=(S.items[it]||0)+1;sfx(fair?'ok':'bad');
           return say([fair?L('Trafkintufe','Kümey!','Buen trato para los dos.','A good deal for both of us.'):L('Trafkintufe','Hehe...','(Se ríe.) Pagaste '+price+'. ¡En la tienda valía '+base+'!','(She laughs.) You paid '+price+'. In the shop it was '+base+'!')],offer)}
         sfx(fair?'bad':'ok');say([fair?N('Era un buen precio: '+price+' ('+numW(price)+').','That was a good price: '+price+' ('+numW(price)+').'):L('Trafkintufe','Kimimi!','¡No te dejas engañar! Pedía '+price+'.','You cannot be fooled! I was asking '+price+'.')],offer)},false,true)};
-    const end=()=>{const ls=[L('Trafkintufe','Pewkayal!',good+'/5 tratos bien decididos.',good+'/5 deals judged right.')];
+    const end=()=>{const ls=[L('Trafkintufe','Pewkayael!',good+'/5 tratos bien decididos.',good+'/5 deals judged right.')];
       if(good>=4&&first){S.flags.traf_done=1;S.items.lawen=(S.items.lawen||0)+2;sfx('lvl');ls.push(N('Te regala dos lawen: «Quien sabe contar en mapudungun no se deja engañar».','She gives you two lawen: "Whoever can count in Mapudungun is never fooled."'))}
       persist();say(ls)};
     offer()})}
