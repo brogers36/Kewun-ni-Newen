@@ -40,7 +40,7 @@ lof:{name:'Lof',g:{es:'La comunidad',en:'The community'},floor:',',bg:'coast',so
 kuyum:{name:'Kuyüm',g:{es:'Las dunas',en:'The dunes'},floor:'.',bg:'coast',song:'coast',
  tablets:{'2,5':'saludo'},
  edges:{left:{to:'lof',x:32,y:9},right:{to:'mawida',x:1,y:7},down:{to:'l_wapi',x:8,y:1}},digs:{'6,8':{what:'piwke'},'7,3':{what:'pali',req:'laf_paliq'}},
- signs:{'25,11':[L('Kura','Kiñe wirintungechi kura pi: Kiñe, epu, küla, meli. Pengey meli rakiñ wirintungechi kura mew faw püle.','Una piedra tallada dice: «uno, dos, tres, cuatro». Hay cuatro piedras con números en las dunas.','A carved stone says: «one, two, three, four». There are four numbered stones in the dunes.')],'20,5':[N('Un viento fuerte y frío cierra el paso. Solo el don de Ngen-kürüf, el ngen del viento, podría abrirlo (otra región).','A strong, cold wind blocks the way. Only the gift of Ngen-kürüf, the wind ngen, could open it (another region).')]},
+ signs:{'25,11':[L('Kura','Kiñe wirintukungechi kura pi: Kiñe, epu, küla, meli. Pengey meli rakiñ wirintukungechi kura mew faw püle.','Una piedra tallada dice: «uno, dos, tres, cuatro». Hay cuatro piedras con números en las dunas.','A carved stone says: «one, two, three, four». There are four numbered stones in the dunes.')],'20,5':[N('Un viento fuerte y frío cierra el paso. Solo el don de Ngen-kürüf, el ngen del viento, podría abrirlo (otra región).','A strong, cold wind blocks the way. Only the gift of Ngen-kürüf, the wind ngen, could open it (another region).')]},
  chests:{'23,5':'locked','29,10':'numgift'},dive:{'17,3':'piwke'},
  pz:{kind:'N',tiles:{'12,10':{lab:'kiñe',i:0},'28,4':{lab:'epu',i:1},'6,4':{lab:'küla',i:2},'20,8':{lab:'meli',i:3}}},
  ents:[{id:'pescadora',kind:'npc',look:'fisherw',fem:1,x:3,y:6,talk:()=>pescadoraTalk()},
@@ -64,7 +64,7 @@ d1:{name:'Trelke-wekufü ñi ruka · 1',g:{es:'La cueva del trelke-wekufü (piso
  edges:{left:{to:'inaltu',x:21,y:5}},stairs:{to:'d2',x:1,y:6},
  chests:{'2,8':'lawen1','20,1':'piwke'},konew:{'7,3':K1},
  pz:{kind:'J',tiles:{'17,4':{lab:'kallfü',col:'#3c78f0',i:0},'20,4':{lab:'lig',col:'#f8f8f8',i:1},'14,4':{lab:'kelü',col:'#e83030',i:2}}},
- signs:{'18,7':[L('Kura','Kiñe wirintungechi kura pi: "Kallfü, lig, kelü." Müley tami lüpümafiel küla frasero.','Una piedra tallada: «azul, blanco, rojo». Tres braseros esperan su fuego.','A carved stone: «blue, white, red». Three braziers wait for their fire.')]},
+ signs:{'18,7':[L('Kura','Kiñe wirintukungechi kura pi: "Kallfü, lig, kelü." Müley tami lüpümafiel küla frasero.','Una piedra tallada: «azul, blanco, rojo». Tres braseros esperan su fuego.','A carved stone: «blue, white, red». Three braziers wait for their fire.')]},
  ents:[{kind:'enemy',x:3,y:2,party:['laftrache','laftrache']},{kind:'enemy',x:4,y:8,party:['anchi']},
    {kind:'enemy',x:16,y:2,party:['chonchon','laftrache']},{kind:'enemy',x:16,y:7,party:['chonchon','chonchon']},
    {id:'mini1',kind:'enemy',x:19,y:9,party:['nidol','laftrache','laftrache'],fixed:1,mini:1,flag:'mini1',
@@ -122,7 +122,7 @@ l_islote:{name:'Külakura wapi',g:{es:'Los islotes de piedra (zona difícil)',en
  ents:[{kind:'enemy',x:8,y:5,party:['nidol','nidol']},{kind:'enemy',x:14,y:9,party:['nguruvilu','nidol']},{kind:'enemy',x:20,y:4,party:['nidol','laftrache','laftrache']},{kind:'enemy',x:28,y:7,party:['nguruvilu','nguruvilu']}]},
 n_rupu:{region:'nagche',name:'Nagche rüpü',g:{es:'El camino a los llanos',en:'The road to the lowlands'},floor:',',bg:'field',song:'nag',
  edges:{left:{to:'inaltu',x:30,y:7},right:{to:'n_lof',x:1,y:9}},
- signs:{'5,11':[L('Kura','Kiñe wirintungechi kura pi: pikun püle epu, puel püle kayu.','Una piedra tallada: «Desde esta piedra: hacia el pikun, epu; hacia el puel, kayu».','A carved stone: «From this stone: toward the pikun, epu; toward the puel, kayu».'),N('Abajo hay una marca, como si algo estuviera enterrado. Párate en el lugar y presiona A para buscar. Tu chillka tiene los rumbos.','Below there is a mark, as if something were buried. Stand on the spot and press A to search. Your chillka has the directions.')]},
+ signs:{'5,11':[L('Kura','Kiñe wirintukungechi kura pi: pikun püle epu, puel püle kayu.','Una piedra tallada: «Desde esta piedra: hacia el pikun, epu; hacia el puel, kayu».','A carved stone: «From this stone: toward the pikun, epu; toward the puel, kayu».'),N('Abajo hay una marca, como si algo estuviera enterrado. Párate en el lugar y presiona A para buscar. Tu chillka tiene los rumbos.','Below there is a mark, as if something were buried. Stand on the spot and press A to search. Your chillka has the directions.')]},
  digs:{'11,9':'nrupu'},
  ents:[{kind:'enemy',x:9,y:4,party:['kolokolo']},{kind:'enemy',x:16,y:9,party:['kolokolo','kolokolo']},{kind:'enemy',x:25,y:3,party:['chonchon','kolokolo']},
    {kind:'enemy',x:24,y:10,party:['anchi','kolokolo','kolokolo']}]},
@@ -255,7 +255,7 @@ p_pewen:{region:'pewenche',name:'Pewen mapu',g:{es:'El bosque de pewenes',en:'Th
  edges:{left:{to:'p_lof',x:32,y:9},right:{to:'p_pire',x:1,y:7}},chests:{'27,2':'piwke','27,13':'mawgift'},
  digs:{'16,12':{what:'ngulliw',req:'mql_pew'},'8,9':{what:'piwke',req:'pew_ngu2'}},
  pz:{kind:'N',tiles:{'9,3':{lab:'rimü',i:2},'12,3':{lab:'pewü',i:0},'15,3':{lab:'pukem',i:3},'18,3':{lab:'walüng',i:1}}},
- signs:{'13,5':[L('Kura','Kiñe wirintungechi kura pi: «Rayen mew llitukey; pire mew afkey». Müley meli kura.','Una piedra tallada: «Empieza con las flores; termina con la nieve». Cuatro piedras esperan.','A carved stone: «It begins with the flowers; it ends with the snow». Four stones wait.'),N('Tu chillka tiene las estaciones del año.','Your chillka has the seasons of the year.')]},
+ signs:{'13,5':[L('Kura','Kiñe wirintukungechi kura pi: «Rayen mew llitukey; pire mew afkey». Müley meli kura.','Una piedra tallada: «Empieza con las flores; termina con la nieve». Cuatro piedras esperan.','A carved stone: «It begins with the flowers; it ends with the snow». Four stones wait.'),N('Tu chillka tiene las estaciones del año.','Your chillka has the seasons of the year.')]},
  ents:[{kind:'enemy',x:10,y:6,party:['kura','kura']},{kind:'enemy',x:20,y:6,party:['pire','pire']},{kind:'enemy',x:26,y:6,party:['kutral','kura','pire']},
    {kind:'enemy',x:12,y:12,party:['kutral','pire']},{kind:'enemy',x:26,y:14,party:['kura','kutral','pire']}]},
 p_pire:{region:'pewenche',name:'Pire mapu',g:{es:'Los campos de nieve',en:'The snowfields'},floor:'.',bg:'mount',song:'pew',pal:'pewenche',trees:'pewen',
@@ -267,7 +267,7 @@ p_pire:{region:'pewenche',name:'Pire mapu',g:{es:'Los campos de nieve',en:'The s
  ents:[{kind:'enemy',x:6,y:4,party:['pire','pire','pire']},{kind:'enemy',x:18,y:9,party:['kura','pire']},{kind:'enemy',x:9,y:9,party:['kutral','pire']},
    {kind:'enemy',x:7,y:13,party:['pire','pire']},{kind:'enemy',x:27,y:14,party:['pire','kura','kutral']}]},
 p_degin:{region:'pewenche',name:'Wente degiñ',g:{es:'El filo ventoso de la cordillera',en:'The windy ridge of the mountains'},floor:'.',bg:'mount',song:'pew',pal:'pewenche',trees:'pewen',
- signs:{'26,10':[L('Kura','Kiñe wirintungechi kura pi: «Puel püle: Puel rüpü.»','Una piedra tallada señala al este: «Hacia el puel: el camino a Puelmapu». El filo se abre por ahí, bajando.','A carved stone points east: «Toward the puel: the road to Puelmapu». The ridge opens that way, going down.')]},edges:{down:{to:'p_pire',x:6,y:1}},chests:{'25,4':'nam'},konew:{'25,7':K12},digs:{'16,9':{}},
+ signs:{'26,10':[L('Kura','Kiñe wirintukungechi kura pi: «Puel püle: Puel rüpü.»','Una piedra tallada señala al este: «Hacia el puel: el camino a Puelmapu». El filo se abre por ahí, bajando.','A carved stone points east: «Toward the puel: the road to Puelmapu». The ridge opens that way, going down.')]},edges:{down:{to:'p_pire',x:6,y:1}},chests:{'25,4':'nam'},konew:{'25,7':K12},digs:{'16,9':{}},
  ents:[{kind:'enemy',x:7,y:5,party:['pire','pire','kura']},{kind:'enemy',x:18,y:2,party:['kutral','kura']},{kind:'enemy',x:26,y:9,party:['pire','kutral','kura']}]},
 p_lil:{region:'pewenche',name:'Lil mapu',g:{es:'Los riscos de lava (zona difícil)',en:'The lava crags (hard area)'},floor:'.',bg:'crater',song:'pew',pal:'ash',trees:'pewen',lava:1,
  edges:{up:{to:'p_pillan',x:16,y:11}},chests:{'26,3':'mawgift'},stones:{'20,5':'num2'},digs:{'17,6':{}},
@@ -363,7 +363,7 @@ wd1:{region:'williche',name:'Kaleuche ñi lolo · 1',g:{es:'La cueva del Kaleuch
  edges:{right:{to:'w_inaltu',x:24,y:6}},stairs:{to:'wd2',x:22,y:2},
  chests:{'3,8':'piwke','20,8':'lawen1'},konew:{'14,8':K9},
  pz:{kind:'J',tiles:{'2,2':{lab:'karü',col:'#30c040',i:0},'4,2':{lab:'chod',col:'#f0d020',i:1},'2,4':{lab:'kurü',col:'#303030',i:2}}},
- signs:{'5,4':[L('Kura','Kiñe wirintungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada: «verde, amarillo, negro». Tres braseros esperan su fuego.','A carved stone: «green, yellow, black». Three braziers wait for their fire.')]},
+ signs:{'5,4':[L('Kura','Kiñe wirintukungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada: «verde, amarillo, negro». Tres braseros esperan su fuego.','A carved stone: «green, yellow, black». Three braziers wait for their fire.')]},
  ents:[{kind:'enemy',x:19,y:2,party:['kowek','kowek']},{kind:'enemy',x:9,y:8,party:['kowek','mawek']},{kind:'enemy',x:12,y:2,party:['mawek']},
    {id:'wmini1',kind:'enemy',x:19,y:10,party:['kamawetu','kowek'],fixed:1,mini:1,flag:'wmini1',
      pre:[N('Un ternero de pelaje dorado, con un solo cuerno brillante en la frente, sale del agua: el kamawetu.','A golden-haired calf with a single shining horn on its forehead comes out of the water: the kamawetu.')]}]},
@@ -478,7 +478,7 @@ ngen5:{region:'puelmapu',ngenmap:1,name:'Ngen-lelfün',g:{es:'El círculo de pie
    say(ls)}}]},
 ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:'La tierra del olvido: el umbral de la niebla',en:'The land of forgetting: the threshold of the fog'},floor:',',bg:'fjord',song:'ngoy',pal:'niebla',trees:'mawida',fog:1,
  edges:{right:{to:'rupu',x:1,y:10},left:{to:'g_lafken',x:30,y:7}},
- signs:{'8,5':[L('','Kiñe wirintungechi kura pi: «Faw müley Ti Fütra Ngoymatulfe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw müley Ti Fütra Ngoymatulfe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
  ents:[{id:'ngoyku',kind:'npc',look:'elder2',fem:1,x:8,y:4,dir:'down',fixed:1,talk:()=>ngoymanTalk(),bub:['...']},
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:'La costa robada',en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
@@ -502,7 +502,7 @@ g_pewen:{region:'ngoyman',name:'Ngoyman pire',g:{es:'La cordillera robada',en:'T
 g_wil:{region:'ngoyman',name:'Ngoyman mawida',g:{es:'El bosque robado',en:'The stolen rainforest'},floor:',',bg:'rainforest',song:'ngoy',pal:'ngoywil',trees:'lawal',fog:1,
  edges:{right:{to:'g_pewen',x:1,y:7},left:{to:'g_puel',x:30,y:7}},chests:{'27,9':'numgift'},
  pz:{kind:'J',tiles:{'6,3':{lab:'kelü',col:'#d84040',i:0},'8,3':{lab:'lig',col:'#f0ead8',i:1},'10,3':{lab:'kurü',col:'#303030',i:2}}},
- signs:{'8,4':[L('','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada dice: «rojo, blanco, negro». Tienes que encender tres braseros.','A carved stone says: «red, white, black». You have to light three braziers.')]},
+ signs:{'8,4':[L('','Kiñe wirintukungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada dice: «rojo, blanco, negro». Tienes que encender tres braseros.','A carved stone says: «red, white, black». You have to light three braziers.')]},
  ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:11,y:8,party:['kamawetu','ngoyam']},{kind:'enemy',x:23,y:3,party:['basilisko','kamawetu']},{kind:'enemy',x:5,y:10,party:['ngoyam','basilisko','kamawetu']},
    {kind:'enemy',x:19,y:2,party:['kamawetu', 'basilisko']},{kind:'enemy',x:14,y:1,party:['basilisko', 'ngoyam', 'ngoyam']},{kind:'enemy',x:22,y:6,party:['kamawetu', 'kamawetu', 'basilisko']}]},
@@ -515,7 +515,7 @@ g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The st
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
  edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
- signs:{'8,5':[L('','Kiñe wirintungechi kura pi: «Faw umawtuley Ti Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw umawtuley Ti Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
  ents:[]},
 g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
  stairs:{to:'g_wulngin',x:8,y:3},
@@ -616,9 +616,9 @@ MAPS.g_pewen.pz.hint=N("Pista: de lo menor a lo mayor. «Warangka» es mil, y la
 MAPS.d1.pz.hint=N("Pista: los colores se aprenden mirando. Lig es el color de la pire (la nieve); kelü, el del mollfüñ (la sangre); kallfü, el del wenu (el cielo) en un día claro. Mira el fuego de cada brasero.","Hint: colours are learned by looking. Lig is the colour of the pire (the snow); kelü, of the mollfüñ (the blood); kallfü, of the wenu (the sky) on a clear day. Look at the fire of each brazier.");
 MAPS.wd1.pz.hint=N("Pista: los colores se aprenden mirando. Kurü es el color de la pun (la noche); karü, el del kachu (el pasto) nuevo; chod, el del antü (el sol) cuando ya baja. Mira el fuego de cada brasero.","Hint: colours are learned by looking. Kurü is the colour of the pun (the night); karü, of new kachu (grass); chod, of the antü (the sun) as it goes down. Look at the fire of each brazier.");
 MAPS.g_wil.pz.hint=N("Pista: los colores se aprenden mirando. Kurü es el color de la pun (la noche); kelü, el del mollfüñ (la sangre); lig, el de la pire (la nieve). Mira el fuego de cada brasero.","Hint: colours are learned by looking. Kurü is the colour of the pun (the night); kelü, of the mollfüñ (the blood); lig, of the pire (the snow). Look at the fire of each brazier.");
-MAPS.d1.signs['18,7']=[L('Kura','Kiñe wirintungechi kura pi: «Kallfü, lig, kelü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kallfü, lig, kelü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kallfü, lig, kelü». Three braziers wait for their fire.')];
-MAPS.wd1.signs['5,4']=[L('Kura','Kiñe wirintungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Karü, chod, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Karü, chod, kurü». Three braziers wait for their fire.')];
-MAPS.g_wil.signs['8,4']=[L('Kura','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kelü, lig, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kelü, lig, kurü». Three braziers wait for their fire.')];
+MAPS.d1.signs['18,7']=[L('Kura','Kiñe wirintukungechi kura pi: «Kallfü, lig, kelü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kallfü, lig, kelü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kallfü, lig, kelü». Three braziers wait for their fire.')];
+MAPS.wd1.signs['5,4']=[L('Kura','Kiñe wirintukungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Karü, chod, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Karü, chod, kurü». Three braziers wait for their fire.')];
+MAPS.g_wil.signs['8,4']=[L('Kura','Kiñe wirintukungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kelü, lig, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kelü, lig, kurü». Three braziers wait for their fire.')];
 MAPS.p_pewen.pz.hint=N('Pista: en pukem cae la pire; en walüng quema el antü; pewü trae los rayen; en rimü se caen las hojas.','Hint: in pukem the pire falls; in walüng the antü burns; pewü brings the rayen; in rimü the leaves fall.');
 MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche mülekelu es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche mülekelu is what lies beneath everything.');
 
@@ -654,7 +654,7 @@ fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (p
 fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd3',wall:'ngoywine',fog:1,
  edges:{left:{to:'fd2',x:20,y:9}},stairs:{to:'fd4',x:1,y:2},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'9,3':KF},
- signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
+ signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
  pz:{kind:'J',tiles:{'3,2':{lab:'chod',col:'#f0d020',i:2},'7,2':{lab:'kurü',col:'#303030',i:0},'2,4':{lab:'kelü',col:'#e83030',i:3},'6,4':{lab:'kallfü',col:'#3c78f0',i:1}},
   hint:N('Pista: los colores se aprenden mirando. Chod es el color del antü (el sol) cuando ya baja; kelü, el del mollfüñ (la sangre); kurü, el de la pun (la noche); kallfü, el del wenu (el cielo) en un día claro.','Hint: colours are learned by looking. Chod is the colour of the antü (the sun) as it goes down; kelü, of the mollfüñ (the blood); kurü, of the pun (the night); kallfü, of the wenu (the sky) on a clear day.')},
  ents:[{kind:'enemy',x:4,y:2,party:['ngoyam','fmewlen']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:12,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:4,y:8,party:['ngoyam','ngoyam','ngoyam']},
@@ -670,7 +670,7 @@ fd4:{region:'ngoyman',name:'Ngoyman ñi lolo · 4',g:{es:'La cueva del olvido (p
 fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (piso 5)',en:'The cave of forgetting (floor 5)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd5',wall:'ngoyblood',fog:1,
  edges:{left:{to:'fd4',x:20,y:9}},stairs:{to:'g_ngoyman',x:8,y:10},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'20,6':KF5},
- signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu frasero.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
+ signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu frasero.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
  pz:{kind:'J',tiles:{'2,2':{lab:'kallfü',col:'#3c78f0',i:3},'5,2':{lab:'lig',col:'#f8f8f8',i:0},'8,2':{lab:'karü',col:'#30c040',i:2},'3,4':{lab:'kelü',col:'#e83030',i:4},'6,4':{lab:'chod',col:'#f0d020',i:1}},
   hint:N('Pista: los colores se aprenden mirando. Kelü es el color del mollfüñ (la sangre); karü, el del kachu (el pasto) nuevo; lig, el de la pire (la nieve); kallfü, el del wenu (el cielo) en un día claro; chod, el del antü (el sol) cuando ya baja.','Hint: colours are learned by looking. Kelü is the colour of the mollfüñ (the blood); karü, of new kachu (grass); lig, of the pire (the snow); kallfü, of the wenu (the sky) on a clear day; chod, of the antü (the sun) as it goes down.')},
  ents:[{kind:'enemy',x:5,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:20,y:2,party:['kurutoro','fmewlen','ngoyam']},{kind:'enemy',x:13,y:8,party:['fmewlen','ngoyam','ngoyam']},

@@ -661,3 +661,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Nov 30) ✓ Brandon: en la secuencia de Lan kewün, la gente dice ahora **"Werkülewaiñ taiñ newen!"** (antes "Llownge taiñ newen!"). También en el eco del lonko (scripts.js). ✓ Traducción de Brandon: '¡Te enviaremos nuestra fuerza!' / 'We will send you our strength!'.
 
 - (Nov 30) ✓ Brandon: **pewkayal → pewkayael** en todo el juego (despedidas, opciones de quiz, palabras flotantes de las escenas). ⚠ Desglose provisorio en Kewun_desglose.xlsx: pe-w-ka-ya-el 'ver · recíproco · continuativo · no realizado · nominalizador objetivo'; revisar en la página de revisión (#44).
+
+- (Nov 30) ✓ Brandon: **wirintungechi → wirintukungechi** en todas las piedras talladas (14 en maps.js: «Kiñe wirintukungechi kura pi: …»). ⚠ Desglose provisorio: wiri-ntuku-nge-chi 'rayar · -ntuku- · pasiva · -chi adjetivizador' ('tallado, grabado'); revisar en la página de revisión.
