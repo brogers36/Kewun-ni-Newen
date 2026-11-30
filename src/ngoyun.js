@@ -164,7 +164,7 @@ function llawTalk(){const en=S.gloss==='en',lw=llawName();
     N('«Aquí guardé todo lo que se te olvidó en el camino: cada palabra que se te escapó, cada respuesta que fallaste. Las fui juntando una por una mientras tú seguías caminando.»','"Here I kept everything you forgot along the way: every word that slipped away, every answer you missed. I gathered them one by one while you kept walking."'),
     N('«No soy un wekufü. Soy lo que todavía te falta aprender. Si quieres que vuelva contigo, demuéstrame que ya no me necesitas para acordarte.»','"I am not a wekufü. I am what you still have to learn. If you want me back with you, show me you no longer need me to remember."')],()=>
     choose(L(lw,'Weychayayu?','¿Peleamos tú y yo?','Shall we fight, you and I?'),
-      [{m:'May, weychayayu!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':'Todavía no estoy preparado',v:0}],v=>{
+      [{m:'May, weychayayu!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':(GA('Todavía no estoy preparado','Todavía no estoy preparada')),v:0}],v=>{
       if(!v)return say([N('Tu sombra se vuelve a sentar junto al fuego apagado. «Aquí voy a estar», dice. «Siempre estoy.»','Your shadow sits back down by the dead fire. "I will be here," it says. "I always am."')]);
       ET.llawfen.name=lw;
       say([N('Tu sombra levanta los brazos igual que tú. A su alrededor se encienden tres sellos de luz: tus propias palabras.','Your shadow raises its arms just as you do. Three seals of light kindle around it: your own words.')],()=>{

@@ -176,7 +176,7 @@ function shop(where){
   }
 }
 function ngenTalk(){const ls=[L('Ngen-lafken','Mapudungukeaiñ!','¡Hablemos mapudungun!',"Let's speak Mapudungun!")];
-  if(!S.flags.sb1)ls.push(N('«Una cosa más... En los pantanos del sur de las dunas duerme una fütra filu (una culebra gigante) peluda, con crin de kawellu (caballo). Camina por donde el barro burbujea, junto al agua del este. Pero ve preparado: solo las palabras justas rompen sus sellos.»','"One more thing... In the marshes south of the dunes sleeps a hairy futra filu (a giant snake) with a kawellu (horse) mane. Walk where the mud bubbles, by the eastern water. But go prepared: only the right words break its seals."'));
+  if(!S.flags.sb1)ls.push(N('«Una cosa más... En los pantanos del sur de las dunas duerme una fütra filu (una culebra gigante) peluda, con crin de kawellu (caballo). Camina por donde el barro burbujea, junto al agua del este. Pero ve '+GA('preparado','preparada')+': solo las palabras justas rompen sus sellos.»','"One more thing... In the marshes south of the dunes sleeps a hairy futra filu (a giant snake) with a kawellu (horse) mane. Walk where the mud bubbles, by the eastern water. But go prepared: only the right words break its seals."'));
   say(ls)}
 function fireSave(){
   S.hp=maxHP();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
@@ -460,7 +460,7 @@ function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
   say([again?N('El lonko sonríe y vuelve a contarlo, con las mismas palabras de siempre.','The lonko smiles and tells it again, in the same words as always.')
        :N('El lonko atiza el kütral. «Antes de que te vayas, escucha un epew. Me lo contó mi kuku, a ella el suyo.»','The lonko stirs the kütral. "Before you go, listen to an epew. My kuku told it to me, and hers to her."'),
      L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse')].concat(PANGI_EPEW,[
-     N('«Tú eres pequeño, '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),
+     N('«Tú eres '+GA('pequeño','pequeña')+', '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),
      N('«Y mira: el pangi, tan fuerte, también necesitó al dewü. Nos necesitamos unos a otros.»','"And look: the pangi, so strong, needed the dewü too. We need one another."'),
      L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.')]),
     ()=>{back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
@@ -833,7 +833,7 @@ function sbossWake(sb){
     chadikura:[N('La tierra blanda cruje bajo tus pies... y la sal entera se levanta y se arma sola: un gigante de cristal blanco con grietas que brillan verdes. El Elëngasëm, el gigante acorazado de las llanuras del este, despierta a medias.','The soft ground crunches under your feet... and the salt itself rises and assembles: a giant of white crystal with cracks that glow green. The Elëngasëm, the armored giant of the eastern plains, half-wakes.'),
       N('Tres sellos de luz lo protegen. El primero susurra: «¡Despierta!»','Three seals of light protect it. The first whispers: «Wake up!»')],
     kalku:[N('El pasto gris se abre y una figura flaca sale de la tierra agrietada, envuelta en un manto de plumas negras, con un bastón de hueso: el Fütra Kalku, el que vendió las tierras a la niebla.','The grey grass parts and a gaunt figure rises from the cracked earth, wrapped in a cloak of black feathers, carrying a bone staff: the Fütra Kalku, the one who sold the lands to the fog.'),
-      L('Fütra Kalku','Ngoyman ñi duam mew küdawken. Eymi... ngoymangeaymi.','Trabajo para el olvido. Y tú... serás olvidado.','I work for the forgetting. And you... will be forgotten.'),
+      L('Fütra Kalku','Ngoyman ñi duam mew küdawken. Eymi... ngoymangeaymi.','Trabajo para el olvido. Y tú... serás '+GA('olvidado','olvidada')+'.','I work for the forgetting. And you... will be forgotten.'),
       N('Tres sellos de sombra lo protegen. El primero susurra: «¡Ten miedo!»','Three seals of shadow protect him. The first whispers: «Be afraid!»')]}[sb.boss];
   say(pre,()=>startBattle([sb.boss],{boss:1,sflag:sb.flag}));
 }
@@ -848,7 +848,7 @@ const MACHIQ={
   ask:L('Machi','Kintulen foye tapül, chaltu may. Lonko mew dungunge.','Búscame hojas de foye, por favor. Habla con el lonko.','Find me foye leaves, please. Speak with the lonko.'),
   remind:N('«Las hojas del foye viejo, en Fotra mapu: el árbol solo entre los dos brazos de agua. Párate a su pie, por el lado norte, y pídele permiso.»','"The leaves of the old foye, in Fotra mapu: the lone tree between the two arms of water. Stand at its foot, on the north side, and ask its leave."'),
   thanks:L('Machi','Küme foye! Chaltu may.','¡Buen foye! Gracias.','Good foye! Thank you.'),
-  after:N('Machuca las hojas, las hierve y le lleva el remedio al niño. Después vuelve y pone dos lawen en tus manos. «El lonko habló por ti y tú caminaste por el lof. Así se cuida una comunidad. Cuando estés herido, ven a verme.»','She crushes the leaves, boils them and takes the remedy to the child. Then she returns and puts two lawen in your hands. "The lonko spoke for you and you walked for the lof. That is how a community is cared for. When you are hurt, come and see me."'),
+  after:N('Machuca las hojas, las hierve y le lleva el remedio al niño. Después vuelve y pone dos lawen en tus manos. «El lonko habló por ti y tú caminaste por el lof. Así se cuida una comunidad. Cuando estés '+GA('herido','herida')+', ven a verme.»','She crushes the leaves, boils them and takes the remedy to the child. Then she returns and puts two lawen in your hands. "The lonko spoke for you and you walked for the lof. That is how a community is cared for. When you are hurt, come and see me."'),
   give:L('Machi','Epu lawen eluaeyu.','Te doy dos lawen.','I give you two lawen.'),
   reward:()=>{S.items.lawen+=2}},
  nag:{gate:'nag_lonko',
@@ -857,7 +857,7 @@ const MACHIQ={
   ask:L('Machi','Kintulen menoko ko, chaltu may. Lonko mew dungunge.','Búscame agua del menoko, por favor. Habla con el lonko.','Find me menoko water, please. Speak with the lonko.'),
   remind:N('«Con el metawe del lonko, saca agua del ojo de agua del rincón del amanecer, el del nororiente del menoko: el agua más quieta.»','"With the lonko\'s metawe, draw water from the pool in the sunrise corner, the north-east of the menoko: the stillest water."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
-  after:N('Prepara el remedio y se lo lleva a la papay. Al volver te da un mate caliente y un lawen. «El lonko puso el metawe y tú pusiste el camino. Así trabajamos la machi y el lonko. Cuando estés herido, ven a verme.»','She prepares the remedy and takes it to the papay. When she returns she hands you a hot mate and a lawen. "The lonko gave the metawe and you gave the walking. That is how machi and lonko work. When you are hurt, come and see me."'),
+  after:N('Prepara el remedio y se lo lleva a la papay. Al volver te da un mate caliente y un lawen. «El lonko puso el metawe y tú pusiste el camino. Así trabajamos la machi y el lonko. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy and takes it to the papay. When she returns she hands you a hot mate and a lawen. "The lonko gave the metawe and you gave the walking. That is how machi and lonko work. When you are hurt, come and see me."'),
   give:L('Machi','Kiñe mate ka kiñe lawen eluaeyu.','Te doy un mate y un lawen.','I give you a mate and a lawen.'),
   reward:()=>{S.items.mate+=1;S.items.lawen+=1}},
  pew:{gate:'pew_lonko',
@@ -866,7 +866,7 @@ const MACHIQ={
   ask:L('Machi','Kintulen ngülliw, chaltu may. Lonko mew dungunge.','Búscame piñones, por favor. Habla con el lonko.','Find me pewen nuts, please. Speak with the lonko.'),
   remind:N('«La abuela pewen está en el bosque de abajo de Pewen mapu, en lo más tupido. Párate entre los árboles, donde apenas entra la luz, y recoge solo lo que está en el suelo.»','"The grandmother pewen is in the lower forest of Pewen mapu, where it grows thickest. Stand among the trees, where the light barely enters, and gather only what lies on the ground."'),
   thanks:L('Machi','Küme ngülliw! Chaltu may.','¡Buenos piñones! Gracias.','Good ngülliw! Thank you.'),
-  after:N('Guarda los ngülliw para el llellipun y te da dos kofke recién hechos y un lawen. «La palabra del lonko abrió el bosque y tus pies hicieron el resto. Cuando estés herido, ven a verme.»','She sets the ngülliw aside for the llellipun and gives you two fresh kofke and a lawen. "The lonko\'s word opened the forest and your feet did the rest. When you are hurt, come and see me."'),
+  after:N('Guarda los ngülliw para el llellipun y te da dos kofke recién hechos y un lawen. «La palabra del lonko abrió el bosque y tus pies hicieron el resto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She sets the ngülliw aside for the llellipun and gives you two fresh kofke and a lawen. "The lonko\'s word opened the forest and your feet did the rest. When you are hurt, come and see me."'),
   give:L('Machi','Epu kofke ka kiñe lawen eluaeyu.','Te doy dos kofke y un lawen.','I give you two kofke and a lawen.'),
   reward:()=>{S.items.kofke+=2;S.items.lawen+=1}},
  wil:{gate:'wil_lonko',
@@ -875,7 +875,7 @@ const MACHIQ={
   ask:L('Machi','Kintulen trayen ko, chaltu may. Lonko mew dungunge.','Búscame agua del salto, por favor. Habla con el lonko.','Find me waterfall water, please. Speak with the lonko.'),
   remind:N('«Con el yiwe del lonko, llena agua al pie del salto de Trayen mapu, donde el agua golpea la piedra, por el lado derecho.»','"With the lonko\'s yiwe, fill water at the foot of the falls in Trayen mapu, where the water strikes the rock, on the right-hand side."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
-  after:N('Prepara el remedio con el trayenko y le devuelve el yiwe al lonko. A ti te da dos lawen. «Él puso su yiwe, tú pusiste el valor. Así se cuida un lof. Cuando estés herido, ven a verme.»','She prepares the remedy with the trayenko and returns the yiwe to the lonko. To you she gives two lawen. "He gave his yiwe, you gave your courage. That is how a lof is cared for. When you are hurt, come and see me."'),
+  after:N('Prepara el remedio con el trayenko y le devuelve el yiwe al lonko. A ti te da dos lawen. «Él puso su yiwe, tú pusiste el valor. Así se cuida un lof. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy with the trayenko and returns the yiwe to the lonko. To you she gives two lawen. "He gave his yiwe, you gave your courage. That is how a lof is cared for. When you are hurt, come and see me."'),
   give:L('Machi','Epu lawen eluaeyu.','Te doy dos lawen.','I give you two lawen.'),
   reward:()=>{S.items.lawen+=2}},
  puel:{gate:'puel_lonko',
@@ -884,7 +884,7 @@ const MACHIQ={
   ask:L('Machi','Kintulen chadi, chaltu may. Lonko mew dungunge.','Búscame sal, por favor. Habla con el lonko.','Find me salt, please. Speak with the lonko.'),
   remind:N('«En el lelfün de abajo, junto al chacay solo, el suelo se pone blanco: ahí está la chadi. Escarba junto al árbol.»','"In the lower lelfün, by the lone chacay, the ground turns white: that is where the chadi lies. Dig beside the tree."'),
   thanks:L('Machi','Küme chadi! Chaltu may.','¡Buena sal! Gracias.','Good salt! Thank you.'),
-  after:N('Guarda la chadi en bolsitas de cuero y te da dos kofke y epu mari (20) ngülliw por el trabajo. «La memoria del lonko y tus manos: con las dos cosas se hizo esto. Cuando estés herido, ven a verme.»','She stores the chadi in small leather pouches and gives you two kofke and epu mari (20) ngülliw for the work. "The lonko\'s memory and your hands: this was done with both. When you are hurt, come and see me."'),
+  after:N('Guarda la chadi en bolsitas de cuero y te da dos kofke y epu mari (20) ngülliw por el trabajo. «La memoria del lonko y tus manos: con las dos cosas se hizo esto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She stores the chadi in small leather pouches and gives you two kofke and epu mari (20) ngülliw for the work. "The lonko\'s memory and your hands: this was done with both. When you are hurt, come and see me."'),
   give:L('Machi','Epu kofke eluaeyu.','Te doy dos kofke.','I give you two kofke.'),
   reward:()=>{S.items.kofke+=2;S.gold+=20}}};
 function machiTalk(r){
@@ -1329,7 +1329,7 @@ function ngoymanTalk(){
 
 function epunamunTalk(){
   const en=S.gloss==='en';
-  if(S.flags.epu_won)return say([L('Epunamun','Newentuleymi. Kimün may nieymi tati. Amunge, weychafe.','Tienes fuerza. Y conocimiento, sí que tienes. Ve, guerrera o guerrero.','You are strong. And knowledge, you truly have. Go, warrior.'),
+  if(S.flags.epu_won)return say([L('Epunamun','Newentuleymi. Kimün may nieymi tati. Amunge, weychafe.','Tienes fuerza. Y conocimiento, sí que tienes. Ve, '+GA('guerrero','guerrera')+'.','You are strong. And knowledge, you truly have. Go, warrior.'),
     N('Las dos caras del Epunamun miran a la vez hacia la niebla y hacia ti. Ambas sonríen.','Both of the Epunamun\'s faces look at once toward the fog and toward you. Both are smiling.')]);
   say([N('El kona se vuelve hacia ti... y por un momento ves que tiene dos caras: una mira hacia la niebla y la otra te mira a ti. No es un kona. Es un espíritu.','The warrior turns toward you... and for a moment you see that he has two faces: one looks toward the fog, and the other looks at you. He is no ordinary warrior. He is a spirit.'),
     L('Epunamun','Iñche Epunamun. Iñche ti weychan dungu ñi ngen nu, welu ngülamkefiñ ka ngütramken fill kümeke weichafe mu.','Yo soy el Epunamun. No soy el dueño de los asuntos de la guerra, pero aconsejo y converso con todos los buenos guerreros.','I am the Epunamun. I am not the master of the affairs of war, but I counsel and talk with all good warriors.'),
@@ -1337,7 +1337,7 @@ function epunamunTalk(){
     L('Epunamun','Weychayayu? Küla sello witrañpüramuan. Umawtulen, nepelen, ka tranakilpe.','¿Peleamos tú y yo? Levantaré tres sellos. Duérmeme, despiértame, y que yo no caiga.','Shall we fight, you and I? I will raise three seals. Put me to sleep, wake me, and let me not fall.'),
     N('Es una prueba, no una cacería: pelea con respeto y con todas tus palabras.','It is a trial, not a hunt: fight with respect and with all your words.')],()=>{
     choose(L('Epunamun','Weychayayu?','¿Aceptas la prueba?','Do you accept the trial?'),
-      [{m:'May, weychayayu!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':'Todavía no estoy preparado',v:0}],v=>{
+      [{m:'May, weychayayu!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':(GA('Todavía no estoy preparado','Todavía no estoy preparada')),v:0}],v=>{
       if(!v)return say([L('Epunamun','Küme rakiduamnge. Faw mülekean.','Piénsalo bien. Aquí estaré.','Think it over. I will be here.')]);
       say([N('El Epunamun golpea el suelo con las dos lanzas a la vez. Tres sellos de luz se encienden a su alrededor. El primero susurra: «¡Duérmete!»','The Epunamun strikes the ground with both spears at once. Three seals of light kindle around him. The first whispers: «Sleep!»')],()=>startBattle(['epunamun'],{boss:1,sflag:'epu_won'}));
     },true,true)});
@@ -1423,7 +1423,7 @@ function chGardenTalk(){
   const qs=[{q:L('Chumpall','Chem am ta "ko"?','¿Qué es "ko"?','What is "ko"?'),o:[en?'water':'agua',en?'fire':'fuego',en?'stone':'piedra'],a:en?'water':'agua'},
     {q:L('Chumpall','Chem am ta "challwa"?','¿Qué es "challwa"?','What is "challwa"?'),o:[en?'bird':'pájaro',en?'fish':'pescado',en?'wave':'ola'],a:en?'fish':'pescado'},
     {q:L('Chumpall','Chem am ta "lafken"?','¿Qué es "lafken"?','What is "lafken"?'),o:[en?'the sea, the lake':'el mar, el lago',en?'the rain':'la lluvia',en?'the river':'el río'],a:en?'the sea, the lake':'el mar, el lago'}];
-  say([L('Chumpall','Mari mari, wenüy. Iñche chumpall ngen.','Hola, amiga o amigo. Yo soy chumpall.','Hello, friend. I am a chumpall.'),
+  say([L('Chumpall','Mari mari, wenüy. Iñche chumpall ngen.','Hola, '+GA('amigo','amiga')+'. Yo soy chumpall.','Hello, friend. I am a chumpall.'),
     N('La chumpall jardinera cuida huertas de algas y corales. Desde que se enfureció el Millalobo, sus plantas olvidan sus nombres... y sin nombre, se marchitan. Devuélveselos.','The chumpall gardener tends beds of kelp and coral. Since the Millalobo flew into his rage, her plants forget their names... and without a name, they wither. Give the names back.'),
     N('«No es un wekufü», te dice. «Es el Millalobo, el rey del mar: mitad hombre, mitad lobo marino. Así lo cuentan los williche de Chiloé. Vivía en paz en su palacio bajo el agua, oyendo el ül que le cantábamos. El olvido se llevó ese canto, y sin él su furia no se acaba.»','"He is not a wekufü," she tells you. "He is the Millalobo, the king of the sea: half man, half sea lion. That is how the Williche of Chiloé tell it. He lived in peace in his palace under the water, listening to the ül we sang him. The forgetting took that song, and without it his fury has no end."')],()=>ask(0));
   function ask(i){
@@ -1507,7 +1507,7 @@ function kukuHome(){
     L('Kuku','Waria mew ka müley che. Yewelkülelu che.','En la ciudad también hay gente. Gente que tiene vergüenza.','In the city there are people too. People who feel ashamed.'),
     N('«Allá nadie se atreve a decir ni mari mari: la vergüenza (yewen) les cierra la boca. Lleva lo que aprendiste. Junto al kütral tejí un wülngiñ, una puerta de luz: te lleva a Santiago y te trae de vuelta cuando quieras.»','"There nobody dares to say even mari mari: shame (yewen) closes their mouths. Carry what you have learned. Beside the fire I wove a wülngiñ, a door of light: it takes you to Santiago and brings you back whenever you want."')]);
   say([L('Kuku','Konpange, '+nm()+'! Kümelen, eymi kay?','¡Pasa, '+nm()+'! Estoy bien, ¿y tú?','Come in, '+nm()+'! I am well, and you?'),
-    N('La ruka de tu kuku huele a humo y a pan. «Camina el mapu, hijo de la waria. Cuando sea hora, yo te llamo.»','Your kuku\'s ruka smells of smoke and bread. "Walk the land, child of the city. When it is time, I will call you."')]);
+    N('La ruka de tu kuku huele a humo y a pan. «Camina el mapu, '+GA('hijo','hija')+' de la waria. Cuando sea hora, yo te llamo.»','Your kuku\'s ruka smells of smoke and bread. "Walk the land, child of the city. When it is time, I will call you."')]);
 }
 function stDone(){return ['st1','st2','st3','st4','st5'].filter(f=>S.flags[f]).length}
 function stReward(flag,give,lines){
@@ -1660,7 +1660,7 @@ const TABLETS={
     N('-le- y -külen dicen cómo estás ahora mismo.','-le- and -külen say how you are right now.'),
     L('','Kümelen. · Ayiwkülen. · Weñankülen.','Estoy bien. · Estoy feliz. · Estoy triste.','I am well. · I am happy. · I am sad.'),
     N('El olvido se alimenta de la tristeza callada: decir cómo te sientes también es newen.','The forgetting feeds on silent sorrow: saying how you feel is newen too.')],
-   qs:[{q:L('','Ayiwkülen.','¿Qué significa?','What does it mean?'),o:['Estoy triste.','Estoy feliz.','Estoy cansado.'],a:'Estoy feliz.'},
+   qs:[{q:L('','Ayiwkülen.','¿Qué significa?','What does it mean?'),o:['Estoy triste.','Estoy feliz.','Tengo sueño.'],a:'Estoy feliz.'},
        {q:N('¿Cómo se dice «estoy triste»?','How do you say «I am sad»?'),o:['Weñankülen.','Kümelen.','Ayiwkülen.'],a:'Weñankülen.'}]}};
 const TAB_IDS=Object.keys(TABLETS);
 const tabCount=()=>TAB_IDS.filter(t=>S.flags['tab_'+t]).length;
