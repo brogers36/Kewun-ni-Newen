@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='8a06bc8-202611292135';
+window.KEWUN_BUILD='c98eb95-202611292220';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -3852,7 +3852,8 @@ function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
      L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse')].concat(PANGI_EPEW,[
      N('«Tú eres '+GA('pequeño','pequeña')+', '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),
      N('«Y mira: el pangi, el más fuerte del monte, no pudo soltarse solo. Necesitó al más chico. Nadie pasa por la vida solo: nos necesitamos unos a otros.»','"And look: the pangi, the strongest in the forest, could not free itself alone. It needed the smallest one. No one gets through life alone: we need one another."'),
-     L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.')]),
+     L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.'),
+     L('Lonko','Eymi ta dewü reke. Wechengefulmi rume nga, fentren fütake dungu pepi dewmayafimi petu tati.','Eres como el ratón. Aunque eres joven, todavía puedes realizar muchas cosas grandes e importantes, po.','You are like the mouse. Even though you are young, you can still accomplish many great and important things.')]),
     ()=>{back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
   const QS=[{q:L('Lonko','Dewü pi: «Pangi, iykilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
     {q:N('¿Quién soltó las amarras del pangi?','Who untied the puma\'s bonds?'),o:['el dewü','el wentru','el pangi'],a:'el dewü'},

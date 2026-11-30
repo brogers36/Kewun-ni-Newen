@@ -656,3 +656,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Chem dungu?** «¿Qué cuentas?» (saludo del lonko antes del menú) y **Dunguaiñ** «Conversemos» (opción del menú).
 - ⚠ **Dewü pi: «Pangi, iykilen!» Chem pi?** «¿Qué dijo?» (pregunta del quiz).
 - ✓ **Kisu ta ngünewkelaiñ tüfachi mapu mew.** «No nos gobernamos solos en esta tierra» (frase de Brandon; el lonko la dice al cerrar el epew).
+- ✓ **Eymi ta dewü reke. Wechengefulmi rume nga, fentren fütake dungu pepi dewmayafimi petu tati.** «Eres como el ratón. Aunque eres joven, todavía puedes realizar muchas cosas grandes e importantes, po» (frase de Brandon; el lonko al final del epew).
