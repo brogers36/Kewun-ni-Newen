@@ -461,12 +461,13 @@ function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
        :N('El lonko atiza el kütral. «Antes de que te vayas, escucha un epew. Me lo contó mi kuku, a ella el suyo.»','The lonko stirs the kütral. "Before you go, listen to an epew. My kuku told it to me, and hers to her."'),
      L('','Epew: Pangi ka dewü','El puma y el ratón','The puma and the mouse')].concat(PANGI_EPEW,[
      N('«Tú eres '+GA('pequeño','pequeña')+', '+nm()+', frente al trelke-wekufü y frente al gran olvido, como el dewü frente al pangi. Nadie espera nada del más chico. Pero el más chico puede hacer la diferencia más grande: no lo olvides cuando todo te parezca demasiado grande.»','"You are small, '+nm()+', next to the trelke-wekufü and next to the great forgetting, like the dewü next to the pangi. No one expects anything of the smallest. But the smallest can make the biggest difference: remember that when everything seems too big for you."'),
-     N('«Y mira: el pangi, tan fuerte, también necesitó al dewü. Nos necesitamos unos a otros.»','"And look: the pangi, so strong, needed the dewü too. We need one another."'),
+     N('«Y mira: el pangi, el más fuerte del monte, no pudo soltarse solo. Necesitó al más chico. Nadie pasa por la vida solo: nos necesitamos unos a otros.»','"And look: the pangi, the strongest in the forest, could not free itself alone. It needed the smallest one. No one gets through life alone: we need one another."'),
      L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.')]),
     ()=>{back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
   const QS=[{q:L('Lonko','Dewü pi: «Pangi, iykilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
     {q:N('¿Quién soltó las amarras del pangi?','Who untied the puma\'s bonds?'),o:['el dewü','el wentru','el pangi'],a:'el dewü'},
-    {q:L('Lonko','Mañumeyu, pichi dewü.','¿Qué significa?','What does it mean?'),o:['Te lo agradezco, ratoncito.','Ven, ratoncito.','Corre, ratoncito.'],a:'Te lo agradezco, ratoncito.'}];
+    {q:L('Lonko','Mañumeyu, pichi dewü.','¿Qué significa?','What does it mean?'),o:['Te lo agradezco, ratoncito.','Ven, ratoncito.','Corre, ratoncito.'],a:'Te lo agradezco, ratoncito.'},
+    {q:N('¿Qué nos enseña el epew?','What does the epew teach us?'),o:['El más chico puede hacer una gran diferencia, y nos necesitamos unos a otros.','El más fuerte no necesita a nadie.','Es mejor no ayudar a los demás.'],a:'El más chico puede hacer una gran diferencia, y nos necesitamos unos a otros.'}];
   function ask(i){if(i>=QS.length){S.flags.epew_pangi_q=1;S.xp+=6;persist();sfx('lvl');
       return say([N('El lonko asiente despacio. «Kümey. Ya lo llevas contigo.» +6 kimün.','The lonko nods slowly. "Good. Now you carry it with you." +6 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();done&&done()})}
     const q=QS[i],opts=q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
