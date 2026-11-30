@@ -657,3 +657,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Dewü pi: «Pangi, iykilen!» Chem pi?** «¿Qué dijo?» (pregunta del quiz).
 - ✓ **Kisu ta ngünewkelaiñ tüfachi mapu mew.** «No nos gobernamos solos en esta tierra» (frase de Brandon; el lonko la dice al cerrar el epew).
 - ✓ **Eymi ta dewü reke. Wechengefulmi rume nga, fentren fütake dungu pepi dewmayafimi petu tati.** «Eres como el ratón. Aunque eres joven, todavía puedes realizar muchas cosas grandes e importantes, po» (frase de Brandon; el lonko al final del epew).
+
+- (Nov 30) ✓ Brandon: en la secuencia de Lan kewün, la gente dice ahora **"Werkülewaiñ taiñ newen!"** (antes "Llownge taiñ newen!"). También en el eco del lonko (scripts.js). ⚠ Traducción mía: '¡Te enviamos nuestra fuerza!' / 'We send you our strength!'; confirmar el matiz de -le- / -w-.
