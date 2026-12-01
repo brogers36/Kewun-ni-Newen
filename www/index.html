@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='add6bdc-202611301709';
+window.KEWUN_BUILD='2b2f045-202611301728';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10570,6 +10570,7 @@ function kinTreeShow(after,back){const male=!S.fem,en=enL();
     kinLine('weku','Tami ñuke ñi peñi: weku.','El hermano de tu mamá es tu weku.','Your mother\'s brother is your weku.'),
     kinLine('ñukentu','Tami ñuke ñi lamngen: ñukentu.','Y la hermana de tu mamá es tu ñukentu.','And your mother\'s sister is your ñukentu.'),
     kinLine(['malle','palu','weku','ñukentu'],'Malle, palu, weku, ñukentu.','Estas palabras van y vuelven: tu malle también te dice malle a ti, y tu palu, palu. Solo tu weku te dice choküm.','These words go both ways: your malle also calls you malle, and your palu calls you palu. Only your weku calls you choküm.'),
+    kinLine(['chaw','malle','palu'],'Tañi chaw, tayu malle, taiñ palu.','Para decir de quién es: tañi (mi, o su según el contexto), tami (tu), ñi (su). Para dos: tayu (de nosotros dos), tamu (de ustedes dos). Para tres o más: taiñ (nuestro), tamün (de ustedes).','To say whose: tañi (my, or his/her by context), tami (your), ñi (his/her). For two: tayu (of us two), tamu (of you two). For three or more: taiñ (our), tamün (your, of you all).'),
     kinLine(['müna','müna2'],'Tami pu müna.','En las ramas de tus tíos, sus hijos: tus müna (primos). Ellos también te dicen müna.','On your aunts\' and uncles\' branches, their children: your müna (cousins). They call you müna too.'),
     kinLine(['peñi','lamngen'],male?'Tami peñi, tami lamngen.':'Tami wentru lamngen, tami lamngen.',
       male?'Cerca del tronco, tus hermanos. Tú eres hombre: a tu hermano le dices peñi, y a tu hermana, lamngen.':'Cerca del tronco, tus hermanos. Tú eres mujer: a tu hermano le dices wentru lamngen, y a tu hermana, lamngen o deya.',
