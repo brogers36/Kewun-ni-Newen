@@ -22,21 +22,26 @@ function nemTalk(lof){const en=enL(),T=NEMTHEME[lof],got=nemLearned(lof),all=Obj
   say(intro,function menu(){choose({m:'Nemülwe',es:'Palabras de este lof: '+got+'/10 · en total: '+all+'/50',en:'Words of this lof: '+got+'/10 · in all: '+all+'/50'},[
     {m:en?'New words':'Palabras nuevas',g:(en?T[1]:T[0])+(got>=10?(en?' · all learned':' · todas aprendidas'):''),v:'n'},
     {m:en?'Review':'Repasar',g:en?'Words you have seen, and questions you missed':'Palabras que ya viste y preguntas que fallaste',v:'r'},
-    {m:'Kimün test',g:en?'38 questions':'38 preguntas',v:'t'},
+    {m:'Kimün test',g:en?'Short (10) or full (38)':'Corta (10) o completa (38)',v:'t'},
     {m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
-      if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof));else if(v==='t')kimunTest(null,()=>nemTalk(lof))},true)})}
+      if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof));else if(v==='t')kimunTestPick(null,()=>nemTalk(lof))},true)})}
 function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{};
   let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;
   if(!fresh)set=shuf(NEMW[lof].filter(w=>(n[w[0]]||0)<3)).slice(0,5);if(!set.length)set=shuf(NEMW[lof]).slice(0,5);
   const teach=fresh?[L('Kimche','Allkütunge.','Escucha. Te digo cinco palabras; después te pregunto.','Listen. I will say five words; then I will ask you.')].concat(set.map(w=>L('Kimche',w[0].replace(/^./,c=>c.toUpperCase())+'.',w[1].replace(/^./,c=>c.toUpperCase())+'.',w[2].replace(/^./,c=>c.toUpperCase())+'.')))
     :[L('Kimche','Ka kiñe rupa.','Ya conoces las diez. Vamos a repasar algunas.','You already know all ten. Let us go over some again.')];
+  const olds=fresh?shuf(Object.values(NEMW).flat().filter(w=>n[w[0]]>0&&!set.includes(w))).slice(0,2):[],qset=set.concat(olds);
   say(teach,()=>{let ok=0,newly=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
     (function ask(i){
-      if(i>=set.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
-        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+set.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos külon.':''),
-          ok+' of '+set.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two külon.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
-      const w=set[i],dir=i%2,gi=en?2:1,others=shuf(NEMW[lof].filter(x=>x[0]!==w[0]&&x[gi]!==w[gi])).slice(0,2);
-      const q=dir?{m:w[0],es:'¿Qué significa?',en:'What does it mean?'}:{m:'___',es:'¿Cómo se dice «'+w[1]+'»?',en:'How do you say "'+w[2]+'"?'};
+      if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos külon.':''),
+          ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two külon.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
+          const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
+          if(fresh&&left)return choose({m:'Kimche',es:'¿Otras '+Math.min(5,left)+'? Te quedan '+left+' palabras de este lof.',en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
+            [{m:'May',g:en?'Yes, more words':'Sí, más palabras',v:'y'},{m:'Wüla',g:en?'Later':'Después',v:'n'}],v=>{if(v==='y')nemLesson(lof,back);else back&&back()},true);
+          back&&back()})}
+      const w=qset[i],old=i>=set.length,dir=old?1:i%2,gi=en?2:1,others=shuf((old?pool:NEMW[lof]).filter(x=>x[0]!==w[0]&&x[gi]!==w[gi])).slice(0,2);
+      const q=dir?{m:w[0],es:old?'De antes: ¿qué significa?':'¿Qué significa?',en:old?'From before: what does it mean?':'What does it mean?'}:{m:'___',es:'¿Cómo se dice «'+w[1]+'»?',en:'How do you say "'+w[2]+'"?'};
       const a=dir?w[gi]:w[0],opts=shuf([w].concat(others)).map(x=>dir?x[gi]:x[0]);
       choose(q,opts.map(o=>({m:o,v:o})),v=>{const good=v===a;track('nemülwe: palabras',good,q,opts,a);
         if(good){ok++;sfx('ok');if(!(n[w[0]]>0)){newly++;S.fw=S.fw||{};S.fw[w[0]]=Math.max(1,S.fw[w[0]]||0)}n[w[0]]=(n[w[0]]||0)+1;return ask(i+1)}

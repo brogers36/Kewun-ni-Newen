@@ -21,12 +21,14 @@ function kontraOk(r,kil,tg,ei){
   resolve=function(r,kil,tg,ei){
     if(!kontraOk(r,kil,tg,ei))return _res.apply(this,arguments);
     B.ctr=1;const en=S.gloss==='en',al=aliveE(),coll=tg==='all',n=coll?al.length:1,K=KONTRA[Math.min(3,n)];
-    const who=coll&&n>1?(en?'The wekufü':'Los wekufü'):(coll?al[0]:B.en[tg]).label;
+    const who=coll&&n>1?(en?'The wekufü':'Los wekufü')+' ('+n+')':(coll?al[0]:B.en[tg]).label;
     const form=r+ENDS[ei],vg=VG[r];
     const lines=[L(S.name,form+'!',vg.es[ei],vg.en[ei]),L(who,K[0],K[1],K[2])];
-    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Puedes responderle: dile que SÍ se va a ir (futuro, -a-), a '+(n===1?'uno':n===2?'los dos':'todos')+'. Si aciertas, tu orden pega el doble.',
-      'It talks back! You can answer: tell it that it WILL go (future, -a-), to '+(n===1?'one':n===2?'both':'all of them')+'. If you get it right, your command hits twice as hard.'));
-    say(lines,()=>{S.flags.ctr1=1;
+    const cnt=n===1?(en?'one':'uno'):n===2?(en?'two':'dos'):(en?'three or more':'tres o más'),end=n===1?'-ymi':n===2?'-ymu':'-ymün';
+    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Su «-la-» quiere decir «no». Respóndele sin el -la-: con -a- (futuro) dile que SÍ se va a ir. Para uno -ymi, para dos -ymu, para tres o más -ymün. Aquí son '+cnt+': '+end+'. Si aciertas, tu orden pega el doble.',
+      'It talks back! Its "-la-" means "not". Answer without the -la-: with -a- (future) tell it that it WILL go. For one -ymi, for two -ymu, for three or more -ymün. Here there are '+cnt+': '+end+'. Get it right and your command hits twice as hard.'));
+    else if(!S.flags['ctrN'+n])lines.push(N('Son '+cnt+'. Sin -la-, con -a-: '+end+'.','There are '+cnt+'. No -la-, with -a-: '+end+'.'));
+    say(lines,()=>{S.flags.ctr1=1;S.flags['ctrN'+n]=1;
       const hint=S.hints&&!S.hm,plain=t=>t.replace(/^[¡!]+|[!.]+$/g,''),opts=shuf([K[3]].concat(K[4])).map(o=>({m:o[0],g:hint?plain(en?o[2]:o[1]):'',v:o[0]}));
       opts.push({m:'—',g:en?'Let it be (your command lands at half strength)':'Dejarlo (tu orden pega a medias)',v:'_'});
       choose({m:K[0],es:'¿Qué le respondes?',en:'What do you answer?'},opts,v=>{

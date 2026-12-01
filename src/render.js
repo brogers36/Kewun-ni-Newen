@@ -264,7 +264,7 @@ function renderMap(){
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
     R(c,X-13,Y-1,26,9,'#2a1a10');R(c,X-12,Y,24,7,nemw?'#2a6ab0':'#c8402a');for(let j=0;j<12;j++)R(c,X-12+j*2,Y+(j%2?1:5),1,1,'#f4e8c8');R(c,X-12,Y+3,24,1,'#2a1a10');
     R(c,X-12+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');R(c,X+11+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');
-    OV.push(()=>txt(nemw?'nemülwe':'trawün',X,Y-3,'#ffe8a0',11,'center'))}
+    const nlab=nemw&&typeof nemLearned==='function'&&NEMW[CUR]?'nemülwe '+nemLearned(CUR)+'/10':'nemülwe';OV.push(()=>txt(nemw?nlab:'trawün',X,Y-3,'#ffe8a0',11,'center'))}
   // the Weichawe ruka: a dark board with red letters over the door
   if(M.doors)for(const k in M.doors){if(!/_weichawe$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-8;
     if(X<-40||X>LW+40||Y<-20||Y>LH)continue;const gl=.55+.25*Math.sin(frame/18);

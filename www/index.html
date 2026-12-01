@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='a13bd25-202611301728';
+window.KEWUN_BUILD='617d984-202611301744';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -8057,7 +8057,7 @@ function renderMap(){
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
     R(c,X-13,Y-1,26,9,'#2a1a10');R(c,X-12,Y,24,7,nemw?'#2a6ab0':'#c8402a');for(let j=0;j<12;j++)R(c,X-12+j*2,Y+(j%2?1:5),1,1,'#f4e8c8');R(c,X-12,Y+3,24,1,'#2a1a10');
     R(c,X-12+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');R(c,X+11+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');
-    OV.push(()=>txt(nemw?'nemülwe':'trawün',X,Y-3,'#ffe8a0',11,'center'))}
+    const nlab=nemw&&typeof nemLearned==='function'&&NEMW[CUR]?'nemülwe '+nemLearned(CUR)+'/10':'nemülwe';OV.push(()=>txt(nemw?nlab:'trawün',X,Y-3,'#ffe8a0',11,'center'))}
   // the Weichawe ruka: a dark board with red letters over the door
   if(M.doors)for(const k in M.doors){if(!/_weichawe$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-8;
     if(X<-40||X>LW+40||Y<-20||Y>LH)continue;const gl=.55+.25*Math.sin(frame/18);
@@ -10434,8 +10434,8 @@ fireSave=function(){
   const due=ktDue(),now=Date.now();
   say(ls,()=>{
     if(due)return choose({es:'Junto al fuego: ¿haces la prueba de kimün? Son 38 preguntas, unos 10 minutos. Sirve para ver cuánto aprendes.',en:'By the fire: do you take the kimün test? It is 38 questions, about 10 minutes. It shows how much you are learning.'},
-      [{m:'May',g:enL()?'Yes, now':'Sí, ahora',v:'y'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'},{m:enL()?'Never ask':'No volver a preguntar',v:'off'}],v=>{
-        if(v==='y')return kimunTest(due);if(v==='off'){S.flags.ktOff=1;persist()}},true);
+      [{m:'May',g:enL()?'Yes, the full test (38)':'Sí, la completa (38)',v:'y'},{m:enL()?'Short':'Corta',g:enL()?'10 questions, about 3 minutes':'10 preguntas, unos 3 minutos',v:'s'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'},{m:enL()?'Never ask':'No volver a preguntar',v:'off'}],v=>{
+        if(v==='y')return kimunTest(due);if(v==='s')return kimunTest(due,null,true);if(v==='off'){S.flags.ktOff=1;persist()}},true);
     if(reviewItems().length&&(!S.revT||now-S.revT>6*60*1000)){S.revT=now;
       return choose({es:'El fuego crepita. ¿Repasas un poco antes de seguir?',en:'The fire crackles. Review a little before you go on?'},
         [{m:'May',g:enL()?'Yes: a few quick questions':'Sí: unas preguntas rápidas',v:'y'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'}],v=>{if(v==='y')kutralReview()},true)}})
@@ -10488,11 +10488,17 @@ function askText(prompt,cb){let ov=document.getElementById('ktin');
   okb.onclick=e=>{e.preventDefault();done()};
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done()}};
   active={kind:'text',a(){done()},b(){},mv(){}}}
-function kimunTest(stage,back){
-  stage=stage||ktDue()||'libre';const en=enL(),ans={};let i=0;
-  say([N('Prueba de kimün: 38 preguntas, las mismas en cada etapa. Responde sin el chillka; si no sabes, escribe lo que se te ocurra o deja en blanco.','Kimün test: 38 questions, the same at every stage. Answer without the chillka; if you do not know, write whatever comes to mind or leave it blank.')],()=>next());
+function ktRight(it,en){if(it[1]==='mc')return it[3][0][en?1:0];return it[3][0]}
+function ktShortSet(){const by={};for(const it of KT_ITEMS)(by[it[0][0]]=by[it[0][0]]||[]).push(it);
+  const n={A:3,B:2,C:2,D:1,E:1,F:1};return Object.keys(n).flatMap(k=>shuf(by[k]||[]).slice(0,n[k]))}
+function kimunTestPick(stage,back){const en=enL();
+  choose({m:'Kimün test',es:'¿Cuál prueba?',en:'Which test?'},[{m:en?'Short (10)':'Corta (10)',g:en?'About 3 minutes':'Unos 3 minutos',v:'s'},{m:en?'Full (38)':'Completa (38)',g:en?'About 10 minutes; best for comparing over time':'Unos 10 minutos; la mejor para comparar con el tiempo',v:'f'},{m:en?'Back':'Volver',v:'x'}],
+    v=>{if(v==='s')kimunTest(stage,back,true);else if(v==='f')kimunTest(stage,back);else back&&back()},true)}
+function kimunTest(stage,back,short){
+  stage=stage||ktDue()||'libre';const en=enL(),ans={},ITEMS=short?ktShortSet():KT_ITEMS,MAX=ITEMS.length;let i=0;
+  say([N('Prueba de kimün: '+MAX+' preguntas'+(short?' (versión corta, al azar)':', las mismas en cada etapa')+'. Responde sin el chillka; si no sabes, escribe lo que se te ocurra o deja en blanco.','Kimün test: '+MAX+' questions'+(short?' (short version, random)':', the same at every stage')+'. Answer without the chillka; if you do not know, write whatever comes to mind or leave it blank.')],()=>next());
   function next(){
-    if(i>=KT_ITEMS.length)return finish();const it=KT_ITEMS[i],head=(i+1)+'/38 · ';
+    if(i>=ITEMS.length)return finish();const it=ITEMS[i],head=(i+1)+'/'+MAX+' · ';
     if(it[1]==='mc'){
       let opts;if(it[0][0]==='A'){const right=it[3][0],others=shuf(KT_A.filter(x=>x!==it)).slice(0,3).map(x=>x[3][0]);opts=shuf([right].concat(others))}else opts=shuf(it[3]);
       const pr=Object.assign({},it[2]);if(it[0][0]==='A'){pr.es='¿Qué significa?';pr.en='What does it mean?'}pr.es=head+(pr.es||'');pr.en=head+(pr.en||'');
@@ -10502,27 +10508,37 @@ function kimunTest(stage,back){
       askText(pr,v=>{ans[it[0]]=[v,ktGrade(it,v)];i++;next()})}}
   function finish(){const score=Object.values(ans).reduce((a,b)=>a+b[1],0),parts={};
     for(const [k,[,s]] of Object.entries(ans)){const p=k[0];parts[p]=(parts[p]||0)+s}
-    S.ktests=S.ktests||[];S.ktests.push({stage,date:new Date().toISOString().slice(0,10),score,max:38,parts,ans});S.xp+=5;persist();
-    const prev=S.ktests.length>1?S.ktests[S.ktests.length-2]:null;
-    say([N('Prueba terminada: '+fmtK(score)+' de 38.'+(prev?' La vez anterior ('+prev.stage+'): '+fmtK(prev.score)+'.':'')+' Queda en tu informe de kimün. +5 kimün.',
-      'Test finished: '+fmtK(score)+' out of 38.'+(prev?' Last time ('+prev.stage+'): '+fmtK(prev.score)+'.':'')+' It is saved in your kimün report. +5 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}}
+    S.ktests=S.ktests||[];S.ktests.push({stage,date:new Date().toISOString().slice(0,10),score,max:MAX,short:short?1:0,parts,ans});S.xp+=5;persist();
+    const prev=S.ktests.slice(0,-1).reverse().find(t=>(t.max||38)===MAX);
+    const miss=ITEMS.filter(it=>!(ans[it[0]]&&ans[it[0]][1]===1));
+    const end=()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()};
+    say([N('Prueba terminada: '+fmtK(score)+' de '+MAX+'.'+(prev?' La vez anterior ('+prev.stage+'): '+fmtK(prev.score)+'.':'')+' Queda en tu informe de kimün. +5 kimün.',
+      'Test finished: '+fmtK(score)+' out of '+MAX+'.'+(prev?' Last time ('+prev.stage+'): '+fmtK(prev.score)+'.':'')+' It is saved in your kimün report. +5 kimün.')],()=>{
+      if(!miss.length)return end();
+      choose({es:'Fallaste o dejaste a medias '+miss.length+'. ¿Las vemos con la respuesta?',en:'You missed or half-got '+miss.length+'. See them with the answer?'},[{m:'May',g:en?'Yes, show me':'Sí, muéstramelas',v:'y'},{m:'Wüla',g:en?'Later (they are in the report)':'Después (están en el informe)',v:'n'}],v=>{
+        if(v!=='y')return end();
+        say(miss.map(it=>{const q=it[2],a=ans[it[0]]||['',0],qx=en?(q.en||''):(q.es||''),qt=(q.m||'')+(q.m&&qx?' · ':'')+qx;
+          return N(qt+' → '+ktRight(it,false)+(a[0]?'  (tú: '+a[0]+')':''),qt+' → '+ktRight(it,true)+(a[0]?'  (you: '+a[0]+')':''))}),end)},true)})}}
 function fmtK(x){return (Math.round(x*2)/2).toString()}
 function ktReport(){const en=enL(),T=S.ktests||[];if(!T.length)return '';
   const P={A:[en?'words':'palabras',10],B:[en?'sentences':'oraciones',8],C:[en?'endings':'terminaciones',6],D:[en?'grammar':'gramática',6],E:[en?'numbers':'números',3],F:[en?'meaning':'sentido',5]};
-  const L1=[(en?'KIMÜN TEST (38 items; typed answers: a missing ü or accent = half)':'PRUEBA DE KIMÜN (38 preguntas; escritas: sin ü o tilde = media)')];
-  for(const t of T){if(!t||!t.parts)continue;L1.push('  '+t.date+'  '+String(t.stage).padEnd(10)+fmtK(t.score||0).padStart(4)+' / 38   '+Object.keys(P).map(p=>P[p][0]+' '+fmtK(t.parts[p]||0)+'/'+P[p][1]).join(' · '))}
-  const last=T[T.length-1];if(last&&last.ans)L1.push('  '+(en?'Last answers':'Últimas respuestas')+': '+Object.entries(last.ans).map(([k,[a,s]])=>k+'='+(a||'—')+(s===1?'✓':s?'½':'✗')).join('  '));
+  const L1=[(en?'KIMÜN TEST (full 38 or short 10; typed answers: a missing ü or accent = half)':'PRUEBA DE KIMÜN (completa 38 o corta 10; escritas: sin ü o tilde = media)')];
+  for(const t of T){if(!t||!t.parts)continue;const mx=t.max||38;L1.push('  '+t.date+'  '+String(t.stage).padEnd(10)+fmtK(t.score||0).padStart(4)+' / '+mx+(mx===38?'   '+Object.keys(P).map(p=>P[p][0]+' '+fmtK(t.parts[p]||0)+'/'+P[p][1]).join(' · '):(en?'   (short)':'   (corta)')))}
+  const last=T[T.length-1];
+  if(last&&last.ans){const ms=Object.entries(last.ans).filter(([,v])=>v[1]!==1).map(([k,v])=>{const it=KT_ITEMS.find(x=>x[0]===k);return it?k+' '+(it[2].m||it[2][en?'en':'es'])+' → '+ktRight(it,en)+(v[0]?' ('+(en?'answered':'respondió')+': '+v[0]+')':''):''}).filter(Boolean);
+    if(ms.length){L1.push('  '+(en?'Missed in the last test, with the answer':'Falladas en la última prueba, con la respuesta')+':');for(const m of ms)L1.push('    '+m)}}
+  if(last&&last.ans)L1.push('  '+(en?'Last answers':'Últimas respuestas')+': '+Object.entries(last.ans).map(([k,[a,s]])=>k+'='+(a||'—')+(s===1?'✓':s?'½':'✗')).join('  '));
   return L1.join('\n')}
 reportText=(function(_rt){return function(){const k=ktReport();return _rt.apply(this,arguments)+(k?'\n\n'+k:'')}})(reportText);
 openKim=function(){const en=enL(),n=missList().length,b=Object.keys(S.beaten||{}).length,kt=(S.ktests||[]).length;
   choose({m:'Kimeltun',es:'Aprender',en:'Learning'},[
     {m:'Wiñochillkatun',g:(en?'Practice: 10 questions':'Repaso: 10 preguntas')+(n?(en?', '+n+' you have missed':', '+n+' que te han costado'):''),v:'p'},
     {m:'Kuyfi lawal ñi pu che',g:en?'The family tree you learned from the old alerce':'El árbol de la familia que te enseñó el viejo lawal',v:'k',dis:!S.flags.kinTree},
-    {m:'Kimün test'+(kt?' · '+kt:''),g:en?'38 questions: see how much you are learning':'38 preguntas: mira cuánto estás aprendiendo',v:'t'},
+    {m:'Kimün test'+(kt?' · '+kt:''),g:en?'Short (10) or full (38): see how much you are learning':'Corta (10) o completa (38): mira cuánto estás aprendiendo',v:'t'},
     {m:'Wekufü chillka · '+b,g:en?'The wekufü you have beaten':'Los wekufü que has vencido',v:'b'},
     {m:en?'Learning report':'Informe de kimün',g:en?'For you or your teacher: copy or print':'Para ti o tu profe: copiar o imprimir',v:'r'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
-    if(v==='p')practice();else if(v==='k')kinTreeShow(null,()=>openKim());else if(v==='t')kimunTest(null,openKim);else if(v==='b')openBestiary(openKim);else if(v==='r')openReport(openKim);else openPause()},true)};
+    if(v==='p')practice();else if(v==='k')kinTreeShow(null,()=>openKim());else if(v==='t')kimunTestPick(null,openKim);else if(v==='b')openBestiary(openKim);else if(v==='r')openReport(openKim);else openPause()},true)};
 
 /* ---------- 4. Kuyfi lawal: the family on the branches of an old alerce ---------- */
 const KIN_NODES={   // x,y in a 320×230 drawing; side: f father, m mother
@@ -10667,21 +10683,26 @@ function nemTalk(lof){const en=enL(),T=NEMTHEME[lof],got=nemLearned(lof),all=Obj
   say(intro,function menu(){choose({m:'Nemülwe',es:'Palabras de este lof: '+got+'/10 · en total: '+all+'/50',en:'Words of this lof: '+got+'/10 · in all: '+all+'/50'},[
     {m:en?'New words':'Palabras nuevas',g:(en?T[1]:T[0])+(got>=10?(en?' · all learned':' · todas aprendidas'):''),v:'n'},
     {m:en?'Review':'Repasar',g:en?'Words you have seen, and questions you missed':'Palabras que ya viste y preguntas que fallaste',v:'r'},
-    {m:'Kimün test',g:en?'38 questions':'38 preguntas',v:'t'},
+    {m:'Kimün test',g:en?'Short (10) or full (38)':'Corta (10) o completa (38)',v:'t'},
     {m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
-      if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof));else if(v==='t')kimunTest(null,()=>nemTalk(lof))},true)})}
+      if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof));else if(v==='t')kimunTestPick(null,()=>nemTalk(lof))},true)})}
 function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{};
   let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;
   if(!fresh)set=shuf(NEMW[lof].filter(w=>(n[w[0]]||0)<3)).slice(0,5);if(!set.length)set=shuf(NEMW[lof]).slice(0,5);
   const teach=fresh?[L('Kimche','Allkütunge.','Escucha. Te digo cinco palabras; después te pregunto.','Listen. I will say five words; then I will ask you.')].concat(set.map(w=>L('Kimche',w[0].replace(/^./,c=>c.toUpperCase())+'.',w[1].replace(/^./,c=>c.toUpperCase())+'.',w[2].replace(/^./,c=>c.toUpperCase())+'.')))
     :[L('Kimche','Ka kiñe rupa.','Ya conoces las diez. Vamos a repasar algunas.','You already know all ten. Let us go over some again.')];
+  const olds=fresh?shuf(Object.values(NEMW).flat().filter(w=>n[w[0]]>0&&!set.includes(w))).slice(0,2):[],qset=set.concat(olds);
   say(teach,()=>{let ok=0,newly=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
     (function ask(i){
-      if(i>=set.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
-        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+set.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos külon.':''),
-          ok+' of '+set.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two külon.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
-      const w=set[i],dir=i%2,gi=en?2:1,others=shuf(NEMW[lof].filter(x=>x[0]!==w[0]&&x[gi]!==w[gi])).slice(0,2);
-      const q=dir?{m:w[0],es:'¿Qué significa?',en:'What does it mean?'}:{m:'___',es:'¿Cómo se dice «'+w[1]+'»?',en:'How do you say "'+w[2]+'"?'};
+      if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos külon.':''),
+          ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two külon.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
+          const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
+          if(fresh&&left)return choose({m:'Kimche',es:'¿Otras '+Math.min(5,left)+'? Te quedan '+left+' palabras de este lof.',en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
+            [{m:'May',g:en?'Yes, more words':'Sí, más palabras',v:'y'},{m:'Wüla',g:en?'Later':'Después',v:'n'}],v=>{if(v==='y')nemLesson(lof,back);else back&&back()},true);
+          back&&back()})}
+      const w=qset[i],old=i>=set.length,dir=old?1:i%2,gi=en?2:1,others=shuf((old?pool:NEMW[lof]).filter(x=>x[0]!==w[0]&&x[gi]!==w[gi])).slice(0,2);
+      const q=dir?{m:w[0],es:old?'De antes: ¿qué significa?':'¿Qué significa?',en:old?'From before: what does it mean?':'What does it mean?'}:{m:'___',es:'¿Cómo se dice «'+w[1]+'»?',en:'How do you say "'+w[2]+'"?'};
       const a=dir?w[gi]:w[0],opts=shuf([w].concat(others)).map(x=>dir?x[gi]:x[0]);
       choose(q,opts.map(o=>({m:o,v:o})),v=>{const good=v===a;track('nemülwe: palabras',good,q,opts,a);
         if(good){ok++;sfx('ok');if(!(n[w[0]]>0)){newly++;S.fw=S.fw||{};S.fw[w[0]]=Math.max(1,S.fw[w[0]]||0)}n[w[0]]=(n[w[0]]||0)+1;return ask(i+1)}
@@ -10721,12 +10742,14 @@ function kontraOk(r,kil,tg,ei){
   resolve=function(r,kil,tg,ei){
     if(!kontraOk(r,kil,tg,ei))return _res.apply(this,arguments);
     B.ctr=1;const en=S.gloss==='en',al=aliveE(),coll=tg==='all',n=coll?al.length:1,K=KONTRA[Math.min(3,n)];
-    const who=coll&&n>1?(en?'The wekufü':'Los wekufü'):(coll?al[0]:B.en[tg]).label;
+    const who=coll&&n>1?(en?'The wekufü':'Los wekufü')+' ('+n+')':(coll?al[0]:B.en[tg]).label;
     const form=r+ENDS[ei],vg=VG[r];
     const lines=[L(S.name,form+'!',vg.es[ei],vg.en[ei]),L(who,K[0],K[1],K[2])];
-    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Puedes responderle: dile que SÍ se va a ir (futuro, -a-), a '+(n===1?'uno':n===2?'los dos':'todos')+'. Si aciertas, tu orden pega el doble.',
-      'It talks back! You can answer: tell it that it WILL go (future, -a-), to '+(n===1?'one':n===2?'both':'all of them')+'. If you get it right, your command hits twice as hard.'));
-    say(lines,()=>{S.flags.ctr1=1;
+    const cnt=n===1?(en?'one':'uno'):n===2?(en?'two':'dos'):(en?'three or more':'tres o más'),end=n===1?'-ymi':n===2?'-ymu':'-ymün';
+    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Su «-la-» quiere decir «no». Respóndele sin el -la-: con -a- (futuro) dile que SÍ se va a ir. Para uno -ymi, para dos -ymu, para tres o más -ymün. Aquí son '+cnt+': '+end+'. Si aciertas, tu orden pega el doble.',
+      'It talks back! Its "-la-" means "not". Answer without the -la-: with -a- (future) tell it that it WILL go. For one -ymi, for two -ymu, for three or more -ymün. Here there are '+cnt+': '+end+'. Get it right and your command hits twice as hard.'));
+    else if(!S.flags['ctrN'+n])lines.push(N('Son '+cnt+'. Sin -la-, con -a-: '+end+'.','There are '+cnt+'. No -la-, with -a-: '+end+'.'));
+    say(lines,()=>{S.flags.ctr1=1;S.flags['ctrN'+n]=1;
       const hint=S.hints&&!S.hm,plain=t=>t.replace(/^[¡!]+|[!.]+$/g,''),opts=shuf([K[3]].concat(K[4])).map(o=>({m:o[0],g:hint?plain(en?o[2]:o[1]):'',v:o[0]}));
       opts.push({m:'—',g:en?'Let it be (your command lands at half strength)':'Dejarlo (tu orden pega a medias)',v:'_'});
       choose({m:K[0],es:'¿Qué le respondes?',en:'What do you answer?'},opts,v=>{
