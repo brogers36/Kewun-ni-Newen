@@ -97,6 +97,16 @@ Android users download it from the [Releases page](https://github.com/brogers36/
 
 The build master strips the PWA tags (`build.py --master`), so only the player copy registers the service worker.
 
+## Update notices · Novedades
+
+Players are told about updates: `www/novedades.js` reads `www/novedades.json` when the game opens and shows entries the player has not seen (shared with the other Mapudungun apps, which use the same file). With "🔔 Avisarme", Chrome and Edge with the app installed check about twice a day in the background (`www/novedades_sw.js`) and show a notification; on iPhone and Firefox the notice appears on the next opening. No server and no accounts. The game already reloads itself on a new build, so the notice offers no reload.
+
+**With every update players should hear about, add an entry and commit it with the update:**
+
+```
+python3 tools/novedad.py kewun "Texto breve en español." "Short text in English."
+```
+
 ## Derechos · Rights
 
 *Kewün Newen* es © 2026 Brandon M. A. Rogers, todos los derechos reservados: no se permite copiarlo, modificarlo, redistribuirlo ni reutilizarlo, total o parcialmente, sin permiso escrito. Prohibido usar este sitio o su contenido para entrenar inteligencia artificial.
