@@ -36,6 +36,7 @@ stoneTalk=function(id){
   if(S.flags[sf])return say([L('Kura','Kümey! Amunge.','¡Bien! Pasa.','Good! Go on through.')]);
   const qs=S.hm&&st.hq?st.qs.concat([st.hq]):st.qs;let miss=0;
   const intro=st.intro.slice();
+  if(id==='kin'&&!S.flags.kinTree&&!S.flags.trw_p_lof)intro.push(L('Kura','Laku, kuku. Cheche, chuchu.','Antes de preguntar, te enseño: del lado de tu papá, el abuelo es laku y la abuela, kuku. Del lado de tu mamá, el abuelo es cheche y la abuela, chuchu.','Before I ask, let me teach you: on your father\'s side, grandfather is laku and grandmother kuku. On your mother\'s side, grandfather is cheche and grandmother chuchu.'));
   if(id==='kin'&&!S.flags.kinTree)intro.push(N('Cerca de aquí, un viejo lawal conoce a todas las familias. Si no recuerdas, ve a hablar con él.','Near here an old lawal knows every family. If you do not remember, go and talk to it.'));
   say(intro,()=>ask(0));
   function ask(i){

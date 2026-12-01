@@ -101,6 +101,7 @@ function qsTile(tx,ty){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return fa
     say([L(S.name,'Pewen, eluen ngülliw.','Pewen, dame piñones.','Pewen, give me piñones.'),
       N('Las ramas se mueven sin viento y caen piñones a tus pies. Recoges '+numW(n)+' ngülliw.','The branches move without wind and piñones fall at your feet. You gather '+numW(n)+' ngülliw.'),
       L(S.name,'Chaltu may, pewen.','Gracias, pewen.','Thank you, pewen.')])},false,true);
+  if(!S.flags.bq_teach){S.flags.bq_teach=1;return say([N('Antes de pedir: eluen es «dame». Elueyu es «te di» y eluaeyu, «te voy a dar». Para pedirle algo al pewen, usa eluen.','Before you ask: eluen is "give me". Elueyu is "I gave you" and eluaeyu "I will give you". To ask the pewen for something, use eluen.')],ask),true}
   ask();return true}
 function qsDraw(c,cx,cy){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return;
   for(const key in QS_PEWEN){const [k]=QS_PEWEN[key];if(S.flags['bq_t'+k])continue;const [x,y]=key.split(',').map(Number),px=x*T-cx+8,py=y*T-cy+VY+2;
