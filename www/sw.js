@@ -1,5 +1,5 @@
 /* Kewün Newen · service worker: offline play + fresh updates when online. */
-const CACHE = 'kewun-v3';
+const CACHE = 'kewun-v4';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['kewun', 'Kewün Newen', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('novedades_sw.js'); } catch (e) {}
