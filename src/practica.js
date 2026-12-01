@@ -111,12 +111,12 @@ function ktDue(){if(!S||!S.flags||S.flags.ktOff)return null;const done=s=>(S.kte
 fireSave=function(){
   S.hp=maxHP();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
   const ls=[L('','Kütral mew ürkütun.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
-  const due=ktDue(),now=Date.now();
+  S.fireN=(S.fireN||0)+1;const n=S.fireN,due=n>=(S.ktAt||0)?ktDue():null;   /* review and test offers come every 6th rest, not every rest (Brandon) */
   say(ls,()=>{
     if(due)return choose({es:'Junto al fuego: ¿haces la prueba de kimün? Son 38 preguntas, unos 10 minutos. Sirve para ver cuánto aprendes.',en:'By the fire: do you take the kimün test? It is 38 questions, about 10 minutes. It shows how much you are learning.'},
       [{m:'May',g:enL()?'Yes, the full test (38)':'Sí, la completa (38)',v:'y'},{m:enL()?'Short':'Corta',g:enL()?'10 questions, about 3 minutes':'10 preguntas, unos 3 minutos',v:'s'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'},{m:enL()?'Never ask':'No volver a preguntar',v:'off'}],v=>{
-        if(v==='y')return kimunTest(due);if(v==='s')return kimunTest(due,null,true);if(v==='off'){S.flags.ktOff=1;persist()}},true);
-    if(reviewItems().length&&(!S.revT||now-S.revT>6*60*1000)){S.revT=now;
+        if(v==='y')return kimunTest(due);if(v==='s')return kimunTest(due,null,true);if(v==='off')S.flags.ktOff=1;else S.ktAt=n+6;persist()},true);
+    if(n>=(S.revAt||6)&&reviewItems().length){S.revAt=n+6;persist();
       return choose({es:'El fuego crepita. ¿Repasas un poco antes de seguir?',en:'The fire crackles. Review a little before you go on?'},
         [{m:'May',g:enL()?'Yes: a few quick questions':'Sí: unas preguntas rápidas',v:'y'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'}],v=>{if(v==='y')kutralReview()},true)}})
 };
