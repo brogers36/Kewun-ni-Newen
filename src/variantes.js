@@ -11,6 +11,8 @@ const VARIANTS=[
   [['ofisa','ufisa'],['ofisa','ufisa'],'oveja','sheep','t'],
   [['ayüw\\w*','ayiw\\w*'],['ayüw-','ayiw-'],'alegrarse','to be glad','t'],
   [['eluen','elumuen'],['eluen','elumuen'],'dame','give me','t'],
+  [['imün','iymün'],['imün','iymün'],'ustedes (tres o más) comen','you (three or more) eat','t'],
+  [['wakag','llüngki'],['wakag','llüngki'],'rana','frog','t'],
   [['lig','lüq'],['lig','lüq'],'blanco','white','g'],
   [['\\w*lonko\\w*','\\w*longko\\w*'],['lonko','longko'],'cabeza; jefe del lof','head; leader of the lof','g']];
 const VAR_RX=VARIANTS.map(v=>v[0].map(f=>new RegExp('(^|[^\\p{L}])('+f+')(?=[^\\p{L}]|$)','iu')));
