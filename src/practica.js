@@ -254,7 +254,7 @@ function kinPanel(hi){let pn=document.getElementById('kinp');if(!pn){pn=document
 function kinHide(){const pn=document.getElementById('kinp');if(pn)pn.style.display='none'}
 function kinLine(k,m,es,en){const l=L('Kuyfi lawal',m,es,en);l.fx=()=>kinPanel(k);return l}
 function kinTreeShow(after,back){const male=!S.fem,en=enL();
-  const ls=[kinLine(null,'Nageltulelu müley tami pu che.','Tu gente está aquí, colgando de mis ramas.','Your people are here, hanging from my branches.'),
+  const ls=[kinLine(null,'Lelinge! Tami pu che müley tañi changkiñ mew.','¡Mira! Tu gente está en mis ramas.','Look! Your people are on my branches.'),
     kinLine(['chaw','ñuke'],'Tami chaw, tami ñuke.','Abajo, las dos ramas grandes: tu chaw (papá) y tu ñuke (mamá).','Low down, the two big branches: your chaw (father) and your ñuke (mother).'),
     kinLine('laku','Tami chaw ñi chaw: laku.','Arriba, del lado de tu papá, su papá: laku.','Up on your father\'s side, his father: laku.'),
     kinLine('kuku','Tami chaw ñi ñuke: kuku.','Y la mamá de tu papá: kuku.','And your father\'s mother: kuku.'),
