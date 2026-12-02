@@ -1,7 +1,7 @@
 /* ---------- Sonidos: how the letters sound (Dec 2) ----------
    A text chart of the Mapudungun sounds until there are recordings. Opens from the chillka, from the board in the
    Lafkenche lof, and once from the teacher before her first question. Letters follow the player's grafemario; hints
-   follow the gloss language. Rows and hints are a draft (docs/review.md ⚠); the dentals are written t̪ n̪ l̪ in every grafemario here (the forms each grafemario uses, and examples, are still to be checked).
+   follow the gloss language. Rows and hints are a draft (docs/review.md ⚠); the dentals are written t̪ n̪ l̪ in every grafemario here (the forms each grafemario uses are still to be checked; examples füt̪a, wen̪üy, kül̪a from the literature, approved).
    Later: an audio file per row, loaded only when ▶ is pressed. */
 const SND=[ // [Unificado, Azümchefe, Ragileo, IPA, es, en, pt, example (Unificado)]
 ['a','a','a','a','Como la a del castellano.','Like a in "father", short.','Como o a tônico de "casa".','antü'],
@@ -29,9 +29,9 @@ const SND=[ // [Unificado, Azümchefe, Ragileo, IPA, es, en, pt, example (Unific
 ['r','r','r','ɻ ~ ʐ','No vibra: la lengua se dobla hacia atrás, como la r del inglés.','Not trilled: tongue curled back, close to the English r.','Não vibra: a língua se dobra para trás, como o r caipira de "porta" ou o r do inglês. Nunca como o r de "rato".','ruka'],
 ['w','w','w','w','Como la u de «huevo».','Like w.','Como o u de "quase".','wekufü'],
 ['y','y','y','j','Como la y de «yo», sin sonar a sh.','Like y in "yes".','Como o i de "maio" ou de "pai".','yewen'],
-['t̪','t̪','t̪','t̪','Interdental: la punta de la lengua entre los dientes, más adelante que la t. En algunos territorios se distingue de la t; muchos textos la escriben igual que t.','Interdental: tongue tip between the teeth, further forward than t. Some territories keep it apart from t; many texts write it the same as t.','Interdental: a ponta da língua entre os dentes, mais à frente que o t do português (e sem chiar antes de i). Alguns territórios o distinguem do t; muitos textos o escrevem igual ao t.',''],
-['n̪','n̪','n̪','n̪','Interdental: como la n, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que n.','Interdental: like n, with the tongue tip between the teeth. Many texts write it the same as n.','Interdental: como o n, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao n.',''],
-['l̪','l̪','l̪','l̪','Interdental: como la l, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que l.','Interdental: like l, with the tongue tip between the teeth. Many texts write it the same as l.','Interdental: como o l, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao l.','']];
+['t̪','t̪','t̪','t̪','Interdental: la punta de la lengua entre los dientes, más adelante que la t. En algunos territorios se distingue de la t; muchos textos la escriben igual que t.','Interdental: tongue tip between the teeth, further forward than t. Some territories keep it apart from t; many texts write it the same as t.','Interdental: a ponta da língua entre os dentes, mais à frente que o t do português (e sem chiar antes de i). Alguns territórios o distinguem do t; muitos textos o escrevem igual ao t.','füt̪a'],
+['n̪','n̪','n̪','n̪','Interdental: como la n, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que n.','Interdental: like n, with the tongue tip between the teeth. Many texts write it the same as n.','Interdental: como o n, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao n.','wen̪üy'],
+['l̪','l̪','l̪','l̪','Interdental: como la l, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que l.','Interdental: like l, with the tongue tip between the teeth. Many texts write it the same as l.','Interdental: como o l, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao l.','kül̪a']];
 function sndHide(){const p=document.getElementById('sndp');if(p)p.style.display='none'}
 function openSounds(after){
   let p=document.getElementById('sndp');if(!p){p=document.createElement('div');p.id='sndp';p.className='box';dlg.parentNode.appendChild(p)}
