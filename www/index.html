@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='bff5c94-202612011859';
+window.KEWUN_BUILD='f93ffd8-202612012120';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10808,6 +10808,9 @@ function kontraOk(r,kil,tg,ei){
       Not indoors, in dungeons or in the city (paved lawns are meant to be square).
    2) Battles: battleTouch() adds a faint edge vignette and a few slow motes of light in daylight scenes, drawn
       between the backdrop and the fighters. The backdrops themselves are untouched.
+   3) (Dec 1) Pewenche snow fields in the new graphics: the snow ramp was almost flat white, so the fields read as
+      grey squares. snowPix() gives them soft blue shadow along grass and trees, faint wind drifts, a few sparkles
+      and bits of scree. Only snow-coloured pixels of '.' ground in the Pewenche palette are touched.
    ====================================================================== */
 const SOFTG=new Set(['.',',','=','"']);
 function softenGround(){
@@ -10890,6 +10893,21 @@ function sandFeet(c,x,y,w){if(!B||String(B.area).replace('fog:','').split('@')[0
   let col=SANDC[B.area];if(!col){try{const d=cv.getContext('2d').getImageData(Math.max(0,Math.round(x)-20),y+5,40,1).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}col=SANDC[B.area]=[r/40|0,g/40|0,b/40|0]}catch(e){col=SANDC[B.area]=[170,170,140]}}
   ell(c,x,y+1,w*.5,3.4,'rgba(10,30,34,.30)');
   ell(c,x-w*.22,y,w*.16,1.6,'rgba('+col.map(v=>Math.min(255,v+14)).join(',')+',.9)');ell(c,x+w*.2,y,w*.14,1.4,'rgba('+col.map(v=>Math.max(0,v-18)).join(',')+',.9)')}
+
+/* 3) snow fields (see the header) */
+(function(){const _gp=gpix,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t|0,a[1]+(b[1]-a[1])*t|0,a[2]+(b[2]-a[2])*t|0],SH=[164,180,206];
+  gpix=function(gx,gy,f){const col=_gp(gx,gy,f);
+    if(!CT||M.pal!=='pewenche'||M.interior||M.dungeon)return col;
+    const tx=gx>>4,ty=gy>>4;if(GT[ty][tx]!=='.'||!(col[0]>185&&col[2]>205))return col;
+    if(h2(gx,gy,93)<.010)return [255,255,255];
+    if(h2(gx>>1,gy>>1,94)<.008)return (gy&1)?[112,120,134]:[146,154,170];
+    const dg=edgeDist(tx,ty,gx&15,gy&15,x=>x!==null&&x!=='.'&&x!=='='),dgr=edgeDist(tx,ty,gx&15,gy&15,isGrass),rim=2+vnoise(gx,gy,7,97)*7;
+    if(dgr<rim){return dgr<rim-1?ctGrass(gx,gy):PL.G0}   // an uneven, rounded rim of grass instead of a square edge
+    let c=col;
+    if(dg<4)c=mix(c,SH,(4-dg)/4*.55);
+    const n=vnoise(gx,gy,20,91),band=Math.sin(gx*.32+gy*.85+n*8);
+    if(band>.9)c=mix(c,SH,.35);else if(band<-.96&&h2(gx,gy,95)<.6)c=mix(c,[255,255,255],.6);
+    return c}})();
 
 /* ============================================================
    BOOT
