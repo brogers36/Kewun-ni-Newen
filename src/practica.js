@@ -164,7 +164,7 @@ function askText(prompt,cb){let ov=document.getElementById('ktin');
   const g=G(prompt);if(g){const d=document.createElement('div');d.className='g';d.textContent=g;p.appendChild(d)}
   kb.innerHTML='';for(const ch of ['ü','ñ'])if(!prompt.num){const b=document.createElement('button');b.className='opt';b.textContent=ch;b.onclick=e=>{e.preventDefault();const s=inp.selectionStart||inp.value.length;inp.value=inp.value.slice(0,s)+ch+inp.value.slice(s);inp.focus();inp.setSelectionRange(s+1,s+1)};kb.appendChild(b)}
   inp.value='';inp.inputMode=prompt.num?'numeric':'text';ov.style.display='block';setTimeout(()=>inp.focus(),30);
-  const done=()=>{ov.style.display='none';active=null;inp.onkeydown=null;sfx('ok');cb(inp.value)};
+  const done=()=>{inp.blur();ov.style.display='none';active=null;inp.onkeydown=null;sfx('ok');cb(inp.value)};
   okb.onclick=e=>{e.preventDefault();done()};
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done()}};
   active={kind:'text',a(){done()},b(){},mv(){}}}

@@ -3,10 +3,15 @@
    ============================================================ */
 const held={up:0,down:0,left:0,right:0};
 const DK={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
+/* Dec 2: some players could not move with the keyboard. Old browsers name the arrows Up/Down/Left/Right; on AZERTY and other
+   layouts the WASD keys are found by their physical code; a text box that was hidden could keep the focus and swallow every key. */
+Object.assign(DK,{Up:'up',Down:'down',Left:'left',Right:'right'});
+const DC={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',Numpad8:'up',Numpad2:'down',Numpad4:'left',Numpad6:'right'};
+const dirOf=e=>DK[e.key]||DC[e.code]||null;
 addEventListener('keydown',e=>{
-  if(e.target&&e.target.tagName==='INPUT')return;
+  if(e.target&&e.target.tagName==='INPUT'){if(e.target.offsetParent)return;e.target.blur()}
   auInit();
-  const d=DK[e.key];
+  const d=dirOf(e);
   if(d){e.preventDefault();held[d]=1;if(active&&active.mv&&(!e.repeat||frame%3===0))active.mv(d==='up'||d==='left'?-1:1);return}
   if(e.repeat)return;
   if(['z','Z','Enter',' '].includes(e.key)){e.preventDefault();pressA()}
@@ -14,7 +19,16 @@ addEventListener('keydown',e=>{
   else if(e.key==='m'||e.key==='M'){if(mode==='map'&&!active)openPause()}
   else if(e.key==='n'||e.key==='N')toggleMute();
 });
-addEventListener('keyup',e=>{const d=DK[e.key];if(d)held[d]=0});
+addEventListener('keyup',e=>{const d=dirOf(e);if(d)held[d]=0});
+addEventListener('blur',()=>{held.up=held.down=held.left=held.right=0});
+/* Inside a page (the artifact viewer, an iframe), keys only reach the game once it has the focus. Tapping the on-screen pad
+   never gave it the focus, so take it on any press, and show a small hint while the keyboard is not reaching the game. */
+addEventListener('pointerdown',()=>{if(!document.hasFocus())try{window.focus()}catch(_){}},{capture:true});
+(function(){if(window.top===window||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const h=document.createElement('div');h.id='kbhint';
+  h.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:rgba(20,30,40,.88);color:#fff;font:600 13px system-ui,sans-serif;padding:6px 12px;border-radius:14px;pointer-events:none;display:none';
+  const upd=()=>{h.textContent=(S?S.gloss==='en':LANG==='en')?'Click the game to use the keyboard':'Haz clic en el juego para usar el teclado';h.style.display=document.hasFocus()?'none':'block'};
+  addEventListener('load',()=>{document.body.appendChild(h);upd()});addEventListener('focus',upd);addEventListener('blur',upd);setInterval(upd,1500)})();
 addEventListener('pointerdown',()=>auInit(),{capture:true});
 function pressA(){if(mode==='battle'&&B&&B.defA&&!B.defA.done)return defSkip();if(active)active.a();else if(mode==='map')interact();else if(mode==='palin'&&PG)palinSwing()}
 function pressB(){if(mode==='battle'&&B&&B.defA&&!B.defA.done)return defSkip();if(mode==='cut'){skipCut();return}if(active){active.b&&active.b()}else if(mode==='map')openPause();else if(mode==='palin'&&PG)palinQuit()}
