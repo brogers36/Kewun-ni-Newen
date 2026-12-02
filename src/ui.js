@@ -78,7 +78,8 @@ function choose(prompt,opts,cb,cancel,one,onSel){
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
   const btns=opts.map((o,k)=>{const b=document.createElement('button');b.className='opt';
-    const mp=o.m&&!_isEsp(o.m);b.innerHTML='<span class="om">'+esc(optTxt(o.m||''))+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(o.g)+'</span>':'');
+    const mp=o.m&&!_isEsp(o.m);const om=(typeof ptOn==='function'&&ptOn()&&o.m&&PT[o.m]!==undefined)?PT[o.m]:optTxt(o.m||'');   /* Portuguese: options written in Spanish show their translation */
+    b.innerHTML='<span class="om">'+esc(om)+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(typeof __pt==='function'?__pt(o.g):o.g)+'</span>':'');
     if(o.dis)b.disabled=true;b.onclick=()=>{if(!o.dis&&performance.now()-t0>250)pick(k)};
     b.onmouseenter=()=>{if(!o.dis&&idx!==k){idx=k;hl()}};le.appendChild(b);return b});
   if(ng){const hide=[...pe.querySelectorAll('.g')].filter(()=>prompt&&prompt.m);hide.forEach(d=>d.classList.add('hid'));
