@@ -1,7 +1,7 @@
 /* ---------- Sonidos: how the letters sound (Dec 2) ----------
    A text chart of the Mapudungun sounds until there are recordings. Opens from the chillka, from the board in the
    Lafkenche lof, and once from the teacher before her first question. Letters follow the player's grafemario; hints
-   follow the gloss language. Rows and hints are a draft (docs/review.md ⚠); the dentals are written n̪ l̪ (t is dental only; no t̪ row) in every grafemario here (the forms each grafemario uses, and examples, are still to be checked).
+   follow the gloss language. Rows and hints are a draft (docs/review.md ⚠); the dentals are written t̪ n̪ l̪ in every grafemario here (the forms each grafemario uses, and examples, are still to be checked).
    Later: an audio file per row, loaded only when ▶ is pressed. */
 const SND=[ // [Unificado, Azümchefe, Ragileo, IPA, es, en, pt, example (Unificado)]
 ['a','a','a','a','Como la a del castellano.','Like a in "father", short.','Como o a tônico de "casa".','antü'],
@@ -11,7 +11,7 @@ const SND=[ // [Unificado, Azümchefe, Ragileo, IPA, es, en, pt, example (Unific
 ['u','u','u','u','Como la u del castellano.','Like oo in "food", short.','Como o u de "tudo".','ruka'],
 ['ü','ü','v','ɨ','Entre la i y la u, sin redondear los labios: lengua atrás, labios estirados.','Between i and u with spread lips: tongue pulled back, no rounding.','Entre i e u: diga "i" e puxe a língua para trás, sem fazer bico com os lábios.','kütral'],
 ['p','p','p','p','Como la p del castellano.','Like p in "spin" (no puff of air).','Como o p do português.','pewen'],
-['t','t','t','t','Como la t del castellano: la punta de la lengua contra los dientes de arriba.','Tongue tip against the back of the upper teeth (as in Spanish), no puff of air, unlike English t.','Como o t do português: a ponta da língua contra os dentes de cima; e sem chiar antes de i.','tami'],
+['t','t','t','t','Con la punta de la lengua en la encía, detrás de los dientes de arriba (no en los dientes, como la t del castellano).','Like t in "stop": tongue tip on the ridge behind the upper teeth, no puff of air.','Com a ponta da língua na gengiva, logo atrás dos dentes de cima (não nos dentes, como o t do português); e sem chiar antes de i.','tami'],
 ['k','k','k','k','Como la c de «casa».','Like k in "skin".','Como o c de "casa".','kofke'],
 ['ch','ch','c','tʃ','Como la ch de «chileno».','Like ch in "church".','Como o tch de "tchau".','chaw'],
 ['tr','tx','x','ʈʂ','Un solo sonido, con la punta de la lengua doblada hacia atrás; como «tr» dicho muy rápido.','One sound, tongue tip curled back; like "tr" in "tree" said as one quick sound.','Um só som: a ponta da língua dobrada para trás, como t e r caipira juntos num golpe só. Não é o "tr" de "trem".','trewa'],
@@ -29,6 +29,7 @@ const SND=[ // [Unificado, Azümchefe, Ragileo, IPA, es, en, pt, example (Unific
 ['r','r','r','ɻ ~ ʐ','No vibra: la lengua se dobla hacia atrás, como la r del inglés.','Not trilled: tongue curled back, close to the English r.','Não vibra: a língua se dobra para trás, como o r caipira de "porta" ou o r do inglês. Nunca como o r de "rato".','ruka'],
 ['w','w','w','w','Como la u de «huevo».','Like w.','Como o u de "quase".','wekufü'],
 ['y','y','y','j','Como la y de «yo», sin sonar a sh.','Like y in "yes".','Como o i de "maio" ou de "pai".','yewen'],
+['t̪','t̪','t̪','t̪','Interdental: la punta de la lengua entre los dientes, más adelante que la t. En algunos territorios se distingue de la t; muchos textos la escriben igual que t.','Interdental: tongue tip between the teeth, further forward than t. Some territories keep it apart from t; many texts write it the same as t.','Interdental: a ponta da língua entre os dentes, mais à frente que o t do português (e sem chiar antes de i). Alguns territórios o distinguem do t; muitos textos o escrevem igual ao t.',''],
 ['n̪','n̪','n̪','n̪','Interdental: como la n, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que n.','Interdental: like n, with the tongue tip between the teeth. Many texts write it the same as n.','Interdental: como o n, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao n.',''],
 ['l̪','l̪','l̪','l̪','Interdental: como la l, con la punta de la lengua entre los dientes. Muchos textos la escriben igual que l.','Interdental: like l, with the tongue tip between the teeth. Many texts write it the same as l.','Interdental: como o l, com a ponta da língua entre os dentes. Muitos textos o escrevem igual ao l.','']];
 function sndHide(){const p=document.getElementById('sndp');if(p)p.style.display='none'}
