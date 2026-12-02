@@ -94,14 +94,16 @@ function bertaTalk(){const en=S.gloss==='en';
 function qsTile(tx,ty){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return false;const t=QS_PEWEN[tx+','+ty];if(!t)return false;
   const [k,n]=t;if(S.flags['bq_t'+k]){say([N('Este pewen ya te dio sus piñones.','This pewen has already given you its piñones.')]);return true}
   const q={m:'',es:'Un pewen viejo, enorme. Le pides piñones.',en:'An old, enormous pewen. You ask it for piñones.'},{o,a}={o:['Pewen, eluen ngülliw.','Pewen, eluaeyu ngülliw.','Pewen, elufiñ ngülliw.'],a:'Pewen, eluen ngülliw.'};
-  const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (pedir al pewen)',v===a,q,o,a);
+  const asked=[1,2,3].some(j=>S.flags['bq_t'+j]);
+  const ask=()=>asked?win():choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (pedir al pewen)',v===a,q,o,a);
     if(v!==a){sfx('bad');return say([N(v==='Pewen, eluaeyu ngülliw.'?'Le ofreciste piñones al pewen: eluaeyu es «te voy a dar». Para pedir: eluen, «dame».':'Elufiñ es «le di»: cuenta algo que ya pasó. Para pedir: eluen, «dame».',
       v==='Pewen, eluaeyu ngülliw.'?'You offered the pewen piñones: eluaeyu is "I will give you". To ask: eluen, "give me".':'Elufiñ is "I gave him": it tells of something already done. To ask: eluen, "give me".')],ask)}
-    S.flags['bq_t'+k]=1;persist();sfx('ok');
+    win()},false,true);
+  const win=()=>{S.flags['bq_t'+k]=1;persist();sfx('ok');
     say([L(S.name,'Pewen, eluen ngülliw.','Pewen, dame piñones.','Pewen, give me piñones.'),
       N('Las ramas se mueven sin viento y caen piñones a tus pies. Recoges '+numW(n)+' ngülliw.','The branches move without wind and piñones fall at your feet. You gather '+numW(n)+' ngülliw.'),
-      L(S.name,'Chaltu may, pewen.','Gracias, pewen.','Thank you, pewen.')])},false,true);
-  if(!S.flags.bq_teach){S.flags.bq_teach=1;return say([N('Antes de pedir: eluen es «dame». Elueyu es «te di» y eluaeyu, «te voy a dar». Para pedirle algo al pewen, usa eluen.','Before you ask: eluen is "give me". Elueyu is "I gave you" and eluaeyu "I will give you". To ask the pewen for something, use eluen.')],ask),true}
+      L(S.name,'Chaltu may, pewen.','Gracias, pewen.','Thank you, pewen.')])};
+  if(!S.flags.bq_teach){S.flags.bq_teach=1;return say([N('Antes de pedir: eluen es «dame». Eluaeyu es «te voy a dar», elueyu «te di» y elufiñ «le di». Para pedirle algo al pewen, usa eluen.','Before you ask: eluen is "give me". Eluaeyu is "I will give you", elueyu "I gave you" and elufiñ "I gave him". To ask the pewen for something, use eluen.')],ask),true}
   ask();return true}
 function qsDraw(c,cx,cy){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return;
   for(const key in QS_PEWEN){const [k]=QS_PEWEN[key];if(S.flags['bq_t'+k])continue;const [x,y]=key.split(',').map(Number),px=x*T-cx+8,py=y*T-cy+VY+2;
@@ -121,19 +123,19 @@ function bertaShare(){const F=S.flags,en=enL();
       F.bq_g=3;S.xp+=3;S.items.kulon=(S.items.kulon||0)+1;persist();sfx('lvl');
       say([L(S.name,'Elufiñ ngülliw tañi laku.','Le di piñones a mi laku.','I gave my laku piñones.'),
         L(BQ,'Feley! Kümey.','«¡Así se hace! Lo que el pewen te da, se comparte.» Berta te pasa un külon.','"That\'s the way! What the pewen gives you, you share." Berta hands you a külon.'),
-        L('','+3 kimün · kiñe külon','Eluen «dame», eluaeyu «te voy a dar», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
+        L('','+3 kimün · kiñe külon','Eluen «dame», eluaeyu «te voy a dar», elueyu «te di», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elueyu "I gave you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
     return ask(),true}
   if(F.bq_g===1)return say([L(BQ,'','«¿Ya le llevaste los piñones a tu laku? Vive al otro lado del lof, cerca de la leña.»','"Have you taken the piñones to your laku yet? He lives on the other side of the lof, near the woodpile."')]),true;
   if(!F.bq_g){
-    say([L(BQ,'','«Una cosa más. Tu laku ya no sube al bosque de pewenes; las piernas no le dan. ¿Le llevas la mitad?»','"One more thing. Your laku no longer climbs to the pewen forest; his legs won\'t take him. Will you take him half?"')],()=>
+    say([L(BQ,'','«Una cosa más. Tu laku ya no sube al bosque de pewenes; las piernas no le dan. ¿Le llevas kechu ngülliw?»','"One more thing. Your laku no longer climbs to the pewen forest; his legs won\'t take him. Will you take him kechu ngülliw?"')],()=>
       choose(L(BQ,'','¿Le llevas piñones a tu laku?','Will you take piñones to your laku?'),[{m:'May',g:en?'Yes':'Sí',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
         if(!v)return say([L(BQ,'','«Cuando quieras. Los piñones aguantan.»','"Whenever you like. Piñones keep."')]);
-        F.bq_g=1;persist();say([L(BQ,'Chaltu may!','«Ofréceselos bien, que es tu laku.»','"Offer them properly; he is your laku."')])},true,true));
+        F.bq_g=1;persist();say([L(BQ,'Chaltu may!','«Ofréceselos tú, que es tu laku.»','"Offer them yourself; he is your laku."')])},true,true));
     return true}
   return false}
 (function(){const _bt=bertaTalk;bertaTalk=function(){if(S.flags.bq_d&&!(S.flags.nq_m&&!S.flags.nq_b)&&S.flags.bq_g!==3&&bertaShare())return;return _bt.apply(this,arguments)}})();
 (function(){const _lk=lakuTalk;lakuTalk=function(){if(CUR==='p_lof'&&S.flags.bq_g===1&&S.flags.laku){
-    const q={m:'',es:'Le ofreces la mitad de los piñones a tu laku.',en:'You offer your laku half of the piñones.'},o=['Laku, eluaeyu ngülliw.','Laku, eluen ngülliw.','Laku, elufiñ ngülliw.'],a=o[0];
+    const q={m:'',es:'Le ofreces kechu ngülliw a tu laku.',en:'You offer your laku kechu ngülliw.'},o=['Laku, eluaeyu ngülliw.','Laku, eluen ngülliw.','Laku, elufiñ ngülliw.'],a=o[0];
     const ask=()=>choose(q,shuf(o).map(x=>({m:x,v:x})),v=>{track('Berta (ofrecer al laku)',v===a,q,o,a);
       if(v!==a){sfx('bad');return say([N(v===o[1]?'Eluen es «dame»: le estarías pidiendo a él. Para ofrecer: eluaeyu, «te voy a dar».':'Elufiñ es «le di»: cuenta lo que ya pasó, y habla de otra persona. Para ofrecer: eluaeyu, «te voy a dar».',
         v===o[1]?'Eluen is "give me": you would be asking him. To offer: eluaeyu, "I will give you".':'Elufiñ is "I gave him": it tells of something done, about someone else. To offer: eluaeyu, "I will give you".')],ask)}
@@ -147,7 +149,7 @@ function bertaShare(){const F=S.flags,en=enL();
   if(F.bq_q&&F.bq_g!==3){const got=[1,2,3].filter(k=>F['bq_t'+k]).length,
     st=!F.bq_d?(got<3?['Pide piñones a los tres pewen viejos ('+got+'/3).','Ask the three old pewen for piñones ('+got+'/3).']:['Lleva los piñones a Berta y cuéntalos.','Take the piñones to Berta and count them.'])
       :!F.bq_g?['Habla con Berta: tiene algo más que pedirte.','Talk to Berta: she has one more thing to ask.']
-      :F.bq_g===1?['Llévale la mitad de los piñones a tu laku.','Take half of the piñones to your laku.']:['Vuelve donde Berta y cuéntale lo que hiciste.','Go back to Berta and tell her what you did.'],
+      :F.bq_g===1?['Llévale kechu ngülliw a tu laku.','Take kechu ngülliw to your laku.']:['Vuelve donde Berta y cuéntale lo que hiciste.','Go back to Berta and tell her what you did.'],
     n=!F.bq_d?1:!F.bq_g?2:F.bq_g===1?3:4;
     ls.push(L('','▶ Ngülliw ('+n+'/4)',st[0],st[1]))}
   return ls}})();
