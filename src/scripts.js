@@ -69,13 +69,17 @@ function teacherTalk(){
   const i=(S.flags.lesson||0)%LESSON.length,Ls=LESSON[i];
   const first=!S.flags.lesson;
   say([L('Kimeltuchefe','Mari mari, '+addr(true)+'!'+(first?' Iñche kimeltuchefe ngen.':''),'¡Hola, '+addr(true)+'!'+(first?' Soy profesora.':''),'Hello, '+addr(true)+'!'+(first?' I am a teacher.':'')),
-    first?L('Kimeltuchefe','Mapudungun kimeltuken.','Enseño mapudungun.','I teach Mapudungun.'):null,
-    L('Kimeltuchefe','Chem pingey tüfa?','¿Cómo se llama esto?','What is this called?')],()=>{
+    first?L('Kimeltuchefe','Mapudungun kimeltuken.','Enseño mapudungun.','I teach Mapudungun.'):null].concat(
+    /* Dec 2: the first time, she shows the sounds chart (sonidos.js) before her question */
+    first&&!S.flags.snd_seen&&typeof openSounds==='function'?[N('«Antes de preguntarte nada, mira cómo suenan nuestras letras.» Te muestra una tabla en la pizarra. (Después la encuentras en tu chillka, en «Sonidos».)','"Before I ask you anything, look at how our letters sound." She shows you a chart on the board. (You will find it later in your chillka, under «Sonidos».)')]:[]),
+    ()=>{if(first&&!S.flags.snd_seen&&typeof openSounds==='function'){S.flags.snd_seen=1;persist();return openSounds(teacherQ)}teacherQ()});
+  function teacherQ(){say([L('Kimeltuchefe','Chem pingey tüfa?','¿Cómo se llama esto?','What is this called?')],()=>{
     choose(L('',G(Ls.q),'',''),Ls.o.map(o=>({m:o+' pingey.',v:o})),v=>{
       if(v===Ls.a){S.flags.lesson=(S.flags.lesson||0)+1;S.xp+=3;persist();
         say([praise(),L('Kimeltuchefe','Femngechi pingey. Tutelu may!',Ls.a+', así se llama. ¡Muy bien!','It is called '+Ls.a+'. Well done!'),N('+3 kimün.','+3 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
       else{sfx('bad');say([L('Kimeltuchefe','Fey no...','No, eso no...','No, not that...'),N('Escucha otra vez y vuelve a intentarlo.','Listen again and try once more.')])}
     },false,true)});
+}
 }
 function levelUpCheck(){const ls=[];while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;S.baseMax+=HPQ;S.hp+=HPQ;S.baseAtk+=1;if(S.lvl%2===0||S.hm)S.baseDef+=1;
   ls.push(L('','Doy kimün! Akuymi kimün nivel '+S.lvl+'. Llowfimi ka piwke ka doy newentuymi.','¡Más conocimiento! Llegas a kimün '+S.lvl+': ganas un corazón y más fuerza.','More knowledge! You reach kimün '+S.lvl+': you gain a heart and more strength.'))}

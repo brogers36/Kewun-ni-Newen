@@ -226,6 +226,7 @@ function openBook(back){
   choose(L('','Chillka',en?'Your book of words. What do you want to look up?':'Tu libro de palabras. ¿Qué quieres consultar?',''),
     Object.keys(BOOK).filter(k=>!BOOK[k].req||S.flags[BOOK[k].req]).map(k=>({m:BOOK[k].m,g:G(BOOK[k]),v:k})).concat([{m:en?'Close':'Cerrar',v:'x'}]),k=>{
       if(!k||k==='x')return back&&back();
+      if(BOOK[k].fn)return BOOK[k].fn(()=>openBook(back));
       say(BOOK[k].lines,()=>openBook(back))},true);
 }
 /* the kuyfi chillka lessons go into the book once their stone is awake */

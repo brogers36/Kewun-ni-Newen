@@ -139,7 +139,8 @@ function interact(){
   if(c==='E'&&CUR==='g_ngoyman'&&typeof ngWall==='function')return ngWall();
   if(c==='E')return say([N('Una puerta de piedra tallada. Algo cerca debe abrirla.','A carved stone door. Something nearby must open it.')]);
   if(c==='B')return pullBlock(tx,ty,dx,dy);
-  if(c==='V')return say([L('','Mari mari · Kiñe, epu, küla','Una pizarra con palabras en mapudungun: "hola" y "uno, dos, tres".','A board with words in Mapudungun: "hello" and "one, two, three".')]);
+  if(c==='V')return say([L('','Mari mari · Kiñe, epu, küla','Una pizarra con palabras en mapudungun: "hola" y "uno, dos, tres".','A board with words in Mapudungun: "hello" and "one, two, three".'),
+    N('Abajo hay una tabla con todas las letras y cómo suenan.','Below it there is a chart of every letter and how it sounds.')],()=>{if(typeof openSounds==='function')openSounds()});
   if(c==='Z')return say([L('','Witral','Un witral, el telar mapuche. El tejido muestra figuras escalonadas en rojo, negro y blanco.','A witral, the Mapuche loom. The weaving shows stepped figures in red, black and white.')]);
   if(c==='U')return say([L('','Iyael','La olla hierve sobre el fuego. Huele a comida.','The pot simmers over the fire. It smells like food.')]);
   if(c==='^')return say([N('Un montón de nieve dura te cierra el paso. Necesitas el newen de Ngen-pewen.','A heap of hard snow blocks your way. You need the newen of Ngen-pewen.')]);
@@ -292,7 +293,7 @@ function palEnd(){
    long press = pause menu */
 (function(){
   const wrap=$('wrap');
-  const onUI=e=>e.target.closest&&e.target.closest('#menu,#dlg,#desgp,#title,#skip,#pad,button');
+  const onUI=e=>e.target.closest&&e.target.closest('#menu,#dlg,#desgp,#sndp,#title,#skip,#pad,button');
   let tid=null,x0=0,y0=0,t0=0,moved=0,two=0,lp=null;
   let lastA=0;
   const stop=()=>{held.up=held.down=held.left=held.right=0};
