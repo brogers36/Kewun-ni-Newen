@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='6b94f82-202612012121';
+window.KEWUN_BUILD='42a77e3-202612012129';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10150,6 +10150,49 @@ function qsDraw(c,cx,cy){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return;
     ell(c,px,py,11,9,'rgba(255,230,140,'+(.14+.08*Math.sin(frame/25)).toFixed(3)+')');
     for(let j=0;j<6;j++){const a=frame/30+j*1.047,r=8+Math.sin(frame/20+j)*2,al=.55+.45*Math.sin(frame/15+j*2);
       c.fillStyle='rgba(255,240,160,'+al.toFixed(2)+')';const sx=Math.round(px+Math.cos(a)*r),sy=Math.round(py+Math.sin(a)*r*.7);c.fillRect(sx,sy,2,2);if(j%2)c.fillRect(sx-1,sy,4,1)}}}
+/* ---------- Berta, part two (Dec 1): share the piñones with your laku ----------
+   After the count, Berta asks you to take half to your laku, who no longer climbs to the forest. You offer them to him
+   (eluaeyu, "I will give you"), then tell Berta you did (elufiñ, "I gave him"). Together with eluen at the pewen this
+   puts the three forms players mixed up in one short story. Optional; a small reward at the end. New lines in review.md. */
+function bertaShare(){const F=S.flags,en=enL();
+  if(F.bq_g===2){
+    const q={m:'',es:'Cuéntale a Berta lo que hiciste.',en:'Tell Berta what you did.'},o=['Elufiñ ngülliw tañi laku.','Elueyu ngülliw tañi laku.','Eluen ngülliw tañi laku.'],a=o[0];
+    const ask=()=>choose(q,shuf(o).map(x=>({m:x,v:x})),v=>{track('Berta (contar lo que diste)',v===a,q,o,a);
+      if(v!==a){sfx('bad');return say([N(v===o[1]?'Elueyu es «te di» (a ti, a Berta). Para contar que se los diste a él: elufiñ, «le di».':'Eluen es «dame»: estarías pidiendo. Para contar que se los diste a él: elufiñ, «le di».',
+        v===o[1]?'Elueyu is "I gave you" (you, Berta). To tell her you gave them to him: elufiñ, "I gave him".':'Eluen is "give me": you would be asking. To tell her you gave them to him: elufiñ, "I gave him".')],ask)}
+      F.bq_g=3;S.xp+=3;S.items.kulon=(S.items.kulon||0)+1;persist();sfx('lvl');
+      say([L(S.name,'Elufiñ ngülliw tañi laku.','Le di piñones a mi laku.','I gave my laku piñones.'),
+        L(BQ,'Feley! Kümey.','«¡Así se hace! Lo que el pewen te da, se comparte.» Berta te pasa un külon.','"That\'s the way! What the pewen gives you, you share." Berta hands you a külon.'),
+        L('','+3 kimün · kiñe külon','Eluen «dame», eluaeyu «te voy a dar», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
+    return ask(),true}
+  if(F.bq_g===1)return say([L(BQ,'','«¿Ya le llevaste los piñones a tu laku? Vive al otro lado del lof, cerca de la leña.»','"Have you taken the piñones to your laku yet? He lives on the other side of the lof, near the woodpile."')]),true;
+  if(!F.bq_g){
+    say([L(BQ,'','«Una cosa más. Tu laku ya no sube al bosque de pewenes; las piernas no le dan. ¿Le llevas la mitad?»','"One more thing. Your laku no longer climbs to the pewen forest; his legs won\'t take him. Will you take him half?"')],()=>
+      choose(L(BQ,'','¿Le llevas piñones a tu laku?','Will you take piñones to your laku?'),[{m:'May',g:en?'Yes':'Sí',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
+        if(!v)return say([L(BQ,'','«Cuando quieras. Los piñones aguantan.»','"Whenever you like. Piñones keep."')]);
+        F.bq_g=1;persist();say([L(BQ,'Chaltu may!','«Ofréceselos bien, que es tu laku.»','"Offer them properly; he is your laku."')])},true,true));
+    return true}
+  return false}
+(function(){const _bt=bertaTalk;bertaTalk=function(){if(S.flags.bq_d&&!(S.flags.nq_m&&!S.flags.nq_b)&&S.flags.bq_g!==3&&bertaShare())return;return _bt.apply(this,arguments)}})();
+(function(){const _lk=lakuTalk;lakuTalk=function(){if(CUR==='p_lof'&&S.flags.bq_g===1&&S.flags.laku){
+    const q={m:'',es:'Le ofreces la mitad de los piñones a tu laku.',en:'You offer your laku half of the piñones.'},o=['Laku, eluaeyu ngülliw.','Laku, eluen ngülliw.','Laku, elufiñ ngülliw.'],a=o[0];
+    const ask=()=>choose(q,shuf(o).map(x=>({m:x,v:x})),v=>{track('Berta (ofrecer al laku)',v===a,q,o,a);
+      if(v!==a){sfx('bad');return say([N(v===o[1]?'Eluen es «dame»: le estarías pidiendo a él. Para ofrecer: eluaeyu, «te voy a dar».':'Elufiñ es «le di»: cuenta lo que ya pasó, y habla de otra persona. Para ofrecer: eluaeyu, «te voy a dar».',
+        v===o[1]?'Eluen is "give me": you would be asking him. To offer: eluaeyu, "I will give you".':'Elufiñ is "I gave him": it tells of something done, about someone else. To offer: eluaeyu, "I will give you".')],ask)}
+      S.flags.bq_g=2;persist();sfx('ok');
+      say([L(S.name,'Laku, eluaeyu ngülliw.','Laku, te voy a dar piñones.','Laku, I will give you piñones.'),
+        L('Laku','Chaltu may, '+nm()+'!','«¡Gracias! Hace dos inviernos que no como ngülliw de los pewen viejos.»','"Thank you! It has been two winters since I ate ngülliw from the old pewen."'),
+        N('Vuelve donde Berta y cuéntale.','Go back to Berta and tell her.')])},false,true);
+    return ask()}
+  return _lk.apply(this,arguments)}})();
+(function(){const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments),F=S.flags;
+  if(F.bq_q&&F.bq_g!==3){const got=[1,2,3].filter(k=>F['bq_t'+k]).length,
+    st=!F.bq_d?(got<3?['Pide piñones a los tres pewen viejos ('+got+'/3).','Ask the three old pewen for piñones ('+got+'/3).']:['Lleva los piñones a Berta y cuéntalos.','Take the piñones to Berta and count them.'])
+      :!F.bq_g?['Habla con Berta: tiene algo más que pedirte.','Talk to Berta: she has one more thing to ask.']
+      :F.bq_g===1?['Llévale la mitad de los piñones a tu laku.','Take half of the piñones to your laku.']:['Vuelve donde Berta y cuéntale lo que hiciste.','Go back to Berta and tell her what you did.'],
+    n=!F.bq_d?1:!F.bq_g?2:F.bq_g===1?3:4;
+    ls.push(L('','▶ Ngülliw ('+n+'/4)',st[0],st[1]))}
+  return ls}})();
 
 /* overworld walk cycles for the 11 walking enemies (Gemini sheets, Nov 28): size 16 (regular) and 22 (mini); L walk left, D walk toward, U walk away, R run left.
    Laftrache and ñidol laftrache recoloured to their original mossy grey-green; all drawn ~15% smaller than their old overworld art. */
