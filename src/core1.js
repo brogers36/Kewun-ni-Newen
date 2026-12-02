@@ -71,7 +71,7 @@ function _dg(kind,geo){const st=[];return{addColorStop(p,col){st.push([p,_rgba(c
     g.putImageData(id,0,0);DGC.set(key,cv)}
   c.drawImage(cv,x,y)}}}
 const dLin=(x0,y0,x1,y1)=>_dg('l',[x0,y0,x1,y1]),dRad=(cx,cy,r0,cx1,cy1,r1)=>_dg('r',[cx,cy,r0,cx1,cy1,r1]);
-function G(o){if(!o)return'';const l=S?S.gloss:LANG;const t=o[l]!==undefined?o[l]:(o.es||'');return typeof t==='string'&&t.indexOf('\u2063')>=0?rootHint(t):t}
+function G(o){if(!o)return'';const l=S?S.gloss:LANG;const t=o[l]!==undefined?o[l]:l==='pt'&&typeof __pt==='function'?__pt(o.es||''):(o.es||'');return typeof t==='string'&&t.indexOf('\u2063')>=0?rootHint(t):t}
 /* a fill-in question's root rides in its hint between invisible marks: shown in normal mode, removed in Weichafe mode */
 function rh(r){return ' \u2063('+r+'-)\u2063'}
 function rootHint(t){return (S&&S.hm)?t.replace(/ ?\u2063[^\u2063]*\u2063/g,''):t.replace(/\u2063/g,'')}

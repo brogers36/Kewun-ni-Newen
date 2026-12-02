@@ -39,13 +39,13 @@ function openPause(){
 
 function openCfg(){const en=S.gloss==='en';
   choose({es:'Configuración',en:'Settings'},[    {m:en?'Hints: '+(S.hints?'on':'off'):'Pistas: '+(S.hints?'sí':'no'),g:en?'Show how many each ending addresses':'Mostrar a cuántos se dirige cada terminación',v:'hints'},
-    {m:en?'Gloss: English':'Glosa: Español',g:en?'Switch to Spanish':'Cambiar a inglés',v:'lang'},
+    {m:en?'Gloss: English':S.gloss==='pt'?'Glosa: Português':'Glosa: Español',g:'Español → English → Português',v:'lang'},
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
-    else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
+    else if(v==='lang'){S.gloss=S.gloss==='es'?'en':S.gloss==='en'?'pt':'es';try{localStorage.setItem('kw_gloss',S.gloss)}catch(_){}LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
     else if(v==='mus'){toggleMute();openCfg()}

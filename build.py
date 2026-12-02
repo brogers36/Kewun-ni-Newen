@@ -10,7 +10,11 @@ src=lambda f:open(os.path.join(ROOT,'src',f),encoding='utf-8').read()
 try:BUILD=subprocess.run(['git','rev-parse','--short','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip() or time.strftime('%Y%m%d%H%M%S')
 except Exception:BUILD=time.strftime('%Y%m%d%H%M%S')
 BUILD+='-'+time.strftime('%Y%m%d%H%M')
-js='\n'.join(src(f+'.js') for f in ORDER).replace('</script>\n</body>\n</html>\n','')
+ORDER=ORDER[:1]+['ptrt']+ORDER[1:]
+import json,subprocess
+_tx=json.loads(subprocess.run(['node',os.path.join(ROOT,'tools','ptx.js'),'bundle',os.path.join(ROOT,'src')]+ORDER,capture_output=True,check=True).stdout)
+_tx['ptrt']='const PT='+json.dumps(json.load(open(os.path.join(ROOT,'docs','pt','pt_br.json'),encoding='utf-8')),ensure_ascii=False)+';\n'+_tx['ptrt']
+js='\n'.join(_tx[f] for f in ORDER).replace('</script>\n</body>\n</html>\n','')
 head=src('head.html').replace('KEWUN_BUILD_ID',BUILD)
 if MASTER:
     js='window.KEWUN_MASTER=1;\n'+js+'\n'+src('master.js')
