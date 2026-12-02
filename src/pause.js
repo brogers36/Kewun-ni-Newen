@@ -100,8 +100,8 @@ function questLines(){
   if(F.carmen_d)Q('Carmen Lienkura',1,'El mushay de Carmen está listo para el trawün.','Carmen\'s mushay is ready for the trawün.');
   else if(F.carmen_q)Q('Carmen Lienkura',0,'Llévale tres külon (maqui) a Carmen, en el lof williche ('+(S.items.kulon||0)+'/3).','Take three külon (maqui) to Carmen, in the Williche lof ('+(S.items.kulon||0)+'/3).');
   if(F.nacho_d)Q('Nacho',1,'La chuchu de Nacho recibió su audio.','Nacho\'s chuchu got his voice message.');
-  if(F.l_diwd)Q('Diweñ',1,'El diweñfe quedó contento.','The diweñ gatherer is happy.');
-  else if(F.l_diwq)Q('Diweñ',0,'Junta tres diweñes en Fotra mapu para el diweñfe.','Gather three diweñ in Fotra mapu for the diweñfe.');
+  if(F.l_diwd)Q('Diweñ',1,'La diweñfe quedó contenta.','The diweñ gatherer is happy.');
+  else if(F.l_diwq)Q('Diweñ',0,'Junta tres diweñes en Fotra mapu para la diweñfe.','Gather three diweñ in Fotra mapu for the diweñfe.');
   if(F.n_lawd)Q('Lawen kachu',1,'La lawentuchefe tiene sus hierbas.','The healer has her herbs.');
   else if(F.n_lawq)Q('Lawen kachu',0,'Junta tres matas de lawen en el borde del agua del menoko.','Gather three lawen plants at the water edge of the menoko.');
   {const tn=TAB_IDS.filter(t=>S.flags['tab_'+t]).length;if(S.gear.trarilongko)Q('Kuyfi chillka',1,'Las seis piedras despertaron: el trarilongko es tuyo (defensa +3).','All six stones are awake: the trarilongko is yours (defense +3).');
