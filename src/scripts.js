@@ -37,13 +37,13 @@ function kukuRupu(){say([L('Kuku','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','He
 function rot(id,n){S.rotc=S.rotc||{};const i=(S.rotc[id]||0)%n;S.rotc[id]=i+1;return i}
 function weaverTalk(){
   if(S.flags.weaver)return say([
-    [L('Ngürekafe','Petu ngürekalen, '+addr(true)+'.','Todavía estoy tejiendo, '+addr(true)+'.','I am still weaving, '+addr(true)+'.'),L('Ngürekafe','Adküley tami trarilonko!','¡Qué lindo tu trarilonko!','Your trarilonko is lovely!')],
+    [L('Ngürekafe','Petu ngürekan, '+addr(true)+'.','Estoy tejiendo, '+addr(true)+'.','I am weaving, '+addr(true)+'.'),L('Ngürekafe','Adküley tami trarilonko!','¡Qué lindo tu trarilonko!','Your trarilonko is lovely!')],
     [L('Ngürekafe','Kelü ka kallfü engu ayüfiñ.','Me gustan el rojo y el azul.','I like red and blue.'),N('Te muestra los hilos teñidos, colgados al sol como un arcoíris chico.','She shows you the dyed threads, hung in the sun like a small rainbow.')],
     [L('Ngürekafe','Wüle ka ngürekayan.','Mañana sigo tejiendo.','Tomorrow I will keep weaving.'),L('Ngürekafe','Pichi küdaw, fütra küdaw!','¡Trabajo chico, trabajo grande!','Small work, big work!')]][rot('weaver',3)]);
   S.flags.weaver=1;
   say([L('Ngürekafe','Mari mari, '+addr(true)+'!','¡Hola, '+addr(true)+'!','Hello, '+addr(true)+'!'),
     L('Ngürekafe','Iñche ngürekaken. Tüfa witral pingey.','Yo tejo. Esto se llama witral.','I weave. This is called a witral.'),
-    L('Ngürekafe','Kiñe makuñ petu ngürekalen.','Todavía estoy tejiendo un makuñ (poncho).','I am still weaving a makuñ (poncho).'),
+    L('Ngürekafe','Kiñe makuñ petu ngürekan.','Estoy tejiendo un makuñ (poncho).','I am weaving a makuñ (poncho).'),
     N('Cada figura del tejido se aprende mirando a las abuelas. Las manos también recuerdan.','Every figure in the weaving is learned by watching the grandmothers. Hands remember too.'),
     N('(Aprendiste: ngürekan = tejer, witral = telar, makuñ = poncho.)','(You learned: ngürekan = to weave, witral = loom, makuñ = poncho.)')]);
 }
@@ -63,7 +63,7 @@ const LESSON=[{q:{es:'(Señala el pan.)',en:'(She points at the bread.)'},a:'kof
   {q:{es:'(Señala el agua del cántaro.)',en:'(She points at the water in the jug.)'},a:'ko',o:['lafken','ko','kofke']},
   {q:{es:'(Señala el fuego.)',en:'(She points at the fire.)'},a:'kütral',o:['kütral','antü','ruka']},
   {q:{es:'(Señala una casa.)',en:'(She points at a house.)'},a:'ruka',o:['mawida','ruka','lof']},
-  {q:{es:'(Señala un pescado.)',en:'(She points at a fish.)'},a:'challwa',o:['trewa','challwa','külon']},
+  {q:{es:'(Señala un pescado.)',en:'(She points at a fish.)'},a:'challwa',o:['trewa','challwa','maki']},
   {q:{es:'(Señala al perro.)',en:'(She points at the dog.)'},a:'trewa',o:['trewa','mañke','pewen']}];
 function teacherTalk(){
   const i=(S.flags.lesson||0)%LESSON.length,Ls=LESSON[i];
@@ -118,7 +118,7 @@ function fisherTalk(){const fv=rot('fisher',3);
   if(fv===2)return say([L('Challwafe','Lafken llükakelafiñ.','No le temo al mar.','I do not fear the sea.'),
     L('Challwafe','Millalobo müley lafken mew.','El Millalobo está en el mar.','The Millalobo is in the sea.')]);
   say([L('Challwafe','Mari mari, '+addr(false)+'!','¡Hola, '+addr(false)+'! (challwafe: pescador)','Hello, '+addr(false)+'! (challwafe: fisherman)'),
-  L('Challwafe','Challwatuken lafken mew.','Pesco en el mar.','I fish in the sea.'),
+  L('Challwafe','Challwaken lafken mew.','Pesco en el mar.','I fish in the sea.'),
   N('Los ngülliw se cuentan en mapudungun. Escucha:','Ngülliw are counted in Mapudungun. Listen:'),
   L('Challwafe','Kiñe, epu, küla, meli, kechu.','Uno, dos, tres, cuatro, cinco.','One, two, three, four, five.'),
   L('Challwafe','Kayu, regle, pura, aylla, mari.','Seis, siete, ocho, nueve, diez.','Six, seven, eight, nine, ten.'),
@@ -126,9 +126,9 @@ function fisherTalk(){const fv=rot('fisher',3);
 function childTalk(){
   if(!S.flags.childk){
     say([L('Pichiche','Mari mari!','¡Hola! ¿Te digo un konew? (adivinanza)','Hello! Want a konew? (riddle)')],()=>{
-      choose(L('Pichiche','Lafken mew müley; pu che nükefingün ka ikefingün. Chem am ta tatey?','Vive en el mar; la gente lo pesca y se lo come. ¿Qué será?','It lives in the sea; people catch it and eat it. What could it be?'),
+      choose(L('Pichiche','Lafken mew müley; pu che nükefingün ka ikefingün. Chem am tatey?','Vive en el mar; la gente lo pesca y se lo come. ¿Qué será?','It lives in the sea; people catch it and eat it. What could it be?'),
         [{m:'challwa',g:'pez / fish',v:1},{m:'mañke',g:'cóndor / condor',v:0},{m:'pewen',g:'araucaria',v:0},{m:'kuyüm',g:'arena / sand',v:0}],v=>{
-          if(v){S.flags.childk=1;S.items.kulon++;persist();sfx('pick');say([praise(),L('Pichiche','Challwa! Kiñe külon elueyu.','¡Pez! Te doy un külon.','Fish! I give you a külon.')])}
+          if(v){S.flags.childk=1;S.items.kulon++;persist();sfx('pick');say([praise(),L('Pichiche','Challwa! Kiñe maki elueyu.','¡Pez! Te doy un maki.','Fish! I give you a maki.')])}
           else{sfx('bad');say([N('Mm, no. Piensa en el mar...','Hmm, no. Think of the sea...')])}},false,false)})
   }else say([L('Pichiche','Pewkayael!','¡Chao!','Bye!')]);
 }
@@ -141,11 +141,11 @@ function pescadoraTalk(){
   }else say([L('Challwafe','Newentuleaymi!','¡Ánimo!','Be strong!'),N('Los anchümalleñ brillan y curan a otros wekufü. Si los haces dormir con umawtu-, dejan de molestar.','The anchümalleñ glow and heal other wekufü. If you make them sleep with umawtu-, they stop helping.')]);
 }
 function gathererTalk(){
-  const ls=[L('Domo','Mari mari, '+addr(true)+'!','¡Hola, '+addr(true)+'!','Hello, '+addr(true)+'!'),L('Domo','Külon kintuyawün.','Ando buscando maqui.','I am looking for maqui.')];
-  if(!S.flags.gatherer){S.flags.gatherer=1;S.items.kulon+=2;persist();sfx('pick');ls.push(L('Domo','Epu külon elueyu.','Te doy dos külon.','I give you two külon.'),N('Recibiste dos külon.','You received two külon.'))}
+  const ls=[L('Domo','Mari mari, '+addr(true)+'!','¡Hola, '+addr(true)+'!','Hello, '+addr(true)+'!'),L('Domo','Maki kintuyawün.','Ando buscando maqui.','I am looking for maqui.')];
+  if(!S.flags.gatherer){S.flags.gatherer=1;S.items.kulon+=2;persist();sfx('pick');ls.push(L('Domo','Epu maki elueyu.','Te doy dos maki.','I give you two maki.'),N('Recibiste dos maki.','You received two maki.'))}
   ls.push(L('Domo','Mawida mew müley lawen.','En el monte hay lawen (plantas que sanan).','In the forest there is lawen (healing plants).'));say(ls);
 }
-function fisher2Talk(){say([L('Challwafe','Mari mari, '+addr(false)+'.','Hola, '+addr(false)+'.','Hello, '+addr(false)+'.'),L('Challwafe','Challwatuken. Welu lafken mew müley Trülke-wekufü.','Pesco. Pero en la laguna está Trülke-wekufü.','I fish. But Trülke-wekufü is in the lagoon.'),
+function fisher2Talk(){say([L('Challwafe','Mari mari, '+addr(false)+'.','Hola, '+addr(false)+'.','Hello, '+addr(false)+'.'),L('Challwafe','Challwaken. Welu lafken mew müley Trülke-wekufü.','Pesco. Pero en la laguna está Trülke-wekufü.','I fish. But Trülke-wekufü is in the lagoon.'),
   N('Ya casi no hay peces. El agua está callada desde que el trülke-wekufü envolvió a Ngen-lafken.','There are hardly any fish now. The water has been silent since the trülke-wekufü wrapped up Ngen-lafken.')])}
 function shoreWomanTalk(){say([L('Papay','Mari mari, '+addr(true)+'.','Hola, '+addr(true)+'.','Hello, '+addr(true)+'.'),
   N('Ese sendero lleva al islote. Ahí abajo está la cueva del trülke-wekufü: tres pisos de piedra, rejas y puertas cerradas.','That path leads to the islet. Down there is the trülke-wekufü\'s cave: three floors of stone, gates and locked doors.'),
@@ -216,7 +216,7 @@ function openChest(x,y,what){
     L('','ñamnge · ñammu · ñammün','¡Piérdete! (a uno) · (a dos) · (a tres o más)','Get lost! (to one) · (to two) · (to three or more)'),
     N('Un wekufü muy herido (con un tercio de su fuerza o menos) que oye esta orden se desvanece para siempre... y hasta los wekufü grandes obedecen.','A badly hurt wekufü (a third of its strength or less) that hears this command fades away for good... and even the big wekufü obey.')])}
   if(what==='rukagift'){S.gold+=30;persist();return say([L('','Küla mari ngülliw!','Un saquito de ngülliw tostados: küla mari (30).','A little bag of toasted pewen nuts: küla mari (30).')])}
-  if(what==='kulongift'){S.items.kulon+=2;persist();return say([L('','Epu külon!','Dentro hay dos külon (maqui).','Inside are two külon (maqui berries).')])}
+  if(what==='kulongift'){S.items.kulon+=2;persist();return say([L('','Epu maki!','Dentro hay dos maki (maqui).','Inside are two maki (maqui berries).')])}
   if(what==='piwke')return gainPiwke([N('Dentro del cofre brilla algo rojo...','Something red glows inside the chest...')]);
   if(what==='rune'){S.runes.push('kil');S.flags.rune_kil=1;persist();sfx('lvl');return say([
     L('','-kil-','Encontraste la runa -kil-: la prohibición. Pone el imperativo en negativo: "¡no...!"','You found the -kil- rune: prohibition. It turns a command negative: "don\'t...!"'),
@@ -228,7 +228,7 @@ function konew(x,y,K){
   function ask(){
     const opts=K.opts.map((o,k)=>({m:o.m,g:G(o),v:k}));
     for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
-    choose(L('','Chem am ta tatey?','¿Qué será?','What could it be?'),opts,v=>{
+    choose(L('','Chem am tatey?','¿Qué será?','What could it be?'),opts,v=>{
       if(v===null)return;
       if(K.opts[v].ok){setTileFlag(x,y);sfx('door');const ls=[praise(),N('La puerta del konew se abre.','The konew door opens.')];
         if(K.reward==='piwke')return gainPiwke(ls);
@@ -283,8 +283,8 @@ const STONES={
         {q:N('¿Cómo se dice "ella no vendrá"?','How do you say "she will not come"?'),o:['küpalayay','küpalay','küpayay'],a:'küpalayay'},
         {q:N('¿Cómo se dice "no sabré"?','How do you say "I will not know"?'),o:['kiman','kimlayan','kimlan'],a:'kimlayan'}],hq:{q:N('¿Cómo se dice "no comeremos" (nosotros, muchos)?','How do you say "we will not eat" (we, many)?'),o:['ilaiñ','ilayaiñ','iyaiñ'],a:'ilayaiñ'}},
   dirmo:{intro:[L('Kura','Mari mari! Kimimi -me- ka -pa-?','¡Hola! ¿Conoces -me- y -pa-?','Hello! Do you know -me- and -pa-?'),
-    N('-me- es ir a hacer algo allá (y volver): challwatun "pesqué" → challwatumen "fui a pescar allá". -pa- es hacia acá: küpan "vine" ya lo lleva adentro; umawtupay "vino a dormir acá". Responde bien y te abro el paso.','-me- is going to do something over there (and coming back): challwatun "I fished" → challwatumen "I went fishing there". -pa- is toward here: umawtupay "he came here to sleep". Answer well and I will open the way.')],
-    qs:[{q:N('¿Cómo se dice "fui a pescar (allá)"?','How do you say "I went fishing (over there)"?'),o:['challwatun','challwatumen','challwatupan'],a:'challwatumen'},
+    N('-me- es ir a hacer algo allá (y volver): challwan "pesqué" → challwamen "fui a pescar allá". -pa- es hacia acá: küpan "vine" ya lo lleva adentro; umawtupay "vino a dormir acá". Responde bien y te abro el paso.','-me- is going to do something over there (and coming back): challwan "I fished" → challwamen "I went fishing there". -pa- is toward here: umawtupay "he came here to sleep". Answer well and I will open the way.')],
+    qs:[{q:N('¿Cómo se dice "fui a pescar (allá)"?','How do you say "I went fishing (over there)"?'),o:['challwan','challwamen','challwapan'],a:'challwamen'},
         {q:N('¿Cómo se dice "vino a dormir (acá)"?','How do you say "he came here to sleep"?'),o:['umawtumey','umawtupay','umawtuy'],a:'umawtupay'},
         {q:N('¿Cómo se dice "iré a buscar (allá)"?','How do you say "I will go and look for it (over there)"?'),o:['kintuan','kintumean','kintupayan'],a:'kintumean'}],hq:{q:N('¿Cómo se dice "vine a comer (acá)"?','How do you say "I came here to eat"?'),o:['imen','ipan','iyan'],a:'ipan'}},
   rke:{intro:[L('Kura','Mari mari! Kimimi -rke-?','¡Hola! ¿Conoces -rke-?','Hello! Do you know -rke-?'),
@@ -438,7 +438,7 @@ function runPentukun(practice){
       L('Lonko','Ngen-lafken umawtuley. Trülke-wekufü müley lafken mew.','Ngen-lafken está dormido. Trülke-wekufü está en la laguna.','Ngen-lafken is asleep. Trülke-wekufü is in the lagoon.'),
       N('El trülke-wekufü lo tiene envuelto en el fondo de la laguna, más allá de las dunas y del monte. Por eso el mar está callado.','The trülke-wekufü has it wrapped up at the bottom of the lagoon, beyond the dunes and the forest. That is why the sea is silent.'),
       L('Lonko','Umawtu- kimeltueyu.','Te enseño umawtu- ("dormir").','I teach you umawtu- ("sleep").'),
-      N('Con umawtunge, umawtumu o umawtumün haces dormir a los wekufü. Recibiste umawtu- y dos külon.','With umawtunge, umawtumu or umawtumün you put the wekufü to sleep. You received umawtu- and two külon.'),
+      N('Con umawtunge, umawtumu o umawtumün haces dormir a los wekufü. Recibiste umawtu- y dos maki.','With umawtunge, umawtumu or umawtumün you put the wekufü to sleep. You received umawtu- and two maki.'),
       ],()=>pangiEpew(()=>say([L('Lonko','Amupunge, '+nm()+'. Pewkayael!','Ve, '+nm()+'. ¡Hasta luego!','Go, '+nm()+'. See you later!')])));
   }
 }
@@ -507,7 +507,7 @@ function nLonkoTalk(){
     if(S.flags.ngen2)ls.push(L('Lonko','Ngen-mawida nepey. Chaltu may!','Ngen-mawida despertó. ¡Gracias!','Ngen-mawida has woken up. Thank you!'),
       N('Ya llevas dos trokiñ del trariwe. Dicen que más allá de las montañas, en tierras pewenche, hay otro ngen dormido.','You now carry two trokiñ of the trariwe. They say that beyond the mountains, in Pewenche lands, another ngen is asleep.'),
       N('El camino: desde este lof ve al este por Kulliñ mapu, cruza el Lewfü y el Fütra mawida, y sube por el Pewenche rüpü hasta el lof pewenche.','The way: from this lof go east through Kulliñ mapu, cross the Lewfü and the Fütra mawida, and climb the Pewenche rüpü to the Pewenche lof.'));
-    else ls.push(L('Lonko','Fütra mawida mew amumenge.','Ve al monte grande.','Go to the great forest.'),N('Pasando los campos de los animales y el río está el monte. La guarida del Witranalwe está bajando por una escalera de piedra.','Past the animal fields and the river is the forest. The Witranalwe\'s lair is down a stone stairway.'));
+    else ls.push(L('Lonko','Fütra mawida mew amunge.','Ve al monte grande.','Go to the great forest.'),N('Pasando los campos de los animales y el río está el monte. La guarida del Witranalwe está bajando por una escalera de piedra.','Past the animal fields and the river is the forest. The Witranalwe\'s lair is down a stone stairway.'));
     return say(ls);
   }
   const steps=[
@@ -528,8 +528,8 @@ function nLonkoTalk(){
       L('Lonko','Welu Ngen-mawida umawtuley.','Pero Ngen-mawida está dormido.','But Ngen-mawida is asleep.'),
       N('Un Witranalwe, una figura altísima de luz fría que cuida los animales de un kalku, se adueñó del monte grande. Desde entonces los animales se pierden y los niños olvidan palabras.','A Witranalwe, a towering figure of cold light that guards a kalku\'s animals, has taken over the great forest. Since then the animals get lost and the children forget words.'),
       L('Lonko','Llüka- kimeltueyu.','Te enseño llüka- ("tener miedo").','I teach you llüka- ("be afraid").'),
-      N('Con llükange, llükamu o llükamün asustas a los wekufü: por un rato golpean más débil. Recibiste llüka- y un külon.','With llükange, llükamu or llükamün you frighten the wekufü: for a while they hit weaker. You received llüka- and a külon.'),
-      L('Lonko','Fütra mawida mew amumenge, '+nm()+'.','Ve al monte grande, '+nm()+'.','Go to the great forest, '+nm()+'.'),
+      N('Con llükange, llükamu o llükamün asustas a los wekufü: por un rato golpean más débil. Recibiste llüka- y un maki.','With llükange, llükamu or llükamün you frighten the wekufü: for a while they hit weaker. You received llüka- and a maki.'),
+      L('Lonko','Fütra mawida mew amunge, '+nm()+'.','Ve al monte grande, '+nm()+'.','Go to the great forest, '+nm()+'.'),
       N('El camino sigue al este: los campos de los animales, el río y el monte.','The road goes on to the east: the animal fields, the river and the forest.')]);
   }
 }
@@ -651,11 +651,11 @@ function paliTalk(){
 }
 function nweavTalk(){
   const en=S.gloss==='en';
-  if(S.flags.n_weavd)return say([L('Domo','Makuñ petu ngürekalen. Mañumeyu tami kellufiel iñche mew!','Todavía estoy tejiendo el makuñ. ¡Gracias por la ayuda!','I am still weaving the makuñ. Thanks for the help!')]);
+  if(S.flags.n_weavd)return say([L('Domo','Makuñ petu ngürekan. Mañumeyu tami kellufiel iñche mew!','Estoy tejiendo un makuñ. ¡Gracias por la ayuda!','I am weaving a makuñ. Thanks for the help!')]);
   const qs=[{q:L('Domo','Chem am ta tüfa? Kelü kal ürke.','Lana de color rojo.','Wool of the red color.'),o:['kelü','kallfü','lig'],a:'kelü'},
     {q:L('Domo','Tüfa kay? Kallfü kal ürke.','Y esta: lana azul.','And this: blue wool.'),o:['kurü','kallfü','chod'],a:'kallfü'},
     {q:L('Domo','Ka tüfa? Lig kal ürke.','Y esta: lana blanca.','And this one: white wool.'),o:['lig','karü','kelü'],a:'lig'}];
-  say([L('Domo','Mari mari! Makuñ ngürekalen. Kelluaen!','¡Hola! Estoy tejiendo un makuñ. ¡Ayúdame! (con la lana)','Hello! I am weaving a makuñ. Help me! (with the wool)'),
+  say([L('Domo','Mari mari! Makuñ petu ngürekan. Kelluaen!','¡Hola! Estoy tejiendo un makuñ. ¡Ayúdame! (con la lana)','Hello! I am weaving a makuñ. Help me! (with the wool)'),
     N('Te muestra ovillos de colores. Dile el color de cada uno. Tu chillka tiene los colores.','She shows you balls of dyed wool. Name each color. Your chillka has the colors.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){S.flags.n_weavd=1;S.gold+=20;S.items.lawen++;S.xp+=3;persist();sfx('lvl');
@@ -681,15 +681,15 @@ function pewKidsTalk(){
 function mushayTalk(){
   const en=S.gloss==='en';
   if(S.flags.w_mushd)return say([L('Papay','Kümey mushay! Ka antü ka dewmayan.','¡Qué rico el mushay! Otro día haré más.','The mushay was so good! Another day I will make more.')]);
-  if(S.items.kulon>=2)return choose(L('Papay','Epu külon nieymi! Dewmayan mushay. Eluafen?','¡Tienes dos külon! Haré mushay. ¿Me los das?','You have two külon! I will make mushay. Will you give them to me?'),
+  if(S.items.kulon>=2)return choose(L('Papay','Epu maki nieymi! Dewmayan mushay. Eluafen?','¡Tienes dos maki! Haré mushay. ¿Me los das?','You have two maki! I will make mushay. Will you give them to me?'),
     [{m:'May, eluaeyu!',g:en?'Yes, here you are':'Sí, aquí tiene',v:1},{m:'Petu no',g:en?'Not yet':'Todavía no',v:0}],v=>{
       if(!v)return;
       S.items.kulon-=2;S.flags.w_mushd=1;S.gold+=30;S.hp=maxHP();persist();sfx('lvl');
-      say([N('La papay machaca los külon y prepara mushay, el jugo fermentado dulce del maqui.','The papay crushes the külon and makes mushay, the sweet fermented maqui drink.'),
+      say([N('La papay machaca los maki y prepara mushay, el jugo fermentado dulce del maqui.','The papay crushes the maki and makes mushay, the sweet fermented maqui drink.'),
         L('Papay','Pütunge! Kümey!','¡Toma! ¡Está rico!','Drink! It is good!'),
         N('Te recuperas por completo y te regala küla mari (30) ngülliw.','You fully recover and she gives you küla mari (30) ngülliw.')])},true,true);
-  say([L('Papay','Mari mari, '+addr(true)+'. Mushay dewmayan, welu külon nielan.','Hola. Quiero hacer mushay, pero no tengo külon.','Hello. I want to make mushay, but I have no külon.'),
-    N('El mushay se hace con külon (maqui). «Tráeme epu (2) külon y habrá mushay para las dos.» El ngillakafe los vende.','Mushay is made from külon (maqui). "Bring me epu (2) külon and there will be mushay for us both." The trader sells them.')]);
+  say([L('Papay','Mari mari, '+addr(true)+'. Mushay dewmayan, welu maki nielan.','Hola. Quiero hacer mushay, pero no tengo maki.','Hello. I want to make mushay, but I have no maki.'),
+    N('El mushay se hace con maki (maqui). «Tráeme epu (2) maki y habrá mushay para las dos.» El ngillakafe los vende.','Mushay is made from maki (maqui). "Bring me epu (2) maki and there will be mushay for us both." The trader sells them.')]);
 }
 
 /* ---------- side quests: marsh, menoko, island, interiors ---------- */
@@ -802,9 +802,9 @@ function nawelTalk(){
   if(S.flags.pew_llawe)return say([L('Chachay Nawel','Fewla kümelkalen. Chaltu may!','Ahora estoy mejor. ¡Gracias!','I am better now. Thank you!'),
     L('Chachay Nawel','Pillañ mew amunge, '+addr(false)+'.','Ve al volcán.','Go to the volcano.')]);
   if(S.flags.pew_basket){S.flags.pew_llawe=1;S.items.kulon+=2;persist();sfx('lvl');
-    return say([N('Le entregas el chaiwe lleno de külon.','You hand him the chaiwe full of maqui berries.'),
-      L('Chachay Nawel','Chaltu may! Külon lawen ngey.','¡Gracias! El maqui es remedio.','Thank you! Maqui is medicine.'),
-      N('Prepara un remedio oscuro y se lo toma. Poco a poco deja de toser. Te regala dos külon.','He brews a dark remedy and drinks it. Little by little the cough fades. He gives you two külon.'),
+    return say([N('Le entregas el chaiwe lleno de maki.','You hand him the chaiwe full of maqui berries.'),
+      L('Chachay Nawel','Chaltu may! Maki lawen ngey.','¡Gracias! El maqui es remedio.','Thank you! Maqui is medicine.'),
+      N('Prepara un remedio oscuro y se lo toma. Poco a poco deja de toser. Te regala dos maki.','He brews a dark remedy and drinks it. Little by little the cough fades. He gives you two maki.'),
       L('Chachay Nawel','Allkütunge. Kuyfi, pillañ rüpü mew amukefuiñ.','Escucha. Antiguamente íbamos por el paso del pillañ.','Listen. Long ago we used to travel the volcano pass.'),
       N('Te entrega una vieja llave de piedra: la llawe del paso. «La puerta de hielo, en los campos de nieve, se abre con esto.»','He hands you an old stone key: the llawe of the pass. "The ice door, in the snowfields, opens with this."'),
       L('','Llawe!','¡Conseguiste la llawe del paso del pillañ!','You got the llawe of the volcano pass!')]);}
@@ -812,8 +812,8 @@ function nawelTalk(){
     N('«Al sur del camino del bosque hay un rincón escondido lleno de külon. Ahí quedó.»','"South of the forest road there is a hidden corner full of maqui. It was left there."')]);
   S.flags.pew_chaiwe=1;persist();
   say([L('Chachay Nawel','Mari mari... kof kof! Chafolen.','Hola... ¡cof cof! Estoy con tos.','Hello... cough, cough! I have a cough.'),
-    N('El chachay Nawel es el hombre más viejo del lof. Se mejora con un remedio de külon (maqui), pero...','Chachay Nawel is the oldest man in the lof. A maqui remedy would help him, but...'),
-    L('Chachay Nawel','Ñami ñi chaiwe! Fentren külon niefuy.','¡Se me perdió el chaiwe (canasto)! Tenía mucho maqui.','My chaiwe (basket) got lost! It had a lot of maqui.'),
+    N('El chachay Nawel es el hombre más viejo del lof. Se mejora con un remedio de maki (maqui), pero...','Chachay Nawel is the oldest man in the lof. A maqui remedy would help him, but...'),
+    L('Chachay Nawel','Ñami ñi chaiwe! Fentren maki niefuy.','¡Se me perdió el chaiwe (canasto)! Tenía mucho maqui.','My chaiwe (basket) got lost! It had a lot of maqui.'),
     N('«Lo dejé en el bosque de pewenes, en un rincón escondido al sur del camino, donde crecen los külon. Mis piernas ya no me llevan hasta allá... ¿me lo buscas?»','"I left it in the pewen forest, in a hidden corner south of the road, where the maqui bushes grow. My legs will not carry me there any more... will you look for it?"')]);
 }
 function kulonBush(x,y){
@@ -822,8 +822,8 @@ function kulonBush(x,y){
     return say([N('Entre las ramas del külon hay un chaiwe viejo, lleno de frutitos morados.','Among the maqui branches there is an old chaiwe, full of little purple berries.'),
       L('','Chaiwe!','¡Encontraste el chaiwe del chachay Nawel!','You found chachay Nawel\'s chaiwe!')]);}
   if(S.flags.pew_chaiwe&&!found)return say([N('Buscas entre las ramas... pero aquí no hay ningún chaiwe.','You search among the branches... but there is no chaiwe here.'),
-    L('','Külon','Un külon (maqui) cargado de frutitos morados.','A külon (maqui) loaded with little purple berries.')]);
-  say([L('','Külon','Un külon (maqui) cargado de frutitos morados. Con sus frutos se hace remedio y mushay.','A külon (maqui) loaded with little purple berries. Its fruit makes medicine and mushay.')]);
+    L('','Külon','Un külon (el arbusto del maqui) cargado de maki, sus frutitos morados.','A külon (maqui bush) loaded with maki, its little purple berries.')]);
+  say([L('','Külon','Un külon (el arbusto del maqui) cargado de maki, sus frutitos morados. Con el maki se hace remedio y mushay.','A külon (maqui bush) loaded with maki, its little purple berries. Maki makes medicine and mushay.')]);
 }
 
 /* ---------- Secret wekufü (step on their ground to wake them) ---------- */
@@ -963,20 +963,20 @@ function shepTalk(){
     choose(L('Pichi domo','Chunten ofisha nien?','¿Cuántas ovejas tengo?','How many sheep do I have?'),o.concat([{m:'Pewkayael',g:en?'(count first)':'(contar primero)',v:'x'}]),v=>{
       if(!v||v==='x')return;
       if(v==='kayu'){S.flags.sheep=1;S.items.kulon+=2;S.gold+=20;persist();sfx('lvl');
-        return say([praise(),L('Pichi domo','Kayu ofisha! Chaltu may!','¡Seis ovejas! ¡Gracias!','Six sheep! Thank you!'),L('','Epu külon · epu mari ngülliw','Te da dos külon y epu mari (20) ngülliw.','She gives you two külon and epu mari (20) ngülliw.')])}
+        return say([praise(),L('Pichi domo','Kayu ofisha! Chaltu may!','¡Seis ovejas! ¡Gracias!','Six sheep! Thank you!'),L('','Epu maki · epu mari ngülliw','Te da dos maki y epu mari (20) ngülliw.','She gives you two maki and epu mari (20) ngülliw.')])}
       sfx('bad');say([L('Pichi domo','Fey no...','Eso no...','Not that...'),N('Mira bien el corral y cuenta otra vez.','Look carefully at the pen and count again.')])},true,true)}
 }
 function nFisherTalk(){
   const en=S.gloss==='en';
-  if(S.flags.nfish)return say([L('Challwafe','Wüle ka challwatumean.','Mañana voy a pescar otra vez.','Tomorrow I will fish again.')]);
+  if(S.flags.nfish)return say([L('Challwafe','Wüle ka challwamean.','Mañana voy a pescar otra vez.','Tomorrow I will fish again.')]);
   const qs=[{q:L('Challwafe','Wüle iñche ___','Mañana yo iré.'+rh('amu'),'Tomorrow I will go.'+rh('amu')),o:['amun','amuan','amuay'],a:'amuan'},
     {q:L('Challwafe','Eymi ___','Tú sabrás.'+rh('kim'),'You will know.'+rh('kim')),o:['kimimi','kiman','kimaymi'],a:'kimaymi'},
-    {q:L('Challwafe','Fey ___','Él va a pescar.'+rh('challwatu'),'He will fish.'+rh('challwatu')),o:['challwatuay','challwatuy','challwatuan'],a:'challwatuay'}];
-  say([L('Challwafe','Mari mari, '+addr(false)+'. Challwatulen.','Hola. Estoy pescando.','Hello. I am fishing.'),
+    {q:L('Challwafe','Fey ___','Él va a pescar.'+rh('challwa'),'He will fish.'+rh('challwa')),o:['challwaay','challway','challwaan'],a:'challwaay'}];
+  say([L('Challwafe','Mari mari, '+addr(false)+'. Challwalen.','Hola. Estoy pescando.','Hello. I am fishing.'),
     N('El pescador quiere hablar de lo que vendrá, pero las palabras se le escapan como peces. Ayúdalo a terminar los verbos: todo lo que todavía no pasa.','The fisherman wants to talk about what is to come, but the words slip away from him like fish. Help him finish the verbs: everything that has not happened yet.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){S.flags.nfish=1;S.items.lawen+=2;S.gold+=20;S.xp+=4;persist();sfx('lvl');
-      return say([praise(),L('Challwafe','Chaltu may! Wüle ka challwatumean.','¡Gracias! Mañana voy a pescar otra vez.','Thank you! Tomorrow I will fish again.'),N('Te da dos lawen y epu mari (20) ngülliw. +4 kimün.','He gives you two lawen and epu mari (20) ngülliw. +4 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
+      return say([praise(),L('Challwafe','Chaltu may! Wüle ka challwamean.','¡Gracias! Mañana voy a pescar otra vez.','Thank you! Tomorrow I will fish again.'),N('Te da dos lawen y epu mari (20) ngülliw. +4 kimün.','He gives you two lawen and epu mari (20) ngülliw. +4 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     const q=qs[i];choose(q.q,q.o.map(o=>({m:o,v:o})).concat([{m:'Chillka',g:en?'Check the book':'Consultar el libro',v:'_book'}]),v=>{
       if(v==='_book')return openBook(()=>ask(i));
       if(trk('pasado y futuro',v,q)){sfx('ok');ask(i+1)}else{sfx('bad');say([L('Challwafe','Fey no...','Eso no...','Not that...'),N('Piensa: ¿ya pasó, o todavía no?','Think: has it already happened, or not yet?')],()=>ask(0))}},false,false)}
@@ -1036,7 +1036,7 @@ function pLonkoTalk(){
       L('Lonko','Welu Ngen-pewen umawtuley.','Pero Ngen-pewen está dormido.','But Ngen-pewen is asleep.'),
       N('Un Cherufe, un gigante de roca y lava, salió del pillañ. Su calor seca los pewenes y la nieve se vuelve dura como piedra. Desde entonces hay menos ngülliw y la gente olvida las palabras.','A Cherufe, a giant of rock and lava, came out of the pillañ. Its heat dries the pewen trees and the snow turns hard as stone. Since then there are fewer ngülliw and people forget the words.'),
       L('Lonko','Trafo- kimeltueyu.','Te enseño trafo- ("quebrarse").','I teach you trafo- ("break").'),
-      N('Con trafonge, trafomu o trafomün se quiebra la coraza de piedra de los wekufü. Recibiste trafo- y un külon.','With trafonge, trafomu or trafomün the stone crust of the wekufü cracks. You received trafo- and a külon.'),
+      N('Con trafonge, trafomu o trafomün se quiebra la coraza de piedra de los wekufü. Recibiste trafo- y un maki.','With trafonge, trafomu or trafomün the stone crust of the wekufü cracks. You received trafo- and a maki.'),
       L('Lonko','Pillañ mew amunge, '+nm()+'.','Ve al volcán, '+nm()+'.','Go to the volcano, '+nm()+'.')]);
   }
 }
@@ -1131,7 +1131,7 @@ function wLonkoTalk(){
       L('Lonko','Welu Ngen-kürüf umawtuley.','Pero Ngen-kürüf está dormido.','But Ngen-kürüf is asleep.'),
       N('Sin viento, la niebla no se va. Dentro de ella navega el Kaleuche, un barco de kalku que se lleva a la gente. Desde entonces la niebla cubre el sur y la gente habla cada vez menos.','Without wind, the fog does not leave. Inside it sails the Kaleuche, a kalku ship that carries people away. Since then the fog covers the south and people speak less and less.'),
       L('Lonko','Lef- kimeltueyu.','Te enseño lef- ("correr").','I teach you lef- ("run").'),
-      N('Con lefnge, lefmu o lefmün, los wekufü que ya están débiles (la mitad de su fuerza o menos) salen corriendo y no vuelven. Recibiste lef- y un külon.','With lefnge, lefmu or lefmün, wekufü that are already weak (half their strength or less) run off and do not come back. You received lef- and a külon.'),
+      N('Con lefnge, lefmu o lefmün, los wekufü que ya están débiles (la mitad de su fuerza o menos) salen corriendo y no vuelven. Recibiste lef- y un maki.','With lefnge, lefmu or lefmün, wekufü that are already weak (half their strength or less) run off and do not come back. You received lef- and a maki.'),
       L('Lonko','Inaltu lafken amunge, '+nm()+'.','Ve a los acantilados, '+nm()+'.','Go to the cliffs, '+nm()+'.')]);
   }
 }
@@ -1143,14 +1143,14 @@ function wNutramTalk(){
     N('Dicen que va lleno de luces y de música, y que se esconde en la niebla cuando alguien lo mira. Pero lo que se esconde sale cuando se le dice.','They say it is full of lights and music, and that it hides in the fog when someone looks at it. But what hides comes out when it is told to.')]);
 }
 function wFisherTalk(){
-  say([L('Challwafe','Wampo mew challwatuken.','Pesco en mi wampo (canoa).','I fish from my wampo (canoe).'),
+  say([L('Challwafe','Wampo mew challwaken.','Pesco en mi wampo (canoa).','I fish from my wampo (canoe).'),
     N('Desde que llegó la niebla, casi no hay peces. Dicen que el Kaleuche se los lleva.','Since the fog came there are hardly any fish. They say the Kaleuche takes them.')]);
 }
 function timeTalk(){
   const en=S.gloss==='en';
-  if(S.flags.wil_time)return say([L('Challwafe','Wüle ka challwatumean. Pewkayael!','Mañana vuelvo a pescar. ¡Hasta luego!','Tomorrow I will fish again. See you later!')]);
-  const qs=[{q:L('Challwafe','Wiya iñche ___','Ayer pesqué.'+rh('challwatu'),'Yesterday I fished.'+rh('challwatu')),o:['challwatuan','challwatun','challwatuy'],a:'challwatun'},
-    {q:L('Challwafe','Wüle iñche ___','Mañana pescaré.'+rh('challwatu'),'Tomorrow I will fish.'+rh('challwatu')),o:['challwatun','challwatuy','challwatuan'],a:'challwatuan'},
+  if(S.flags.wil_time)return say([L('Challwafe','Wüle ka challwamean. Pewkayael!','Mañana vuelvo a pescar. ¡Hasta luego!','Tomorrow I will fish again. See you later!')]);
+  const qs=[{q:L('Challwafe','Wiya iñche ___','Ayer pesqué.'+rh('challwa'),'Yesterday I fished.'+rh('challwa')),o:['challwaan','challwan','challway'],a:'challwan'},
+    {q:L('Challwafe','Wüle iñche ___','Mañana pescaré.'+rh('challwa'),'Tomorrow I will fish.'+rh('challwa')),o:['challwan','challway','challwaan'],a:'challwaan'},
     {q:L('Challwafe','Fachantü eymi ___','Hoy viniste.'+rh('küpa'),'Today you came.'+rh('küpa')),o:['küpaymi','küpayaymi','küpan'],a:'küpaymi'}];
   say([L('Challwafe','Mari mari, '+addr(true)+'. Wiya, fachantü, wüle...','Hola. Ayer, hoy, mañana...','Hello. Yesterday, today, tomorrow...'),
     N('La pescadora mezcla los días desde que llegó la niebla. Ayúdala: wiya es ayer, fachantü es hoy y wüle es mañana. Lo que ya pasó no lleva -a-; lo que todavía no pasa, sí.','The fisherwoman mixes up the days since the fog came. Help her: wiya is yesterday, fachantü is today and wüle is tomorrow. What already happened has no -a-; what has not happened yet does.')],()=>ask(0));
@@ -1220,7 +1220,7 @@ function eLonkoTalk(){
       L('Lonko','Welu Ngen-lelfün umawtuley. Walichu miawmiawpai.','Pero Ngen-lelfün duerme. El Walichu anda dando vueltas por aquí.','But Ngen-lelfün sleeps. The Walichu is roaming around here.'),
       N('El Walichu es un wekufü de la pampa: seca el pasto, espanta a los luan y hace tropezar a los kawellu. Y lo peor: a la gente le va robando las palabras, una por una, para su patrón: Ti Fütra Ngoymatulfe.','The Walichu is a wekufü of the plains: it dries the grass, scares off the guanacos and makes the horses stumble. And worst of all: it steals people\'s words, one by one, for its master: Ti Fütra Ngoymatulfe.'),
       L('Lonko','Trana- kimeltueyu.','Te enseño trana- ("caerse").','I teach you trana- ("fall down").'),
-      N('Con tranange, tranamu o tranamün, el wekufü cae al suelo: pierde su turno y el próximo golpe le duele más. Recibiste trana- y un külon.','With tranange, tranamu or tranamün, a wekufü falls to the ground: it loses its turn and the next blow hurts it more. You received trana- and a külon.'),
+      N('Con tranange, tranamu o tranamün, el wekufü cae al suelo: pierde su turno y el próximo golpe le duele más. Recibiste trana- y un maki.','With tranange, tranamu or tranamün, a wekufü falls to the ground: it loses its turn and the next blow hurts it more. You received trana- and a maki.'),
       L('Lonko','Wingkul lelfün mew amunge, '+nm()+'.','Ve a la meseta, '+nm()+'.','Go to the meseta, '+nm()+'.')]);
   }
 }
@@ -1251,7 +1251,7 @@ function malenTalk(){
     {q:L('Domo','"Willi" ñi mapu, ¿chew müley?','La tierra "willi", ¿dónde queda?','The "willi" land, where is it?'),o:[en?'north':'norte',en?'south':'sur',en?'east':'este'],a:en?'south':'sur'},
     {q:L('Domo','Chew konkey antü? Lafken mew!','¿Dónde se pone el sol? ¡Por el mar!','Where does the sun set? By the sea!'),o:['lafken','puel','pikun'],a:'lafken'},
     {q:L('Domo','"Pikun", ¿chew müley?','¿Y "pikun", dónde queda?','And "pikun", where is it?'),o:[en?'south':'sur',en?'west':'oeste',en?'north':'norte'],a:en?'north':'norte'}];
-  say([L('Domo','Mari mari, '+addr(true)+'! Trariwe ngürekalen.','¡Hola! Estoy tejiendo un trariwe.','Hello! I am weaving a trariwe.'),
+  say([L('Domo','Mari mari, '+addr(true)+'! Trariwe petu ngürekan.','¡Hola! Estoy tejiendo un trariwe.','Hello! I am weaving a trariwe.'),
     N('En el tejido van los meli witran mapu, los cuatro lados de la tierra: puel (este), pikun (norte), willi (sur) y lafken (el mar, el oeste). ¡Tú los caminaste todos! A ver si los conoces.','Woven into it are the meli witran mapu, the four corners of the land: puel (east), pikun (north), willi (south) and lafken (the sea, the west). You have walked them all! Let us see if you know them.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){S.flags.puel_dir=1;S.items.lawen++;S.gold+=20;S.xp+=4;persist();sfx('lvl');
@@ -1286,7 +1286,7 @@ function kusheTalk(){
 function mallinTalk(){
   const en=S.gloss==='en';
   if(S.flags.puel_mallin)return say([L('Challwafe','Wüle ka yepayan ko. Pewkayael!','Mañana vengo a buscar agua otra vez. ¡Hasta luego!','Tomorrow I will come for water again. See you later!')]);
-  const qs=[{q:L('Challwafe','Wiya ___','Ayer fui a pescar (allá, y volví).'+rh('challwatu'),'Yesterday I went fishing (over there, and came back).'+rh('challwatu')),o:['challwatun','challwatumen','challwatupan'],a:'challwatumen'},
+  const qs=[{q:L('Challwafe','Wiya ___','Ayer fui a pescar (allá, y volví).'+rh('challwa'),'Yesterday I went fishing (over there, and came back).'+rh('challwa')),o:['challwan','challwamen','challwapan'],a:'challwamen'},
     {q:L('Challwafe','Ko ___','Vine a buscar agua (hacia acá).'+rh('ye'),'I came here to fetch water.'+rh('ye')),o:['yemen','yepan','yen'],a:'yepan'},
     {q:L('Challwafe','Wüle ___','Mañana iré a buscar (allá).'+rh('kintu'),'Tomorrow I will go looking (over there).'+rh('kintu')),o:['kintupayan','kintumean','kintuan'],a:'kintumean'}];
   say([L('Challwafe','Mari mari, '+addr(false)+'. Malliñ mew küdawkülen.','Hola. Estoy trabajando en el mallín.','Hello. I am working in the wet meadow.'),
@@ -1383,7 +1383,7 @@ function gNagTalk(){
   capQuiz('cap2','gm2','Challwafe',
     [L('Challwafe','Kelluaen... Ponwitu Ngoyman mew mülen.','Ayúdame... Estoy dentro del olvido.','Help me... I am inside the forgetting.'),
      N('Un pescador nagche está atrapado en la niebla. Olvidó lo que viene: el futuro. Devuélvele el -a- y la niebla lo soltará.','A Nagche fisherman is trapped in the fog. He has forgotten what is to come: the future. Give him back the -a- and the fog will let him go.')],
-    [{q:L('Challwafe','Wüle iñche ___','Mañana yo pescaré.'+rh('challwatu'),'Tomorrow I will fish.'+rh('challwatu')),o:['challwatun','challwatuan','challwatuy'],a:'challwatuan'},
+    [{q:L('Challwafe','Wüle iñche ___','Mañana yo pescaré.'+rh('challwa'),'Tomorrow I will fish.'+rh('challwa')),o:['challwan','challwaan','challway'],a:'challwaan'},
      {q:L('Challwafe','Eymi ___','Tú irás.'+rh('amu'),'You will go.'+rh('amu')),o:['amuymi','amuaymi','amuan'],a:'amuaymi'},
      {q:L('Challwafe','Fey ___','Ella dormirá.'+rh('umawtu'),'She will sleep.'+rh('umawtu')),o:['umawtuy','umawtuay','umawtuan'],a:'umawtuay'}],
     'el pescador','the fisherman','Antes de irse te deja un lawen y meli mari (40) ngülliw.','Before leaving he gives you a lawen and meli mari (40) ngülliw.',
@@ -1396,7 +1396,7 @@ function gPewTalk(){
     [{q:L('Ngülliwfe','Kechu mari... chunten am?','Kechu mari, ¿cuánto es?','Kechu mari, how many is that?'),o:['15','50','500'],a:'50'},
      {q:L('Ngülliwfe','Pataka... chunten am?','Pataka, ¿cuánto es?','Pataka, how many is that?'),o:['100','1000','40'],a:'100'},
      {q:L('Ngülliwfe','Warangka... chunten am?','Warangka, ¿cuánto es?','Warangka, how many is that?'),o:['100','500','1000'],a:'1000'}],
-    'la recolectora','the gatherer','Antes de irse te deja epu külon y meli mari (40) ngülliw.','Before leaving she gives you two külon and meli mari (40) ngülliw.',
+    'la recolectora','the gatherer','Antes de irse te deja epu maki y meli mari (40) ngülliw.','Before leaving she gives you two maki and meli mari (40) ngülliw.',
     ()=>{S.items.kulon+=2;S.gold+=40});
 }
 function gWilTalk(){
@@ -1406,7 +1406,7 @@ function gWilTalk(){
      N('Una pescadora williche perdió los días en la niebla: ayer, hoy y mañana se le mezclan. Ordénaselos y la niebla la soltará.','A Williche fisherwoman has lost the days in the fog: yesterday, today and tomorrow blur together. Set them in order and the fog will let her go.')],
     [{q:L('Challwafe domo','"Wiya"... chem am?','"Wiya", ¿qué es?','"Wiya", what is it?'),o:[en?'yesterday':'ayer',en?'tomorrow':'mañana',en?'today':'hoy'],a:en?'yesterday':'ayer'},
      {q:L('Challwafe domo','"Wüle"... chem am?','"Wüle", ¿qué es?','"Wüle", what is it?'),o:[en?'today':'hoy',en?'tomorrow':'mañana',en?'yesterday':'ayer'],a:en?'tomorrow':'mañana'},
-     {q:L('Challwafe domo','Wiya iñche ___','Ayer yo pesqué.'+rh('challwatu'),'Yesterday I fished.'+rh('challwatu')),o:['challwatun','challwatuan','challwatuay'],a:'challwatun'}],
+     {q:L('Challwafe domo','Wiya iñche ___','Ayer yo pesqué.'+rh('challwa'),'Yesterday I fished.'+rh('challwa')),o:['challwan','challwaan','challwaay'],a:'challwan'}],
     'la pescadora','the fisherwoman','Antes de irse te deja un kofke, un lawen y meli mari (40) ngülliw.','Before leaving she gives you a kofke, a lawen and meli mari (40) ngülliw.',
     ()=>{S.items.kofke++;S.items.lawen++;S.gold+=40});
 }

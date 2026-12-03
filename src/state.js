@@ -140,7 +140,7 @@ const ET={
 
 /* ---------- items ---------- */
 const ITEMS={
-  kulon:{m:'külon',es:'maqui: +8 newen (2 piwke)',en:'maqui berries: +8 newen (2 hearts)',p:5},
+  kulon:{m:'maki',es:'maqui: +8 newen (2 piwke)',en:'maqui berries: +8 newen (2 hearts)',p:5},
   diwen:{m:'diweñ',es:'digüeñes: +12 newen (3 piwke)',en:'diweñ fungi: +12 newen (3 hearts)',p:8},
   kofke:{m:'kofke',es:'pan: +16 newen (4 piwke)',en:'bread: +16 newen (4 hearts)',p:10},
   lawen:{m:'lawen',es:'remedio: quita la maldición, +4 newen',en:'medicine: lifts the curse, +4 newen',p:20},

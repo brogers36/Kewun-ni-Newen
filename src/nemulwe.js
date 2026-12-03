@@ -34,8 +34,8 @@ function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{};
   say(teach,()=>{let ok=0,newly=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
     (function ask(i){
       if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
-        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos külon.':''),
-          ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two külon.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos maki.':''),
+          ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two maki.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
           const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
           if(fresh&&left)return choose({m:'Kimche',es:'¿Otras '+Math.min(5,left)+'? Te quedan '+left+' palabras de este lof.',en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
             [{m:'May',g:en?'Yes, more words':'Sí, más palabras',v:'y'},{m:'Wüla',g:en?'Later':'Después',v:'n'}],v=>{if(v==='y')nemLesson(lof,back);else back&&back()},true);

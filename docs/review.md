@@ -715,3 +715,11 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
   - ⚠ Sin negrita pero distinto en la hoja (no aplicado): Tuteen mi küdaw! (0-9), Küpalen küla diweñ! (1-118), küpalafen (2-71), Fitruñ, Rütrafe-ngen iñche., Iñche lawentuchefe tati., Ayükefiñ mapudungun!, Amupunge (1-109).
   - ⚠ Mismo patrón fuera de lo revisado (no cambiado): «…nepeyngün, pikeyngün» del lonko (pewenche, williche, puelche) frente a «pingey»; «Makuñ ngürekalen» en otros tejedoras (sin petu); «Ñami ñi trutruka!» (perdida).
   - ⚠ Palabras nuevas sin desglose todavía (kintuyawün, Ayüwkületun, Llükalen, küpalaen, Niekayafimi, Ütrüfnakümelenew, Mültrüntunge, etc.): necesitan pasar por el parser. Capturas y videos del sitio todavía muestran «Trelke-wekufü» y «chonchon».
+- (Dec 3, 1:00 pm) ✓ Sugerencias del traductor (Original.docx; negrita = incluir, rojo = borrar), aplicadas en todo el juego:
+  - «Chem am ta tatey?» → «Chem am tatey?» (las 23 adivinanzas konew, el pichiche, el sitio y el manual).
+  - «Fütra mawida mew amumenge» → «amunge» (lonko nagche, 2 líneas).
+  - «ngürekalen» → «petu ngürekan» en todas las tejedoras (lafkenche, nagche, pewenche, williche, puelche) y en las respuestas aceptadas de la prueba «Estoy tejiendo un poncho». Las glosas vuelven a «Estoy tejiendo…» (petu + -n como progresivo); se deshace el «Todavía…» de esta mañana.
+  - ofisha, chunten: ya hechos con la hoja de la profesora.
+  - külon (el arbusto) / maki (las bayas): el objeto se llama ahora maki en todos los diálogos, recompensas, la misión de Carmen, la chillka, el combate y el manual. Siguen como külon solo las menciones del arbusto (el arbusto del rincón del chaiwe, «donde crecen los külon», «ramas del külon» y el letrero, que ahora dice «Un külon (el arbusto del maqui) cargado de maki»). ⚠ Incluye la primera frase de Carmen, «Küla maki eluaen» (antes «Küla külon eluaen», escrita por ti).
+  - challwatun «comer pescado» / challwan «pescar»: todo el pescar pasa a challwa-: Challwaken, Challwalen, challwamean, challwamen, challwapan, challwan, challway; pistas (challwa-). ⚠ Futuros con raíz en -a: challwaan, challwaay (como nütramkaan); confirmar.
+  - ⚠ No tocado, para revisar: «Wüle ka ngürekayan» (¿ngürekaan?) y «amumean» (maps.js, niña williche).

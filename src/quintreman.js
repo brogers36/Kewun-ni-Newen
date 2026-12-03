@@ -122,8 +122,8 @@ function bertaShare(){const F=S.flags,en=enL();
         v===o[1]?'Elueyu is "I gave you" (you, Berta). To tell her you gave them to him: elufiñ, "I gave him".':'Eluen is "give me": you would be asking. To tell her you gave them to him: elufiñ, "I gave him".')],ask)}
       F.bq_g=3;S.xp+=3;S.items.kulon=(S.items.kulon||0)+1;persist();sfx('lvl');
       say([L(S.name,'Elufiñ ngülliw tañi laku.','Le di piñones a mi laku.','I gave my laku piñones.'),
-        L(BQ,'Feley! Kümey.','«¡Así se hace! Lo que el pewen te da, se comparte.» Berta te pasa un külon.','"That\'s the way! What the pewen gives you, you share." Berta hands you a külon.'),
-        L('','+3 kimün · kiñe külon','Eluen «dame», eluaeyu «te voy a dar», elueyu «te di», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elueyu "I gave you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
+        L(BQ,'Feley! Kümey.','«¡Así se hace! Lo que el pewen te da, se comparte.» Berta te pasa un maki.','"That\'s the way! What the pewen gives you, you share." Berta hands you a maki.'),
+        L('','+3 kimün · kiñe maki','Eluen «dame», eluaeyu «te voy a dar», elueyu «te di», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elueyu "I gave you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
     return ask(),true}
   if(F.bq_g===1)return say([L(BQ,'','«¿Ya le llevaste los piñones a tu laku? Vive al otro lado del lof, cerca de la leña.»','"Have you taken the piñones to your laku yet? He lives on the other side of the lof, near the woodpile."')]),true;
   if(!F.bq_g){

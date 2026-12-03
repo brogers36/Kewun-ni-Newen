@@ -90,7 +90,7 @@ function tutStep(){
     k('"Puedes hablarle a uno solo, y le pega más fuerte. O elegir «Kom» y hablarles a los dos juntos: más suave, pero a los dos. Para dos, la terminación es -mu."','"You can speak to just one, and it hits harder. Or choose «Kom» and speak to both together: softer, but to both. For two, the ending is -mu."')],battleMenu),true}
   if(T.b&&!T.c&&S.hp<maxHP()){T.c=1;return say([
     k('"¡Ay! Te alcanzó. Cuida tus piwke, esos corazones de arriba: si se acaban, pierdes la pelea."','"Ouch! It got you. Watch your piwke, those hearts up top: if they run out, you lose the fight."','Adkintufinge mi pu piwke!'),
-    k('"Si te pegan mucho, abre «Chemkün», tus cosas, y come un külon (maqui): te devuelve piwke. Junto a cada kütral te recuperas entero."','"If they hit you a lot, open «Chemkün», your things, and eat a külon (maqui): it gives you piwke back. By every kütral you recover completely."')],battleMenu),true}
+    k('"Si te pegan mucho, abre «Chemkün», tus cosas, y come un maki (maqui): te devuelve piwke. Junto a cada kütral te recuperas entero."','"If they hit you a lot, open «Chemkün», your things, and eat a maki (maqui): it gives you piwke back. By every kütral you recover completely."')],battleMenu),true}
   if(!T.d&&(S.sp||0)>=2){T.d=1;return say([
     k('"Cada orden bien dicha carga tu newen: la barrita verde. Con dos, ya puedes usar «Newen»: el golpe de wiño pega el triple."','"Every command said correctly charges your newen: the little green bar. With two you can already use «Newen»: the wiño strike hits three times as hard."','Newentuleymi!')],battleMenu),true}
   return false}

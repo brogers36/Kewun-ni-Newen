@@ -126,7 +126,7 @@ const KT_ITEMS=[
   ['A1','mc',{m:'lawen'},[['remedio (plantas que sanan)','medicine (healing plants)']]],['A2','mc',{m:'menoko'},[['humedal, vertiente','wetland, spring']]],
   ['A3','mc',{m:'foye'},[['canelo (árbol)','canelo (a tree)']]],['A4','mc',{m:'diweñ'},[['digüeñe (hongo)','diweñ (a mushroom)']]],['A5','mc',{m:'chadi'},[['sal','salt']]],
   ['A6','mc',{m:'makuñ'},[['poncho','poncho']]],['A7','mc',{m:'witral'},[['telar','loom']]],['A8','mc',{m:'kawellu'},[['caballo','horse']]],['A9','mc',{m:'pire'},[['nieve','snow']]],['A10','mc',{m:'mawün'},[['lluvia','rain']]],
-  ['B1','tx',{es:'Estoy tejiendo un poncho.',en:'I am weaving a poncho.'},['makuñ ngürekalen','kiñe makuñ ngürekalen','ngürekalen kiñe makuñ','ngürekalen makuñ']],
+  ['B1','tx',{es:'Estoy tejiendo un poncho.',en:'I am weaving a poncho.'},['makuñ petu ngürekan','kiñe makuñ petu ngürekan','petu ngürekan kiñe makuñ','petu ngürekan makuñ','makuñ ngürekan','kiñe makuñ ngürekan']],
   ['B2','tx',{es:'¿De dónde eres?',en:'Where are you from?'},['chew tuwimi','chew tuwimi am']],
   ['B3','tx',{es:'Vengo de la ciudad de Santiago.',en:'I come from the city of Santiago.'},['santiago waria mew tuwün','iñche santiago waria mew tuwün']],
   ['B4','tx',{es:'No voy a ir.',en:'I will not go.'},['amulayan','iñche amulayan']],['B5','tx',{es:'¡No vayas! (a una persona)',en:"Don't go! (to one person)"},['amukilnge']],
@@ -288,8 +288,8 @@ function kinQuiz(first){const en=enL(),male=!S.fem;
   say([L('Kuyfi lawal','Fewla eymi.','Ahora tú. Te muestro una rama: dime su nombre.','Now you. I point to a branch: tell me its name.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){kinHide();const gift=first&&!S.flags.kinTree;S.flags.kinTree=1;S.xp+=ok+(gift?4:0);if(gift)S.items.kulon=(S.items.kulon||0)+2;persist();
-      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 5. '+(ok>=4?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos külon (maqui) de sus ramas.':''),
-        ok+' of 5. '+(ok>=4?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two külon (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
+      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 5. '+(ok>=4?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos maki (maqui) de sus ramas.':''),
+        ok+' of 5. '+(ok>=4?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two maki (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     if(qs[i].poss)return askPoss(i,qs[i]);
     const [k,m]=qs[i],others=shuf(Object.keys(KIN_NODES).filter(x=>x!==k&&x!=='müna2'&&'fm'.includes(KIN_NODES[x][2]))).slice(0,2);kinPanel([k]);
     const pn=document.getElementById('kinp');if(pn)pn.innerHTML=kinSvg([k]).replace('>'+esc(GR(k))+'<','>?<');

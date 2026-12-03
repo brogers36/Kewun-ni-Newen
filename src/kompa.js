@@ -77,30 +77,30 @@ function nachoTalk(){const en=S.gloss==='en';
           L('Nacho','Chaltu may, '+addr(false)+'!','«Toma, para ti: yo invito las sopaipillas la próxima vez.»','"Here, this is for you: the sopaipillas are on me next time."'),
           L('','+'+numW(60)+' ngülliw','Ganas '+numP(60)+' ngülliw.','You get '+numP(60)+' ngülliw.')])},'Nacho (audio)')},true,true))}
 
-/* ---------- Carmen Lienkura (Williche lof): the külon for the mushay. Her first words are Brandon's own, shown without a translation on purpose. ---------- */
+/* ---------- Carmen Lienkura (Williche lof): the maki for the mushay. Her first words are Brandon's own, shown without a translation on purpose. ---------- */
 LOOKS.carmen={t:'F',c:'#2a4a8a',C:'#1a305e',r:'#d83030'};
-MAPS.w_lof.ents.push({id:'carmen',kind:'npc',look:'carmen',fem:1,x:12,y:8,dir:'down',fixed:1,talk:()=>carmenTalk(),bub:['Mari mari!','Külon...']});
+MAPS.w_lof.ents.push({id:'carmen',kind:'npc',look:'carmen',fem:1,x:12,y:8,dir:'down',fixed:1,talk:()=>carmenTalk(),bub:['Mari mari!','Maki...']});
 
 function carmenTalk(){const en=S.gloss==='en',have=S.items.kulon||0;
   if(S.flags.carmen_d){S.flags.carmen_r=((S.flags.carmen_r||0)+1)%2;   // after the quest she alternates: her thanks, then her own untranslated words
     return say([S.flags.carmen_r?L('Carmen Lienkura',"Feypienew fentreke che 'Rume küme adngerkey feychi dewmalfilu tüfachi awkantun' pingerken. Pewmangele pepi kimnieafiñ kiñe antü.",'',''):L('Carmen Lienkura','Mari mari, '+addr(true)+'!','«El mushay quedó rico. Esta noche, en el trawün, brindamos por ti.»','"The mushay turned out lovely. Tonight, at the trawün, we will drink to you."')])}
   if(S.flags.carmen_q){
-    if(have<3)return say([L('Carmen Lienkura','Küla külon eluaen.','«Me vas a dar tres külon.» Tienes '+numP(have)+'. Hay külon en los arbustos del monte, y también se venden en las tiendas.','"You will give me three külon." You have '+numP(have)+'. There are külon on the bushes in the forest, and the shops sell them too.')]);
-    const q={m:'',es:'Le pasas los tres külon a Carmen. ¿Qué le dices?',en:'You hand Carmen the three külon. What do you say?'},{o,a}={o:['Küla külon elueyu.','Küla külon eluaen.','Küla külon nien.'],a:'Küla külon elueyu.'};
+    if(have<3)return say([L('Carmen Lienkura','Küla maki eluaen.','«Me vas a dar tres maki.» Tienes '+numP(have)+'. Hay maki en los arbustos del monte, y también se venden en las tiendas.','"You will give me three maki." You have '+numP(have)+'. There are maki on the bushes in the forest, and the shops sell them too.')]);
+    const q={m:'',es:'Le pasas los tres maki a Carmen. ¿Qué le dices?',en:'You hand Carmen the three maki. What do you say?'},{o,a}={o:['Küla maki elueyu.','Küla maki eluaen.','Küla maki nien.'],a:'Küla maki elueyu.'};
     const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Carmen (dar)',v===a,q,o,a);
-      if(v!==a){sfx('bad');return say([N(v==='Küla külon eluaen.'?'Carmen se ríe: «¿Me los estás pidiendo a mí?». Eluaen es «me vas a dar»: lo dice quien pide. Quien da dice elueyu, «te doy».':'«Küla külon nien» es «tengo tres külon»: es verdad, pero se los estás dando. Quien da dice elueyu, «te doy».',
-        v==='Küla külon eluaen.'?'Carmen laughs: "Are you asking me for them?" Eluaen is "you will give me": the one who asks says it. The one who gives says elueyu, "I give you".':'"Küla külon nien" is "I have three külon": true, but you are giving them to her. The one who gives says elueyu, "I give you".')],ask)}
+      if(v!==a){sfx('bad');return say([N(v==='Küla maki eluaen.'?'Carmen se ríe: «¿Me los estás pidiendo a mí?». Eluaen es «me vas a dar»: lo dice quien pide. Quien da dice elueyu, «te doy».':'«Küla maki nien» es «tengo tres maki»: es verdad, pero se los estás dando. Quien da dice elueyu, «te doy».',
+        v==='Küla maki eluaen.'?'Carmen laughs: "Are you asking me for them?" Eluaen is "you will give me": the one who asks says it. The one who gives says elueyu, "I give you".':'"Küla maki nien" is "I have three maki": true, but you are giving them to her. The one who gives says elueyu, "I give you".')],ask)}
       S.items.kulon-=3;S.flags.carmen_d=1;S.gold+=50;S.items.mate=(S.items.mate||0)+2;persist();sfx('lvl');
-      say([L(S.name,'Küla külon elueyu.','Te doy tres külon.','I give you three külon.'),
+      say([L(S.name,'Küla maki elueyu.','Te doy tres maki.','I give you three maki.'),
         L('Carmen Lienkura','Chaltu may, '+addr(true)+'!','«¡Justo los que faltaban!» Muele los frutitos morados en una fuente de madera y el agua se pone color vino.','"Just the ones I was missing!" She grinds the little purple berries in a wooden bowl and the water turns the colour of wine.'),
         N('«Toma, para el camino: un poco de mate, y unos ngülliw que me sobraron del mercado.»','"Here, for the road: some mate, and a few ngülliw I had left over from the market."'),
         L('','+'+numW(50)+' ngülliw · epu mate','Ganas '+numP(50)+' ngülliw y dos mate.','You get '+numP(50)+' ngülliw and two mate.')])},false,true);
     return ask()}
   say([L('Carmen Lienkura',"Feypienew fentreke che 'Rume küme adngerkey feychi dewmalfilu tüfachi awkantun' pingerken. Pewmangele pepi kimnieafiñ kiñe antü.",'',''),
     N('Carmen se ríe sola y sigue revolviendo una olla vacía.','Carmen laughs to herself and keeps stirring an empty pot.'),
-    N('«Perdona, mari mari. Soy Carmen. Estoy preparando mushay, la bebida de külon (maqui), para el trawün de esta noche... pero me faltan los külon.»','"Sorry, mari mari. I\'m Carmen. I\'m making mushay, the külon (maqui) drink, for tonight\'s trawün... but I\'m out of külon."'),
-    L('Carmen Lienkura','Küla külon eluaen.','Me vas a dar tres külon (maqui).','You will give me three külon (maqui berries).')],()=>
-    choose(L('Carmen Lienkura','','¿Le traes tres külon?','Will you bring her three külon?'),[{m:'May',g:en?'Yes, I will bring them':'Sí, se los traigo',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
+    N('«Perdona, mari mari. Soy Carmen. Estoy preparando mushay, la bebida de maki (maqui), para el trawün de esta noche... pero me faltan los maki.»','"Sorry, mari mari. I\'m Carmen. I\'m making mushay, the maki (maqui) drink, for tonight\'s trawün... but I\'m out of maki."'),
+    L('Carmen Lienkura','Küla maki eluaen.','Me vas a dar tres maki (maqui).','You will give me three maki (maqui berries).')],()=>
+    choose(L('Carmen Lienkura','','¿Le traes tres maki?','Will you bring her three maki?'),[{m:'May',g:en?'Yes, I will bring them':'Sí, se los traigo',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
       if(!v)return say([L('Carmen Lienkura','','«Aquí estaré, con mi olla vacía.»','"I will be here, with my empty pot."')]);
       S.flags.carmen_q=1;persist();
-      say([L('Carmen Lienkura','Chaltu may!','«Gracias. Hay külon en los arbustos del monte, y en las tiendas los venden.»','"Thank you. There are külon on the bushes in the forest, and the shops sell them."')])},true,true))}
+      say([L('Carmen Lienkura','Chaltu may!','«Gracias. Hay maki en los arbustos del monte, y en las tiendas los venden.»','"Thank you. There are maki on the bushes in the forest, and the shops sell them."')])},true,true))}

@@ -1,13 +1,13 @@
 /* ============================================================
    MAPS (Lafkenche region)
    ============================================================ */
-const K1={q:L('Konew','Wenu mew müley; pun mew ngelay. Chem am ta tatey?','Está arriba; de noche no está. ¿Qué será?','It is up above; at night it is not there. What could it be?'),
+const K1={q:L('Konew','Wenu mew müley; pun mew ngelay. Chem am tatey?','Está arriba; de noche no está. ¿Qué será?','It is up above; at night it is not there. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'lafken',es:'mar',en:'sea'},{m:'kütral',es:'fuego',en:'fire'}]};
-const K2={reward:'piwke',q:L('Konew','Pun mew wenu mew müley; antü mew ngelay. Chem am ta tatey?','De noche está arriba; de día no está. ¿Qué será?','At night it is up above; by day it is not there. What could it be?'),
+const K2={reward:'piwke',q:L('Konew','Pun mew wenu mew müley; antü mew ngelay. Chem am tatey?','De noche está arriba; de día no está. ¿Qué será?','At night it is up above; by day it is not there. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'mawida',es:'monte',en:'forest'},{m:'ko',es:'agua',en:'water'}]};
-const K13={reward:'piwke',q:L('Konew','Antü mew iñche engu trekakey, welu newen nielay, dungulay. Chem am ta tatey?','Camina conmigo bajo el sol, pero no tiene fuerza y no habla. ¿Qué será?','It walks with me under the sun, but it has no strength and does not speak. What could it be?'),
+const K13={reward:'piwke',q:L('Konew','Antü mew iñche engu trekakey, welu newen nielay, dungulay. Chem am tatey?','Camina conmigo bajo el sol, pero no tiene fuerza y no habla. ¿Qué será?','It walks with me under the sun, but it has no strength and does not speak. What could it be?'),
   opts:[{m:'llawfeñ',es:'sombra',en:'shadow',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'trewa',es:'perro',en:'dog'},{m:'pichiche',es:'niño',en:'child'}]};
-const K14={q:L('Konew','Rumel tranapukey, rumel dungukey, welu chumkawnorume amulay. Chem am ta tatey?','Siempre cae, siempre habla, pero nunca se va. ¿Qué será?','It always falls, it always speaks, but it never leaves. What could it be?'),
+const K14={q:L('Konew','Rumel tranapukey, rumel dungukey, welu chumkawnorume amulay. Chem am tatey?','Siempre cae, siempre habla, pero nunca se va. ¿Qué será?','It always falls, it always speaks, but it never leaves. What could it be?'),
   opts:[{m:'trayen',es:'cascada',en:'waterfall',ok:1},{m:'mawün',es:'lluvia',en:'rain'},{m:'lewfü',es:'río',en:'river'},{m:'kürüf',es:'viento',en:'wind'}]};
 const MAPS={
 rupu:{name:'Lafken rüpü',g:{es:'El camino del mar',en:'The sea road'},floor:'.',bg:'coast',song:'coast',
@@ -49,13 +49,13 @@ kuyum:{name:'Kuyüm',g:{es:'Las dunas',en:'The dunes'},floor:'.',bg:'coast',song
    {kind:'enemy',x:8,y:10,party:['chonchon','chonchon']},{kind:'enemy',x:26,y:8,party:['laftrache','laftrache','laftrache']}]},
 mawida:{name:'Mawida rüpü',g:{es:'El camino del monte',en:'The forest path'},floor:',',bg:'coast',song:'lof',
  edges:{left:{to:'kuyum',x:30,y:7},right:{to:'inaltu',x:1,y:7}},stones:{'27,10':'conj'},chests:{'29,13':'mawgift'},
- ents:[{id:'gatherer',kind:'npc',look:'gatherer',fem:1,x:12,y:5,path:[[12,5],[12,3],[8,3],[8,5]],pause:120,talk:()=>gathererTalk(),bub:['Külon!','Lawen...']},
+ ents:[{id:'gatherer',kind:'npc',look:'gatherer',fem:1,x:12,y:5,path:[[12,5],[12,3],[8,3],[8,5]],pause:120,talk:()=>gathererTalk(),bub:['Maki!','Lawen...']},
    {kind:'enemy',x:5,y:2,party:['anchi','anchi']},{kind:'enemy',x:20,y:3,party:['chonchon','laftrache']},
    {kind:'enemy',x:27,y:5,party:['laftrache','laftrache','laftrache']},{kind:'enemy',x:6,y:12,party:['chonchon','chonchon','chonchon']},
    {kind:'enemy',x:17,y:11,party:['anchi','laftrache']},{kind:'enemy',x:25,y:11,party:['chonchon','anchi']}]},
 inaltu:{name:'Lafken inaltu',g:{es:'La orilla de la laguna',en:'The lagoon shore'},floor:'.',bg:'coast',song:'coast',
  edges:{left:{to:'mawida',x:30,y:7},down:{to:'l_islote',x:5,y:1}},stairs:{to:'d1',x:1,y:6},dive:{'23,4':'gold'},
- ents:[{id:'challwafe2',kind:'npc',look:'fisher',x:8,y:9,path:[[8,9],[13,9]],pause:200,talk:()=>fisher2Talk(),bub:['Challwatulen.']},
+ ents:[{id:'challwafe2',kind:'npc',look:'fisher',x:8,y:9,path:[[8,9],[13,9]],pause:200,talk:()=>fisher2Talk(),bub:['Challwalen.']},
    {id:'trader',kind:'npc',look:'seller',x:19,y:9,talk:()=>shop('inaltu')},
    {id:'machiko',kind:'npc',look:'fisherw',fem:1,x:28,y:9,talk:()=>shoreWomanTalk(),bub:['Trülke-wekufü...']},
    {kind:'enemy',x:10,y:5,party:['anchi','anchi']},{kind:'enemy',x:25,y:10,party:['laftrache','chonchon','laftrache']},
@@ -87,9 +87,9 @@ ngen:{name:'Ngen-lafken',g:{es:'El corazón de la laguna',en:'The heart of the l
    {id:'ngen',kind:'npc',look:'ngen',x:8,y:5,req:'boss',fixed:1,talk:()=>ngenTalk()}]}
 };
 /* ---------- NAGCHE ---------- */
-const K3={q:L('Konew','Mawida mew müley; kütral mew ñamkey. Chem am ta tatey?','Está en el monte; en el fuego desaparece. ¿Qué será?','It is in the forest; in the fire it disappears. What could it be?'),
+const K3={q:L('Konew','Mawida mew müley; kütral mew ñamkey. Chem am tatey?','Está en el monte; en el fuego desaparece. ¿Qué será?','It is in the forest; in the fire it disappears. What could it be?'),
   opts:[{m:'mamüll',es:'leña, madera',en:'firewood, wood',ok:1},{m:'ko',es:'agua',en:'water'},{m:'kura',es:'piedra',en:'stone'},{m:'lafken',es:'mar',en:'sea'}]};
-const K4={reward:'piwke',q:L('Konew','Wenu mew tripakey, mapu mew ñamkey. Chem am ta tatey?','Sale de arriba y desaparece en la tierra. ¿Qué será?','It comes out from above and disappears into the earth. What could it be?'),
+const K4={reward:'piwke',q:L('Konew','Wenu mew tripakey, mapu mew ñamkey. Chem am tatey?','Sale de arriba y desaparece en la tierra. ¿Qué será?','It comes out from above and disappears into the earth. What could it be?'),
   opts:[{m:'mawün',es:'lluvia',en:'rain',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'kürüf',es:'viento',en:'wind'},{m:'küyen',es:'luna',en:'moon'}]};
 Object.assign(MAPS,{
 l_wapi:{name:'Fotra mapu',g:{es:'Los pantanos de la costa',en:'The coastal marshes'},floor:'.',bg:'coast',song:'coast',pickStyle:'diwen',
@@ -161,7 +161,7 @@ n_kullin:{region:'nagche',name:'Kulliñ mapu',g:{es:'Los campos de los animales'
 n_lewfu:{region:'nagche',name:'Lewfü',g:{es:'El río',en:'The river'},floor:',',bg:'field',song:'nag',
  tablets:{'28,9':'mew'},
  edges:{left:{to:'n_kullin',x:30,y:7},right:{to:'n_mawida',x:1,y:7}},stones:{'25,5':'poss'},chests:{'28,1':'piwke'},
- ents:[{id:'nfisher',kind:'npc',look:'fisher',x:12,y:9,dir:'right',fixed:1,talk:()=>nFisherTalk(),bub:['Challwatulen.']},{kind:'enemy',x:8,y:3,party:['kolokolo','anchi']},{kind:'enemy',x:21,y:10,party:['chonchon','chonchon','kolokolo']},
+ ents:[{id:'nfisher',kind:'npc',look:'fisher',x:12,y:9,dir:'right',fixed:1,talk:()=>nFisherTalk(),bub:['Challwalen.']},{kind:'enemy',x:8,y:3,party:['kolokolo','anchi']},{kind:'enemy',x:21,y:10,party:['chonchon','chonchon','kolokolo']},
    {kind:'enemy',x:6,y:10,party:['kolokolo','kolokolo','kolokolo']},{kind:'enemy',x:20,y:2,party:['anchi','anchi']}]},
 n_menoko:{region:'nagche',name:'Menoko',g:{es:'El menoko, el humedal de los lawen',en:'The menoko, the wetland of healing plants'},floor:',',bg:'field',song:'nag',pal:'nagche',pickStyle:'lawen',
  edges:{up:{to:'n_kullin',x:5,y:11}},digs:{'21,3':{what:'menokoko',req:'mql_nag'},'13,9':{what:'trutruka',req:'n_trut_q'}},
@@ -207,15 +207,15 @@ ngen2:{region:'nagche',ngenmap:1,name:'Ngen-mawida',g:{es:'El claro del bosque',
    say(ls)}}]}
 });
 /* ---------- PEWENCHE ---------- */
-const K5={reward:'piwke',q:L('Konew','Pewen mew tripakey; pukem mew ikeiñ. Chem am ta tatey?','Sale del pewen; en invierno lo comemos. ¿Qué será?','It comes from the pewen; in winter we eat it. What could it be?'),
+const K5={reward:'piwke',q:L('Konew','Pewen mew tripakey; pukem mew ikeiñ. Chem am tatey?','Sale del pewen; en invierno lo comemos. ¿Qué será?','It comes from the pewen; in winter we eat it. What could it be?'),
   opts:[{m:'ngülliw',es:'piñón',en:'pewen nut',ok:1},{m:'kofke',es:'pan',en:'bread'},{m:'ilo',es:'carne',en:'meat'},{m:'poñü',es:'papa',en:'potato'}]};
-const K6={q:L('Konew','Pun mew pengekey; antü mew ñamkey. Chem am ta tatey?','De noche se ve; de día desaparece. ¿Qué será?','At night it is seen; by day it disappears. What could it be?'),
+const K6={q:L('Konew','Pun mew pengekey; antü mew ñamkey. Chem am tatey?','De noche se ve; de día desaparece. ¿Qué será?','At night it is seen; by day it disappears. What could it be?'),
   opts:[{m:'wangülen',es:'estrella',en:'star',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'kürüf',es:'viento',en:'wind'},{m:'mawün',es:'lluvia',en:'rain'}]};
-const K7={reward:'piwke',q:L('Konew','Kütral ñi püñeñ; wenu püle amukey, ñamkey. Chem am ta tatey?','Hijo del fuego; se va hacia arriba y desaparece. ¿Qué será?','Child of the fire; it goes upward and disappears. What could it be?'),
+const K7={reward:'piwke',q:L('Konew','Kütral ñi püñeñ; wenu püle amukey, ñamkey. Chem am tatey?','Hijo del fuego; se va hacia arriba y desaparece. ¿Qué será?','Child of the fire; it goes upward and disappears. What could it be?'),
   opts:[{m:'fütron',es:'humo',en:'smoke',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'ko',es:'agua',en:'water'},{m:'kura',es:'piedra',en:'stone'}]};
-const K11={q:L('Konew','Lig makuñ mew takukefi kom mapu. Chem am ta tatey?','Con su poncho blanco cubre toda la tierra. ¿Qué será?','With its white poncho it covers all the land. What could it be?'),
+const K11={q:L('Konew','Lig makuñ mew takukefi kom mapu. Chem am tatey?','Con su poncho blanco cubre toda la tierra. ¿Qué será?','With its white poncho it covers all the land. What could it be?'),
   opts:[{m:'pire',es:'nieve',en:'snow',ok:1},{m:'chiway',es:'neblina',en:'mist'},{m:'pichuñ',es:'pluma',en:'feather'},{m:'tromü',es:'nube',en:'cloud'}]};
-const K12={q:L('Konew','Pengelay, welu nengümkefi kom pu aliwen. Chem am ta tatey?','No se ve, pero mueve todos los árboles. ¿Qué será?','It cannot be seen, but it moves all the trees. What could it be?'),
+const K12={q:L('Konew','Pengelay, welu nengümkefi kom pu aliwen. Chem am tatey?','No se ve, pero mueve todos los árboles. ¿Qué será?','It cannot be seen, but it moves all the trees. What could it be?'),
   opts:[{m:'kürüf',es:'viento',en:'wind',ok:1},{m:'ko',es:'agua',en:'water'},{m:'antü',es:'sol',en:'sun'},{m:'nge',es:'ojo',en:'eye'}]};
 Object.assign(MAPS,{
 p_rupu:{region:'pewenche',name:'Pewenche rüpü',g:{es:'El camino a la cordillera',en:'The road to the mountains'},floor:',',bg:'mount',song:'pew',pal:'pewenche',trees:'pewen',
@@ -236,7 +236,7 @@ p_lof:{region:'pewenche',name:'Pewenche lof',g:{es:'La comunidad de los pewenes'
    {id:'gath1',kind:'npc',look:'gatherer',fem:1,x:21,y:2,dir:'up',fixed:1,act:'weave',talk:()=>gathTalk(),bub:['Ngülliw!']},
    {id:'gath2',kind:'npc',look:'cook',fem:1,x:24,y:2,dir:'up',fixed:1,act:'weave',talk:()=>gathTalk(),bub:['Fentren ngülliw!']},
    {id:'pseller',kind:'npc',look:'seller',x:24,y:10,talk:()=>shop('p_lof')},
-   {id:'pweav',kind:'npc',look:'weaver',fem:1,x:7,y:4,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Makuñ ngürekalen. Pukem mew wütrekey!','Estoy tejiendo un makuñ. ¡En invierno hace frío!','I am weaving a makuñ. In winter it is cold!')]),bub:['Ngürekalen.']},
+   {id:'pweav',kind:'npc',look:'weaver',fem:1,x:7,y:4,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Makuñ petu ngürekan. Pukem mew wütrekey!','Estoy tejiendo un makuñ. ¡En invierno hace frío!','I am weaving a makuñ. In winter it is cold!')]),bub:['Ngürekalen.']},
    {id:'pcook',kind:'npc',look:'cook',fem:1,x:24,y:8,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Ngülliw mew kofkelen.','Estoy haciendo pan de piñón.','I am making pewen-nut bread.')]),bub:['Ngülliw kofke!']},
    {id:'pwood',kind:'npc',look:'walker',x:5,y:10,act:'wood',path:[[5,10],[20,10]],pause:80,talk:()=>walkerTalk(),bub:['Mamüll yelen.']},
    {id:'pkid3',kind:'npc',look:'child',x:9,y:11,path:[[9,11],[11,11],[11,12],[9,12]],pause:12,spd:10,talk:()=>say([L('Pichiche','Pire müley! Ayüwkülen!','¡Hay nieve! ¡Qué feliz estoy!','There is snow! I am so happy!')]),bub:['Pire! Pire!']},
@@ -305,11 +305,11 @@ ngen3:{region:'pewenche',ngenmap:1,name:'Ngen-pewen',g:{es:'El cráter',en:'The 
    say(ls)}}]}
 });
 /* ---------- WILLICHE ---------- */
-const K8={reward:'piwke',q:L('Konew','Ko mew amukey, welu namun nielay. Chem am ta tatey?','Anda por el agua, pero no tiene pies. ¿Qué será?','It travels on the water, but it has no feet. What could it be?'),
+const K8={reward:'piwke',q:L('Konew','Ko mew amukey, welu namun nielay. Chem am tatey?','Anda por el agua, pero no tiene pies. ¿Qué será?','It travels on the water, but it has no feet. What could it be?'),
   opts:[{m:'wampo',es:'canoa',en:'canoe',ok:1},{m:'kawellu',es:'caballo',en:'horse'},{m:'ruka',es:'casa',en:'house'},{m:'trewa',es:'perro',en:'dog'}]};
-const K9={q:L('Konew','Pekelafiyiñ, welu allkükefiyiñ. Chem am ta tatey?','No lo vemos, pero lo oímos. ¿Qué será?','We do not see it, but we hear it. What could it be?'),
+const K9={q:L('Konew','Pekelafiyiñ, welu allkükefiyiñ. Chem am tatey?','No lo vemos, pero lo oímos. ¿Qué será?','We do not see it, but we hear it. What could it be?'),
   opts:[{m:'kürüf',es:'viento',en:'wind',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'kura',es:'piedra',en:'stone'},{m:'ruka',es:'casa',en:'house'}]};
-const K10={reward:'piwke',q:L('Konew','Ikelafiyiñ, pütokokefiyiñ. Chem am ta tatey?','No lo comemos, lo bebemos. ¿Qué será?','We do not eat it, we drink it. What could it be?'),
+const K10={reward:'piwke',q:L('Konew','Ikelafiyiñ, pütokokefiyiñ. Chem am tatey?','No lo comemos, lo bebemos. ¿Qué será?','We do not eat it, we drink it. What could it be?'),
   opts:[{m:'ko',es:'agua',en:'water',ok:1},{m:'kofke',es:'pan',en:'bread'},{m:'ilo',es:'carne',en:'meat'},{m:'kütral',es:'fuego',en:'fire'}]};
 Object.assign(MAPS,{
 w_rupu:{region:'williche',name:'Williche rüpü',g:{es:'El camino al sur',en:'The road south'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
@@ -326,9 +326,9 @@ w_lof:{region:'williche',name:'Williche lof',g:{es:'La comunidad del lago',en:'T
    {id:'wnutram',kind:'npc',look:'elder2',fem:1,x:16,y:8,dir:'up',fixed:1,act:'teach',talk:()=>wNutramTalk(),bub:['Kuyfi...','Kaleuche...']},
    {id:'wk1',kind:'npc',look:'child',x:15,y:6,dir:'down',seated:1,fixed:1,talk:()=>say([L('Pichiche','Kaleuche pewmafiñ!','¡Soñé con el Kaleuche!','I dreamed about the Kaleuche!')]),bub:['Kaleuche!']},
    {id:'wk2',kind:'npc',look:'childf',fem:1,x:17,y:6,dir:'down',seated:1,fixed:1,talk:()=>say([[L('Pichi domo','Mawün ayükefiñ!','¡Me gusta la lluvia!','I love the rain!')],[L('Pichi domo','Trayenko mew amumean!','¡Voy a ir a la cascada!','I am going to the waterfall!')]][rot('wk2',2)]),bub:['Mawün!']},
-   {id:'wweav',kind:'npc',look:'weaver',fem:1,x:7,y:4,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Makuñ ngürekalen. Mawünküley ka wütreley!','Estoy tejiendo un makuñ. ¡Está lloviendo y hace frío!','I am weaving a makuñ. It is raining and it is cold!')]),bub:['Ngürekalen.']},
+   {id:'wweav',kind:'npc',look:'weaver',fem:1,x:7,y:4,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Makuñ petu ngürekan. Mawünküley ka wütreley!','Estoy tejiendo un makuñ. ¡Está lloviendo y hace frío!','I am weaving a makuñ. It is raining and it is cold!')]),bub:['Ngürekalen.']},
    {id:'wcook',kind:'npc',look:'cook',fem:1,x:24,y:8,dir:'up',act:'weave',fixed:1,talk:()=>say([L('Domo','Challwa ka poñü dewmalen.','Estoy preparando pescado y papas.','I am cooking fish and potatoes.')]),bub:['Challwa!','Poñü!']},
-   {id:'wfish',kind:'npc',look:'fisher',x:15,y:11,dir:'down',fixed:1,talk:()=>wFisherTalk(),bub:['Challwatulen.']},
+   {id:'wfish',kind:'npc',look:'fisher',x:15,y:11,dir:'down',fixed:1,talk:()=>wFisherTalk(),bub:['Challwalen.']},
    {id:'wwood',kind:'npc',look:'walker',x:2,y:10,act:'wood',path:[[2,10],[9,10]],pause:80,talk:()=>walkerTalk(),bub:['Mamüll yelen.']},
    {id:'wrun',kind:'npc',look:'child',x:11,y:10,path:[[11,10],[13,10],[13,10],[11,10]],pause:20,spd:10,talk:()=>runnerTalk(),bub:['Ayüwün!']},
    {id:'wdog',kind:'npc',look:'dog',x:25,y:10,path:[[25,10],[30,10]],pause:40,talk:()=>dogTalk()},
@@ -387,13 +387,13 @@ ngen4:{region:'williche',ngenmap:1,name:'Ngen-kürüf',g:{es:'El muelle en la ni
    say(ls)}}]}
 });
 /* ---------- PUELMAPU ---------- */
-const K15={q:L('Konew','Müpükelay, welu lefkey; fütrake namun niey. Chem am ta tatey?','No vuela, pero corre; tiene patas grandes. ¿Qué será?','It does not fly, but it runs; it has big legs. What could it be?'),
+const K15={q:L('Konew','Müpükelay, welu lefkey; fütrake namun niey. Chem am tatey?','No vuela, pero corre; tiene patas grandes. ¿Qué será?','It does not fly, but it runs; it has big legs. What could it be?'),
   opts:[{m:'choyke',es:'ñandú',en:'rhea',ok:1},{m:'luan',es:'guanaco',en:'guanaco'},{m:'mañke',es:'cóndor',en:'condor'},{m:'trewa',es:'perro',en:'dog'}]};
-const K16={reward:'piwke',q:L('Konew','Antü amukey, wüla fey akukey; kom takukefi, welu küdawkelay. Chem am ta tatey?','Se va el sol, y después él llega; todo lo cubre, pero no trabaja. ¿Qué será?','The sun leaves, and it arrives; it covers everything, but it does no work. What could it be?'),
+const K16={reward:'piwke',q:L('Konew','Antü amukey, wüla fey akukey; kom takukefi, welu küdawkelay. Chem am tatey?','Se va el sol, y después él llega; todo lo cubre, pero no trabaja. ¿Qué será?','The sun leaves, and it arrives; it covers everything, but it does no work. What could it be?'),
   opts:[{m:'pun',es:'noche',en:'night',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'küyen',es:'luna',en:'moon'},{m:'tromü',es:'nube',en:'cloud'}]};
-const K18={reward:'piwke',q:L('Konew','Pengekelafiyiñ, nükengelafiyiñ, welu kom nentukey newen. Ngoyman ñi kayñe. Chem am ta tatey?','No se ve, no se agarra, pero de ella sale todo el newen. Es la enemiga del olvido. ¿Qué será?','It cannot be seen, it cannot be held, yet all newen comes from it. It is the enemy of forgetting. What could it be?'),
+const K18={reward:'piwke',q:L('Konew','Pengekelafiyiñ, nükengelafiyiñ, welu kom nentukey newen. Ngoyman ñi kayñe. Chem am tatey?','No se ve, no se agarra, pero de ella sale todo el newen. Es la enemiga del olvido. ¿Qué será?','It cannot be seen, it cannot be held, yet all newen comes from it. It is the enemy of forgetting. What could it be?'),
   opts:[{m:'kewün',es:'la lengua',en:'language, the tongue',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'ko',es:'agua',en:'water'},{m:'kura',es:'piedra',en:'stone'}]};
-const K17={reward:'piwke',q:L('Konew','Lafken mew mülekey; ko amutukey, fey mülekakey. Lig ngey. Chem am ta tatey?','Vive en el mar; el agua se va, y él se queda. Es blanco. ¿Qué será?','It lives in the sea; the water leaves, and it stays. It is white. What could it be?'),
+const K17={reward:'piwke',q:L('Konew','Lafken mew mülekey; ko amutukey, fey mülekakey. Lig ngey. Chem am tatey?','Vive en el mar; el agua se va, y él se queda. Es blanco. ¿Qué será?','It lives in the sea; the water leaves, and it stays. It is white. What could it be?'),
   opts:[{m:'chadi',es:'sal',en:'salt',ok:1},{m:'pire',es:'nieve',en:'snow'},{m:'kuyum',es:'arena',en:'sand'},{m:'challwa',es:'pez, pescado',en:'fish'}]};
 Object.assign(MAPS,{
 e_rupu:{region:'puelmapu',name:'Puel rüpü',g:{es:'La bajada al este de la cordillera',en:'The way down the east side of the mountains'},floor:',',bg:'pampa',song:'puel',pal:'puelmapu',trees:'chacay',
@@ -625,7 +625,7 @@ MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
    the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero
    has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
-const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
 const FD_PRE={
   strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trülke-wekufü... pero gris, hecho de olvido. Ti Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trülke-wekufü... but grey, made of forgetting. Ti Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
@@ -633,9 +633,9 @@ const FD_PRE={
   scherufe:[N('La niebla se calienta y se agrieta como roca: la sombra del Cherufe te espera, con brasas grises en vez de lava.','The fog grows hot and cracks like rock: the shade of the Cherufe waits for you, with grey embers instead of lava.')],
   skaleuche:[N('Entre la niebla se oyen velas que crujen. La sombra del Kaleuche flota frente a la escalera, sin mar debajo.','Through the fog you hear sails creaking. The shade of the Kaleuche floats in front of the stairs, with no sea beneath it.')],
   swalichu:[N('Frente a la última escalera duerme de pie la sombra del Walichu. Detrás de ella, el olvido respira.','In front of the last stairs the shade of the Walichu sleeps on its feet. Behind it, the forgetting breathes.')]};
-const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke ngey; trawün mew dungukey, welu kewün ngelay. Chem am ta tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
+const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke ngey; trawün mew dungukey, welu kewün ngelay. Chem am tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
   opts:[{m:'kultrung',es:'tambor ceremonial',en:'ceremonial drum',ok:1},{m:'trutruka',es:'trompeta larga',en:'long horn'},{m:'pifilka',es:'flauta',en:'flute'},{m:'kaskawilla',es:'cascabeles',en:'bells'}]};
-const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am ta tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
+const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'kütral',es:'fuego',en:'fire'},{m:'wangülen',es:'estrella',en:'star'}]};
 Object.assign(MAPS,{
 fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd1',wall:'ngoyvio',fog:1,
