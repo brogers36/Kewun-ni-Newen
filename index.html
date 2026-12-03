@@ -211,6 +211,17 @@ dialog::backdrop{background:rgba(4,5,14,.88)}
 .ibtns{display:flex;flex-wrap:wrap;gap:10px}
 .step .opt{margin:6px 0 -2px;color:var(--bright)}
 .step.mine{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+/* apps hub */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.app{display:flex;flex-direction:column;gap:8px;background:var(--panel);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);border:1.5px solid transparent;min-width:0}
+.app:hover,.app:focus-visible{border-color:var(--gold)}
+.app img{width:52px;height:52px;border-radius:12px}
+.app b{font-size:1.02rem}
+.app small{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+.app span.d{color:var(--muted);font-size:.93rem}
+.hubbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+@media (max-width:860px){.apps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.apps{grid-template-columns:1fr}}
 /* share / press */
 .press{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);margin-top:24px}
 .press > div{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -258,6 +269,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       <a href="#galeria"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></a>
       <a href="#novedades"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></a>
       <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span><span class="pt">Perguntas</span></a>
+      <a href="manual/"><span class="es">Manual</span><span class="en">Manual</span><span class="pt">Manual</span></a>
+      <a href="#apps"><span class="es">Más apps</span><span class="en">More apps</span><span class="pt">Mais apps</span></a>
       <a href="#instalar"><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></a>
       <a class="play" href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a>
     </nav>
@@ -318,6 +331,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   <section id="como" aria-labelledby="h-batalla">
     <p class="eyebrow"><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></p>
     <h2 id="h-batalla"><span class="es">La gramática es el sistema de batalla</span><span class="en">The grammar is the battle system</span><span class="pt">A gramática é o sistema de batalha</span></h2>
+    <p class="note" style="margin-top:16px"><span class="es"><b>¿Quieres saberlo todo?</b> El <a href="manual/">manual del jugador</a> trae la historia, los personajes, los controles, cómo armar las órdenes en combate y un glosario, sin revelar el final.</span><span class="en"><b>Want the whole picture?</b> The <a href="manual/">player's manual</a> has the story, the characters, the controls, how to build orders in battle and a glossary, without giving the ending away.</span><span class="pt"><b>Quer saber tudo?</b> O <a href="manual/">manual do jogador</a> traz a história, os personagens, os controles, como montar as ordens no combate e um glossário, sem revelar o final.</span></p>
 
     <div style="margin-top:clamp(40px,6vw,64px)">
       <div class="feat rv">
@@ -376,7 +390,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
           <h3><span class="es">Y después, la waria</span><span class="en">And then, the city</span><span class="pt">E depois, a waria</span></h3>
           <p class="muted"><span class="es">El viaje no termina en el campo. Un acto entero transcurre en Santiago, donde vive buena parte del pueblo mapuche y donde la lengua no se pierde por odio, sino por desgaste. Tres silencios la tapan: el <span class="mapu">ngoyngoyün</span> de la feria, el ruido que no deja oír nada; la <span class="mapu">ngamleftripael</span>, la gente mapuche repartida por la ciudad, cada uno creyéndose solo; y el <span class="mapu">mapudungukenoael fillantü</span>, la costumbre de dejar la lengua siempre para después.</span><span class="en">The journey does not end in the countryside. A whole act takes place in Santiago, home to a large share of the Mapuche people, where the language is lost not to hatred but to wear. Three silences cover it: the <span class="mapu">ngoyngoyün</span> of the street market, the noise that drowns everything out; the <span class="mapu">ngamleftripael</span>, Mapuche people scattered across the city, each thinking they are alone; and the <span class="mapu">mapudungukenoael fillantü</span>, the habit of always leaving the language for later.</span><span class="pt">A viagem não termina no campo. Um ato inteiro se passa em Santiago, onde vive boa parte do povo mapuche e onde a língua não se perde por ódio, mas por desgaste. Três silêncios a encobrem: o <span class="mapu">ngoyngoyün</span> da feira, o barulho que não deixa ouvir nada; a <span class="mapu">ngamleftripael</span>, o povo mapuche espalhado pela cidade, cada um achando que está sozinho; e o <span class="mapu">mapudungukenoael fillantü</span>, o costume de sempre deixar a língua para depois.</span></p>
           <ul>
-            <li><span class="es"><b>La feria y la radio:</b> cobra en números mapuche y sintoniza la radio comunitaria entre frases mal armadas.</span><span class="en"><b>The market and the radio:</b> charge in Mapuche numbers and tune the community radio among badly built sentences.</span><span class="pt"><b>A feira e o rádio:</b> cobre os preços em números mapuche e sintonize a rádio comunitária no meio de frases mal montadas.</span></li>
+            <li><span class="es"><b>La feria y la radio:</b> cobra en números mapuche y sintoniza la radio comunitaria entre frases mal armadas.</span><span class="en"><b>The market and the radio:</b> charge in Mapuche numbers and tune the community radio among badly built sentences.</span><span class="pt"><b>A feira e a rádio:</b> cobre os preços em números mapuche e sintonize a rádio comunitária no meio de frases mal montadas.</span></li>
             <li><span class="es"><b>El metro:</b> torniquetes que se abren armando verbos, drones y ratones en los túneles, hablantes perdidos que encontrar, y estaciones sin nombre que el jugador bautiza en mapudungun; si el nombre es gramatical, se queda.</span><span class="en"><b>The metro:</b> turnstiles that open when you build a verb, drones and rats in the tunnels, lost speakers to find, and nameless stations the player names in Mapudungun; if the name is grammatical, it sticks.</span><span class="pt"><b>O metrô:</b> catracas que se abrem montando verbos, drones e ratos nos túneis, falantes perdidos para encontrar e estações sem nome que o jogador batiza em mapudungun; se o nome for gramatical, fica.</span></li>
             <li><span class="es"><b>Los blocks:</b> una cena familiar en mapudungun y una llamada de teléfono entre dos abuelas, una en Santiago y otra junto al mar.</span><span class="en"><b>The blocks:</b> a family dinner in Mapudungun and a phone call between two grandmothers, one in Santiago and one by the sea.</span><span class="pt"><b>Os conjuntos habitacionais:</b> um jantar em família em mapudungun e uma ligação entre duas avós, uma em Santiago e outra à beira-mar.</span></li>
           </ul>
@@ -558,6 +572,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 
 <div class="band" aria-hidden="true"></div>
 <div class="wrap">
+  <section id="apps" aria-labelledby="h-apps">
+    <p class="eyebrow"><span class="es">Más apps</span><span class="en">More apps</span><span class="pt">Mais apps</span></p>
+    <h2 id="h-apps"><span class="es">Sigue aprendiendo fuera del juego</span><span class="en">Keep learning outside the game</span><span class="pt">Continue aprendendo fora do jogo</span></h2>
+    <p class="muted" style="margin-top:10px;max-width:70ch"><span class="es">Kewün Newen es parte de una familia de apps gratuitas para aprender mapudungun. Todas están juntas en un solo lugar, que también se instala como app: un ícono para todas.</span><span class="en">Kewün Newen is part of a family of free apps for learning Mapudungun. They are all together in one place, which also installs as an app: one icon for all of them.</span><span class="pt">Kewün Newen faz parte de uma família de apps gratuitos para aprender mapudungun. Todos estão juntos num só lugar, que também se instala como app: um ícone para todos.</span></p>
+    <div class="apps">
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/"><img src="https://brogers36.github.io/Mapudungukeain/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Juego para aprender</span><span class="en">Learning game</span><span class="pt">Jogo para aprender</span></small><b>Mapudungukeaiñ Fill Püle</b><span class="d"><span class="es">Niveles desde Principiante hasta Kimche: lecturas, pronunciación, vestuario, lof, palin y epew.</span><span class="en">Levels from Beginner to Kimche: readings, pronunciation, clothing, the lof, palin and epew.</span><span class="pt">Níveis de Iniciante até Kimche: leituras, pronúncia, vestuário, lof, palin e epew.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/diccionario/"><img src="https://brogers36.github.io/Mapudungukeain/diccionario/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Diccionario</span><span class="en">Dictionary</span><span class="pt">Dicionário</span></small><b>Tañi Nemülkawe</b><span class="d"><span class="es">Diccionario mapudungun, español e inglés, con juegos de vocabulario.</span><span class="en">Mapudungun, Spanish and English dictionary, with vocabulary games.</span><span class="pt">Dicionário mapudungun, espanhol e inglês, com jogos de vocabulário.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/verbos/"><img src="https://brogers36.github.io/Mapudungukeain/verbos/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Constructor de verbos</span><span class="en">Verb builder</span><span class="pt">Construtor de verbos</span></small><b>Verbos</b><span class="d"><span class="es">Arma y conjuga verbos del mapudungun, con la fuente de cada forma.</span><span class="en">Build and conjugate Mapudungun verbs, with the source of every form.</span><span class="pt">Monte e conjugue verbos do mapudungun, com a fonte de cada forma.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/ruka/"><img src="https://brogers36.github.io/Mapudungukeain/ruka/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">En familia</span><span class="en">At home</span><span class="pt">Em família</span></small><b>Ruka mew</b><span class="d"><span class="es">Frases cortas en mapudungun para la vida diaria en familia.</span><span class="en">Short Mapudungun phrases for everyday family life.</span><span class="pt">Frases curtas em mapudungun para o dia a dia em família.</span></span></a>
+    </div>
+    <div class="hubbar"><a class="btn" href="https://brogers36.github.io/apps/"><span class="es">Ver todas las apps</span><span class="en">See all the apps</span><span class="pt">Ver todos os apps</span></a><span class="muted" style="font-size:.9rem">brogers36.github.io/apps</span></div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
   <section id="compartir" aria-labelledby="h-share">
     <p class="eyebrow"><span class="es">Compartir y prensa</span><span class="en">Share and press</span><span class="pt">Compartilhar e imprensa</span></p>
     <h2 id="h-share"><span class="es">Ayuda a que más gente lo juegue</span><span class="en">Help more people play it</span><span class="pt">Ajude mais gente a jogar</span></h2>
@@ -602,7 +632,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   </section>
   <footer>
     <span>Kewün Newen · <span class="es">gratuito</span><span class="en">free</span><span class="pt">gratuito</span></span>
-    <nav aria-label="Más"><a href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a><a href="https://brogers36.github.io/Mapudungukeain/acerca/">Mapudungukeaiñ Fill Püle</a><a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/">Tañi Nemülkawe</a><a href="#top" aria-label="Arriba">↑</a></nav>
+    <nav aria-label="Más"><a href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a><a href="https://brogers36.github.io/Mapudungukeain/acerca/">Mapudungukeaiñ Fill Püle</a><a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/">Tañi Nemülkawe</a><a href="manual/">Manual</a><a href="https://brogers36.github.io/apps/"><span class="es">Todas las apps</span><span class="en">All the apps</span><span class="pt">Todos os apps</span></a><a href="#top" aria-label="Arriba">↑</a></nav>
     <span>© 2026 Brandon M. A. Rogers · <span class="es">Todos los derechos reservados. Prohibido usar este sitio para entrenar inteligencia artificial</span><span class="en">All rights reserved. No use of this site to train artificial intelligence</span><span class="pt">Todos os direitos reservados. Proibido usar este site para treinar inteligência artificial</span></span>
   </footer>
 </div>

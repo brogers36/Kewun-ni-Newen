@@ -26,7 +26,7 @@ Controls: arrow keys or WASD to move; Z, Space or Enter for A (talk, confirm); X
 
 ## Website
 
-`index.html` at the repository root is the official website (https://brogers36.github.io/Kewun-ni-Newen/); the game itself is at `www/`. The site is trilingual (es/en/pt; `?lang=` picks one) and reads three files live: `www/stats.json` (the numbers, refreshed by `tools/sitestats.py`, which `build.py` runs when playwright is installed), `www/novedades.json` (news; `tools/novedad.py ... --pt "..."` adds Portuguese) and `www/version.txt` (last update). Screens are in `acerca/img/` (jpg plus webp, full and 480 px). `acerca/` now redirects to the root, and `404.html` catches stray links.
+`index.html` at the repository root is the official website (https://brogers36.github.io/Kewun-ni-Newen/); the game itself is at `www/`. The site is trilingual (es/en/pt; `?lang=` picks one) and reads three files live: `www/stats.json` (the numbers, refreshed by `tools/sitestats.py`, which `build.py` runs when playwright is installed), `www/novedades.json` (news; `tools/novedad.py ... --pt "..."` adds Portuguese) and `www/version.txt` (last update). Screens are in `acerca/img/` (jpg plus webp, full and 480 px). `acerca/` now redirects to the root, and `404.html` catches stray links. `manual/index.html` is the trilingual player's manual (story, characters, controls, battle, roots, items, glossary; printable); gameplay videos live in `acerca/vid/`.
 
 ## Repository layout
 
@@ -55,7 +55,7 @@ tools/maps.py   map editor source: edit the tile grids here, then run it
 tools/sprites2.py  pixel templates for the animals and the Witranalwe; regenerates src/spr2.js
 build.py        builds www/index.html from src/ (or master/index.html with --master)
 www/index.html  the built game (commit it after every build)
-index.html      opens www/ (so the GitHub Pages address goes straight to the game)
+index.html      the official website (the game itself is www/); manual/ is the player's manual
 ```
 
 ## Building

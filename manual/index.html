@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#0a0d1f">
+<title>Kewün Newen · Manual del jugador</title>
+<meta name="description" content="Manual de Kewün Newen: la historia, los personajes, los controles, el combate con verbos en mapudungun, los objetos y todo lo que hay para aprender.">
+<link rel="canonical" href="https://brogers36.github.io/Kewun-ni-Newen/manual/">
+<link rel="icon" type="image/png" sizes="192x192" href="../www/icon-192.png">
+<link rel="apple-touch-icon" href="../www/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kewün Newen · Manual del jugador">
+<meta property="og:description" content="La historia, los personajes, el combate con verbos en mapudungun y todo lo que hay para aprender.">
+<meta property="og:url" content="https://brogers36.github.io/Kewun-ni-Newen/manual/">
+<meta property="og:image" content="https://brogers36.github.io/Kewun-ni-Newen/acerca/img/title.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Player's manual for Kewün Newen. Same look as the website; trilingual (es/en/pt) the same way:
+   Spanish shows without JavaScript; the toggle, ?lang= or the saved choice switch it (shared with the site). */
+:root{--night:#0a0d1f;--panel:#181c4a;--panel2:#2c316e;--ink:#f4ecd8;--muted:#a9b1d8;--gold:#ffcf6a;--bright:#ffe9b0;--blue:#7880d0;
+  --display:"Alfa Slab One","Rockwell",Georgia,serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+html:not([data-l="en"]) .en, html:not([data-l="pt"]) .pt, html[data-l="en"] .es, html[data-l="pt"] .es{display:none}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);margin:0 0 14px;padding-top:8px}
+h3{font-size:1.12rem;margin:22px 0 8px;color:var(--bright)}
+p{margin:0 0 12px}
+.band{height:22px;background-color:#2a2f8f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M22 2 L34 11 L22 20 L10 11Z' fill='%230a0d1f'/%3E%3Cpath d='M22 7 L28 11 L22 15 L16 11Z' fill='%23ffcf6a'/%3E%3Cpath d='M0 11 h6 M38 11 h6' stroke='%230a0d1f' stroke-width='2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,13,31,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--panel2)}
+.topin{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-family:var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:7px}
+.right{display:flex;gap:10px;align-items:center}
+.lang{display:inline-flex;border:1.5px solid var(--panel2);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 11px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--night)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;background:var(--gold);color:#141233;border:0;font:inherit;font-weight:700;cursor:pointer;font-size:.92rem}
+.btn.ghost{background:#202070;border:2px solid var(--blue);color:var(--ink);padding:7px 14px}
+.layout{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:240px 1fr;gap:44px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding:24px 0}
+.toc p{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.93rem;border-left:3px solid transparent}
+.toc a:hover{color:var(--ink);background:var(--panel)}
+.toc a.on{color:var(--ink);border-left-color:var(--gold);background:var(--panel)}
+main{padding:28px 0 60px;min-width:0;max-width:760px}
+.hero{padding:10px 0 26px}
+.hero .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.hero .lead{font-size:1.15rem;color:var(--ink);margin-top:14px}
+section{padding:30px 0 18px;border-top:1px solid var(--panel2)}
+.mapu{font-style:italic;color:var(--bright)}
+.muted{color:var(--muted)}
+.box{background:var(--panel);border-radius:10px;padding:14px 16px;margin:14px 0}
+.box b{color:var(--bright)}
+.note{background:var(--panel);border-left:4px solid var(--gold);border-radius:6px;padding:12px 16px;color:var(--muted);margin:14px 0}
+.note b{color:var(--ink)}
+.shot{border-radius:12px;border:5px solid #06050b;box-shadow:0 0 0 2px var(--blue);overflow:hidden;margin:16px 0}
+.shot img{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--panel2);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+td:first-child{white-space:nowrap}
+.tw{overflow-x:auto}
+kbd{font-family:inherit;font-size:.85rem;background:var(--panel2);border:1px solid var(--blue);border-bottom-width:3px;border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card .nm{font-size:.85rem;color:var(--gold);margin:-2px 0 6px}
+ul.list,ol.list{margin:6px 0 14px;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+ul.list b,ol.list b{color:var(--bright)}
+dl.gl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}
+dl.gl dt{font-style:italic;color:var(--bright)}
+dl.gl dd{margin:0;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.menubtn{all:unset;display:none;cursor:pointer;padding:8px;border-radius:8px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{position:fixed;inset:60px 0 auto 0;max-height:70vh;background:var(--night);border-bottom:1px solid var(--panel2);padding:14px max(16px,env(safe-area-inset-left,0px));z-index:19;display:none}
+  .toc.open{display:block}
+  .menubtn{display:block}
+  .cards{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media print{
+  .top,.toc,.band,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .layout{display:block}
+  main{max-width:none}
+  a{color:#000}
+  .box,.card,.note{background:#f3f3f3;color:#000}
+  .mapu,h3,.box b,dl.gl dt,ul.list b,ol.list b{color:#000}
+  .muted,dl.gl dd,.card p{color:#222}
+  section{break-inside:auto;border-color:#ccc}
+  h2{break-after:avoid}
+  .shot{box-shadow:none;border:1px solid #999;max-width:60%}
+}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="../"><img src="../www/icon-192.png" alt="" width="30" height="30"><span>Kewün Newen</span></a>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma / Language / Idioma"><button type="button" data-set="es" aria-pressed="true">ES</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="pt" aria-pressed="false">PT</button></div>
+      <a class="btn noprint" href="../www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a>
+      <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="toc" aria-label="Índice"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#f4ecd8" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Índice">
+  <p><span class="es">Índice</span><span class="en">Contents</span><span class="pt">Sumário</span></p>
+  <ol>
+    <li><a href="#historia"><span class="es">La historia</span><span class="en">The story</span><span class="pt">A história</span></a></li>
+    <li><a href="#personajes"><span class="es">Personajes</span><span class="en">Characters</span><span class="pt">Personagens</span></a></li>
+    <li><a href="#wallmapu"><span class="es">El Wallmapu y los ngen</span><span class="en">Wallmapu and the ngen</span><span class="pt">O Wallmapu e os ngen</span></a></li>
+    <li><a href="#wekufu"><span class="es">Los wekufü</span><span class="en">The wekufü</span><span class="pt">Os wekufü</span></a></li>
+    <li><a href="#empezar"><span class="es">Para empezar</span><span class="en">Getting started</span><span class="pt">Para começar</span></a></li>
+    <li><a href="#controles"><span class="es">Controles</span><span class="en">Controls</span><span class="pt">Controles</span></a></li>
+    <li><a href="#pantalla"><span class="es">La pantalla y el menú</span><span class="en">The screen and the menu</span><span class="pt">A tela e o menu</span></a></li>
+    <li><a href="#combate"><span class="es">El combate</span><span class="en">Battle</span><span class="pt">O combate</span></a></li>
+    <li><a href="#raices"><span class="es">Las raíces</span><span class="en">The roots</span><span class="pt">As raízes</span></a></li>
+    <li><a href="#objetos"><span class="es">Objetos y equipo</span><span class="en">Items and gear</span><span class="pt">Objetos e equipamento</span></a></li>
+    <li><a href="#aprender"><span class="es">Aprender en el camino</span><span class="en">Learning on the way</span><span class="pt">Aprender no caminho</span></a></li>
+    <li><a href="#ajustes"><span class="es">Configuración</span><span class="en">Settings</span><span class="pt">Configurações</span></a></li>
+    <li><a href="#weichafe"><span class="es">Después del final</span><span class="en">After the ending</span><span class="pt">Depois do final</span></a></li>
+    <li><a href="#consejos"><span class="es">Consejos</span><span class="en">Tips</span><span class="pt">Dicas</span></a></li>
+    <li><a href="#glosario"><span class="es">Glosario</span><span class="en">Glossary</span><span class="pt">Glossário</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+  <div class="hero">
+    <p class="eyebrow"><span class="es">Manual del jugador</span><span class="en">Player's manual</span><span class="pt">Manual do jogador</span></p>
+    <h1>Kewün Newen</h1>
+    <p class="lead"><span class="es">«La fuerza de la lengua.» Este manual cuenta de dónde viene la historia, quién es quién y cómo se juega. No revela el final: lo que la niebla esconde, lo descubres tú.</span><span class="en">“The strength of the language.” This manual tells where the story comes from, who is who and how to play. It does not give the ending away: what the fog hides is for you to discover.</span><span class="pt">“A força da língua.” Este manual conta de onde vem a história, quem é quem e como se joga. Ele não revela o final: o que a névoa esconde, você descobre.</span></p>
+    <p class="noprint"><button class="btn ghost" type="button" onclick="window.print()"><span class="es">Imprimir o guardar en PDF</span><span class="en">Print or save as PDF</span><span class="pt">Imprimir ou salvar em PDF</span></button></p>
+  </div>
+
+  <!-- ============ STORY ============ -->
+  <section id="historia">
+    <h2><span class="es">La historia</span><span class="en">The story</span><span class="pt">A história</span></h2>
+    <p><span class="es">Hace mucho tiempo, en todo el Wallmapu se escuchaba mapudungun: junto al <span class="mapu">lafken</span>, el mar; en la <span class="mapu">mawida</span>, el monte; y arriba, en la cordillera. La gente les hablaba a los <span class="mapu">ngen</span>, los dueños espirituales de cada lugar (del agua, del bosque, del viento, del mar), y los ngen respondían.</span><span class="en">Long ago, Mapudungun was heard all over Wallmapu: beside the <span class="mapu">lafken</span>, the sea; in the <span class="mapu">mawida</span>, the forest; and high up in the mountains. People spoke to the <span class="mapu">ngen</span>, the spirit owners of each place (of the water, the forest, the wind, the sea), and the ngen answered.</span><span class="pt">Há muito tempo, em todo o Wallmapu se ouvia mapudungun: junto ao <span class="mapu">lafken</span>, o mar; na <span class="mapu">mawida</span>, a mata; e lá em cima, na cordilheira. As pessoas falavam com os <span class="mapu">ngen</span>, os donos espirituais de cada lugar (da água, da floresta, do vento, do mar), e os ngen respondiam.</span></p>
+    <p><span class="es">Pero el silencio fue entrando, despacio. Muchas familias tuvieron que irse a la <span class="mapu">waria</span>, la ciudad. En las escuelas castigaban a los niños por hablar mapudungun, y muchos padres dejaron de enseñarlo. Con el silencio llegó una niebla: <b>Ti Fütra Ngoymatulfe</b>, el gran olvido. Donde pasa, las palabras se borran, los <span class="mapu">nütram</span> (las conversaciones) se apagan y los nombres de las cosas se pierden.</span><span class="en">But silence crept in, slowly. Many families had to move to the <span class="mapu">waria</span>, the city. In schools children were punished for speaking Mapudungun, and many parents stopped teaching it. With the silence came a fog: <b>Ti Fütra Ngoymatulfe</b>, the great forgetting. Wherever it passes, words fade, the <span class="mapu">nütram</span> (conversations) die out and the names of things are lost.</span><span class="pt">Mas o silêncio foi entrando, devagar. Muitas famílias tiveram que ir para a <span class="mapu">waria</span>, a cidade. Nas escolas, as crianças eram castigadas por falar mapudungun, e muitos pais deixaram de ensiná-lo. Com o silêncio chegou uma névoa: <b>Ti Fütra Ngoymatulfe</b>, o grande esquecimento. Por onde passa, as palavras se apagam, os <span class="mapu">nütram</span> (as conversas) se calam e os nomes das coisas se perdem.</span></p>
+    <p><span class="es">Sin nadie que les hablara, los ngen se quedaron dormidos y callados. Y en su silencio despertaron los <span class="mapu">wekufü</span>: el chonchon, el laftrache, el anchümalleñ... y otros peores. Los wekufü no le temen a la fuerza. Le temen a la lengua: solo se van cuando se les habla bien, en mapudungun.</span><span class="en">With no one to speak to them, the ngen fell asleep and went silent. And in their silence the <span class="mapu">wekufü</span> awoke: the chonchon, the laftrache, the anchümalleñ... and worse. The wekufü do not fear strength. They fear the language: they only leave when they are spoken to properly, in Mapudungun.</span><span class="pt">Sem ninguém para falar com eles, os ngen adormeceram e ficaram calados. E no seu silêncio despertaram os <span class="mapu">wekufü</span>: o chonchon, o laftrache, o anchümalleñ... e outros piores. Os wekufü não têm medo da força. Têm medo da língua: só vão embora quando alguém fala com eles direito, em mapudungun.</span></p>
+    <p><span class="es">Ahí empieza el juego. Vuelves a la tierra de tu familia, en la costa, donde tu <span class="mapu">kuku</span> te espera. Es hora de aprender la lengua, despertar a los ngen uno por uno y devolverle la voz a tu pueblo.</span><span class="en">That is where the game begins. You return to your family's land on the coast, where your <span class="mapu">kuku</span> is waiting. It is time to learn the language, wake the ngen one by one and give your people back their voice.</span><span class="pt">É aí que o jogo começa. Você volta para a terra da sua família, no litoral, onde sua <span class="mapu">kuku</span> está esperando. É hora de aprender a língua, despertar os ngen um por um e devolver a voz ao seu povo.</span></p>
+    <div class="shot"><img src="../acerca/img/title.jpg?v=3" alt="" width="960" height="644" loading="lazy"></div>
+  </section>
+
+  <!-- ============ CHARACTERS ============ -->
+  <section id="personajes">
+    <h2><span class="es">Personajes</span><span class="en">Characters</span><span class="pt">Personagens</span></h2>
+    <p><span class="es">Al empezar eliges con quién viajar. Los cuatro viven la misma historia y pelean con las mismas palabras; cambia quién eres, y cómo te habla la gente.</span><span class="en">When you start, you choose who travels. All four live the same story and fight with the same words; what changes is who you are, and how people speak to you.</span><span class="pt">Ao começar, você escolhe com quem viajar. Os quatro vivem a mesma história e lutam com as mesmas palavras; o que muda é quem você é, e como as pessoas falam com você.</span></p>
+    <div class="cards">
+      <div class="card"><h3>Millaray</h3><p class="nm"><span class="es">«flor de oro»</span><span class="en">“golden flower”</span><span class="pt">“flor de ouro”</span></p><p><span class="es">Paciente y observadora: antes de hablar, mira y escucha. Cree que una palabra bien dicha vale más que diez gritadas.</span><span class="en">Patient and observant: before she speaks, she looks and listens. She believes one word said well is worth more than ten shouted.</span><span class="pt">Paciente e observadora: antes de falar, olha e escuta. Acredita que uma palavra bem dita vale mais que dez gritadas.</span></p></div>
+      <div class="card"><h3>Ayelen</h3><p class="nm"><span class="es">«alegría»</span><span class="en">“joy”</span><span class="pt">“alegria”</span></p><p><span class="es">Se ríe fácil y no le teme a equivocarse: si una frase sale mal, la vuelve a armar. Hace amigos en cada lof.</span><span class="en">She laughs easily and is not afraid of mistakes: if a sentence comes out wrong, she builds it again. She makes friends in every lof.</span><span class="pt">Ri à toa e não tem medo de errar: se uma frase sai errada, ela monta de novo. Faz amigos em cada lof.</span></p></div>
+      <div class="card"><h3>Llanka</h3><p class="nm"><span class="es">«piedra preciosa»</span><span class="en">“precious stone”</span><span class="pt">“pedra preciosa”</span></p><p><span class="es">Tranquilo y firme como su nombre. Le gusta saber de dónde viene cada palabra, y la guarda como un tesoro.</span><span class="en">Calm and steady like his name. He likes to know where each word comes from, and keeps it like a treasure.</span><span class="pt">Tranquilo e firme como o nome. Gosta de saber de onde vem cada palavra, e a guarda como um tesouro.</span></p></div>
+      <div class="card"><h3>Kallfürüngi</h3><p class="nm"><span class="es">«colihue azul»</span><span class="en">“blue colihue cane”</span><span class="pt">“colihue azul”</span></p><p><span class="es">Flexible como el colihue: se dobla, pero no se quiebra. Fue el primero de su familia en preguntar por la lengua de sus abuelos.</span><span class="en">Flexible as the colihue cane: he bends, but he does not break. He was the first in his family to ask about his grandparents' language.</span><span class="pt">Flexível como o colihue: verga, mas não quebra. Foi o primeiro da família a perguntar sobre a língua dos avós.</span></p></div>
+    </div>
+
+    <h3><span class="es">Tu familia en el camino</span><span class="en">Your family along the way</span><span class="pt">Sua família no caminho</span></h3>
+    <p><span class="es">No viajas solo. En cada tierra te cuida alguien de tu familia, y si caes en una pelea, es quien te encuentra y te lleva junto al fuego:</span><span class="en">You do not travel alone. In each land someone from your family looks after you, and if you fall in a battle, they are the one who finds you and carries you back to the fire:</span><span class="pt">Você não viaja sozinho. Em cada terra alguém da sua família cuida de você, e se você cair numa luta, é essa pessoa que te encontra e te leva para perto do fogo:</span></p>
+    <ul class="list">
+      <li><span class="es"><b>Kuku</b>, la abuela por parte de padre, en la costa lafkenche. Te enseña tu primera palabra de combate, te regala un <span class="mapu">chillka</span> (un libro) y sus <span class="mapu">chaway</span>, aros de plata que alumbran en la oscuridad.</span><span class="en"><b>Kuku</b>, your father's mother, on the Lafkenche coast. She teaches you your first battle word and gives you a <span class="mapu">chillka</span> (a book) and her <span class="mapu">chaway</span>, silver earrings that light up the dark.</span><span class="pt"><b>Kuku</b>, a avó por parte de pai, no litoral lafkenche. Ela te ensina sua primeira palavra de combate e te dá um <span class="mapu">chillka</span> (um livro) e seus <span class="mapu">chaway</span>, brincos de prata que iluminam no escuro.</span></li>
+      <li><span class="es"><b>Chuchu</b>, la abuela por parte de madre, en los valles nagche.</span><span class="en"><b>Chuchu</b>, your mother's mother, in the Nagche valleys.</span><span class="pt"><b>Chuchu</b>, a avó por parte de mãe, nos vales nagche.</span></li>
+      <li><span class="es"><b>Laku</b>, el abuelo por parte de padre, en la cordillera pewenche. Te regala tus primeros <span class="mapu">ngülliw</span>, los piñones con que se hace <span class="mapu">trafkintu</span>.</span><span class="en"><b>Laku</b>, your father's father, in the Pewenche cordillera. He gives you your first <span class="mapu">ngülliw</span>, the pine nuts used for <span class="mapu">trafkintu</span> (trade).</span><span class="pt"><b>Laku</b>, o avô por parte de pai, na cordilheira pewenche. Ele te dá seus primeiros <span class="mapu">ngülliw</span>, os pinhões usados no <span class="mapu">trafkintu</span> (a troca).</span></li>
+      <li><span class="es"><b>Cheche</b>, el abuelo por parte de madre, en el sur williche.</span><span class="en"><b>Cheche</b>, your mother's father, in the Williche south.</span><span class="pt"><b>Cheche</b>, o avô por parte de mãe, no sul williche.</span></li>
+    </ul>
+
+    <h3><span class="es">La gente de los lof</span><span class="en">The people of the lof</span><span class="pt">O povo dos lof</span></h3>
+    <ul class="list">
+      <li><span class="es">El <b>lonko</b>, cabeza del lof. Con él se hace el <span class="mapu">pentukuwün</span>, el saludo formal: no es solo decir «hola»; se saluda, se pregunta por la persona y su familia, y se cuenta de dónde uno viene.</span><span class="en">The <b>lonko</b>, head of the lof. With him you do the <span class="mapu">pentukuwün</span>, the formal greeting: it is not just saying “hello”; you greet, ask after the person and their family, and say where you come from.</span><span class="pt">O <b>lonko</b>, a liderança do lof. Com ele se faz o <span class="mapu">pentukuwün</span>, a saudação formal: não é só dizer “oi”; cumprimenta-se, pergunta-se pela pessoa e pela família, e conta-se de onde se vem.</span></li>
+      <li><span class="es">La <b>kimeltuchefe</b>, la profesora. Da la primera clase en la costa (con la tabla de sonidos) y, en cada <span class="mapu">trawün</span>, lecciones de verdad.</span><span class="en">The <b>kimeltuchefe</b>, the teacher. She gives the first lesson on the coast (with the sounds chart) and real lessons in each <span class="mapu">trawün</span>.</span><span class="pt">A <b>kimeltuchefe</b>, a professora. Dá a primeira aula no litoral (com a tabela de sons) e, em cada <span class="mapu">trawün</span>, aulas de verdade.</span></li>
+      <li><span class="es">La <b>ngürekafe</b>, la tejedora del witral; los jugadores de <b>palin</b>; los niños que estudian; quien vende en la tienda y quien hace trafkintu; y en cada lof alguien joven que quiere conversar para practicar.</span><span class="en">The <b>ngürekafe</b>, who weaves at the witral; the <b>palin</b> players; the children studying; whoever runs the shop and whoever trades; and in each lof a young person who wants to chat to practise.</span><span class="pt">A <b>ngürekafe</b>, a tecelã do witral; os jogadores de <b>palin</b>; as crianças estudando; quem vende na loja e quem faz trafkintu; e em cada lof um jovem que quer conversar para praticar.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ WALLMAPU ============ -->
+  <section id="wallmapu">
+    <h2><span class="es">El Wallmapu y los ngen</span><span class="en">Wallmapu and the ngen</span><span class="pt">O Wallmapu e os ngen</span></h2>
+    <p><span class="es">El viaje cruza cinco tierras. Cada una tiene sus colores, su música, su lof, su caverna y su ngen dormido. Cuando el jefe de una región cae, el ngen despierta y te entrega un don, y el jefe suelta un <span class="mapu">trokiñ</span>, un pedazo del <span class="mapu">trariwe</span> antiguo. Con los cinco pedazos, la faja queda completa.</span><span class="en">The journey crosses five lands. Each has its own colours, music, lof, cave and sleeping ngen. When a region's boss falls, its ngen wakes and gives you a gift, and the boss drops a <span class="mapu">trokiñ</span>, a piece of the ancient <span class="mapu">trariwe</span>. With all five pieces, the sash is whole.</span><span class="pt">A viagem atravessa cinco terras. Cada uma tem suas cores, sua música, seu lof, sua caverna e seu ngen adormecido. Quando o chefão de uma região cai, o ngen desperta e te dá um dom, e o chefão deixa um <span class="mapu">trokiñ</span>, um pedaço do <span class="mapu">trariwe</span> antigo. Com os cinco pedaços, a faixa fica completa.</span></p>
+    <div class="tw"><table>
+      <thead><tr><th><span class="es">Tierra</span><span class="en">Land</span><span class="pt">Terra</span></th><th><span class="es">Paisaje</span><span class="en">Landscape</span><span class="pt">Paisagem</span></th><th>Ngen</th></tr></thead>
+      <tbody>
+        <tr><td>Lafkenche</td><td><span class="es">la costa, las dunas, la laguna</span><span class="en">the coast, the dunes, the lagoon</span><span class="pt">o litoral, as dunas, a lagoa</span></td><td><span class="mapu">Ngen-lafken</span>, <span class="es">del agua</span><span class="en">of the water</span><span class="pt">da água</span></td></tr>
+        <tr><td>Nagche</td><td><span class="es">los valles y los llanos</span><span class="en">the valleys and lowlands</span><span class="pt">os vales e as planícies</span></td><td><span class="mapu">Ngen-mawida</span>, <span class="es">del monte</span><span class="en">of the forest</span><span class="pt">da mata</span></td></tr>
+        <tr><td>Pewenche</td><td><span class="es">la cordillera, los pewen, el volcán</span><span class="en">the cordillera, the pewen, the volcano</span><span class="pt">a cordilheira, os pewen, o vulcão</span></td><td><span class="mapu">Ngen-pewen</span></td></tr>
+        <tr><td>Williche</td><td><span class="es">el sur, los bosques húmedos y el mar de Chiloé</span><span class="en">the south, the wet forests and the sea of Chiloé</span><span class="pt">o sul, as matas úmidas e o mar de Chiloé</span></td><td><span class="mapu">Ngen-kürüf</span>, <span class="es">del viento</span><span class="en">of the wind</span><span class="pt">do vento</span></td></tr>
+        <tr><td>Puelmapu</td><td><span class="es">la pampa, al otro lado de la cordillera</span><span class="en">the pampa, across the cordillera</span><span class="pt">o pampa, do outro lado da cordilheira</span></td><td><span class="mapu">Ngen-lelfün</span>, <span class="es">del pasto</span><span class="en">of the grass</span><span class="pt">do capim</span></td></tr>
+      </tbody>
+    </table></div>
+    <p><span class="es">Los dones de los ngen abren caminos que antes estaban cerrados: un viento que no deja pasar, por ejemplo, solo se abre con el don del ngen del viento. Si algo te bloquea el paso, quizás todavía no es tu momento.</span><span class="en">The ngen's gifts open roads that were closed: a wind that blocks the way, for example, only opens with the gift of the wind ngen. If something blocks your path, perhaps it is not your time yet.</span><span class="pt">Os dons dos ngen abrem caminhos que estavam fechados: um vento que não deixa passar, por exemplo, só se abre com o dom do ngen do vento. Se algo bloqueia seu caminho, talvez ainda não seja a hora.</span></p>
+    <p><span class="es">Y después del campo, la <b>waria</b>: Santiago, donde vive buena parte del pueblo mapuche y donde la lengua no se pierde por odio, sino por desgaste. Más allá hay lugares que este manual no nombra.</span><span class="en">And after the countryside, the <b>waria</b>: Santiago, home to a large share of the Mapuche people, where the language is lost not to hatred but to wear. Beyond it are places this manual does not name.</span><span class="pt">E depois do campo, a <b>waria</b>: Santiago, onde vive boa parte do povo mapuche e onde a língua não se perde por ódio, mas por desgaste. Mais além há lugares que este manual não nomeia.</span></p>
+  </section>
+
+  <!-- ============ WEKUFU ============ -->
+  <section id="wekufu">
+    <h2><span class="es">Los wekufü</span><span class="en">The wekufü</span><span class="pt">Os wekufü</span></h2>
+    <p><span class="es">Los enemigos del juego vienen del folclor mapuche y del sur de Chile. Estos son los primeros que vas a encontrar. Cada wekufü que vences tiene su página en el <b>wekufü chillka</b> del juego (menú → Kimeltun), con dónde vive y cómo enfrentarlo.</span><span class="en">The game's enemies come from Mapuche folklore and the folklore of southern Chile. These are the first ones you will meet. Every wekufü you beat gets its page in the game's <b>wekufü chillka</b> (menu → Kimeltun), with where it lives and how to face it.</span><span class="pt">Os inimigos do jogo vêm do folclore mapuche e do sul do Chile. Estes são os primeiros que você vai encontrar. Cada wekufü que você vence ganha sua página no <b>wekufü chillka</b> do jogo (menu → Kimeltun), contando onde vive e como enfrentá-lo.</span></p>
+    <div class="cards">
+      <div class="card"><h3>Laftrache</h3><p><span class="es">Pequeños seres de la costa, del tamaño de una mano, que se esconden entre las rocas y molestan a quien pasa.</span><span class="en">Little coastal beings, the size of a hand, who hide among the rocks and pester whoever passes.</span><span class="pt">Pequenos seres do litoral, do tamanho de uma mão, que se escondem entre as pedras e incomodam quem passa.</span></p></div>
+      <div class="card"><h3>Chonchon</h3><p><span class="es">Una cabeza que vuela con las orejas como alas, gritando «tue tue» de noche. Vuela alto: primero hay que bajarlo.</span><span class="en">A head that flies using its ears as wings, crying “tue tue” at night. It flies high: you have to bring it down first.</span><span class="pt">Uma cabeça que voa usando as orelhas como asas, gritando “tue tue” à noite. Voa alto: primeiro é preciso fazê-lo descer.</span></p></div>
+      <div class="card"><h3>Anchümalleñ</h3><p><span class="es">Una lucecita con forma de niño que acompaña a los kalku y engaña a los caminantes.</span><span class="en">A little light shaped like a child that serves the kalku and leads walkers astray.</span><span class="pt">Uma luzinha em forma de criança que acompanha os kalku e engana os viajantes.</span></p></div>
+      <div class="card"><h3>Piwichen</h3><p><span class="es">Una culebra alada pequeña que chupa la sangre de los animales. Su grito asusta en la noche.</span><span class="en">A small winged serpent that drinks the blood of animals. Its cry frightens people at night.</span><span class="pt">Uma pequena serpente alada que suga o sangue dos animais. Seu grito assusta à noite.</span></p></div>
+      <div class="card"><h3>Kolokolo</h3><p><span class="es">Un ratón o lagartija que nace de un huevo maldito y enferma a la gente de la casa. Su maldición se quita con <span class="mapu">lawen</span>.</span><span class="en">A mouse or lizard hatched from a cursed egg that makes the people of the house fall ill. Its curse is lifted with <span class="mapu">lawen</span>.</span><span class="pt">Um rato ou lagartixa que nasce de um ovo amaldiçoado e adoece as pessoas da casa. Sua maldição se cura com <span class="mapu">lawen</span>.</span></p></div>
+      <div class="card"><h3>Trelke-wekufü</h3><p><span class="es">Un cuero estirado que vive en el agua y envuelve a quien se acerca a la orilla. Es el primer jefe, y mantiene dormido a Ngen-lafken.</span><span class="en">A stretched hide that lives in the water and wraps up whoever comes near the shore. It is the first boss, and it keeps Ngen-lafken asleep.</span><span class="pt">Um couro esticado que vive na água e envolve quem se aproxima da margem. É o primeiro chefão, e mantém Ngen-lafken adormecido.</span></p></div>
+    </div>
+    <p class="muted"><span class="es">Hay muchos más, y no todos son lo que parecen. Algunos ni siquiera son wekufü.</span><span class="en">There are many more, and not all of them are what they seem. Some are not even wekufü.</span><span class="pt">Há muitos outros, e nem todos são o que parecem. Alguns nem são wekufü.</span></p>
+  </section>
+
+  <!-- ============ START ============ -->
+  <section id="empezar">
+    <h2><span class="es">Para empezar</span><span class="en">Getting started</span><span class="pt">Para começar</span></h2>
+    <ol class="list">
+      <li><span class="es">Abre el juego en el navegador o en la app instalada (ver <a href="../#instalar">Instalar</a>). En el teléfono se juega <b>de lado</b>.</span><span class="en">Open the game in the browser or in the installed app (see <a href="../#instalar">Install</a>). On a phone, play it <b>sideways</b>.</span><span class="pt">Abra o jogo no navegador ou no app instalado (veja <a href="../#instalar">Instalar</a>). No celular, jogue <b>na horizontal</b>.</span></li>
+      <li><span class="es">En el menú de inicio elige el idioma de las explicaciones (español, inglés o portugués). Se puede cambiar después.</span><span class="en">On the start menu, choose the language of the explanations (Spanish, English or Portuguese). You can change it later.</span><span class="pt">No menu inicial, escolha o idioma das explicações (espanhol, inglês ou português). Dá para mudar depois.</span></li>
+      <li><span class="es">Empieza una partida nueva, elige uno de los tres espacios para guardar, y elige personaje.</span><span class="en">Start a new game, pick one of the three save slots, and choose your character.</span><span class="pt">Comece um jogo novo, escolha um dos três espaços para salvar e escolha o personagem.</span></li>
+      <li><span class="es">Tu kuku te recibe y pelea contigo la primera vez, diciéndote qué hacer. Después te manda al lof a hablar con el lonko.</span><span class="en">Your kuku greets you and fights alongside you the first time, telling you what to do. Then she sends you to the lof to speak with the lonko.</span><span class="pt">Sua kuku te recebe e luta com você na primeira vez, dizendo o que fazer. Depois te manda para o lof para falar com o lonko.</span></li>
+    </ol>
+    <div class="note"><span class="es"><b>Tu avance se guarda solo</b>, en tu propio aparato. No hay cuentas. Si borras los datos del navegador, se borran también las partidas.</span><span class="en"><b>Your progress saves itself</b>, on your own device. There are no accounts. If you clear the browser's data, the saves go too.</span><span class="pt"><b>Seu progresso fica salvo sozinho</b>, no seu próprio aparelho. Não há contas. Se você apagar os dados do navegador, os jogos salvos também somem.</span></div>
+  </section>
+
+  <!-- ============ CONTROLS ============ -->
+  <section id="controles">
+    <h2><span class="es">Controles</span><span class="en">Controls</span><span class="pt">Controles</span></h2>
+    <div class="tw"><table>
+      <thead><tr><th><span class="es">Acción</span><span class="en">Action</span><span class="pt">Ação</span></th><th><span class="es">Teclado</span><span class="en">Keyboard</span><span class="pt">Teclado</span></th><th><span class="es">Pantalla táctil</span><span class="en">Touch screen</span><span class="pt">Tela sensível ao toque</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="es">Caminar, mover el cursor</span><span class="en">Walk, move the cursor</span><span class="pt">Andar, mover o cursor</span></td><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> <span class="es">o</span><span class="en">or</span><span class="pt">ou</span> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td><span class="es">deja el dedo en la pantalla y guía el paso</span><span class="en">keep your finger on the screen and guide your steps</span><span class="pt">deixe o dedo na tela e guie os passos</span></td></tr>
+        <tr><td><span class="es">Hablar, aceptar, seguir</span><span class="en">Talk, accept, continue</span><span class="pt">Falar, aceitar, continuar</span></td><td><kbd>Z</kbd> <kbd>Enter</kbd> <kbd><span class="es">Espacio</span><span class="en">Space</span><span class="pt">Espaço</span></kbd></td><td><span class="es">un toque</span><span class="en">a tap</span><span class="pt">um toque</span></td></tr>
+        <tr><td><span class="es">Volver, cancelar</span><span class="en">Back, cancel</span><span class="pt">Voltar, cancelar</span></td><td><kbd>X</kbd> <kbd>Esc</kbd></td><td><span class="es">el botón de volver del menú</span><span class="en">the menu's back option</span><span class="pt">a opção de voltar do menu</span></td></tr>
+        <tr><td><span class="es">Abrir el menú</span><span class="en">Open the menu</span><span class="pt">Abrir o menu</span></td><td><kbd>M</kbd></td><td><span class="es">el botón ☰ de la esquina</span><span class="en">the ☰ button in the corner</span><span class="pt">o botão ☰ no canto</span></td></tr>
+        <tr><td><span class="es">Silenciar</span><span class="en">Mute</span><span class="pt">Silenciar</span></td><td><kbd>N</kbd></td><td><span class="es">Configuración → Música</span><span class="en">Settings → Music</span><span class="pt">Configurações → Música</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted"><span class="es">Si juegas en una página que tiene el juego adentro, haz clic sobre el juego una vez para que reciba el teclado.</span><span class="en">If you play on a page that has the game inside it, click the game once so it gets the keyboard.</span><span class="pt">Se você jogar numa página que tem o jogo dentro dela, clique uma vez no jogo para ele receber o teclado.</span></p>
+  </section>
+
+  <!-- ============ SCREEN & MENU ============ -->
+  <section id="pantalla">
+    <h2><span class="es">La pantalla y el menú</span><span class="en">The screen and the menu</span><span class="pt">A tela e o menu</span></h2>
+    <p><span class="es">Arriba ves tus <span class="mapu">piwke</span> (corazones): son tu <span class="mapu">newen</span>, tu fuerza. Si se acaban en una pelea, caes. También ves tus <span class="mapu">ngülliw</span> (los piñones que sirven de moneda) y tu <span class="mapu">kimün</span>, lo que vas sabiendo.</span><span class="en">At the top you see your <span class="mapu">piwke</span> (hearts): they are your <span class="mapu">newen</span>, your strength. If they run out in a battle, you fall. You also see your <span class="mapu">ngülliw</span> (the pine nuts used as money) and your <span class="mapu">kimün</span>, what you have come to know.</span><span class="pt">Em cima você vê seus <span class="mapu">piwke</span> (corações): são seu <span class="mapu">newen</span>, sua força. Se acabarem numa luta, você cai. Também vê seus <span class="mapu">ngülliw</span> (os pinhões que servem de moeda) e seu <span class="mapu">kimün</span>, o que você vai aprendendo.</span></p>
+    <p><span class="es">El newen no vuelve solo. Descansa junto a cada <span class="mapu">kütral</span> (fuego) que encuentres: recuperas todos tus piwke y tu newen especial, y el lugar queda guardado como tu punto de regreso. Si caes, alguien de tu familia te lleva al último kütral, y pierdes una parte de tus ngülliw.</span><span class="en">Newen does not come back on its own. Rest by every <span class="mapu">kütral</span> (fire) you find: you recover all your piwke and your special newen, and the spot is saved as your return point. If you fall, someone from your family carries you to the last kütral, and you lose part of your ngülliw.</span><span class="pt">O newen não volta sozinho. Descanse junto a cada <span class="mapu">kütral</span> (fogo) que encontrar: você recupera todos os seus piwke e seu newen especial, e o lugar fica salvo como seu ponto de retorno. Se você cair, alguém da sua família te leva ao último kütral, e você perde parte dos seus ngülliw.</span></p>
+    <h3><span class="es">El menú</span><span class="en">The menu</span><span class="pt">O menu</span></h3>
+    <dl class="gl">
+      <dt>Chemkün</dt><dd><span class="es">tus cosas: comida, remedios y equipo</span><span class="en">your things: food, medicine and gear</span><span class="pt">suas coisas: comida, remédios e equipamento</span></dd>
+      <dt>Kimün</dt><dd><span class="es">tu estado: nivel, fuerza, defensa y lo que llevas puesto</span><span class="en">your status: level, strength, defence and what you wear</span><span class="pt">seu estado: nível, força, defesa e o que você está usando</span></dd>
+      <dt>Chillka</dt><dd><span class="es">el libro de conjugación: terminaciones, negación, futuro, números, colores, los sonidos de las letras y más</span><span class="en">the conjugation book: endings, negation, future, numbers, colours, the sounds of the letters and more</span><span class="pt">o livro de conjugação: terminações, negação, futuro, números, cores, os sons das letras e mais</span></dd>
+      <dt>Dungun</dt><dd><span class="es">las palabras que aprendiste</span><span class="en">the words you have learned</span><span class="pt">as palavras que você aprendeu</span></dd>
+      <dt>Küdaw</dt><dd><span class="es">misiones y pistas: qué tienes pendiente</span><span class="en">quests and clues: what is still pending</span><span class="pt">missões e pistas: o que está pendente</span></dd>
+      <dt>Mapa</dt><dd><span class="es">tu avance en cada tierra</span><span class="en">your progress in each land</span><span class="pt">seu avanço em cada terra</span></dd>
+      <dt>Kimeltun</dt><dd><span class="es">repaso, wekufü chillka e informe de aprendizaje</span><span class="en">review, the wekufü chillka and the learning report</span><span class="pt">revisão, wekufü chillka e relatório de aprendizagem</span></dd>
+      <dt>Trariwe</dt><dd><span class="es">los pedazos de la faja antigua que llevas</span><span class="en">the pieces of the ancient sash you carry</span><span class="pt">os pedaços da faixa antiga que você carrega</span></dd>
+    </dl>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="combate">
+    <h2><span class="es">El combate</span><span class="en">Battle</span><span class="pt">O combate</span></h2>
+    <p><span class="es">Aquí no hay espada. Cada golpe es una orden en mapudungun, y la armas tú, pieza por pieza. En tu turno eliges:</span><span class="en">There is no sword here. Every blow is an order in Mapudungun, and you build it yourself, piece by piece. On your turn you choose:</span><span class="pt">Aqui não há espada. Cada golpe é uma ordem em mapudungun, e você a monta, peça por peça. No seu turno você escolhe:</span></p>
+    <dl class="gl">
+      <dt>Dungun</dt><dd><span class="es">hablar: armar una orden</span><span class="en">speak: build an order</span><span class="pt">falar: montar uma ordem</span></dd>
+      <dt>Newen</dt><dd><span class="es">usar una habilidad especial</span><span class="en">use a special ability</span><span class="pt">usar uma habilidade especial</span></dd>
+      <dt>Chemkün</dt><dd><span class="es">usar una cosa</span><span class="en">use an item</span><span class="pt">usar um objeto</span></dd>
+      <dt>Lef</dt><dd><span class="es">huir (no siempre se puede)</span><span class="en">run away (not always possible)</span><span class="pt">fugir (nem sempre dá)</span></dd>
+      <dt>Ka kiñe rupa</dt><dd><span class="es">«otra vez»: repetir el mismo verbo</span><span class="en">“once more”: repeat the same verb</span><span class="pt">“mais uma vez”: repetir o mesmo verbo</span></dd>
+    </dl>
+    <h3><span class="es">Armar una orden</span><span class="en">Building an order</span><span class="pt">Montar uma ordem</span></h3>
+    <ol class="list">
+      <li><span class="es"><b>Elige la raíz:</b> qué quieres que hagan. Al principio solo sabes <span class="mapu">amutu-</span>, «irse».</span><span class="en"><b>Choose the root:</b> what you want them to do. At first you only know <span class="mapu">amutu-</span>, “go away”.</span><span class="pt"><b>Escolha a raiz:</b> o que você quer que eles façam. No começo você só sabe <span class="mapu">amutu-</span>, “ir embora”.</span></li>
+      <li><span class="es"><b>Elige a quién:</b> a todos juntos, o a uno solo.</span><span class="en"><b>Choose who:</b> all of them together, or just one.</span><span class="pt"><b>Escolha para quem:</b> para todos juntos ou para um só.</span></li>
+      <li><span class="es"><b>Cuenta y elige la terminación:</b> la terminación tiene que coincidir con cuántos son.</span><span class="en"><b>Count and choose the ending:</b> the ending has to match how many there are.</span><span class="pt"><b>Conte e escolha a terminação:</b> a terminação tem que combinar com quantos são.</span></li>
+    </ol>
+    <div class="tw"><table>
+      <thead><tr><th><span class="es">Terminación</span><span class="en">Ending</span><span class="pt">Terminação</span></th><th><span class="es">A quién</span><span class="en">To whom</span><span class="pt">Para quem</span></th><th><span class="es">Ejemplo</span><span class="en">Example</span><span class="pt">Exemplo</span></th></tr></thead>
+      <tbody>
+        <tr><td class="mapu">-nge</td><td><span class="es">a uno</span><span class="en">to one</span><span class="pt">para um</span></td><td><span class="mapu">amutunge</span> · <span class="es">¡vete!</span><span class="en">go away!</span><span class="pt">vá embora!</span></td></tr>
+        <tr><td class="mapu">-mu</td><td><span class="es">a dos</span><span class="en">to two</span><span class="pt">para dois</span></td><td><span class="mapu">amutumu</span> · <span class="es">¡váyanse (ustedes dos)!</span><span class="en">go away, you two!</span><span class="pt">vão embora (vocês dois)!</span></td></tr>
+        <tr><td class="mapu">-mün</td><td><span class="es">a tres o más</span><span class="en">to three or more</span><span class="pt">para três ou mais</span></td><td><span class="mapu">amutumün</span> · <span class="es">¡váyanse (todos)!</span><span class="en">go away, all of you!</span><span class="pt">vão embora (todos)!</span></td></tr>
+      </tbody>
+    </table></div>
+    <p><span class="es">Como dice tu kuku: <span class="mapu">kiñe: amutunge; epu: amutumu; küla: amutumün</span>. Si le hablas a uno solo, siempre es <span class="mapu">-nge</span>. Más adelante aprendes <span class="mapu">-kil-</span>, que vuelve la orden negativa: <span class="mapu">amutukilnge</span>, «¡no te vayas!». Decirle a un wekufü que <i>no</i> haga algo también sirve, si eliges bien qué.</span><span class="en">As your kuku says: <span class="mapu">kiñe: amutunge; epu: amutumu; küla: amutumün</span>. If you speak to just one, it is always <span class="mapu">-nge</span>. Later you learn <span class="mapu">-kil-</span>, which makes the order negative: <span class="mapu">amutukilnge</span>, “don't go!”. Telling a wekufü <i>not</i> to do something works too, if you choose well what.</span><span class="pt">Como diz sua kuku: <span class="mapu">kiñe: amutunge; epu: amutumu; küla: amutumün</span>. Se você fala com um só, é sempre <span class="mapu">-nge</span>. Mais adiante você aprende <span class="mapu">-kil-</span>, que torna a ordem negativa: <span class="mapu">amutukilnge</span>, “não vá embora!”. Dizer a um wekufü para <i>não</i> fazer algo também funciona, se você escolher bem o quê.</span></p>
+    <p><span class="es">Una orden bien armada da <b>Küme!</b> y golpea con fuerza. Una mal armada no hace nada, y el juego te explica por qué: los wekufü se miran confundidos. El chillka (menú, <kbd>M</kbd>) tiene los patrones, pero no las respuestas.</span><span class="en">A well-built order earns <b>Küme!</b> and hits hard. A badly built one does nothing, and the game explains why: the wekufü look at each other, confused. The chillka (menu, <kbd>M</kbd>) holds the patterns, but not the answers.</span><span class="pt">Uma ordem bem montada dá <b>Küme!</b> e golpeia com força. Uma mal montada não faz nada, e o jogo explica por quê: os wekufü se olham confusos. O chillka (menu, <kbd>M</kbd>) tem os padrões, mas não as respostas.</span></p>
+    <h3><span class="es">Habilidades especiales</span><span class="en">Special abilities</span><span class="pt">Habilidades especiais</span></h3>
+    <p><span class="es">El menú <b>Newen</b> gasta tu newen especial (se recarga en el kütral). Las habilidades se ganan en el viaje; entre ellas:</span><span class="en">The <b>Newen</b> menu spends your special newen (it refills at the kütral). Abilities are earned on the journey; among them:</span><span class="pt">O menu <b>Newen</b> gasta seu newen especial (que se recarrega no kütral). As habilidades se ganham na viagem; entre elas:</span></p>
+    <dl class="gl">
+      <dt>Wiño</dt><dd><span class="es">golpe de wiño (el palo del palin): daño triple a uno</span><span class="en">a wiño strike (the palin stick): triple damage to one</span><span class="pt">golpe de wiño (o taco do palin): dano triplo em um</span></dd>
+      <dt>Lawentun</dt><dd><span class="es">sanar: +2 piwke y quita la maldición</span><span class="en">heal: +2 hearts and lifts the curse</span><span class="pt">curar: +2 piwke e tira a maldição</span></dd>
+      <dt>Kürüf</dt><dd><span class="es">viento: golpea fuerte a todos y baja a los que vuelan</span><span class="en">wind: hits everyone hard and brings flyers down</span><span class="pt">vento: golpeia todos com força e derruba os que voam</span></dd>
+    </dl>
+    <div class="shot"><img src="../acerca/img/battle.jpg?v=3" alt="" width="960" height="644" loading="lazy"></div>
+  </section>
+
+  <!-- ============ ROOTS ============ -->
+  <section id="raices">
+    <h2><span class="es">Las raíces</span><span class="en">The roots</span><span class="pt">As raízes</span></h2>
+    <p><span class="es">Cada raíz nueva se aprende en el camino: de un personaje, en una caverna, como premio de un secreto. No todas sirven contra todos: el truco es pensar qué le dirías de verdad a ese wekufü.</span><span class="en">Each new root is learned along the way: from a character, in a cave, as the reward for a secret. Not every root works on every enemy: the trick is to think what you would really say to that wekufü.</span><span class="pt">Cada raiz nova se aprende no caminho: com um personagem, numa caverna, como prêmio de um segredo. Nem todas servem contra todos: o truque é pensar no que você realmente diria àquele wekufü.</span></p>
+    <div class="tw"><table>
+      <thead><tr><th><span class="es">Raíz</span><span class="en">Root</span><span class="pt">Raiz</span></th><th><span class="es">Significa</span><span class="en">Means</span><span class="pt">Significa</span></th><th><span class="es">En combate</span><span class="en">In battle</span><span class="pt">No combate</span></th></tr></thead>
+      <tbody>
+        <tr><td class="mapu">amutu-</td><td><span class="es">irse</span><span class="en">go away</span><span class="pt">ir embora</span></td><td><span class="es">tu golpe de siempre</span><span class="en">your everyday blow</span><span class="pt">seu golpe de sempre</span></td></tr>
+        <tr><td class="mapu">küpa-</td><td><span class="es">venir</span><span class="en">come</span><span class="pt">vir</span></td><td><span class="es">con <span class="mapu">-kil-</span> («no vengas») frena su ataque; sin <span class="mapu">-kil-</span>... se lanzan sobre ti</span><span class="en">with <span class="mapu">-kil-</span> (“don't come”) it stops their attack; without <span class="mapu">-kil-</span>... they lunge at you</span><span class="pt">com <span class="mapu">-kil-</span> (“não venha”) segura o ataque deles; sem <span class="mapu">-kil-</span>... eles se jogam em cima de você</span></td></tr>
+        <tr><td class="mapu">nagtu-</td><td><span class="es">bajar</span><span class="en">come down</span><span class="pt">descer</span></td><td><span class="es">baja a los que vuelan</span><span class="en">brings flyers down</span><span class="pt">faz descer os que voam</span></td></tr>
+        <tr><td class="mapu">umawtu-</td><td><span class="es">dormir</span><span class="en">sleep</span><span class="pt">dormir</span></td><td><span class="es">los duerme (los jefes no se duermen)</span><span class="en">puts them to sleep (bosses do not)</span><span class="pt">faz dormir (os chefões não dormem)</span></td></tr>
+        <tr><td class="mapu">trafo-</td><td><span class="es">quebrarse</span><span class="en">break</span><span class="pt">quebrar-se</span></td><td><span class="es">rompe las corazas</span><span class="en">breaks armour</span><span class="pt">quebra as couraças</span></td></tr>
+        <tr><td class="mapu">tripa-</td><td><span class="es">salir</span><span class="en">come out</span><span class="pt">sair</span></td><td><span class="es">saca a los escondidos</span><span class="en">draws out those who hide</span><span class="pt">faz sair os escondidos</span></td></tr>
+        <tr><td class="mapu">wütre-</td><td><span class="es">tener frío</span><span class="en">be cold</span><span class="pt">sentir frio</span></td><td><span class="es">el frío apaga el fuego</span><span class="en">cold puts out fire</span><span class="pt">o frio apaga o fogo</span></td></tr>
+        <tr><td class="mapu">wüñotreka-</td><td><span class="es">volver atrás</span><span class="en">step back</span><span class="pt">voltar atrás</span></td><td><span class="es">para los que se yerguen demasiado</span><span class="en">for those who stand too tall</span><span class="pt">para os que se erguem demais</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted"><span class="es">Hay más raíces (<span class="mapu">llüka-</span>, <span class="mapu">lef-</span>, <span class="mapu">trana-</span>, <span class="mapu">ñam-</span>, <span class="mapu">llako-</span>, <span class="mapu">nepe-</span>...). Para qué sirve cada una, lo descubres tú.</span><span class="en">There are more roots (<span class="mapu">llüka-</span>, <span class="mapu">lef-</span>, <span class="mapu">trana-</span>, <span class="mapu">ñam-</span>, <span class="mapu">llako-</span>, <span class="mapu">nepe-</span>...). What each one is for is yours to discover.</span><span class="pt">Há mais raízes (<span class="mapu">llüka-</span>, <span class="mapu">lef-</span>, <span class="mapu">trana-</span>, <span class="mapu">ñam-</span>, <span class="mapu">llako-</span>, <span class="mapu">nepe-</span>...). Para que serve cada uma, você descobre.</span></p>
+  </section>
+
+  <!-- ============ ITEMS ============ -->
+  <section id="objetos">
+    <h2><span class="es">Objetos y equipo</span><span class="en">Items and gear</span><span class="pt">Objetos e equipamento</span></h2>
+    <p><span class="es">Se compran con ngülliw en las tiendas de los lof (y en la tienda se responde en mapudungun), o se encuentran en el camino.</span><span class="en">They are bought with ngülliw in the lof shops (where you answer in Mapudungun), or found along the way.</span><span class="pt">Você pode comprá-los com ngülliw nas lojas dos lof (e na loja se responde em mapudungun) ou encontrá-los pelo caminho.</span></p>
+    <div class="tw"><table>
+      <thead><tr><th><span class="es">Cosa</span><span class="en">Item</span><span class="pt">Objeto</span></th><th><span class="es">Qué es</span><span class="en">What it is</span><span class="pt">O que é</span></th><th><span class="es">Efecto</span><span class="en">Effect</span><span class="pt">Efeito</span></th></tr></thead>
+      <tbody>
+        <tr><td class="mapu">külon</td><td><span class="es">maqui</span><span class="en">maqui berries</span><span class="pt">maqui</span></td><td><span class="es">+2 piwke</span><span class="en">+2 hearts</span><span class="pt">+2 piwke</span></td></tr>
+        <tr><td class="mapu">diweñ</td><td><span class="es">digüeñes</span><span class="en">diweñ fungi</span><span class="pt">digüeñes (um cogumelo)</span></td><td><span class="es">+3 piwke</span><span class="en">+3 hearts</span><span class="pt">+3 piwke</span></td></tr>
+        <tr><td class="mapu">kofke</td><td><span class="es">pan</span><span class="en">bread</span><span class="pt">pão</span></td><td><span class="es">+4 piwke</span><span class="en">+4 hearts</span><span class="pt">+4 piwke</span></td></tr>
+        <tr><td class="mapu">lawen</td><td><span class="es">remedio</span><span class="en">medicine</span><span class="pt">remédio</span></td><td><span class="es">quita la maldición, +1 piwke</span><span class="en">lifts the curse, +1 heart</span><span class="pt">tira a maldição, +1 piwke</span></td></tr>
+        <tr><td class="mapu">mate</td><td><span class="es">mate caliente</span><span class="en">hot mate</span><span class="pt">mate quente</span></td><td><span class="es">recupera la mitad de tu newen</span><span class="en">restores half your newen</span><span class="pt">recupera metade do seu newen</span></td></tr>
+        <tr><td class="mapu">makuñ</td><td><span class="es">poncho</span><span class="en">poncho</span><span class="pt">poncho</span></td><td><span class="es">defensa +2</span><span class="en">defence +2</span><span class="pt">defesa +2</span></td></tr>
+        <tr><td class="mapu">trariwe</td><td><span class="es">faja tejida</span><span class="en">woven sash</span><span class="pt">faixa tecida</span></td><td><span class="es">+1 piwke máximo</span><span class="en">+1 max heart</span><span class="pt">+1 piwke máximo</span></td></tr>
+        <tr><td class="mapu">fütra wiño</td><td><span class="es">wiño grande</span><span class="en">big palin stick</span><span class="pt">wiño grande</span></td><td><span class="es">fuerza +3</span><span class="en">strength +3</span><span class="pt">força +3</span></td></tr>
+        <tr><td class="mapu">trutruka</td><td><span class="es">trompeta de colihue</span><span class="en">colihue horn</span><span class="pt">trompa de colihue</span></td><td><span class="es">aturde a todos los wekufü (una vez por pelea)</span><span class="en">stuns every wekufü (once per battle)</span><span class="pt">atordoa todos os wekufü (uma vez por luta)</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted"><span class="es">Algunas piezas de equipo no se venden: se ganan. Dicen que quien despierta las seis kuyfi chillka recibe un trarilongko que protege como ningún otro.</span><span class="en">Some pieces of gear are not sold: they are earned. They say whoever wakes all six kuyfi chillka receives a trarilongko that protects like no other.</span><span class="pt">Algumas peças de equipamento não estão à venda: você as ganha. Dizem que quem desperta as seis kuyfi chillka recebe um trarilongko que protege como nenhum outro.</span></p>
+  </section>
+
+  <!-- ============ LEARNING ============ -->
+  <section id="aprender">
+    <h2><span class="es">Aprender en el camino</span><span class="en">Learning on the way</span><span class="pt">Aprender no caminho</span></h2>
+    <ul class="list">
+      <li><span class="es"><b>Hablar con la gente.</b> Todos hablan mapudungun, con la traducción debajo. Muchos enseñan algo, y algunos te piden ayuda.</span><span class="en"><b>Talk to people.</b> Everyone speaks Mapudungun, with the translation underneath. Many teach you something, and some ask for your help.</span><span class="pt"><b>Fale com as pessoas.</b> Todos falam mapudungun, com a tradução embaixo. Muitos ensinam algo, e alguns pedem sua ajuda.</span></li>
+      <li><span class="es"><b>Trawün.</b> En cada lof, una ruka donde un kimeltuchefe da dos lecciones: las personas del verbo, los números, la familia, el tiempo...</span><span class="en"><b>Trawün.</b> In each lof, a ruka where a kimeltuchefe gives two lessons: verb persons, numbers, family, time...</span><span class="pt"><b>Trawün.</b> Em cada lof, uma ruka onde um kimeltuchefe dá duas aulas: as pessoas do verbo, os números, a família, o tempo...</span></li>
+      <li><span class="es"><b>Kuyfi chillka.</b> En cada tierra espera una piedra antigua tallada con una lección. Léela, y responde lo que pregunta.</span><span class="en"><b>Kuyfi chillka.</b> In every land an ancient stone carved with a lesson is waiting. Read it, and answer what it asks.</span><span class="pt"><b>Kuyfi chillka.</b> Em cada terra espera uma pedra antiga entalhada com uma lição. Leia e responda o que ela pergunta.</span></li>
+      <li><span class="es"><b>Konew.</b> Adivinanzas que terminan siempre con <span class="mapu">«Chem am ta tatey?»</span>, «¿qué será?».</span><span class="en"><b>Konew.</b> Riddles that always end with <span class="mapu">“Chem am ta tatey?”</span>, “what could it be?”.</span><span class="pt"><b>Konew.</b> Adivinhações que terminam sempre com <span class="mapu">“Chem am ta tatey?”</span>, “o que será?”.</span></li>
+      <li><span class="es"><b>Palin.</b> Un partido en la cancha del lof, gritando las jugadas en mapudungun.</span><span class="en"><b>Palin.</b> A match on the lof's field, calling the plays in Mapudungun.</span><span class="pt"><b>Palin.</b> Uma partida no campo do lof, gritando as jogadas em mapudungun.</span></li>
+      <li><span class="es"><b>Trafkintu.</b> Intercambio: te dicen el precio en números mapuche. Si es justo, acepta con <span class="mapu">«May»</span>; si es un abuso, di <span class="mapu">«No»</span>.</span><span class="en"><b>Trafkintu.</b> Trading: you are told the price in Mapuche numbers. If it is fair, accept with <span class="mapu">“May”</span>; if it is a rip-off, say <span class="mapu">“No”</span>.</span><span class="pt"><b>Trafkintu.</b> Troca: dizem o preço em números mapuche. Se for justo, aceite com <span class="mapu">“May”</span>; se for um abuso, diga <span class="mapu">“No”</span>.</span></li>
+      <li><span class="es"><b>Epew.</b> Relatos que cuentan algunos mayores, y que se pueden volver a oír.</span><span class="en"><b>Epew.</b> Stories told by some of the elders, which you can hear again.</span><span class="pt"><b>Epew.</b> Histórias contadas por alguns dos mais velhos, que você pode ouvir de novo.</span></li>
+      <li><span class="es"><b>Kimeltun.</b> El juego anota lo que te cuesta y te lo vuelve a preguntar en el <span class="mapu">wiñochillkatun</span>, el repaso. El informe de kimün muestra tu precisión por tema y las palabras más difíciles; se puede copiar o imprimir para un profe.</span><span class="en"><b>Kimeltun.</b> The game notes what you find hard and asks it again in the <span class="mapu">wiñochillkatun</span>, the review. The kimün report shows your accuracy by topic and the hardest words; you can copy or print it for a teacher.</span><span class="pt"><b>Kimeltun.</b> O jogo anota o que é difícil para você e pergunta de novo no <span class="mapu">wiñochillkatun</span>, a revisão. O relatório de kimün mostra sua precisão por tema e as palavras mais difíceis; dá para copiar ou imprimir para o professor.</span></li>
+      <li><span class="es"><b>Sonidos.</b> En el chillka hay una tabla con cómo suena cada letra, en el grafemario que elegiste.</span><span class="en"><b>Sounds.</b> The chillka has a chart of how each letter sounds, in the grafemario you chose.</span><span class="pt"><b>Sons.</b> No chillka há uma tabela de como soa cada letra, no grafemario que você escolheu.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="ajustes">
+    <h2><span class="es">Configuración</span><span class="en">Settings</span><span class="pt">Configurações</span></h2>
+    <dl class="gl">
+      <dt><span class="es">Glosa</span><span class="en">Gloss</span><span class="pt">Glosa</span></dt><dd><span class="es">el idioma de las traducciones: español, inglés o portugués</span><span class="en">the language of the translations: Spanish, English or Portuguese</span><span class="pt">o idioma das traduções: espanhol, inglês ou português</span></dd>
+      <dt>Re mapudungun</dt><dd><span class="es">esconde la traducción de las líneas en mapudungun, para quien ya sabe o quiere probarse</span><span class="en">hides the translation of Mapudungun lines, for those who already know or want a challenge</span><span class="pt">esconde a tradução das falas em mapudungun, para quem já sabe ou quer se testar</span></dd>
+      <dt>Grafemario</dt><dd><span class="es">Unificado, Azümchefe o Ragileo: todo el mapudungun del juego cambia al instante</span><span class="en">Unificado, Azümchefe or Ragileo: all the game's Mapudungun switches instantly</span><span class="pt">Unificado, Azümchefe ou Ragileo: todo o mapudungun do jogo muda na hora</span></dd>
+      <dt><span class="es">Pistas</span><span class="en">Hints</span><span class="pt">Pistas</span></dt><dd><span class="es">muestra a cuántos se dirige cada terminación; apágalas cuando ya no las necesites</span><span class="en">shows how many each ending addresses; turn them off once you no longer need them</span><span class="pt">mostra para quantos vai cada terminação; desligue quando não precisar mais</span></dd>
+      <dt><span class="es">Música</span><span class="en">Music</span><span class="pt">Música</span></dt><dd><span class="es">encender o apagar</span><span class="en">on or off</span><span class="pt">ligar ou desligar</span></dd>
+    </dl>
+  </section>
+
+  <!-- ============ WEICHAFE ============ -->
+  <section id="weichafe">
+    <h2><span class="es">Después del final</span><span class="en">After the ending</span><span class="pt">Depois do final</span></h2>
+    <p><span class="es">Cuando venzas al gran olvido, puedes seguir jugando: las tierras, los wekufü escondidos y los secretos siguen ahí. Y se abre el modo <span class="mapu">weichafe</span>: empiezas de nuevo con tu kimün y tus cosas, contra wekufü que crecen contigo. Como weichafe, cada respuesta equivocada te quita un piwke, y las pruebas ya no traen pistas.</span><span class="en">Once you defeat the great forgetting, you can keep playing: the lands, the hidden wekufü and the secrets are still there. And <span class="mapu">weichafe</span> mode opens: you start again with your kimün and your things, against wekufü that grow with you. As a weichafe, every wrong answer costs you a heart, and the trials no longer come with hints.</span><span class="pt">Quando você vencer o grande esquecimento, pode continuar jogando: as terras, os wekufü escondidos e os segredos continuam lá. E se abre o modo <span class="mapu">weichafe</span>: você recomeça com seu kimün e suas coisas, contra wekufü que crescem junto com você. Como weichafe, cada resposta errada te tira um piwke, e as provas não trazem mais dicas.</span></p>
+  </section>
+
+  <!-- ============ TIPS ============ -->
+  <section id="consejos">
+    <h2><span class="es">Consejos</span><span class="en">Tips</span><span class="pt">Dicas</span></h2>
+    <ul class="list">
+      <li><span class="es"><b>Cuenta antes de hablar.</b> La mitad de los errores son de terminación: uno, dos, o tres y más.</span><span class="en"><b>Count before you speak.</b> Half of all mistakes are about the ending: one, two, or three and more.</span><span class="pt"><b>Conte antes de falar.</b> Metade dos erros é de terminação: um, dois, ou três ou mais.</span></li>
+      <li><span class="es"><b>Lee las pistas de la pelea.</b> Cuando algo no funciona, el juego te dice por qué, y a menudo qué probar.</span><span class="en"><b>Read the battle hints.</b> When something does not work, the game tells you why, and often what to try.</span><span class="pt"><b>Leia as pistas da luta.</b> Quando algo não funciona, o jogo diz por quê, e muitas vezes o que tentar.</span></li>
+      <li><span class="es"><b>Lleva lawen.</b> Algunos wekufü maldicen, y la maldición te debilita hasta que la quitas.</span><span class="en"><b>Carry lawen.</b> Some wekufü curse you, and the curse weakens you until you lift it.</span><span class="pt"><b>Leve lawen.</b> Alguns wekufü amaldiçoam, e a maldição te enfraquece até você tirá-la.</span></li>
+      <li><span class="es"><b>Descansa en cada kütral.</b> Es gratis, te cura y guarda tu camino.</span><span class="en"><b>Rest at every kütral.</b> It is free, it heals you and it saves your way.</span><span class="pt"><b>Descanse em cada kütral.</b> É grátis, te cura e salva seu progresso.</span></li>
+      <li><span class="es"><b>Habla con todos, dos veces.</b> La gente cambia lo que dice a medida que avanzas.</span><span class="en"><b>Talk to everyone, twice.</b> People change what they say as you progress.</span><span class="pt"><b>Fale com todos, duas vezes.</b> As pessoas mudam o que dizem conforme você avança.</span></li>
+      <li><span class="es"><b>Usa el chillka sin vergüenza.</b> No trae las respuestas, pero trae los patrones para descubrirlas.</span><span class="en"><b>Use the chillka without shame.</b> It does not hold the answers, but it holds the patterns to find them.</span><span class="pt"><b>Use o chillka sem vergonha.</b> Ele não traz as respostas, mas traz os padrões para descobri-las.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ GLOSSARY ============ -->
+  <section id="glosario">
+    <h2><span class="es">Glosario</span><span class="en">Glossary</span><span class="pt">Glossário</span></h2>
+    <p class="muted"><span class="es">Palabras en mapudungun que aparecen en este manual.</span><span class="en">Mapudungun words that appear in this manual.</span><span class="pt">Palavras em mapudungun que aparecem neste manual.</span></p>
+    <dl class="gl">
+      <dt>chaway</dt><dd><span class="es">aros de plata</span><span class="en">silver earrings</span><span class="pt">brincos de prata</span></dd>
+      <dt>chillka</dt><dd><span class="es">libro, escrito</span><span class="en">book, writing</span><span class="pt">livro, escrito</span></dd>
+      <dt>epew</dt><dd><span class="es">relato tradicional</span><span class="en">traditional story</span><span class="pt">história tradicional</span></dd>
+      <dt>kimeltuchefe</dt><dd><span class="es">profesor, profesora</span><span class="en">teacher</span><span class="pt">professor, professora</span></dd>
+      <dt>kimün</dt><dd><span class="es">conocimiento, lo que uno sabe</span><span class="en">knowledge, what one knows</span><span class="pt">conhecimento, o que se sabe</span></dd>
+      <dt>konew</dt><dd><span class="es">adivinanza</span><span class="en">riddle</span><span class="pt">adivinhação</span></dd>
+      <dt>kütral</dt><dd><span class="es">fuego</span><span class="en">fire</span><span class="pt">fogo</span></dd>
+      <dt>lafken</dt><dd><span class="es">mar, lago</span><span class="en">sea, lake</span><span class="pt">mar, lago</span></dd>
+      <dt>lawen</dt><dd><span class="es">remedio</span><span class="en">medicine</span><span class="pt">remédio</span></dd>
+      <dt>lof</dt><dd><span class="es">comunidad</span><span class="en">community</span><span class="pt">comunidade</span></dd>
+      <dt>lonko</dt><dd><span class="es">cabeza de un lof</span><span class="en">head of a lof</span><span class="pt">liderança de um lof</span></dd>
+      <dt>mawida</dt><dd><span class="es">monte, bosque</span><span class="en">forest, wooded hills</span><span class="pt">mata, floresta</span></dd>
+      <dt>newen</dt><dd><span class="es">fuerza</span><span class="en">strength, power</span><span class="pt">força</span></dd>
+      <dt>ngen</dt><dd><span class="es">dueño espiritual de un lugar</span><span class="en">spirit owner of a place</span><span class="pt">dono espiritual de um lugar</span></dd>
+      <dt>ngülliw</dt><dd><span class="es">piñón (la moneda del juego)</span><span class="en">pine nut (the game's money)</span><span class="pt">pinhão (a moeda do jogo)</span></dd>
+      <dt>nütram</dt><dd><span class="es">conversación</span><span class="en">conversation</span><span class="pt">conversa</span></dd>
+      <dt>pentukuwün</dt><dd><span class="es">saludo formal</span><span class="en">formal greeting</span><span class="pt">saudação formal</span></dd>
+      <dt>piwke</dt><dd><span class="es">corazón</span><span class="en">heart</span><span class="pt">coração</span></dd>
+      <dt>ruka</dt><dd><span class="es">casa</span><span class="en">house</span><span class="pt">casa</span></dd>
+      <dt>trafkintu</dt><dd><span class="es">intercambio</span><span class="en">trade, exchange</span><span class="pt">troca</span></dd>
+      <dt>trariwe</dt><dd><span class="es">faja tejida</span><span class="en">woven sash</span><span class="pt">faixa tecida</span></dd>
+      <dt>trawün</dt><dd><span class="es">reunión</span><span class="en">gathering</span><span class="pt">reunião</span></dd>
+      <dt>trokiñ</dt><dd><span class="es">pedazo, parte</span><span class="en">piece, part</span><span class="pt">pedaço, parte</span></dd>
+      <dt>waria</dt><dd><span class="es">ciudad</span><span class="en">city</span><span class="pt">cidade</span></dd>
+      <dt>weichafe</dt><dd><span class="es">guerrero, guerrera</span><span class="en">warrior</span><span class="pt">guerreiro, guerreira</span></dd>
+      <dt>wekufü</dt><dd><span class="es">ser dañino</span><span class="en">harmful being</span><span class="pt">ser nocivo</span></dd>
+      <dt>wiño</dt><dd><span class="es">palo del palin</span><span class="en">palin stick</span><span class="pt">taco do palin</span></dd>
+    </dl>
+  </section>
+</main>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<footer>
+  <span><a href="../">Kewün Newen</a> · <a href="../www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a> · <a href="https://brogers36.github.io/apps/"><span class="es">Todas las apps de mapudungun</span><span class="en">All the Mapudungun apps</span><span class="pt">Todos os apps de mapudungun</span></a></span>
+  <span>© 2026 Brandon M. A. Rogers · <span class="es">Todos los derechos reservados</span><span class="en">All rights reserved</span><span class="pt">Todos os direitos reservados</span></span>
+</footer>
+
+<script>
+(function(){"use strict";
+  var root=document.documentElement,L=["es","en","pt"],T={es:"Kewün Newen · Manual del jugador",en:"Kewün Newen · Player's manual",pt:"Kewün Newen · Manual do jogador"};
+  function load(){try{return localStorage.getItem("kewun_promo_lang")}catch(e){return null}}
+  function pick(){var q=(location.search.match(/[?&]lang=(es|en|pt)/)||[])[1];if(q)return q;var s=load();if(L.indexOf(s)>=0)return s;
+    var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"es"];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0)return c}return "es"}
+  function set(l,save){root.setAttribute("data-l",l);root.lang=l==="pt"?"pt-BR":l;document.title=T[l];
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set")===l))});
+    if(save)try{localStorage.setItem("kewun_promo_lang",l)}catch(e){}}
+  set(pick(),false);
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-set"),true)})});
+  var toc=document.getElementById("toc"),mb=document.getElementById("menubtn");
+  mb.addEventListener("click",function(){var o=toc.classList.toggle("open");mb.setAttribute("aria-expanded",String(o))});
+  toc.addEventListener("click",function(e){if(e.target.closest("a")){toc.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+  if("IntersectionObserver" in window){var links={};toc.querySelectorAll("a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){var a=links[en.target.id];if(a&&en.isIntersecting){toc.querySelectorAll("a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")}})},{rootMargin:"-30% 0px -65% 0px"});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}
+})();
+</script>
+<script>
+(function(){ if(location.protocol!=='https:'||location.hostname!=='brogers36.github.io') return;
+  try{ new Image().src='https://brogers36.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2); }catch(e){} })();
+</script>
+</body>
+</html>
