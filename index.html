@@ -1,10 +1,784 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
-<title>Kewün Newen</title>
-<meta http-equiv="refresh" content="0; url=www/">
+<meta name="theme-color" content="#0a0d1f">
+<title>Kewün Newen · El RPG para aprender mapudungun</title>
+<meta name="description" content="Kewün Newen es un RPG gratuito donde el poder es la lengua: la gramática del mapudungun es el sistema de batalla. En español, inglés y portugués, en el teléfono y sin conexión.">
+<link rel="canonical" href="https://brogers36.github.io/Kewun-ni-Newen/">
+<link rel="alternate" hreflang="es" href="https://brogers36.github.io/Kewun-ni-Newen/?lang=es">
+<link rel="alternate" hreflang="en" href="https://brogers36.github.io/Kewun-ni-Newen/?lang=en">
+<link rel="alternate" hreflang="pt-BR" href="https://brogers36.github.io/Kewun-ni-Newen/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://brogers36.github.io/Kewun-ni-Newen/">
+<link rel="icon" type="image/png" sizes="192x192" href="www/icon-192.png">
+<link rel="apple-touch-icon" href="www/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kewün Newen">
+<meta property="og:title" content="Kewün Newen · El RPG para aprender mapudungun">
+<meta property="og:description" content="Un RPG gratuito donde el poder es la lengua: cada golpe es un verbo en mapudungun bien conjugado. En español, inglés y portugués; funciona sin conexión.">
+<meta property="og:url" content="https://brogers36.github.io/Kewun-ni-Newen/">
+<meta property="og:image" content="https://brogers36.github.io/Kewun-ni-Newen/acerca/img/battle.jpg?v=3">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="644">
+<meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kewün Newen">
+<meta name="twitter:description" content="Un RPG gratuito donde el poder es la lengua: la gramática del mapudungun es el sistema de batalla.">
+<meta name="twitter:image" content="https://brogers36.github.io/Kewun-ni-Newen/acerca/img/battle.jpg?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Kewün Newen","alternateName":"Kewün ñi Newen",
+ "url":"https://brogers36.github.io/Kewun-ni-Newen/","image":"https://brogers36.github.io/Kewun-ni-Newen/acerca/img/battle.jpg",
+ "description":"A free 16-bit-style RPG for learning Mapudungun: the grammar is the battle system.",
+ "genre":["Role-playing game","Educational game"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game",
+ "inLanguage":["es","en","pt-BR","arn"],"isAccessibleForFree":true,
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "author":{"@type":"Person","name":"Brandon M. A. Rogers"},"copyrightYear":2026}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Official site of Kewün Newen. Same family as the learning game and the dictionary pages: one long night
+   scroll cut by the woven band, on the RPG's night palette. Trilingual (es/en/pt) with no JavaScript needed
+   to read it: Spanish shows by default, the toggle (or ?lang=, or the browser language) switches.
+   Live parts (numbers, news, last update) read www/stats.json, www/novedades.json and www/version.txt and
+   fall back to the baked-in values. Numbers: python3 tools/sitestats.py after a build. */
+:root{
+  --night:#0a0d1f; --panel:#181c4a; --panel2:#2c316e;
+  --ink:#f4ecd8; --muted:#a9b1d8; --gold:#ffcf6a; --bright:#ffe9b0; --red:#c8322f; --blue:#7880d0;
+  --display:"Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.band{height:22px;background-color:#2a2f8f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M22 2 L34 11 L22 20 L10 11Z' fill='%230a0d1f'/%3E%3Cpath d='M22 7 L28 11 L22 15 L16 11Z' fill='%23ffcf6a'/%3E%3Cpath d='M0 11 h6 M38 11 h6' stroke='%230a0d1f' stroke-width='2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{font-size:1.2rem;letter-spacing:.01em}
+p{margin:0}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#141233;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lead{font-size:1.15rem;color:var(--ink);max-width:60ch}
+.muted{color:var(--muted)}
+section{padding-block:clamp(48px,8vw,88px)}
+/* languages: Spanish by default, so the page reads without JavaScript */
+html:not([data-l="en"]) .en, html:not([data-l="pt"]) .pt, html[data-l="en"] .es, html[data-l="pt"] .es{display:none}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,13,31,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--panel2)}
+.topin{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.brand{font-family:var(--display);font-size:1.1rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:7px;image-rendering:pixelated}
+nav.links{display:flex;gap:4px;align-items:center}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 10px;border-radius:8px}
+nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--panel)}
+nav.links a.play{background:var(--gold);color:#141233;margin-left:4px}
+.lang{display:inline-flex;border:1.5px solid var(--panel2);border-radius:999px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;padding:6px 11px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--night)}
+.menubtn{all:unset;display:none;cursor:pointer;padding:8px;border-radius:8px;color:var(--ink)}
+.menubtn svg{display:block}
+.right{display:flex;align-items:center;gap:10px}
+@media (max-width:940px){
+  .menubtn{display:block}
+  nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--night);border-bottom:1px solid var(--panel2);padding:8px max(16px, env(safe-area-inset-left, 0px)) 14px}
+  nav.links.open{display:flex}
+  nav.links a{padding:12px}
+  nav.links a.play{margin:6px 0 0;text-align:center}
+}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,44px);align-items:center;padding-block:clamp(28px,6vw,60px) clamp(40px,7vw,80px)}
+.hero h1{font-size:clamp(2.6rem,7.4vw,4.9rem);letter-spacing:-.01em}
+.hero h1 span{color:var(--bright)}
+.hero .copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;background:var(--gold);color:#141233;border:0;font:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+.btn.ghost{background:#202070;border:2px solid var(--blue);color:var(--ink);padding:11px 20px}
+.btn.big{font-size:1.1rem;padding:16px 28px}
+.btn:hover{filter:brightness(1.08)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem;color:var(--muted)}
+.facts b{font-family:var(--display);font-weight:400;color:var(--ink);font-size:1.3rem;margin-right:4px;font-variant-numeric:tabular-nums}
+.updated{font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.updated i{width:8px;height:8px;border-radius:50%;background:#5ad17a;box-shadow:0 0 0 3px rgba(90,209,122,.2);flex:none}
+/* game screens in a dark console frame */
+.shot{border-radius:14px;border:6px solid #06050b;box-shadow:0 0 0 2px var(--blue),0 24px 60px rgba(0,0,0,.6);overflow:hidden;background:var(--panel);max-width:100%;position:relative}
+.shot img{display:block;width:100%;height:auto}
+.hero .shot{max-width:760px;justify-self:center;width:100%;aspect-ratio:960/644}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.slides img.on{opacity:1}
+.slides img:first-child{position:relative}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;background:rgba(244,236,216,.45)}
+.dots button[aria-current="true"]{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
+/* features */
+.feat{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center}
+.feat + .feat{margin-top:clamp(40px,6vw,64px)}
+.feat:nth-child(even) .shot{order:2}
+.feat .copy{display:flex;flex-direction:column;gap:12px;min-width:0}
+.feat ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.feat ul b{color:var(--ink)}
+.mapu{font-style:italic;color:var(--bright)}
+/* scroll reveal (only when JavaScript runs and motion is fine) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+/* regions */
+.path{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:36px}
+.stage{background:var(--panel);border:1.5px solid var(--panel2);border-radius:8px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stage b{font-size:.95rem}
+.stage span{font-size:.82rem;color:var(--muted)}
+.stage.q{border-style:dashed}
+.stage:last-child{border-color:var(--gold)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.gal button{all:unset;cursor:zoom-in;border-radius:10px;overflow:hidden;border:3px solid #06050b;box-shadow:0 0 0 1.5px var(--panel2);display:block;position:relative;aspect-ratio:960/644;background:var(--panel)}
+.gal button:hover,.gal button:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1100px,96vw);width:100%}
+dialog::backdrop{background:rgba(4,5,14,.88)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.lb img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:10px;background:#000;display:block}
+.lb figcaption{color:var(--muted);text-align:center;min-height:2.6em;padding:0 50px}
+.lbnav{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(10,13,31,.8);border:2px solid var(--blue);display:grid;place-items:center;font-size:1.4rem;color:var(--ink)}
+.lbwrap{position:relative}
+.lbprev{position:absolute;left:8px;top:calc(50% - 40px)}
+.lbnext{position:absolute;right:8px;top:calc(50% - 40px)}
+.xbtn{all:unset;position:absolute;top:8px;right:8px;z-index:2;cursor:pointer;width:40px;height:40px;border-radius:50%;background:rgba(10,13,31,.85);border:2px solid var(--blue);display:grid;place-items:center;font-size:1.2rem;color:var(--ink)}
+.lbcount{text-align:center;font-size:.8rem;color:var(--muted)}
+/* play here */
+.pd{max-width:min(1200px,98vw)}
+.pd .frame{position:relative;aspect-ratio:2/1;max-height:86vh;width:100%;background:#000;border-radius:12px;overflow:hidden;border:4px solid #06050b;box-shadow:0 0 0 2px var(--blue)}
+.pd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pd .bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+/* how built */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:24px}
+.split > div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted)}
+.checks li::before{content:"";width:12px;height:12px;margin-top:7px;background:var(--gold);transform:rotate(45deg)}
+.checks b{color:var(--ink)}
+/* uses */
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.use{background:var(--panel);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.use h3{color:var(--bright)}
+.use p{color:var(--muted);font-size:.95rem}
+.note{background:var(--panel);border-left:4px solid var(--gold);border-radius:6px;padding:14px 16px;color:var(--muted);max-width:70ch}
+.note b{color:var(--ink)}
+/* news */
+.news{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.feed li{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.feed time{font-size:.82rem;color:var(--gold);font-weight:700;white-space:nowrap;padding-top:2px}
+.feed .empty{grid-template-columns:1fr;color:var(--muted)}
+.ver{border:1.5px solid var(--panel2);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.ver b{color:var(--ink)}
+.ver code{font-size:.85rem;color:var(--bright)}
+/* faq */
+.faq{margin-top:24px;display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq details{background:var(--panel);border-radius:10px;padding:0 18px;border:1.5px solid transparent}
+.faq details[open]{border-color:var(--panel2)}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 28px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-family:var(--display);font-size:1.3rem;color:var(--gold)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding-bottom:16px}
+/* install */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.step{border:1.5px solid var(--panel2);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere}
+.step ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.step ol b{color:var(--ink)}
+.ibtns{display:flex;flex-wrap:wrap;gap:10px}
+.step .opt{margin:6px 0 -2px;color:var(--bright)}
+.step.mine{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+/* share / press */
+.press{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);margin-top:24px}
+.press > div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.blurb{background:var(--panel);border-radius:10px;padding:16px;color:var(--ink);font-size:.95rem;position:relative}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dl a{display:block;border-radius:8px;overflow:hidden;border:2px solid var(--panel2)}
+.dl a:hover{border-color:var(--gold)}
+.dl img{display:block;width:100%;height:auto}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--night);font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .25s;z-index:60}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* manifesto */
+.powerS{text-align:center;padding-block:clamp(44px,7vw,76px)}
+.power{font-family:var(--display);font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:1.35;color:var(--bright);max-width:36ch;margin:14px auto 0}
+.powerSub{color:var(--muted);max-width:60ch;margin:18px auto 0}
+.refs{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.93rem;max-width:80ch}
+.refs i{color:var(--ink)}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+@media (max-width:860px){
+  .path{grid-template-columns:repeat(4,1fr)}
+  .uses{grid-template-columns:1fr 1fr}
+  .split,.steps,.news,.press{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
+  .feat:nth-child(even) .shot{order:0}
+  .gal{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .path{grid-template-columns:1fr 1fr}
+  .uses{grid-template-columns:1fr}
+  .brand span{display:none}
+  .lb figcaption{padding:0 6px}
+}
+@media print{.top,.band,dialog,.cta,.toast{display:none!important}body{background:#fff;color:#000}}
+</style>
 </head>
-<body><a href="www/">Kewün Newen</a></body>
+<body>
+<a class="skip" href="#main"><span class="es">Ir al contenido</span><span class="en">Skip to content</span><span class="pt">Pular para o conteúdo</span></a>
+<div class="band" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap topin">
+    <a class="brand" href="#main"><img src="www/icon-192.png" alt="" width="30" height="30"><span>Kewün Newen</span></a>
+    <nav class="links" id="nav" aria-label="Secciones">
+      <a href="#como"><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></a>
+      <a href="#galeria"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></a>
+      <a href="#novedades"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></a>
+      <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span><span class="pt">Perguntas</span></a>
+      <a href="#instalar"><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></a>
+      <a class="play" href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma / Language / Idioma">
+        <button type="button" data-set="es" aria-pressed="true" title="Español">ES</button><button type="button" data-set="en" aria-pressed="false" title="English">EN</button><button type="button" data-set="pt" aria-pressed="false" title="Português (Brasil)">PT</button>
+      </div>
+      <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="main">
+  <section class="hero" aria-labelledby="t">
+    <div class="copy">
+      <p class="eyebrow"><span class="es">Un RPG para aprender mapudungun</span><span class="en">An RPG for learning Mapudungun</span><span class="pt">Um RPG para aprender mapudungun</span></p>
+      <h1 id="t">Kewün <span>Newen</span></h1>
+      <p class="lead"><span class="es">«La fuerza de la lengua.» Un RPG gratuito al estilo de los clásicos de 16 bits, con una regla que lo cambia todo: aquí el poder es la lengua. No hay espada ni hechizos; cada golpe es un verbo en mapudungun bien conjugado. El olvido avanza por el Wallmapu, y Millaray, Ayelen, Llanka o Kallfürüngi (tú eliges) sale a despertar a los ngen con lo único que puede vencerlo: la palabra. En español, inglés y portugués, en el teléfono y sin conexión.</span><span class="en">“The strength of the language.” A free RPG in the style of the 16-bit classics, with one rule that changes everything: here, the language is the power. There is no sword and there are no spells; every blow is a well-conjugated Mapudungun verb. Forgetting is creeping across Wallmapu, and Millaray, Ayelen, Llanka or Kallfürüngi (you choose) sets out to wake the ngen with the only thing that can defeat it: the word. In Spanish, English and Portuguese, on your phone, and offline.</span><span class="pt">“A força da língua.” Um RPG gratuito no estilo dos clássicos de 16 bits, com uma regra que muda tudo: aqui o poder é a língua. Não há espada nem feitiços; cada golpe é um verbo em mapudungun bem conjugado. O esquecimento avança pelo Wallmapu, e Millaray, Ayelen, Llanka ou Kallfürüngi (você escolhe) parte para despertar os ngen com a única coisa capaz de vencê-lo: a palavra. Em espanhol, inglês e português, no celular e sem internet.</span></p>
+      <div class="cta">
+        <a class="btn big" href="www/"><span aria-hidden="true">▶</span><span class="es">Jugar ahora</span><span class="en">Play now</span><span class="pt">Jogar agora</span></a>
+        <button class="btn ghost" type="button" id="tryhere" hidden><span class="es">Probar aquí</span><span class="en">Try it here</span><span class="pt">Testar aqui</span></button>
+        <a class="btn ghost" href="#instalar"><span class="es">Instalar en el teléfono</span><span class="en">Install on your phone</span><span class="pt">Instalar no celular</span></a>
+      </div>
+      <div class="facts" aria-label="Kewün Newen">
+        <span><b data-stat="regions">5</b><span class="es">regiones</span><span class="en">regions</span><span class="pt">regiões</span></span>
+        <span><b data-stat="maps">110</b><span class="es">mapas</span><span class="en">maps</span><span class="pt">mapas</span></span>
+        <span><b data-stat="beings">62</b><span class="es">criaturas y jefes</span><span class="en">creatures and bosses</span><span class="pt">criaturas e chefões</span></span>
+        <span><b data-stat="konew">21</b>konew</span>
+        <span><b data-stat="chillka">6</b>kuyfi chillka</span>
+        <span><b data-stat="trawun">10</b><span class="es">lecciones de trawün</span><span class="en">trawün lessons</span><span class="pt">lições de trawün</span></span>
+        <span><b data-stat="songs">62</b><span class="es">melodías originales</span><span class="en">original tunes</span><span class="pt">músicas originais</span></span>
+      </div>
+      <p class="updated" id="updated" hidden><i aria-hidden="true"></i><span id="updtxt"></span></p>
+    </div>
+    <div class="shot slides" id="slides" aria-roledescription="carousel" aria-label="Kewün Newen">
+      <img src="acerca/img/battle.jpg?v=3" srcset="acerca/img/battle-480.webp 480w, acerca/img/battle.webp 960w" sizes="(max-width:800px) 96vw, 760px" class="on" alt="Millaray en batalla contra un chonchon y un laftrache en la costa: acaba de armar en mapudungun la orden «Amutunge!», ¡vete!" width="960" height="644" fetchpriority="high">
+      <img data-src="acerca/img/boss" alt="" width="960" height="644">
+      <img data-src="acerca/img/waria" alt="" width="960" height="644">
+      <img data-src="acerca/img/pewen" alt="" width="960" height="644">
+      <img data-src="acerca/img/lof" alt="" width="960" height="644">
+    </div>
+  </section>
+  </main>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section class="powerS rv" aria-labelledby="h-newen">
+    <p class="eyebrow" id="h-newen">Newen</p>
+    <p class="power"><span class="es">Quien conjuga, golpea.<br>Quien pregunta, abre caminos.<br>Quien recuerda, despierta a los ngen.</span><span class="en">Conjugate, and you strike.<br>Ask, and paths open.<br>Remember, and the ngen awake.</span><span class="pt">Quem conjuga, golpeia.<br>Quem pergunta, abre caminhos.<br>Quem lembra, desperta os ngen.</span></p>
+    <p class="powerSub"><span class="es">En este juego el inventario no trae armas: trae raíces, sufijos y terminaciones. Cada palabra que aprendes es <span class="mapu">newen</span>, poder de verdad: dentro del juego, contra el olvido; y fuera de él, porque una lengua se mantiene viva cada vez que alguien la habla.</span><span class="en">In this game the inventory holds no weapons: it holds roots, suffixes and endings. Every word you learn is <span class="mapu">newen</span>, real power: inside the game, against forgetting; and outside it, because a language stays alive every time someone speaks it.</span><span class="pt">Neste jogo o inventário não traz armas: traz raízes, sufixos e terminações. Cada palavra que você aprende é <span class="mapu">newen</span>, poder de verdade: dentro do jogo, contra o esquecimento; e fora dele, porque uma língua continua viva cada vez que alguém a fala.</span></p>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="como" aria-labelledby="h-batalla">
+    <p class="eyebrow"><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></p>
+    <h2 id="h-batalla"><span class="es">La gramática es el sistema de batalla</span><span class="en">The grammar is the battle system</span><span class="pt">A gramática é o sistema de batalha</span></h2>
+
+    <div style="margin-top:clamp(40px,6vw,64px)">
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/title-480.webp 480w, acerca/img/title.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/title.jpg?v=3" alt="Pantalla de inicio de Kewün Newen: Millaray, Ayelen, Llanka y Kallfürüngi frente al mar, bajo el volcán" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Órdenes que se arman, no que se aprietan</span><span class="en">Orders you build, not buttons you press</span><span class="pt">Ordens que se montam, não botões que se apertam</span></h3>
+          <p class="muted"><span class="es">En cada combate eliges una raíz verbal y la conjugas: la terminación decide a quién va la orden (a uno, a dos o a todos) y <span class="mapu">-kil-</span> la vuelve negativa. <span class="mapu">Amutunge</span>, «¡vete!», espanta a un enemigo; <span class="mapu">amutukilmün</span>, «¡no se vayan!», es otra historia. El juego enseña <span data-stat="roots">14</span> raíces, y cada jefe exige usarlas con cabeza.</span><span class="en">In every battle you pick a verb root and conjugate it: the ending decides who the order goes to (one, two or everyone), and <span class="mapu">-kil-</span> makes it negative. <span class="mapu">Amutunge</span>, “go away!”, drives an enemy off; <span class="mapu">amutukilmün</span>, “don't you all leave!”, is a different story. The game teaches <span data-stat="roots">14</span> roots, and every boss makes you use them wisely.</span><span class="pt">Em cada combate você escolhe uma raiz verbal e a conjuga: a terminação decide para quem vai a ordem (para um, para dois ou para todos), e <span class="mapu">-kil-</span> a torna negativa. <span class="mapu">Amutunge</span>, “vá embora!”, espanta um inimigo; <span class="mapu">amutukilmün</span>, “não vão embora!”, é outra história. O jogo ensina <span data-stat="roots">14</span> raízes, e cada chefão exige usá-las com a cabeça.</span></p>
+          <ul>
+            <li><span class="es"><b>Habilidades especiales</b> que se recargan, y <span class="mapu">newen</span> que se recupera en el kütral, no solo.</span><span class="en"><b>Special abilities</b> that recharge, and <span class="mapu">newen</span> recovered at the kütral, not automatically.</span><span class="pt"><b>Habilidades especiais</b> que se recarregam, e <span class="mapu">newen</span> que se recupera no kütral, não sozinho.</span></li>
+            <li><span class="es"><b>Objetos con historia:</b> diweñ, trutruka, plumas de mañke y más, comprados con <span class="mapu">ngülliw</span>.</span><span class="en"><b>Items with a story:</b> diweñ, trutruka, mañke feathers and more, bought with <span class="mapu">ngülliw</span>.</span><span class="pt"><b>Objetos com história:</b> diweñ, trutruka, penas de mañke e mais, comprados com <span class="mapu">ngülliw</span>.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/pewen-480.webp 480w, acerca/img/pewen.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/pewen.jpg?v=3" alt="Bosque de pewen en la cordillera, con araucarias y un cherufe rondando" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Un viaje por el Wallmapu</span><span class="en">A journey across Wallmapu</span><span class="pt">Uma viagem pelo Wallmapu</span></h3>
+          <p class="muted"><span class="es">Cinco regiones, cada una con sus colores, sus árboles, su música propia y su ngen dormido: la costa lafkenche, los valles nagche, la cordillera pewenche con sus pewen, el sur williche y la pampa del Puelmapu. En el camino esperan criaturas del folclor mapuche: el chonchon, el witranalwe, el cherufe, el Kaleuche, el walichu.</span><span class="en">Five regions, each with its own colours, trees, music and sleeping ngen: the Lafkenche coast, the Nagche valleys, the Pewenche cordillera with its pewen, the Williche south and the Puelmapu pampa. Along the way wait creatures from Mapuche folklore: the chonchon, the witranalwe, the cherufe, the Kaleuche, the walichu.</span><span class="pt">Cinco regiões, cada uma com suas cores, suas árvores, sua própria música e seu ngen adormecido: o litoral lafkenche, os vales nagche, a cordilheira pewenche com seus pewen, o sul williche e o pampa do Puelmapu. No caminho esperam criaturas do folclore mapuche: o chonchon, o witranalwe, o cherufe, o Kaleuche, o walichu.</span></p>
+          <ul>
+            <li><span class="es"><b>El trariwe antiguo:</b> cada jefe de región suelta un trokiñ; completo, abre el camino al final.</span><span class="en"><b>The ancient trariwe:</b> each region's boss drops a trokiñ; complete, it opens the way to the finale.</span><span class="pt"><b>O trariwe antigo:</b> cada chefão de região deixa um trokiñ; quando completo, ele abre o caminho para o final.</span></li>
+            <li><span class="es"><b>Kultrun y metal:</b> cada jefe pelea con su propio tema, guitarras pesadas sobre el pulso del kultrun, con kaskawilla, trutruka y pifilka.</span><span class="en"><b>Kultrun and metal:</b> every boss fights to its own theme, heavy guitars over the pulse of the kultrun, with kaskawilla, trutruka and pifilka.</span><span class="pt"><b>Kultrun e metal:</b> cada chefão luta ao som do seu próprio tema, guitarras pesadas sobre o pulso do kultrun, com kaskawilla, trutruka e pifilka.</span></li>
+            <li><span class="es"><b>Jefes pintados a mano:</b> cada jefe, del Trelke-wekufü a las cinco formas del gran olvido, está pintado uno por uno, con su propia luz, sombra y textura.</span><span class="en"><b>Hand-painted bosses:</b> every boss, from the Trelke-wekufü to the five forms of the great forgetting, is painted one by one, with its own light, shadow and texture.</span><span class="pt"><b>Chefões pintados à mão:</b> todos os chefões, do Trelke-wekufü às cinco formas do grande esquecimento, foram pintados um por um, com luz, sombra e textura próprias.</span></li>
+            <li><span class="es"><b>Escenas pintadas:</b> la apertura y el final se cuentan sobre paisajes pintados como los de combate: el lago bajo el volcán al amanecer y al atardecer, y Santiago de noche frente a la cordillera.</span><span class="en"><b>Painted scenes:</b> the opening and the ending play out over landscapes painted like the battle backdrops: the lake under the volcano at dawn and dusk, and Santiago at night against the cordillera.</span><span class="pt"><b>Cenas pintadas:</b> a abertura e o final são contados sobre paisagens pintadas como as de combate: o lago sob o vulcão ao amanhecer e ao entardecer, e Santiago à noite diante da cordilheira.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/lof-480.webp 480w, acerca/img/lof.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/lof.jpg?v=3" alt="Millaray en un lof lafkenche con ruka, cancha de palin y gente conversando en mapudungun" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Pueblos vivos, konew y mini misiones</span><span class="en">Living villages, konew and side quests</span><span class="pt">Aldeias vivas, konew e missões paralelas</span></h3>
+          <p class="muted"><span class="es">En los lof la gente juega al palin, teje en el witral, cocina y estudia; el pentukuwün con el lonko se hace como corresponde. Hay <span data-stat="konew">21</span> konew (adivinanzas) que terminan con «Chem am ta tatey?», tiendas donde se responde en mapudungun, y secretos que premian con gramática nueva que después sirve en combate. En cada lof alguien joven quiere conversar contigo para practicar, y en cada tierra espera una <span class="mapu">kuyfi chillka</span>, una piedra antigua tallada con una lección de mapudungun: quien despierta las seis recibe un trarilongko que protege como ningún otro. Además, cada lof tiene su <span class="mapu">trawün</span>, una ruka donde un kimeltuchefe da dos lecciones de verdad (las personas del verbo, los números, la familia, el tiempo...), y se puede jugar un partido de palin en su propia cancha, gritando las jugadas en mapudungun, o hacer <span class="mapu">trafkintu</span> con precios en números mapuche.</span><span class="en">In the lof people play palin, weave at the witral, cook and study; the pentukuwün with the lonko is done properly. There are <span data-stat="konew">21</span> konew (riddles) ending in “Chem am ta tatey?”, shops answered in Mapudungun, and secrets that reward you with new grammar you then use in battle. In every lof a young person wants to practise conversation with you, and in every land waits a <span class="mapu">kuyfi chillka</span>, an ancient stone carved with a Mapudungun lesson: whoever wakes all six receives a trarilongko that protects like no other. Each lof also has its <span class="mapu">trawün</span>, a ruka where a kimeltuchefe gives two real lessons (verb persons, numbers, family, time...), and you can play a palin match on its own field, calling the plays in Mapudungun, or do <span class="mapu">trafkintu</span> with prices in Mapuche numbers.</span><span class="pt">Nos lof as pessoas jogam palin, tecem no witral, cozinham e estudam; o pentukuwün com o lonko é feito como manda o costume. Há <span data-stat="konew">21</span> konew (adivinhações) que terminam com “Chem am ta tatey?”, lojas onde se responde em mapudungun e segredos que dão como prêmio gramática nova, que depois serve no combate. Em cada lof um jovem quer conversar com você para praticar, e em cada terra espera uma <span class="mapu">kuyfi chillka</span>, uma pedra antiga entalhada com uma lição de mapudungun: quem desperta as seis recebe um trarilongko que protege como nenhum outro. Além disso, cada lof tem seu <span class="mapu">trawün</span>, uma ruka onde um kimeltuchefe dá duas aulas de verdade (as pessoas do verbo, os números, a família, o tempo...), e dá para jogar uma partida de palin no próprio campo, gritando as jogadas em mapudungun, ou fazer <span class="mapu">trafkintu</span> com preços em números mapuche.</span></p>
+        </div>
+      </div>
+
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/dungeon-480.webp 480w, acerca/img/dungeon.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/dungeon.jpg?v=3" alt="Millaray explora una caverna con antorchas, piedras para empujar y puertas con reja" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Cavernas, puzzles y minijefes</span><span class="en">Dungeons, puzzles and minibosses</span><span class="pt">Cavernas, quebra-cabeças e minichefões</span></h3>
+          <p class="muted"><span class="es">Cada región tiene su caverna, y ninguna se parece a otra: piedras que se empujan y se devuelven, acertijos de mapudungun que se resuelven pensando (la chillka de conjugación ayuda, pero no regala la respuesta), minijefes y un kütral donde recuperar fuerzas.</span><span class="en">Every region has its dungeon, and no two are alike: stones you push and pull back, Mapudungun puzzles you solve by thinking (the conjugation chillka helps, but gives nothing away), minibosses, and a kütral to recover your strength.</span><span class="pt">Cada região tem sua caverna, e nenhuma se parece com a outra: pedras que se empurram e se puxam de volta, enigmas de mapudungun que se resolvem pensando (a chillka de conjugação ajuda, mas não entrega a resposta), minichefões e um kütral para recuperar as forças.</span></p>
+        </div>
+      </div>
+
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/boss-480.webp 480w, acerca/img/boss.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/boss.jpg?v=3" alt="Ayelen frente a Elëngasëm, un gigante de piedra y cristales de sal, rodeado de barreras de luz en la pampa" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Y más allá de la niebla...</span><span class="en">And beyond the fog...</span><span class="pt">E além da névoa...</span></h3>
+          <p class="muted"><span class="es">Despertados los cinco ngen, queda lo que la niebla esconde: Ti Fütra Ngoymatulfe, el gran olvido. Jefes secretos que se encuentran explorando, barreras de luz que solo la gramática rompe, un final en varias etapas que cierra con su propia película, <span class="mapu">Kelluaeyu</span>, y, para quien busca de verdad, regiones enteras que no aparecen en ningún mapa. No contamos más. Y al terminar, el modo <span class="mapu">weichafe</span>: vuelves a empezar con tu kimün y tus cosas, contra wekufü que crecen contigo y pruebas sin pistas.</span><span class="en">Once the five ngen are awake, what the fog hides remains: Ti Fütra Ngoymatulfe, the great forgetting. Secret bosses found by exploring, light barriers only grammar can break, a multi-stage finale that closes with its own film, <span class="mapu">Kelluaeyu</span>, and, for those who truly search, whole regions that appear on no map. We'll say no more. And once you finish, <span class="mapu">weichafe</span> mode: start again with your kimün and your things, against wekufü that grow with you and trials with no hints.</span><span class="pt">Despertados os cinco ngen, resta o que a névoa esconde: Ti Fütra Ngoymatulfe, o grande esquecimento. Chefões secretos que se encontram explorando, barreiras de luz que só a gramática quebra, um final em várias etapas que termina com seu próprio filme, <span class="mapu">Kelluaeyu</span>, e, para quem procura de verdade, regiões inteiras que não aparecem em nenhum mapa. Não contamos mais. E, ao terminar, o modo <span class="mapu">weichafe</span>: você recomeça com seu kimün e suas coisas, contra wekufü que crescem junto com você e provas sem dicas.</span></p>
+        </div>
+      </div>
+
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/waria-480.webp 480w, acerca/img/waria.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/waria.jpg?v=3" alt="Millaray en un andén del metro de Santiago frente a Ngamleftripael, una araña acorazada con cara de calavera y patas de los colores de las líneas del metro" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Y después, la waria</span><span class="en">And then, the city</span><span class="pt">E depois, a waria</span></h3>
+          <p class="muted"><span class="es">El viaje no termina en el campo. Un acto entero transcurre en Santiago, donde vive buena parte del pueblo mapuche y donde la lengua no se pierde por odio, sino por desgaste. Tres silencios la tapan: el <span class="mapu">ngoyngoyün</span> de la feria, el ruido que no deja oír nada; la <span class="mapu">ngamleftripael</span>, la gente mapuche repartida por la ciudad, cada uno creyéndose solo; y el <span class="mapu">mapudungukenoael fillantü</span>, la costumbre de dejar la lengua siempre para después.</span><span class="en">The journey does not end in the countryside. A whole act takes place in Santiago, home to a large share of the Mapuche people, where the language is lost not to hatred but to wear. Three silences cover it: the <span class="mapu">ngoyngoyün</span> of the street market, the noise that drowns everything out; the <span class="mapu">ngamleftripael</span>, Mapuche people scattered across the city, each thinking they are alone; and the <span class="mapu">mapudungukenoael fillantü</span>, the habit of always leaving the language for later.</span><span class="pt">A viagem não termina no campo. Um ato inteiro se passa em Santiago, onde vive boa parte do povo mapuche e onde a língua não se perde por ódio, mas por desgaste. Três silêncios a encobrem: o <span class="mapu">ngoyngoyün</span> da feira, o barulho que não deixa ouvir nada; a <span class="mapu">ngamleftripael</span>, o povo mapuche espalhado pela cidade, cada um achando que está sozinho; e o <span class="mapu">mapudungukenoael fillantü</span>, o costume de sempre deixar a língua para depois.</span></p>
+          <ul>
+            <li><span class="es"><b>La feria y la radio:</b> cobra en números mapuche y sintoniza la radio comunitaria entre frases mal armadas.</span><span class="en"><b>The market and the radio:</b> charge in Mapuche numbers and tune the community radio among badly built sentences.</span><span class="pt"><b>A feira e o rádio:</b> cobre os preços em números mapuche e sintonize a rádio comunitária no meio de frases mal montadas.</span></li>
+            <li><span class="es"><b>El metro:</b> torniquetes que se abren armando verbos, drones y ratones en los túneles, hablantes perdidos que encontrar, y estaciones sin nombre que el jugador bautiza en mapudungun; si el nombre es gramatical, se queda.</span><span class="en"><b>The metro:</b> turnstiles that open when you build a verb, drones and rats in the tunnels, lost speakers to find, and nameless stations the player names in Mapudungun; if the name is grammatical, it sticks.</span><span class="pt"><b>O metrô:</b> catracas que se abrem montando verbos, drones e ratos nos túneis, falantes perdidos para encontrar e estações sem nome que o jogador batiza em mapudungun; se o nome for gramatical, fica.</span></li>
+            <li><span class="es"><b>Los blocks:</b> una cena familiar en mapudungun y una llamada de teléfono entre dos abuelas, una en Santiago y otra junto al mar.</span><span class="en"><b>The blocks:</b> a family dinner in Mapudungun and a phone call between two grandmothers, one in Santiago and one by the sea.</span><span class="pt"><b>Os conjuntos habitacionais:</b> um jantar em família em mapudungun e uma ligação entre duas avós, uma em Santiago e outra à beira-mar.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="feat rv">
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/olvido-480.webp 480w, acerca/img/olvido.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/olvido.jpg?v=3" alt="Millaray en una tierra gris de Ngoyman mapu, robada por el olvido, junto a una persona cautiva que pide ayuda" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="copy">
+          <h3><span class="es">Y, al final, lo que olvidaste</span><span class="en">And, at the very end, what you forgot</span><span class="pt">E, no fim, o que você esqueceu</span></h3>
+          <p class="muted"><span class="es">Quien encuentre todos los secretos, hasta el último, verá algo raro en el primer camino del juego: su sombra ya no le sigue los pasos. Detrás de ella hay un lugar gris donde va a parar todo lo que se olvida, y que solo recupera el color palabra por palabra. Al fondo espera la sombra, que conoce cada respuesta que fallaste en el viaje y te las va a preguntar todas. Quien la vence se gana un título que no se compra: <span class="mapu">kimche</span>.</span><span class="en">Whoever finds every secret, down to the last one, will notice something strange on the game's very first road: their shadow no longer follows them. Behind it lies a grey place where everything forgotten ends up, and which only gets its colour back word by word. At the far end waits the shadow, which knows every answer you missed on the journey and will ask you all of them. Whoever beats it earns a title that cannot be bought: <span class="mapu">kimche</span>.</span><span class="pt">Quem encontrar todos os segredos, até o último, vai notar algo estranho no primeiro caminho do jogo: sua sombra não segue mais os seus passos. Atrás dela há um lugar cinzento para onde vai tudo o que se esquece, e que só recupera a cor palavra por palavra. No fundo espera a sombra, que conhece cada resposta que você errou na viagem e vai perguntar todas. Quem a vencer ganha um título que não se compra: <span class="mapu">kimche</span>.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="path rv" aria-label="Regiones">
+      <div class="stage"><b>Lafkenche</b><span class="es">la costa</span><span class="en">the coast</span><span class="pt">o litoral</span></div>
+      <div class="stage"><b>Nagche</b><span class="es">los valles</span><span class="en">the valleys</span><span class="pt">os vales</span></div>
+      <div class="stage"><b>Pewenche</b><span class="es">la cordillera</span><span class="en">the cordillera</span><span class="pt">a cordilheira</span></div>
+      <div class="stage"><b>Williche</b><span class="es">el sur</span><span class="en">the south</span><span class="pt">o sul</span></div>
+      <div class="stage"><b>Puelmapu</b><span class="es">la pampa</span><span class="en">the pampa</span><span class="pt">o pampa</span></div>
+      <div class="stage q"><b>¿...?</b><span class="es">la niebla</span><span class="en">the fog</span><span class="pt">a névoa</span></div>
+      <div class="stage"><b>Waria</b><span>Santiago</span></div>
+      <div class="stage q"><b>¿...?</b><span class="es">lo olvidado</span><span class="en">what was forgotten</span><span class="pt">o esquecido</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="galeria" aria-labelledby="h-gal">
+    <p class="eyebrow"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></p>
+    <h2 id="h-gal"><span class="es">Míralo antes de jugar</span><span class="en">See it before you play</span><span class="pt">Veja antes de jogar</span></h2>
+    <div class="gal" id="gal">
+      <button type="button" data-i="0"><img src="acerca/img/battle-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="1"><img src="acerca/img/title-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="2"><img src="acerca/img/pewen-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="3"><img src="acerca/img/lof-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="4"><img src="acerca/img/dungeon-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="5"><img src="acerca/img/boss-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="6"><img src="acerca/img/waria-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="7"><img src="acerca/img/olvido-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+    </div>
+    <noscript><p class="muted" style="margin-top:12px">Las imágenes grandes están en <a href="acerca/img/battle.jpg">acerca/img/</a>.</p></noscript>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section aria-labelledby="h-hizo">
+    <p class="eyebrow"><span class="es">Cómo se hizo</span><span class="en">How it was made</span><span class="pt">Como foi feito</span></p>
+    <h2 id="h-hizo"><span class="es">Cada forma, revisada contra el habla real</span><span class="en">Every form checked against real speech</span><span class="pt">Cada forma, conferida com a fala real</span></h2>
+    <div class="split">
+      <div class="rv">
+        <p class="lead"><span class="es">El juego se construyó con herramientas de investigación entrenadas con el corpus AVENUE y con recursos gramaticales y léxicos reconocidos, y todo el mapudungun pasó por revisión a mano.</span><span class="en">The game was built with research tools trained on the AVENUE corpus and with established grammatical and lexical resources, and all the Mapudungun went through review by hand.</span><span class="pt">O jogo foi construído com ferramentas de pesquisa treinadas com o corpus AVENUE e com recursos gramaticais e lexicais reconhecidos, e todo o mapudungun passou por revisão manual.</span></p>
+        <p class="muted"><span class="es">Todo el juego es un solo archivo web, sin cuentas, sin anuncios y sin compras. El avance queda guardado en el navegador de cada persona. Los dibujos son pixel art original y toda la música, incluida la propia de cada región, se compuso para el juego.</span><span class="en">The whole game is a single web file, with no accounts, no ads and no purchases. Progress is saved in each player's own browser. The drawings are original pixel art, and all the music, including each region's own, was composed for the game.</span><span class="pt">O jogo inteiro é um único arquivo web, sem contas, sem anúncios e sem compras. O progresso fica salvo no navegador de cada pessoa. Os desenhos são pixel art original, e toda a música, incluindo o tema de cada região, foi composta para o jogo.</span></p>
+      </div>
+      <div class="rv">
+        <ul class="checks">
+          <li><span><span class="es"><b>Formas atestiguadas.</b> Las raíces, los sufijos y las frases se comprobaron contra el corpus AVENUE, unas 142 horas de habla mapuche transcrita, y el diccionario de Augusta (1916).</span><span class="en"><b>Attested forms.</b> Roots, suffixes and sentences were checked against the AVENUE corpus, about 142 hours of transcribed Mapudungun speech, and Augusta's 1916 dictionary.</span><span class="pt"><b>Formas atestadas.</b> As raízes, os sufixos e as frases foram conferidos com o corpus AVENUE, cerca de 142 horas de fala mapuche transcrita, e com o dicionário de Augusta (1916).</span></span></li>
+          <li><span><span class="es"><b>Un analizador propio.</b> Un analizador morfológico del mapudungun, hecho para la investigación, separa cada palabra en raíz y sufijos para verificar las formas.</span><span class="en"><b>A purpose-built parser.</b> A Mapudungun morphological parser built for research splits each word into root and suffixes to verify the forms.</span><span class="pt"><b>Um analisador próprio.</b> Um analisador morfológico do mapudungun, feito para pesquisa, separa cada palavra em raiz e sufixos para verificar as formas.</span></span></li>
+          <li><span><span class="es"><b>Diálogos revisados uno por uno.</b> Las conversaciones, los konew y los nombres pasaron por una lista de revisión y se corrigieron donde hacía falta.</span><span class="en"><b>Dialogue reviewed line by line.</b> Conversations, konew and names went through a review list and were corrected where needed.</span><span class="pt"><b>Diálogos revisados um por um.</b> As conversas, os konew e os nomes passaram por uma lista de revisão e foram corrigidos onde era preciso.</span></span></li>
+          <li><span><span class="es"><b>Con respeto por el folclor.</b> Los ngen, los wekufü y los demás seres vienen de la tradición mapuche, y el juego los trata según lo que son: los protectores como protectores, los dañinos como adversarios.</span><span class="en"><b>With respect for the folklore.</b> The ngen, the wekufü and the other beings come from Mapuche tradition, and the game treats them as what they are: protectors as protectors, harmful ones as adversaries.</span><span class="pt"><b>Com respeito pelo folclore.</b> Os ngen, os wekufü e os demais seres vêm da tradição mapuche, e o jogo os trata pelo que são: os protetores como protetores, os nocivos como adversários.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section aria-labelledby="h-para">
+    <p class="eyebrow"><span class="es">Para qué sirve</span><span class="en">What it's for</span><span class="pt">Para que serve</span></p>
+    <h2 id="h-para"><span class="es">Para jugar en serio y aprender de verdad</span><span class="en">For playing seriously and really learning</span><span class="pt">Para jogar a sério e aprender de verdade</span></h2>
+    <div class="uses">
+      <div class="use rv"><h3><span class="es">Aprender jugando</span><span class="en">Learning by playing</span><span class="pt">Aprender jogando</span></h3><p><span class="es">Los imperativos, la negación y las personas del verbo se fijan usándolos contra un chonchon, no con planillas. Una tabla de sonidos muestra cómo se pronuncia cada letra.</span><span class="en">Imperatives, negation and verb persons stick from using them against a chonchon, not from worksheets. A sounds chart shows how each letter is pronounced.</span><span class="pt">Os imperativos, a negação e as pessoas do verbo se fixam quando você os usa contra um chonchon, não em fichas de exercícios. Uma tabela de sons mostra como se pronuncia cada letra.</span></p></div>
+      <div class="use rv"><h3><span class="es">En familia</span><span class="en">At home</span><span class="pt">Em família</span></h3><p><span class="es">Un juego para turnarse con el teléfono, también lejos del Wallmapu y sin señal. Se puede leer en grafemario Unificado, Azümchefe o Ragileo, y el modo <span class="mapu">re mapudungun</span> esconde las traducciones hasta que las pidas.</span><span class="en">A game to take turns with on the phone, including far from Wallmapu and with no signal. It can be read in the Unificado, Azümchefe or Ragileo grafemario, and <span class="mapu">re mapudungun</span> mode hides the translations until you ask for them.</span><span class="pt">Um jogo para revezar o celular, inclusive longe do Wallmapu e sem sinal. Dá para ler no grafemario Unificado, Azümchefe ou Ragileo, e o modo <span class="mapu">re mapudungun</span> esconde as traduções até você pedir.</span></p></div>
+      <div class="use rv"><h3><span class="es">En el aula</span><span class="en">In the classroom</span><span class="pt">Na sala de aula</span></h3><p><span class="es">Como práctica entre clases de mapudungun, o para ver morfología aglutinante funcionando como mecánica de juego. El juego anota lo que a cada quien le cuesta y lo vuelve a preguntar en el <span class="mapu">wiñochillkatun</span>, el repaso; y un informe de kimün, para copiar o imprimir, le muestra al profe la precisión por tema y las palabras más difíciles.</span><span class="en">As practice between Mapudungun classes, or to watch agglutinative morphology working as a game mechanic. The game notes what each player finds hard and asks it again in the <span class="mapu">wiñochillkatun</span>, the review; and a kimün report, to copy or print, shows the teacher accuracy by topic and the hardest words.</span><span class="pt">Como prática entre aulas de mapudungun, ou para ver a morfologia aglutinante funcionando como mecânica de jogo. O jogo anota o que cada um acha difícil e pergunta de novo no <span class="mapu">wiñochillkatun</span>, a revisão; e um relatório de kimün, para copiar ou imprimir, mostra ao professor a precisão por tema e as palavras mais difíceis.</span></p></div>
+      <div class="use rv"><h3><span class="es">Con las otras apps</span><span class="en">With the other apps</span><span class="pt">Com os outros apps</span></h3><p><span class="es">Compañero del juego de niveles <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> y del diccionario <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: lo que se aprende allá, aquí se usa en combate.</span><span class="en">A companion to the levels game <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> and the dictionary <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: what you learn there, you use here in battle.</span><span class="pt">Companheiro do jogo de níveis <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> e do dicionário <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: o que se aprende lá, aqui se usa no combate.</span></p></div>
+    </div>
+    <p class="note rv" style="margin-top:28px"><span class="es"><b>Un complemento, no un reemplazo.</b> El mapudungun se aprende de verdad con su gente. El juego sirve para practicar, ganar confianza con el verbo y no perder el hilo entre una conversación y otra.</span><span class="en"><b>A companion, not a replacement.</b> Mapudungun is really learned from its people. The game is for practising, building confidence with the verb and keeping the thread between one conversation and the next.</span><span class="pt"><b>Um complemento, não um substituto.</b> O mapudungun se aprende de verdade com o seu povo. O jogo serve para praticar, ganhar confiança com o verbo e não perder o fio entre uma conversa e outra.</span></p>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="novedades" aria-labelledby="h-nov">
+    <p class="eyebrow"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></p>
+    <h2 id="h-nov"><span class="es">El juego sigue creciendo</span><span class="en">The game keeps growing</span><span class="pt">O jogo continua crescendo</span></h2>
+    <div class="news">
+      <ul class="feed" id="feed" aria-live="polite">
+        <li class="empty"><span class="es">Abre el juego para ver lo último: avisa solo cuando hay algo nuevo.</span><span class="en">Open the game to see the latest: it tells you when there is something new.</span><span class="pt">Abra o jogo para ver as novidades: ele avisa quando há algo novo.</span></li>
+      </ul>
+      <div class="ver">
+        <p><b><span class="es">Siempre al día</span><span class="en">Always up to date</span><span class="pt">Sempre atualizado</span></b></p>
+        <p><span class="es">No hay que reinstalar nada: la app instalada recibe la versión nueva la próxima vez que se abre con internet.</span><span class="en">There is nothing to reinstall: the installed app gets the new version the next time it opens online.</span><span class="pt">Não é preciso reinstalar nada: o app instalado recebe a versão nova na próxima vez que for aberto com internet.</span></p>
+        <p id="verline" hidden><span class="es">Versión actual:</span><span class="en">Current version:</span><span class="pt">Versão atual:</span> <code id="vercode"></code></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="preguntas" aria-labelledby="h-faq">
+    <p class="eyebrow"><span class="es">Preguntas</span><span class="en">Questions</span><span class="pt">Perguntas</span></p>
+    <h2 id="h-faq"><span class="es">Lo que más nos preguntan</span><span class="en">What people ask most</span><span class="pt">O que mais nos perguntam</span></h2>
+    <div class="faq">
+      <details><summary><span class="es">¿Cuánto cuesta?</span><span class="en">How much does it cost?</span><span class="pt">Quanto custa?</span></summary>
+        <p><span class="es">Nada. Es gratis, sin anuncios, sin compras dentro del juego y sin cuentas.</span><span class="en">Nothing. It is free, with no ads, no in-game purchases and no accounts.</span><span class="pt">Nada. É grátis, sem anúncios, sem compras dentro do jogo e sem contas.</span></p></details>
+      <details><summary><span class="es">¿Necesito saber mapudungun para jugar?</span><span class="en">Do I need to know Mapudungun to play?</span><span class="pt">Preciso saber mapudungun para jogar?</span></summary>
+        <p><span class="es">No. El juego empieza desde cero y explica en español, inglés o portugués. Quien ya sabe puede activar el modo <span class="mapu">re mapudungun</span>, que esconde las traducciones.</span><span class="en">No. The game starts from zero and explains in Spanish, English or Portuguese. If you already speak it, <span class="mapu">re mapudungun</span> mode hides the translations.</span><span class="pt">Não. O jogo começa do zero e explica em espanhol, inglês ou português. Quem já sabe pode ativar o modo <span class="mapu">re mapudungun</span>, que esconde as traduções.</span></p></details>
+      <details><summary><span class="es">¿En qué idiomas está?</span><span class="en">Which languages is it in?</span><span class="pt">Em que idiomas ele está?</span></summary>
+        <p><span class="es">Todo el mapudungun viene con explicaciones en español, inglés o portugués de Brasil; se cambia en el menú de inicio o en la configuración.</span><span class="en">All the Mapudungun comes with explanations in Spanish, English or Brazilian Portuguese; you switch on the start menu or in the settings.</span><span class="pt">Todo o mapudungun vem com explicações em espanhol, inglês ou português do Brasil; dá para trocar no menu inicial ou nas configurações.</span></p></details>
+      <details><summary><span class="es">¿Qué grafemario usa?</span><span class="en">Which grafemario does it use?</span><span class="pt">Que grafemario ele usa?</span></summary>
+        <p><span class="es">El que prefieras: Unificado, Azümchefe o Ragileo. Todo el texto en mapudungun cambia al instante, y la tabla de sonidos muestra cada letra en el grafemario elegido.</span><span class="en">Whichever you prefer: Unificado, Azümchefe or Ragileo. All the Mapudungun text switches instantly, and the sounds chart shows each letter in the grafemario you chose.</span><span class="pt">O que você preferir: Unificado, Azümchefe ou Ragileo. Todo o texto em mapudungun muda na hora, e a tabela de sons mostra cada letra no grafemario escolhido.</span></p></details>
+      <details><summary><span class="es">¿Funciona sin internet?</span><span class="en">Does it work offline?</span><span class="pt">Funciona sem internet?</span></summary>
+        <p><span class="es">Sí. Una vez abierto o instalado, se juega sin conexión. Con internet, se actualiza solo.</span><span class="en">Yes. Once opened or installed, it plays offline. When online, it updates itself.</span><span class="pt">Sim. Depois de aberto ou instalado, dá para jogar sem conexão. Com internet, ele se atualiza sozinho.</span></p></details>
+      <details><summary><span class="es">¿En qué aparatos se juega?</span><span class="en">What can I play it on?</span><span class="pt">Em que aparelhos dá para jogar?</span></summary>
+        <p><span class="es">En cualquier navegador moderno del computador (con teclado: flechas o WASD, Z para hablar, X para volver), en Android (APK o app web) y en iPhone o iPad (desde Safari). En el teléfono no hay botones en pantalla: un toque habla y el dedo guía el paso.</span><span class="en">In any modern browser on a computer (keyboard: arrows or WASD, Z to talk, X to go back), on Android (APK or web app) and on iPhone or iPad (from Safari). On a phone there are no on-screen buttons: a tap talks and your finger guides your steps.</span><span class="pt">Em qualquer navegador moderno no computador (com teclado: setas ou WASD, Z para falar, X para voltar), no Android (APK ou app web) e no iPhone ou iPad (pelo Safari). No celular não há botões na tela: um toque fala e o dedo guia os passos.</span></p></details>
+      <details><summary><span class="es">¿Dónde queda guardado mi avance? ¿Recogen datos?</span><span class="en">Where is my progress saved? Do you collect data?</span><span class="pt">Onde fica salvo meu progresso? Vocês coletam dados?</span></summary>
+        <p><span class="es">El avance se guarda solo en tu navegador o en la app, en tu propio aparato. No hay cuentas ni datos personales; el sitio público cuenta visitas de forma anónima, sin cookies.</span><span class="en">Progress is saved only in your browser or the app, on your own device. There are no accounts and no personal data; the public site counts visits anonymously, with no cookies.</span><span class="pt">O progresso fica salvo só no seu navegador ou no app, no seu próprio aparelho. Não há contas nem dados pessoais; o site público conta visitas de forma anônima, sem cookies.</span></p></details>
+      <details><summary><span class="es">¿Sirve para enseñar?</span><span class="en">Can I use it to teach?</span><span class="pt">Serve para ensinar?</span></summary>
+        <p><span class="es">Sí. Cada jugador tiene un informe de kimün con su precisión por tema y las palabras que más le cuestan, para copiar o imprimir. Funciona bien como práctica entre clases.</span><span class="en">Yes. Each player has a kimün report with their accuracy by topic and the words they find hardest, to copy or print. It works well as practice between classes.</span><span class="pt">Sim. Cada jogador tem um relatório de kimün com a precisão por tema e as palavras mais difíceis, para copiar ou imprimir. Funciona bem como prática entre as aulas.</span></p></details>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="instalar" aria-labelledby="h-inst">
+    <p class="eyebrow"><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></p>
+    <h2 id="h-inst"><span class="es">Llévalo en el teléfono</span><span class="en">Put it on your phone</span><span class="pt">Leve no celular</span></h2>
+    <p class="muted" style="margin-top:10px"><span class="dev" data-dev="and"><span class="es">Estás en Android: el APK es lo más rápido.</span><span class="en">You are on Android: the APK is the quickest way.</span><span class="pt">Você está no Android: o APK é o jeito mais rápido.</span></span><span class="dev" data-dev="ios"><span class="es">Estás en iPhone o iPad: instálalo desde Safari.</span><span class="en">You are on an iPhone or iPad: install it from Safari.</span><span class="pt">Você está num iPhone ou iPad: instale pelo Safari.</span></span><span class="dev" data-dev="pc"><span class="es">En el computador se juega en el navegador; para instalarlo, abre esta página en el teléfono.</span><span class="en">On a computer, just play in the browser; to install, open this page on your phone.</span><span class="pt">No computador, é só jogar no navegador; para instalar, abra esta página no celular.</span></span></p>
+    <div class="steps">
+      <div class="step" id="st-and"><h3>Android</h3>
+        <div class="ibtns">
+          <a class="btn" href="https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk" download><span class="es">⬇ Descargar la app (APK)</span><span class="en">⬇ Download the app (APK)</span><span class="pt">⬇ Baixar o app (APK)</span></a>
+          <a class="btn ghost" href="www/"><span class="es">Instalar desde Chrome</span><span class="en">Install from Chrome</span><span class="pt">Instalar pelo Chrome</span></a>
+        </div>
+        <p class="opt"><b><span class="es">Opción 1 · APK</span><span class="en">Option 1 · APK</span><span class="pt">Opção 1 · APK</span></b></p>
+        <ol><li><span class="es">Toca <b>Descargar la app (APK)</b>.</span><span class="en">Tap <b>Download the app (APK)</b>.</span><span class="pt">Toque em <b>Baixar o app (APK)</b>.</span></li>
+            <li><span class="es">Abre el archivo descargado. La primera vez, Android pide permiso para instalar apps desde el navegador: acéptalo una vez.</span><span class="en">Open the downloaded file. The first time, Android asks permission to install apps from your browser: allow it once.</span><span class="pt">Abra o arquivo baixado. Na primeira vez, o Android pede permissão para instalar apps pelo navegador: permita uma vez.</span></li>
+            <li><span class="es">Listo: la app se actualiza sola, porque carga siempre la versión más nueva del juego.</span><span class="en">Done: the app updates itself, because it always loads the newest version of the game.</span><span class="pt">Pronto: o app se atualiza sozinho, porque sempre carrega a versão mais nova do jogo.</span></li></ol>
+        <p class="opt"><b><span class="es">Opción 2 · app web</span><span class="en">Option 2 · web app</span><span class="pt">Opção 2 · app web</span></b></p>
+        <ol><li><span class="es">Toca <b>Instalar desde Chrome</b> para abrir el juego.</span><span class="en">Tap <b>Install from Chrome</b> to open the game.</span><span class="pt">Toque em <b>Instalar pelo Chrome</b> para abrir o jogo.</span></li>
+            <li><span class="es">Toca <b>Instalar la app</b> (o el menú ⋮ → <b>Instalar app</b>). Funciona sin conexión.</span><span class="en">Tap <b>Install the app</b> (or the ⋮ menu → <b>Install app</b>). It works offline.</span><span class="pt">Toque em <b>Instalar o app</b> (ou no menu ⋮ → <b>Instalar app</b>). Funciona sem internet.</span></li></ol>
+        <p class="muted" style="font-size:.9rem"><span class="es">Todas las versiones del APK están en <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">la página de descargas</a>.</span><span class="en">Every APK build is on <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">the downloads page</a>.</span><span class="pt">Todas as versões do APK estão na <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">página de downloads</a>.</span></p></div>
+      <div class="step" id="st-ios"><h3>iPhone / iPad</h3>
+        <div class="ibtns">
+          <a class="btn" href="www/"><span class="es">Abrir el juego en Safari</span><span class="en">Open the game in Safari</span><span class="pt">Abrir o jogo no Safari</span></a>
+          <button class="btn ghost" type="button" data-copy="game"><span class="es">Copiar el enlace</span><span class="en">Copy the link</span><span class="pt">Copiar o link</span></button>
+        </div>
+        <ol><li><span class="es">Toca <b>Abrir el juego en Safari</b> (en otro navegador, copia el enlace y pégalo en Safari).</span><span class="en">Tap <b>Open the game in Safari</b> (in another browser, copy the link and paste it into Safari).</span><span class="pt">Toque em <b>Abrir o jogo no Safari</b> (em outro navegador, copie o link e cole no Safari).</span></li>
+            <li><span class="es">Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> → <b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</span><span class="en">Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> → <b>Add to Home Screen</b> → <b>Add</b>.</span><span class="pt">Toque em <b>Compartilhar</b> <span aria-hidden="true">⬆︎</span> → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</span></li>
+            <li><span class="es">Ábrelo desde el ícono: pantalla completa y sin conexión.</span><span class="en">Open it from the icon: full screen and offline.</span><span class="pt">Abra pelo ícone: tela cheia e sem internet.</span></li></ol></div>
+    </div>
+    <div class="cta" style="margin-top:22px"><a class="btn big" href="www/"><span aria-hidden="true">▶</span><span class="es">Abrir el juego</span><span class="en">Open the game</span><span class="pt">Abrir o jogo</span></a></div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="compartir" aria-labelledby="h-share">
+    <p class="eyebrow"><span class="es">Compartir y prensa</span><span class="en">Share and press</span><span class="pt">Compartilhar e imprensa</span></p>
+    <h2 id="h-share"><span class="es">Ayuda a que más gente lo juegue</span><span class="en">Help more people play it</span><span class="pt">Ajude mais gente a jogar</span></h2>
+    <div class="press">
+      <div>
+        <p class="muted"><span class="es">Para redes, un boletín, una clase o un medio. El enlace abre esta página en el idioma que tengas elegido.</span><span class="en">For social media, a newsletter, a class or the press. The link opens this page in the language you have selected.</span><span class="pt">Para redes sociais, uma newsletter, uma aula ou a imprensa. O link abre esta página no idioma que você escolheu.</span></p>
+        <div class="cta">
+          <button class="btn" type="button" id="sharebtn"><span class="es">Compartir</span><span class="en">Share</span><span class="pt">Compartilhar</span></button>
+          <button class="btn ghost" type="button" data-copy="site"><span class="es">Copiar el enlace</span><span class="en">Copy the link</span><span class="pt">Copiar o link</span></button>
+        </div>
+        <p class="eyebrow" style="margin-top:10px"><span class="es">Texto breve</span><span class="en">Short description</span><span class="pt">Texto curto</span></p>
+        <p class="blurb" id="blurb"><span class="es">Kewün Newen («la fuerza de la lengua») es un RPG gratuito al estilo de los clásicos de 16 bits para aprender mapudungun: la gramática es el sistema de batalla y cada golpe es un verbo bien conjugado. En español, inglés y portugués; funciona en el teléfono y sin conexión.</span><span class="en">Kewün Newen (“the strength of the language”) is a free 16-bit-style RPG for learning Mapudungun: the grammar is the battle system and every blow is a well-conjugated verb. In Spanish, English and Portuguese; it runs on phones and offline.</span><span class="pt">Kewün Newen (“a força da língua”) é um RPG gratuito no estilo dos clássicos de 16 bits para aprender mapudungun: a gramática é o sistema de batalha e cada golpe é um verbo bem conjugado. Em espanhol, inglês e português; funciona no celular e sem internet.</span></p>
+        <div><button class="btn ghost" type="button" data-copy="blurb"><span class="es">Copiar el texto</span><span class="en">Copy the text</span><span class="pt">Copiar o texto</span></button></div>
+      </div>
+      <div>
+        <p class="muted"><span class="es">Imágenes en alta resolución y el ícono, libres para notas sobre el juego (toca para descargar).</span><span class="en">High-resolution screens and the icon, free to use in coverage of the game (tap to download).</span><span class="pt">Imagens em alta resolução e o ícone, livres para matérias sobre o jogo (toque para baixar).</span></p>
+        <div class="dl">
+          <a href="acerca/img/battle.jpg" download="kewun-newen-batalla.jpg"><img src="acerca/img/battle-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/title.jpg" download="kewun-newen-inicio.jpg"><img src="acerca/img/title-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/boss.jpg" download="kewun-newen-jefe.jpg"><img src="acerca/img/boss-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/waria.jpg" download="kewun-newen-santiago.jpg"><img src="acerca/img/waria-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/pewen.jpg" download="kewun-newen-pewen.jpg"><img src="acerca/img/pewen-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/lof.jpg" download="kewun-newen-lof.jpg"><img src="acerca/img/lof-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="acerca/img/dungeon.jpg" download="kewun-newen-caverna.jpg"><img src="acerca/img/dungeon-480.webp" alt="" loading="lazy" width="480" height="322"></a>
+          <a href="www/icon-512.png" download="kewun-newen-icono.png" style="background:var(--panel);display:grid;place-items:center"><img src="www/icon-192.png" alt="" loading="lazy" width="96" height="96" style="width:56%;image-rendering:pixelated"></a>
+        </div>
+        <p class="muted" style="font-size:.9rem"><span class="es">Créditos: Kewün Newen, de Brandon M. A. Rogers.</span><span class="en">Credit: Kewün Newen, by Brandon M. A. Rogers.</span><span class="pt">Créditos: Kewün Newen, de Brandon M. A. Rogers.</span></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section aria-labelledby="h-fuentes" style="padding-block:clamp(36px,6vw,56px)">
+    <p class="eyebrow" id="h-fuentes"><span class="es">Fuentes</span><span class="en">Sources</span><span class="pt">Fontes</span></p>
+    <ol class="refs" style="margin-top:14px">
+      <li>Augusta, F. J. de. (1916). <i>Diccionario araucano-español y español-araucano</i>. Imprenta Universitaria.</li>
+      <li>Duan, M., Fasola, C., Rallabandi, S. K., Vega, R., Anastasopoulos, A., Levin, L., &amp; Black, A. W. (2020). A resource for computational experiments on Mapudungun. In <i>Proceedings of the Twelfth Language Resources and Evaluation Conference</i> (pp. 2872–2877). European Language Resources Association. <a href="https://aclanthology.org/2020.lrec-1.350/" target="_blank" rel="noopener">aclanthology.org/2020.lrec-1.350</a></li>
+      <li>Smeets, I. (2008). <i>A grammar of Mapuche</i>. Mouton de Gruyter.</li>
+    </ol>
+  </section>
+  <footer>
+    <span>Kewün Newen · <span class="es">gratuito</span><span class="en">free</span><span class="pt">gratuito</span></span>
+    <nav aria-label="Más"><a href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a><a href="https://brogers36.github.io/Mapudungukeain/acerca/">Mapudungukeaiñ Fill Püle</a><a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/">Tañi Nemülkawe</a><a href="#top" aria-label="Arriba">↑</a></nav>
+    <span>© 2026 Brandon M. A. Rogers · <span class="es">Todos los derechos reservados. Prohibido usar este sitio para entrenar inteligencia artificial</span><span class="en">All rights reserved. No use of this site to train artificial intelligence</span><span class="pt">Todos os direitos reservados. Proibido usar este site para treinar inteligência artificial</span></span>
+  </footer>
+</div>
+<div class="band" aria-hidden="true"></div>
+
+<dialog id="lb" class="lb" aria-label="Imágenes">
+  <div class="lbwrap">
+    <button class="xbtn" type="button" data-close aria-label="Cerrar">✕</button>
+    <figure><img id="lbimg" alt="" width="960" height="644"><figcaption id="lbcap"></figcaption></figure>
+    <button class="lbprev lbnav" type="button" id="lbprev" aria-label="Anterior">‹</button>
+    <button class="lbnext lbnav" type="button" id="lbnext" aria-label="Siguiente">›</button>
+    <p class="lbcount" id="lbcount"></p>
+  </div>
+</dialog>
+
+<dialog id="pd" class="pd" aria-label="Kewün Newen">
+  <div class="frame"><button class="xbtn" type="button" data-close aria-label="Cerrar">✕</button><iframe id="pframe" title="Kewün Newen" allow="autoplay; fullscreen" loading="lazy"></iframe></div>
+  <div class="bar"><span><span class="es">Haz clic en el juego para usar el teclado: flechas o WASD, Z para hablar, X para volver, M para el menú. Tu avance se guarda igual que en la página del juego.</span><span class="en">Click the game to use the keyboard: arrows or WASD, Z to talk, X to go back, M for the menu. Your progress is saved just as on the game page.</span><span class="pt">Clique no jogo para usar o teclado: setas ou WASD, Z para falar, X para voltar, M para o menu. Seu progresso fica salvo do mesmo jeito que na página do jogo.</span></span><a class="btn ghost" href="www/"><span class="es">Pantalla completa</span><span class="en">Full screen</span><span class="pt">Tela cheia</span></a></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement; root.classList.add("js");
+  var SITE="https://brogers36.github.io/Kewun-ni-Newen/";
+  var LANGS=["es","en","pt"], cur="es";
+  var T={ // short strings set from script
+    copied:{es:"¡Enlace copiado!",en:"Link copied!",pt:"Link copiado!"},
+    tcopied:{es:"¡Texto copiado!",en:"Text copied!",pt:"Texto copiado!"},
+    upd:{es:"Actualizado el ",en:"Updated ",pt:"Atualizado em "},
+    close:{es:"Cerrar",en:"Close",pt:"Fechar"}, prev:{es:"Anterior",en:"Previous",pt:"Anterior"}, next:{es:"Siguiente",en:"Next",pt:"Próxima"},
+    menu:{es:"Menú",en:"Menu",pt:"Menu"}, of:{es:" de ",en:" of ",pt:" de "},
+    shareT:{es:"Kewün Newen, el RPG para aprender mapudungun",en:"Kewün Newen, the RPG for learning Mapudungun",pt:"Kewün Newen, o RPG para aprender mapudungun"},
+    doc:{es:"Kewün Newen · El RPG para aprender mapudungun",en:"Kewün Newen · The RPG for learning Mapudungun",pt:"Kewün Newen · O RPG para aprender mapudungun"}
+  };
+  // gallery captions (also the alt text of the big image)
+  var SHOTS=[
+    ["battle",{es:"Millaray en batalla en la costa: acaba de armar la orden «Amutunge!», ¡vete!",en:"Millaray in battle on the coast: she has just built the order “Amutunge!”, go away!",pt:"Millaray em batalha no litoral: ela acabou de montar a ordem “Amutunge!” (“vá embora!”)."}],
+    ["title",{es:"La pantalla de inicio: Millaray, Ayelen, Llanka y Kallfürüngi frente al mar, bajo el volcán.",en:"The title screen: Millaray, Ayelen, Llanka and Kallfürüngi by the sea, beneath the volcano.",pt:"A tela inicial: Millaray, Ayelen, Llanka e Kallfürüngi diante do mar, sob o vulcão."}],
+    ["pewen",{es:"El bosque de pewen en la cordillera, con un cherufe rondando.",en:"The pewen forest in the cordillera, with a cherufe lurking.",pt:"A floresta de pewen na cordilheira, com um cherufe rondando."}],
+    ["lof",{es:"Un lof lafkenche: ruka, cancha de palin y gente conversando en mapudungun.",en:"A Lafkenche lof: a ruka, a palin field and people chatting in Mapudungun.",pt:"Um lof lafkenche: ruka, campo de palin e gente conversando em mapudungun."}],
+    ["dungeon",{es:"Una caverna con antorchas, piedras para empujar y rejas.",en:"A dungeon with torches, stones to push and barred gates.",pt:"Uma caverna com tochas, pedras para empurrar e grades."}],
+    ["boss",{es:"Ayelen frente a Elëngasëm, gigante de piedra y sal, entre barreras de luz.",en:"Ayelen faces Elëngasëm, a giant of stone and salt, among light barriers.",pt:"Ayelen diante de Elëngasëm, gigante de pedra e sal, entre barreiras de luz."}],
+    ["waria",{es:"El metro de Santiago y Ngamleftripael, la araña de las líneas del metro.",en:"The Santiago metro and Ngamleftripael, the spider of the metro lines.",pt:"O metrô de Santiago e Ngamleftripael, a aranha das linhas do metrô."}],
+    ["olvido",{es:"Una tierra gris robada por el olvido, y alguien que pide ayuda.",en:"A grey land stolen by forgetting, and someone asking for help.",pt:"Uma terra cinzenta roubada pelo esquecimento, e alguém pedindo ajuda."}]
+  ];
+  function t(k){ return (T[k]&&T[k][cur])||T[k].es; }
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  /* ---- language: ?lang= > saved > browser > es ---- */
+  function pick(){
+    var q=(location.search.match(/[?&]lang=(es|en|pt)/)||[])[1]; if(q) return q;
+    var s=load("kewun_promo_lang"); if(LANGS.indexOf(s)>=0) return s;
+    var nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"es"]);
+    for(var i=0;i<nl.length;i++){ var c=String(nl[i]).slice(0,2).toLowerCase(); if(LANGS.indexOf(c)>=0) return c; }
+    return "es";
+  }
+  var listeners=[];
+  function set(l,save){
+    cur=l; root.setAttribute("data-l",l); root.lang=(l==="pt"?"pt-BR":l);
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-set")===l)); });
+    document.title=t("doc");
+    document.querySelectorAll("[data-close]").forEach(function(b){ b.setAttribute("aria-label",t("close")); });
+    var mb=document.getElementById("menubtn"); if(mb) mb.setAttribute("aria-label",t("menu"));
+    document.getElementById("lbprev").setAttribute("aria-label",t("prev")); document.getElementById("lbnext").setAttribute("aria-label",t("next"));
+    if(save) store("kewun_promo_lang",l);
+    listeners.forEach(function(f){ try{ f(); }catch(e){} });
+  }
+  set(pick(),false);
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click",function(){ set(b.getAttribute("data-set"),true); }); });
+
+  /* ---- toast / copy / share ---- */
+  var toast=document.getElementById("toast"), tt=0;
+  function say(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove("show"); },1900); }
+  function siteUrl(){ return SITE+(cur==="es"?"":"?lang="+cur); }
+  function copy(text,msg){
+    function fb(){ var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); if(ok) say(msg); else window.prompt("",text); }
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ say(msg); },fb); else fb();
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click",function(){
+    var k=b.getAttribute("data-copy");
+    if(k==="game") copy(SITE+"www/",t("copied"));
+    else if(k==="site") copy(siteUrl(),t("copied"));
+    else { var el=document.querySelector("#blurb ."+cur); copy((el?el.textContent:"")+" "+siteUrl(),t("tcopied")); }
+  }); });
+  document.getElementById("sharebtn").addEventListener("click",function(){
+    var el=document.querySelector("#blurb ."+cur), data={title:"Kewün Newen",text:t("shareT"),url:siteUrl()};
+    if(navigator.share) navigator.share(data).catch(function(){}); else copy(siteUrl(),t("copied"));
+  });
+
+  /* ---- top bar: shadow, mobile menu, active section ---- */
+  var top=document.getElementById("top"), nav=document.getElementById("nav"), mb=document.getElementById("menubtn");
+  function onScroll(){ top.classList.toggle("scrolled",window.scrollY>8); }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  mb.addEventListener("click",function(){ var o=nav.classList.toggle("open"); mb.setAttribute("aria-expanded",String(o)); });
+  nav.addEventListener("click",function(e){ if(e.target.closest("a")){ nav.classList.remove("open"); mb.setAttribute("aria-expanded","false"); } });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&nav.classList.contains("open")){ nav.classList.remove("open"); mb.setAttribute("aria-expanded","false"); mb.focus(); } });
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window){
+    var links={}; nav.querySelectorAll('a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
+    var so=new IntersectionObserver(function(es){ es.forEach(function(en){ var a=links[en.target.id]; if(a) a.classList.toggle("on",en.isIntersecting); }); },{rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(links).forEach(function(id){ var s=document.getElementById(id); if(s) so.observe(s); });
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); } }); },{rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".rv").forEach(function(el){ ro.observe(el); });
+  } else document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+
+  /* ---- hero slideshow ---- */
+  (function(){
+    var box=document.getElementById("slides"), imgs=[].slice.call(box.querySelectorAll("img")), i=0, timer=0, paused=false;
+    if(imgs.length<2) return;
+    var dots=document.createElement("div"); dots.className="dots";
+    imgs.forEach(function(im,k){ var d=document.createElement("button"); d.type="button"; d.setAttribute("aria-label",String(k+1)); d.addEventListener("click",function(){ show(k); restart(); }); dots.appendChild(d); });
+    box.appendChild(dots);
+    function prep(im){ var s=im.getAttribute("data-src"); if(s){ im.srcset=s+"-480.webp 480w, "+s+".webp 960w"; im.sizes="(max-width:800px) 96vw, 760px"; im.src=s+".jpg?v=3"; im.removeAttribute("data-src"); } }
+    function show(k){ prep(imgs[k]); imgs[i].classList.remove("on"); i=k; imgs[i].classList.add("on");
+      [].forEach.call(dots.children,function(d,j){ d.setAttribute("aria-current",String(j===i)); });
+      prep(imgs[(i+1)%imgs.length]); }
+    function restart(){ clearInterval(timer); if(!reduce&&!paused) timer=setInterval(function(){ if(!document.hidden) show((i+1)%imgs.length); },5200); }
+    box.addEventListener("mouseenter",function(){ paused=true; restart(); }); box.addEventListener("mouseleave",function(){ paused=false; restart(); });
+    show(0); restart();
+  })();
+
+  /* ---- lightbox ---- */
+  (function(){
+    var lb=document.getElementById("lb"), img=document.getElementById("lbimg"), cap=document.getElementById("lbcap"), cnt=document.getElementById("lbcount"), i=0, x0=null;
+    if(!lb.showModal){ document.querySelectorAll("#gal button").forEach(function(b){ b.addEventListener("click",function(){ location.href="acerca/img/"+SHOTS[+b.getAttribute("data-i")][0]+".jpg"; }); }); return; }
+    function draw(){ var s=SHOTS[i]; img.src="acerca/img/"+s[0]+".webp"; img.alt=s[1][cur]; cap.textContent=s[1][cur]; cnt.textContent=(i+1)+t("of")+SHOTS.length;
+      new Image().src="acerca/img/"+SHOTS[(i+1)%SHOTS.length][0]+".webp"; }
+    function go(d){ i=(i+d+SHOTS.length)%SHOTS.length; draw(); }
+    document.querySelectorAll("#gal button").forEach(function(b){
+      var k=+b.getAttribute("data-i"); b.setAttribute("aria-label",SHOTS[k][1].es);
+      b.addEventListener("click",function(){ i=k; draw(); lb.showModal(); });
+    });
+    listeners.push(function(){ document.querySelectorAll("#gal button").forEach(function(b){ b.setAttribute("aria-label",SHOTS[+b.getAttribute("data-i")][1][cur]); }); if(lb.open) draw(); });
+    document.getElementById("lbprev").addEventListener("click",function(){ go(-1); });
+    document.getElementById("lbnext").addEventListener("click",function(){ go(1); });
+    lb.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft") go(-1); else if(e.key==="ArrowRight") go(1); });
+    lb.addEventListener("click",function(e){ if(e.target===lb) lb.close(); });
+    lb.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+    lb.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>45) go(dx<0?1:-1); x0=null; });
+  })();
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){ b.addEventListener("click",function(){ b.closest("dialog").close(); }); });
+
+  /* ---- play here (desktop: a dialog with the game; phones go to the game page) ---- */
+  (function(){
+    var btn=document.getElementById("tryhere"), pd=document.getElementById("pd"), fr=document.getElementById("pframe");
+    var big=window.matchMedia&&window.matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+    if(!pd.showModal||!big) return;
+    btn.hidden=false;
+    btn.addEventListener("click",function(){ if(!fr.getAttribute("src")) fr.setAttribute("src","www/"); pd.showModal(); setTimeout(function(){ try{ fr.focus(); fr.contentWindow.focus(); }catch(e){} },300); });
+    pd.addEventListener("close",function(){ fr.removeAttribute("src"); }); // stops the game and its music
+  })();
+
+  /* ---- install hint ---- */
+  (function(){
+    var ua=navigator.userAgent, ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+    var dev=and?"and":ios?"ios":"pc";
+    document.querySelectorAll(".dev").forEach(function(s){ s.hidden=s.getAttribute("data-dev")!==dev; });
+    var m=document.getElementById(and?"st-and":ios?"st-ios":""); if(m) m.classList.add("mine");
+  })();
+
+  /* ---- live data: numbers, news, last update (each fails quietly to the baked-in text) ---- */
+  function get(url,type){ return fetch(url,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return type==="json"?r.json():r.text(); }); }
+  get("www/stats.json","json").then(function(s){
+    document.querySelectorAll("[data-stat]").forEach(function(el){ var v=s[el.getAttribute("data-stat")]; if(typeof v==="number"&&v>0) el.textContent=String(v); });
+  }).catch(function(){});
+  function fmt(d,opt){ try{ return d.toLocaleDateString(cur==="pt"?"pt-BR":cur==="en"?"en-US":"es-CL",opt); }catch(e){ return d.toISOString().slice(0,10); } }
+  var news=null, built=null;
+  function drawNews(){
+    var feed=document.getElementById("feed");
+    if(news&&news.length){
+      feed.innerHTML="";
+      news.slice(0,6).forEach(function(it){
+        var li=document.createElement("li"), tm=document.createElement("time"), p=document.createElement("span"), d=new Date(it.id+"Z");
+        tm.dateTime=it.id; tm.textContent=isNaN(d)?it.id.slice(0,10):fmt(d,{day:"numeric",month:"short",year:"numeric"});
+        p.textContent=it[cur]||it.es||it.en||"";
+        li.appendChild(tm); li.appendChild(p);
+        if(it.url&&/^https:\/\//.test(it.url)){ var a=document.createElement("a"); a.href=it.url; a.textContent="→"; a.style.marginLeft="6px"; a.rel="noopener"; p.appendChild(a); }
+        feed.appendChild(li);
+      });
+    }
+    if(built){
+      document.getElementById("updtxt").textContent=t("upd")+fmt(built,{day:"numeric",month:"long",year:"numeric"});
+      document.getElementById("updated").hidden=false;
+    }
+  }
+  listeners.push(drawNews);
+  get("www/novedades.json","json").then(function(j){ news=(j&&j.items||[]).filter(function(x){ return x&&x.id; }); drawNews(); }).catch(function(){});
+  get("www/version.txt","text").then(function(v){
+    v=String(v).trim(); var m=v.match(/-(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
+    if(m) built=new Date(+m[1],+m[2]-1,+m[3]);
+    if(/^[\w.-]{3,40}$/.test(v)){ document.getElementById("vercode").textContent=v; document.getElementById("verline").hidden=false; }
+    drawNews();
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){ if(location.protocol!=='https:'||location.hostname!=='brogers36.github.io') return;
+  try{ new Image().src='https://brogers36.goatcounter.com/count?p='+encodeURIComponent(location.pathname)+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2); }catch(e){} })();
+</script>
+</body>
 </html>

@@ -24,6 +24,10 @@ Open `www/index.html` in any modern browser. It is one self-contained file and n
 
 Controls: arrow keys or WASD to move; Z, Space or Enter for A (talk, confirm); X, Escape or Backspace for B (back); M for the menu; N to mute. On a phone there are no on-screen buttons: tap to talk, confirm or advance speech; hold a finger down and drag to walk (keep holding to keep walking, lift to stop); swipe to scroll a menu; two-finger tap to go back; long-press for the pause menu. The phone app runs in landscape.
 
+## Website
+
+`index.html` at the repository root is the official website (https://brogers36.github.io/Kewun-ni-Newen/); the game itself is at `www/`. The site is trilingual (es/en/pt; `?lang=` picks one) and reads three files live: `www/stats.json` (the numbers, refreshed by `tools/sitestats.py`, which `build.py` runs when playwright is installed), `www/novedades.json` (news; `tools/novedad.py ... --pt "..."` adds Portuguese) and `www/version.txt` (last update). Screens are in `acerca/img/` (jpg plus webp, full and 480 px). `acerca/` now redirects to the root, and `404.html` catches stray links.
+
 ## Repository layout
 
 ```

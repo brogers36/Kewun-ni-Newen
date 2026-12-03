@@ -26,3 +26,6 @@ os.makedirs(out,exist_ok=True)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(head+js+'\n</script>\n</body>\n</html>\n')
 if not MASTER:open(os.path.join(out,'version.txt'),'w',encoding='utf-8').write(BUILD+'\n')
 print('built',os.path.relpath(os.path.join(out,'index.html'),ROOT),BUILD)
+if not MASTER and '--no-stats' not in sys.argv:  # refresh the website's numbers (www/stats.json); skipped quietly without playwright
+    try:subprocess.run([sys.executable,os.path.join(ROOT,'tools','sitestats.py')],cwd=ROOT,capture_output=True,timeout=90)
+    except Exception:pass
