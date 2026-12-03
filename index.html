@@ -75,6 +75,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 section{padding-block:clamp(48px,8vw,88px)}
 /* languages: Spanish by default, so the page reads without JavaScript */
 html:not([data-l="en"]) .en, html:not([data-l="pt"]) .pt, html[data-l="en"] .es, html[data-l="pt"] .es{display:none}
+/* tabs: each panel is one page of the site; without JavaScript everything shows in one scroll */
+.js .panel{display:none}
+.js .panel.on{display:block;animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .panel.on{animation:none}}
+.explore{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-block:0 clamp(44px,7vw,72px)}
+.tile{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1.5px solid var(--panel2);border-radius:12px;padding:16px;text-decoration:none;color:var(--muted);font-size:.93rem}
+.tile b{font-family:var(--display);font-weight:400;color:var(--ink);font-size:1.1rem}
+.tile:hover,.tile:focus-visible{border-color:var(--gold)}
+@media (max-width:860px){.explore{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.explore{grid-template-columns:1fr}}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:rgba(10,13,31,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--panel2)}
@@ -83,7 +94,7 @@ html:not([data-l="en"]) .en, html:not([data-l="pt"]) .pt, html[data-l="en"] .es,
 .brand img{width:30px;height:30px;border-radius:7px;image-rendering:pixelated}
 nav.links{display:flex;gap:4px;align-items:center}
 nav.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 10px;border-radius:8px}
-nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--panel)}
+nav.links a:hover,nav.links a.on,nav.links a[aria-current="page"]{color:var(--ink);background:var(--panel)}
 nav.links a.play{background:var(--gold);color:#141233;margin-left:4px}
 .lang{display:inline-flex;border:1.5px solid var(--panel2);border-radius:999px;overflow:hidden;flex:none}
 .lang button{all:unset;cursor:pointer;padding:6px 11px;font-weight:700;font-size:.82rem;color:var(--muted)}
@@ -262,12 +273,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 <div class="band" aria-hidden="true"></div>
 <header class="top" id="top">
   <div class="wrap topin">
-    <a class="brand" href="#main"><img src="www/icon-192.png" alt="" width="30" height="30"><span>Kewün Newen</span></a>
+    <a class="brand" href="#inicio"><img src="www/icon-192.png" alt="" width="30" height="30"><span>Kewün Newen</span></a>
     <nav class="links" id="nav" aria-label="Secciones">
       <a href="#como"><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></a>
       <a href="#videos"><span class="es">Videos</span><span class="en">Videos</span><span class="pt">Vídeos</span></a>
-      <a href="#galeria"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></a>
       <a href="#novedades"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></a>
+      <a href="#sobre"><span class="es">Sobre el juego</span><span class="en">About</span><span class="pt">Sobre o jogo</span></a>
       <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span><span class="pt">Perguntas</span></a>
       <a href="manual/"><span class="es">Manual</span><span class="en">Manual</span><span class="pt">Manual</span></a>
       <a href="#apps"><span class="es">Más apps</span><span class="en">More apps</span><span class="pt">Mais apps</span></a>
@@ -283,9 +294,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   </div>
 </header>
 
+<main id="main">
+<div class="panel" id="p-inicio">
+
 <div class="wrap">
-  <main id="main">
-  <section class="hero" aria-labelledby="t">
+  <section class="hero" id="inicio" aria-labelledby="t">
     <div class="copy">
       <p class="eyebrow"><span class="es">Un RPG para aprender mapudungun</span><span class="en">An RPG for learning Mapudungun</span><span class="pt">Um RPG para aprender mapudungun</span></p>
       <h1 id="t">Kewün <span>Newen</span></h1>
@@ -314,7 +327,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       <img data-src="acerca/img/lof" alt="" width="960" height="644">
     </div>
   </section>
-  </main>
 </div>
 
 <div class="band" aria-hidden="true"></div>
@@ -326,6 +338,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   </section>
 </div>
 
+<div class="wrap">
+  <section class="explore" aria-label="Kewün Newen">
+    <a class="tile" href="#como"><b><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></b><span><span class="es">La gramática como sistema de batalla, las cinco tierras y la waria.</span><span class="en">Grammar as the battle system, the five lands and the city.</span><span class="pt">A gramática como sistema de batalha, as cinco terras e a waria.</span></span></a>
+    <a class="tile" href="#videos"><b><span class="es">Videos e imágenes</span><span class="en">Videos and screens</span><span class="pt">Vídeos e imagens</span></b><span><span class="es">Partidas reales, con su música.</span><span class="en">Real play, with its music.</span><span class="pt">Partidas reais, com a música.</span></span></a>
+    <a class="tile" href="manual/"><b><span class="es">Manual del jugador</span><span class="en">Player's manual</span><span class="pt">Manual do jogador</span></b><span><span class="es">La historia, los personajes y cómo se juega.</span><span class="en">The story, the characters and how to play.</span><span class="pt">A história, os personagens e como se joga.</span></span></a>
+    <a class="tile" href="#instalar"><b><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></b><span><span class="es">En Android, iPhone o el computador, gratis y sin conexión.</span><span class="en">On Android, iPhone or a computer, free and offline.</span><span class="pt">No Android, no iPhone ou no computador, grátis e sem internet.</span></span></a>
+  </section>
+</div>
+</div>
+<div class="panel" id="p-juego">
 <div class="band" aria-hidden="true"></div>
 <div class="wrap">
   <section id="como" aria-labelledby="h-batalla">
@@ -418,6 +440,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   </section>
 </div>
 
+</div>
+<div class="panel" id="p-videos">
 <div class="band" aria-hidden="true"></div>
 <div class="wrap">
   <section id="videos" aria-labelledby="h-vid">
@@ -456,9 +480,31 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   </section>
 </div>
 
+</div>
+<div class="panel" id="p-novedades">
 <div class="band" aria-hidden="true"></div>
 <div class="wrap">
-  <section aria-labelledby="h-hizo">
+  <section id="novedades" aria-labelledby="h-nov">
+    <p class="eyebrow"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></p>
+    <h2 id="h-nov"><span class="es">El juego sigue creciendo</span><span class="en">The game keeps growing</span><span class="pt">O jogo continua crescendo</span></h2>
+    <div class="news">
+      <ul class="feed" id="feed" aria-live="polite">
+        <li class="empty"><span class="es">Abre el juego para ver lo último: avisa solo cuando hay algo nuevo.</span><span class="en">Open the game to see the latest: it tells you when there is something new.</span><span class="pt">Abra o jogo para ver as novidades: ele avisa quando há algo novo.</span></li>
+      </ul>
+      <div class="ver">
+        <p><b><span class="es">Siempre al día</span><span class="en">Always up to date</span><span class="pt">Sempre atualizado</span></b></p>
+        <p><span class="es">No hay que reinstalar nada: la app instalada recibe la versión nueva la próxima vez que se abre con internet.</span><span class="en">There is nothing to reinstall: the installed app gets the new version the next time it opens online.</span><span class="pt">Não é preciso reinstalar nada: o app instalado recebe a versão nova na próxima vez que for aberto com internet.</span></p>
+        <p id="verline" hidden><span class="es">Versión actual:</span><span class="en">Current version:</span><span class="pt">Versão atual:</span> <code id="vercode"></code></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</div>
+<div class="panel" id="p-sobre">
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="sobre" aria-labelledby="h-hizo">
     <p class="eyebrow"><span class="es">Cómo se hizo</span><span class="en">How it was made</span><span class="pt">Como foi feito</span></p>
     <h2 id="h-hizo"><span class="es">Cada forma, revisada contra el habla real</span><span class="en">Every form checked against real speech</span><span class="pt">Cada forma, conferida com a fala real</span></h2>
     <div class="split">
@@ -490,99 +536,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       <div class="use rv"><h3><span class="es">Con las otras apps</span><span class="en">With the other apps</span><span class="pt">Com os outros apps</span></h3><p><span class="es">Compañero del juego de niveles <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> y del diccionario <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: lo que se aprende allá, aquí se usa en combate.</span><span class="en">A companion to the levels game <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> and the dictionary <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: what you learn there, you use here in battle.</span><span class="pt">Companheiro do jogo de níveis <a href="https://brogers36.github.io/Mapudungukeain/acerca/"><span class="mapu">Mapudungukeaiñ Fill Püle</span></a> e do dicionário <a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/"><span class="mapu">Tañi Nemülkawe</span></a>: o que se aprende lá, aqui se usa no combate.</span></p></div>
     </div>
     <p class="note rv" style="margin-top:28px"><span class="es"><b>Un complemento, no un reemplazo.</b> El mapudungun se aprende de verdad con su gente. El juego sirve para practicar, ganar confianza con el verbo y no perder el hilo entre una conversación y otra.</span><span class="en"><b>A companion, not a replacement.</b> Mapudungun is really learned from its people. The game is for practising, building confidence with the verb and keeping the thread between one conversation and the next.</span><span class="pt"><b>Um complemento, não um substituto.</b> O mapudungun se aprende de verdade com o seu povo. O jogo serve para praticar, ganhar confiança com o verbo e não perder o fio entre uma conversa e outra.</span></p>
-  </section>
-</div>
-
-<div class="band" aria-hidden="true"></div>
-<div class="wrap">
-  <section id="novedades" aria-labelledby="h-nov">
-    <p class="eyebrow"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></p>
-    <h2 id="h-nov"><span class="es">El juego sigue creciendo</span><span class="en">The game keeps growing</span><span class="pt">O jogo continua crescendo</span></h2>
-    <div class="news">
-      <ul class="feed" id="feed" aria-live="polite">
-        <li class="empty"><span class="es">Abre el juego para ver lo último: avisa solo cuando hay algo nuevo.</span><span class="en">Open the game to see the latest: it tells you when there is something new.</span><span class="pt">Abra o jogo para ver as novidades: ele avisa quando há algo novo.</span></li>
-      </ul>
-      <div class="ver">
-        <p><b><span class="es">Siempre al día</span><span class="en">Always up to date</span><span class="pt">Sempre atualizado</span></b></p>
-        <p><span class="es">No hay que reinstalar nada: la app instalada recibe la versión nueva la próxima vez que se abre con internet.</span><span class="en">There is nothing to reinstall: the installed app gets the new version the next time it opens online.</span><span class="pt">Não é preciso reinstalar nada: o app instalado recebe a versão nova na próxima vez que for aberto com internet.</span></p>
-        <p id="verline" hidden><span class="es">Versión actual:</span><span class="en">Current version:</span><span class="pt">Versão atual:</span> <code id="vercode"></code></p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="band" aria-hidden="true"></div>
-<div class="wrap">
-  <section id="preguntas" aria-labelledby="h-faq">
-    <p class="eyebrow"><span class="es">Preguntas</span><span class="en">Questions</span><span class="pt">Perguntas</span></p>
-    <h2 id="h-faq"><span class="es">Lo que más nos preguntan</span><span class="en">What people ask most</span><span class="pt">O que mais nos perguntam</span></h2>
-    <div class="faq">
-      <details><summary><span class="es">¿Cuánto cuesta?</span><span class="en">How much does it cost?</span><span class="pt">Quanto custa?</span></summary>
-        <p><span class="es">Nada. Es gratis, sin anuncios, sin compras dentro del juego y sin cuentas.</span><span class="en">Nothing. It is free, with no ads, no in-game purchases and no accounts.</span><span class="pt">Nada. É grátis, sem anúncios, sem compras dentro do jogo e sem contas.</span></p></details>
-      <details><summary><span class="es">¿Necesito saber mapudungun para jugar?</span><span class="en">Do I need to know Mapudungun to play?</span><span class="pt">Preciso saber mapudungun para jogar?</span></summary>
-        <p><span class="es">No. El juego empieza desde cero y explica en español, inglés o portugués. Quien ya sabe puede activar el modo <span class="mapu">re mapudungun</span>, que esconde las traducciones.</span><span class="en">No. The game starts from zero and explains in Spanish, English or Portuguese. If you already speak it, <span class="mapu">re mapudungun</span> mode hides the translations.</span><span class="pt">Não. O jogo começa do zero e explica em espanhol, inglês ou português. Quem já sabe pode ativar o modo <span class="mapu">re mapudungun</span>, que esconde as traduções.</span></p></details>
-      <details><summary><span class="es">¿En qué idiomas está?</span><span class="en">Which languages is it in?</span><span class="pt">Em que idiomas ele está?</span></summary>
-        <p><span class="es">Todo el mapudungun viene con explicaciones en español, inglés o portugués de Brasil; se cambia en el menú de inicio o en la configuración.</span><span class="en">All the Mapudungun comes with explanations in Spanish, English or Brazilian Portuguese; you switch on the start menu or in the settings.</span><span class="pt">Todo o mapudungun vem com explicações em espanhol, inglês ou português do Brasil; dá para trocar no menu inicial ou nas configurações.</span></p></details>
-      <details><summary><span class="es">¿Qué grafemario usa?</span><span class="en">Which grafemario does it use?</span><span class="pt">Que grafemario ele usa?</span></summary>
-        <p><span class="es">El que prefieras: Unificado, Azümchefe o Ragileo. Todo el texto en mapudungun cambia al instante, y la tabla de sonidos muestra cada letra en el grafemario elegido.</span><span class="en">Whichever you prefer: Unificado, Azümchefe or Ragileo. All the Mapudungun text switches instantly, and the sounds chart shows each letter in the grafemario you chose.</span><span class="pt">O que você preferir: Unificado, Azümchefe ou Ragileo. Todo o texto em mapudungun muda na hora, e a tabela de sons mostra cada letra no grafemario escolhido.</span></p></details>
-      <details><summary><span class="es">¿Funciona sin internet?</span><span class="en">Does it work offline?</span><span class="pt">Funciona sem internet?</span></summary>
-        <p><span class="es">Sí. Una vez abierto o instalado, se juega sin conexión. Con internet, se actualiza solo.</span><span class="en">Yes. Once opened or installed, it plays offline. When online, it updates itself.</span><span class="pt">Sim. Depois de aberto ou instalado, dá para jogar sem conexão. Com internet, ele se atualiza sozinho.</span></p></details>
-      <details><summary><span class="es">¿En qué aparatos se juega?</span><span class="en">What can I play it on?</span><span class="pt">Em que aparelhos dá para jogar?</span></summary>
-        <p><span class="es">En cualquier navegador moderno del computador (con teclado: flechas o WASD, Z para hablar, X para volver), en Android (APK o app web) y en iPhone o iPad (desde Safari). En el teléfono no hay botones en pantalla: un toque habla y el dedo guía el paso.</span><span class="en">In any modern browser on a computer (keyboard: arrows or WASD, Z to talk, X to go back), on Android (APK or web app) and on iPhone or iPad (from Safari). On a phone there are no on-screen buttons: a tap talks and your finger guides your steps.</span><span class="pt">Em qualquer navegador moderno no computador (com teclado: setas ou WASD, Z para falar, X para voltar), no Android (APK ou app web) e no iPhone ou iPad (pelo Safari). No celular não há botões na tela: um toque fala e o dedo guia os passos.</span></p></details>
-      <details><summary><span class="es">¿Dónde queda guardado mi avance? ¿Recogen datos?</span><span class="en">Where is my progress saved? Do you collect data?</span><span class="pt">Onde fica salvo meu progresso? Vocês coletam dados?</span></summary>
-        <p><span class="es">El avance se guarda solo en tu navegador o en la app, en tu propio aparato. No hay cuentas ni datos personales; el sitio público cuenta visitas de forma anónima, sin cookies.</span><span class="en">Progress is saved only in your browser or the app, on your own device. There are no accounts and no personal data; the public site counts visits anonymously, with no cookies.</span><span class="pt">O progresso fica salvo só no seu navegador ou no app, no seu próprio aparelho. Não há contas nem dados pessoais; o site público conta visitas de forma anônima, sem cookies.</span></p></details>
-      <details><summary><span class="es">¿Sirve para enseñar?</span><span class="en">Can I use it to teach?</span><span class="pt">Serve para ensinar?</span></summary>
-        <p><span class="es">Sí. Cada jugador tiene un informe de kimün con su precisión por tema y las palabras que más le cuestan, para copiar o imprimir. Funciona bien como práctica entre clases.</span><span class="en">Yes. Each player has a kimün report with their accuracy by topic and the words they find hardest, to copy or print. It works well as practice between classes.</span><span class="pt">Sim. Cada jogador tem um relatório de kimün com a precisão por tema e as palavras mais difíceis, para copiar ou imprimir. Funciona bem como prática entre as aulas.</span></p></details>
-    </div>
-  </section>
-</div>
-
-<div class="band" aria-hidden="true"></div>
-<div class="wrap">
-  <section id="instalar" aria-labelledby="h-inst">
-    <p class="eyebrow"><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></p>
-    <h2 id="h-inst"><span class="es">Llévalo en el teléfono</span><span class="en">Put it on your phone</span><span class="pt">Leve no celular</span></h2>
-    <p class="muted" style="margin-top:10px"><span class="dev" data-dev="and"><span class="es">Estás en Android: el APK es lo más rápido.</span><span class="en">You are on Android: the APK is the quickest way.</span><span class="pt">Você está no Android: o APK é o jeito mais rápido.</span></span><span class="dev" data-dev="ios"><span class="es">Estás en iPhone o iPad: instálalo desde Safari.</span><span class="en">You are on an iPhone or iPad: install it from Safari.</span><span class="pt">Você está num iPhone ou iPad: instale pelo Safari.</span></span><span class="dev" data-dev="pc"><span class="es">En el computador se juega en el navegador; para instalarlo, abre esta página en el teléfono.</span><span class="en">On a computer, just play in the browser; to install, open this page on your phone.</span><span class="pt">No computador, é só jogar no navegador; para instalar, abra esta página no celular.</span></span></p>
-    <div class="steps">
-      <div class="step" id="st-and"><h3>Android</h3>
-        <div class="ibtns">
-          <a class="btn" href="https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk" download><span class="es">⬇ Descargar la app (APK)</span><span class="en">⬇ Download the app (APK)</span><span class="pt">⬇ Baixar o app (APK)</span></a>
-          <a class="btn ghost" href="www/"><span class="es">Instalar desde Chrome</span><span class="en">Install from Chrome</span><span class="pt">Instalar pelo Chrome</span></a>
-        </div>
-        <p class="opt"><b><span class="es">Opción 1 · APK</span><span class="en">Option 1 · APK</span><span class="pt">Opção 1 · APK</span></b></p>
-        <ol><li><span class="es">Toca <b>Descargar la app (APK)</b>.</span><span class="en">Tap <b>Download the app (APK)</b>.</span><span class="pt">Toque em <b>Baixar o app (APK)</b>.</span></li>
-            <li><span class="es">Abre el archivo descargado. La primera vez, Android pide permiso para instalar apps desde el navegador: acéptalo una vez.</span><span class="en">Open the downloaded file. The first time, Android asks permission to install apps from your browser: allow it once.</span><span class="pt">Abra o arquivo baixado. Na primeira vez, o Android pede permissão para instalar apps pelo navegador: permita uma vez.</span></li>
-            <li><span class="es">Listo: la app se actualiza sola, porque carga siempre la versión más nueva del juego.</span><span class="en">Done: the app updates itself, because it always loads the newest version of the game.</span><span class="pt">Pronto: o app se atualiza sozinho, porque sempre carrega a versão mais nova do jogo.</span></li></ol>
-        <p class="opt"><b><span class="es">Opción 2 · app web</span><span class="en">Option 2 · web app</span><span class="pt">Opção 2 · app web</span></b></p>
-        <ol><li><span class="es">Toca <b>Instalar desde Chrome</b> para abrir el juego.</span><span class="en">Tap <b>Install from Chrome</b> to open the game.</span><span class="pt">Toque em <b>Instalar pelo Chrome</b> para abrir o jogo.</span></li>
-            <li><span class="es">Toca <b>Instalar la app</b> (o el menú ⋮ → <b>Instalar app</b>). Funciona sin conexión.</span><span class="en">Tap <b>Install the app</b> (or the ⋮ menu → <b>Install app</b>). It works offline.</span><span class="pt">Toque em <b>Instalar o app</b> (ou no menu ⋮ → <b>Instalar app</b>). Funciona sem internet.</span></li></ol>
-        <p class="muted" style="font-size:.9rem"><span class="es">Todas las versiones del APK están en <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">la página de descargas</a>.</span><span class="en">Every APK build is on <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">the downloads page</a>.</span><span class="pt">Todas as versões do APK estão na <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">página de downloads</a>.</span></p></div>
-      <div class="step" id="st-ios"><h3>iPhone / iPad</h3>
-        <div class="ibtns">
-          <a class="btn" href="www/"><span class="es">Abrir el juego en Safari</span><span class="en">Open the game in Safari</span><span class="pt">Abrir o jogo no Safari</span></a>
-          <button class="btn ghost" type="button" data-copy="game"><span class="es">Copiar el enlace</span><span class="en">Copy the link</span><span class="pt">Copiar o link</span></button>
-        </div>
-        <ol><li><span class="es">Toca <b>Abrir el juego en Safari</b> (en otro navegador, copia el enlace y pégalo en Safari).</span><span class="en">Tap <b>Open the game in Safari</b> (in another browser, copy the link and paste it into Safari).</span><span class="pt">Toque em <b>Abrir o jogo no Safari</b> (em outro navegador, copie o link e cole no Safari).</span></li>
-            <li><span class="es">Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> → <b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</span><span class="en">Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> → <b>Add to Home Screen</b> → <b>Add</b>.</span><span class="pt">Toque em <b>Compartilhar</b> <span aria-hidden="true">⬆︎</span> → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</span></li>
-            <li><span class="es">Ábrelo desde el ícono: pantalla completa y sin conexión.</span><span class="en">Open it from the icon: full screen and offline.</span><span class="pt">Abra pelo ícone: tela cheia e sem internet.</span></li></ol></div>
-    </div>
-    <div class="cta" style="margin-top:22px"><a class="btn big" href="www/"><span aria-hidden="true">▶</span><span class="es">Abrir el juego</span><span class="en">Open the game</span><span class="pt">Abrir o jogo</span></a></div>
-  </section>
-</div>
-
-<div class="band" aria-hidden="true"></div>
-<div class="wrap">
-  <section id="apps" aria-labelledby="h-apps">
-    <p class="eyebrow"><span class="es">Más apps</span><span class="en">More apps</span><span class="pt">Mais apps</span></p>
-    <h2 id="h-apps"><span class="es">Sigue aprendiendo fuera del juego</span><span class="en">Keep learning outside the game</span><span class="pt">Continue aprendendo fora do jogo</span></h2>
-    <p class="muted" style="margin-top:10px;max-width:70ch"><span class="es">Kewün Newen es parte de una familia de apps gratuitas para aprender mapudungun. Todas están juntas en un solo lugar, que también se instala como app: un ícono para todas.</span><span class="en">Kewün Newen is part of a family of free apps for learning Mapudungun. They are all together in one place, which also installs as an app: one icon for all of them.</span><span class="pt">Kewün Newen faz parte de uma família de apps gratuitos para aprender mapudungun. Todos estão juntos num só lugar, que também se instala como app: um ícone para todos.</span></p>
-    <div class="apps">
-      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/"><img src="https://brogers36.github.io/Mapudungukeain/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Juego para aprender</span><span class="en">Learning game</span><span class="pt">Jogo para aprender</span></small><b>Mapudungukeaiñ Fill Püle</b><span class="d"><span class="es">Niveles desde Principiante hasta Kimche: lecturas, pronunciación, vestuario, lof, palin y epew.</span><span class="en">Levels from Beginner to Kimche: readings, pronunciation, clothing, the lof, palin and epew.</span><span class="pt">Níveis de Iniciante até Kimche: leituras, pronúncia, vestuário, lof, palin e epew.</span></span></a>
-      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/diccionario/"><img src="https://brogers36.github.io/Mapudungukeain/diccionario/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Diccionario</span><span class="en">Dictionary</span><span class="pt">Dicionário</span></small><b>Tañi Nemülkawe</b><span class="d"><span class="es">Diccionario mapudungun, español e inglés, con juegos de vocabulario.</span><span class="en">Mapudungun, Spanish and English dictionary, with vocabulary games.</span><span class="pt">Dicionário mapudungun, espanhol e inglês, com jogos de vocabulário.</span></span></a>
-      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/verbos/"><img src="https://brogers36.github.io/Mapudungukeain/verbos/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Constructor de verbos</span><span class="en">Verb builder</span><span class="pt">Construtor de verbos</span></small><b>Verbos</b><span class="d"><span class="es">Arma y conjuga verbos del mapudungun, con la fuente de cada forma.</span><span class="en">Build and conjugate Mapudungun verbs, with the source of every form.</span><span class="pt">Monte e conjugue verbos do mapudungun, com a fonte de cada forma.</span></span></a>
-      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/ruka/"><img src="https://brogers36.github.io/Mapudungukeain/ruka/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">En familia</span><span class="en">At home</span><span class="pt">Em família</span></small><b>Ruka mew</b><span class="d"><span class="es">Frases cortas en mapudungun para la vida diaria en familia.</span><span class="en">Short Mapudungun phrases for everyday family life.</span><span class="pt">Frases curtas em mapudungun para o dia a dia em família.</span></span></a>
-    </div>
-    <div class="hubbar"><a class="btn" href="https://brogers36.github.io/apps/"><span class="es">Ver todas las apps</span><span class="en">See all the apps</span><span class="pt">Ver todos os apps</span></a><span class="muted" style="font-size:.9rem">brogers36.github.io/apps</span></div>
   </section>
 </div>
 
@@ -630,6 +583,93 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       <li>Smeets, I. (2008). <i>A grammar of Mapuche</i>. Mouton de Gruyter.</li>
     </ol>
   </section>
+</div>
+</div>
+<div class="panel" id="p-preguntas">
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="preguntas" aria-labelledby="h-faq">
+    <p class="eyebrow"><span class="es">Preguntas</span><span class="en">Questions</span><span class="pt">Perguntas</span></p>
+    <h2 id="h-faq"><span class="es">Lo que más nos preguntan</span><span class="en">What people ask most</span><span class="pt">O que mais nos perguntam</span></h2>
+    <div class="faq">
+      <details><summary><span class="es">¿Cuánto cuesta?</span><span class="en">How much does it cost?</span><span class="pt">Quanto custa?</span></summary>
+        <p><span class="es">Nada. Es gratis, sin anuncios, sin compras dentro del juego y sin cuentas.</span><span class="en">Nothing. It is free, with no ads, no in-game purchases and no accounts.</span><span class="pt">Nada. É grátis, sem anúncios, sem compras dentro do jogo e sem contas.</span></p></details>
+      <details><summary><span class="es">¿Necesito saber mapudungun para jugar?</span><span class="en">Do I need to know Mapudungun to play?</span><span class="pt">Preciso saber mapudungun para jogar?</span></summary>
+        <p><span class="es">No. El juego empieza desde cero y explica en español, inglés o portugués. Quien ya sabe puede activar el modo <span class="mapu">re mapudungun</span>, que esconde las traducciones.</span><span class="en">No. The game starts from zero and explains in Spanish, English or Portuguese. If you already speak it, <span class="mapu">re mapudungun</span> mode hides the translations.</span><span class="pt">Não. O jogo começa do zero e explica em espanhol, inglês ou português. Quem já sabe pode ativar o modo <span class="mapu">re mapudungun</span>, que esconde as traduções.</span></p></details>
+      <details><summary><span class="es">¿En qué idiomas está?</span><span class="en">Which languages is it in?</span><span class="pt">Em que idiomas ele está?</span></summary>
+        <p><span class="es">Todo el mapudungun viene con explicaciones en español, inglés o portugués de Brasil; se cambia en el menú de inicio o en la configuración.</span><span class="en">All the Mapudungun comes with explanations in Spanish, English or Brazilian Portuguese; you switch on the start menu or in the settings.</span><span class="pt">Todo o mapudungun vem com explicações em espanhol, inglês ou português do Brasil; dá para trocar no menu inicial ou nas configurações.</span></p></details>
+      <details><summary><span class="es">¿Qué grafemario usa?</span><span class="en">Which grafemario does it use?</span><span class="pt">Que grafemario ele usa?</span></summary>
+        <p><span class="es">El que prefieras: Unificado, Azümchefe o Ragileo. Todo el texto en mapudungun cambia al instante, y la tabla de sonidos muestra cada letra en el grafemario elegido.</span><span class="en">Whichever you prefer: Unificado, Azümchefe or Ragileo. All the Mapudungun text switches instantly, and the sounds chart shows each letter in the grafemario you chose.</span><span class="pt">O que você preferir: Unificado, Azümchefe ou Ragileo. Todo o texto em mapudungun muda na hora, e a tabela de sons mostra cada letra no grafemario escolhido.</span></p></details>
+      <details><summary><span class="es">¿Funciona sin internet?</span><span class="en">Does it work offline?</span><span class="pt">Funciona sem internet?</span></summary>
+        <p><span class="es">Sí. Una vez abierto o instalado, se juega sin conexión. Con internet, se actualiza solo.</span><span class="en">Yes. Once opened or installed, it plays offline. When online, it updates itself.</span><span class="pt">Sim. Depois de aberto ou instalado, dá para jogar sem conexão. Com internet, ele se atualiza sozinho.</span></p></details>
+      <details><summary><span class="es">¿En qué aparatos se juega?</span><span class="en">What can I play it on?</span><span class="pt">Em que aparelhos dá para jogar?</span></summary>
+        <p><span class="es">En cualquier navegador moderno del computador (con teclado: flechas o WASD, Z para hablar, X para volver), en Android (APK o app web) y en iPhone o iPad (desde Safari). En el teléfono no hay botones en pantalla: un toque habla y el dedo guía el paso.</span><span class="en">In any modern browser on a computer (keyboard: arrows or WASD, Z to talk, X to go back), on Android (APK or web app) and on iPhone or iPad (from Safari). On a phone there are no on-screen buttons: a tap talks and your finger guides your steps.</span><span class="pt">Em qualquer navegador moderno no computador (com teclado: setas ou WASD, Z para falar, X para voltar), no Android (APK ou app web) e no iPhone ou iPad (pelo Safari). No celular não há botões na tela: um toque fala e o dedo guia os passos.</span></p></details>
+      <details><summary><span class="es">¿Dónde queda guardado mi avance? ¿Recogen datos?</span><span class="en">Where is my progress saved? Do you collect data?</span><span class="pt">Onde fica salvo meu progresso? Vocês coletam dados?</span></summary>
+        <p><span class="es">El avance se guarda solo en tu navegador o en la app, en tu propio aparato. No hay cuentas ni datos personales; el sitio público cuenta visitas de forma anónima, sin cookies.</span><span class="en">Progress is saved only in your browser or the app, on your own device. There are no accounts and no personal data; the public site counts visits anonymously, with no cookies.</span><span class="pt">O progresso fica salvo só no seu navegador ou no app, no seu próprio aparelho. Não há contas nem dados pessoais; o site público conta visitas de forma anônima, sem cookies.</span></p></details>
+      <details><summary><span class="es">¿Sirve para enseñar?</span><span class="en">Can I use it to teach?</span><span class="pt">Serve para ensinar?</span></summary>
+        <p><span class="es">Sí. Cada jugador tiene un informe de kimün con su precisión por tema y las palabras que más le cuestan, para copiar o imprimir. Funciona bien como práctica entre clases.</span><span class="en">Yes. Each player has a kimün report with their accuracy by topic and the words they find hardest, to copy or print. It works well as practice between classes.</span><span class="pt">Sim. Cada jogador tem um relatório de kimün com a precisão por tema e as palavras mais difíceis, para copiar ou imprimir. Funciona bem como prática entre as aulas.</span></p></details>
+    </div>
+  </section>
+</div>
+
+</div>
+<div class="panel" id="p-instalar">
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="instalar" aria-labelledby="h-inst">
+    <p class="eyebrow"><span class="es">Instalar</span><span class="en">Install</span><span class="pt">Instalar</span></p>
+    <h2 id="h-inst"><span class="es">Llévalo en el teléfono</span><span class="en">Put it on your phone</span><span class="pt">Leve no celular</span></h2>
+    <p class="muted" style="margin-top:10px"><span class="dev" data-dev="and"><span class="es">Estás en Android: el APK es lo más rápido.</span><span class="en">You are on Android: the APK is the quickest way.</span><span class="pt">Você está no Android: o APK é o jeito mais rápido.</span></span><span class="dev" data-dev="ios"><span class="es">Estás en iPhone o iPad: instálalo desde Safari.</span><span class="en">You are on an iPhone or iPad: install it from Safari.</span><span class="pt">Você está num iPhone ou iPad: instale pelo Safari.</span></span><span class="dev" data-dev="pc"><span class="es">En el computador se juega en el navegador; para instalarlo, abre esta página en el teléfono.</span><span class="en">On a computer, just play in the browser; to install, open this page on your phone.</span><span class="pt">No computador, é só jogar no navegador; para instalar, abra esta página no celular.</span></span></p>
+    <div class="steps">
+      <div class="step" id="st-and"><h3>Android</h3>
+        <div class="ibtns">
+          <a class="btn" href="https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk" download><span class="es">⬇ Descargar la app (APK)</span><span class="en">⬇ Download the app (APK)</span><span class="pt">⬇ Baixar o app (APK)</span></a>
+          <a class="btn ghost" href="www/"><span class="es">Instalar desde Chrome</span><span class="en">Install from Chrome</span><span class="pt">Instalar pelo Chrome</span></a>
+        </div>
+        <p class="opt"><b><span class="es">Opción 1 · APK</span><span class="en">Option 1 · APK</span><span class="pt">Opção 1 · APK</span></b></p>
+        <ol><li><span class="es">Toca <b>Descargar la app (APK)</b>.</span><span class="en">Tap <b>Download the app (APK)</b>.</span><span class="pt">Toque em <b>Baixar o app (APK)</b>.</span></li>
+            <li><span class="es">Abre el archivo descargado. La primera vez, Android pide permiso para instalar apps desde el navegador: acéptalo una vez.</span><span class="en">Open the downloaded file. The first time, Android asks permission to install apps from your browser: allow it once.</span><span class="pt">Abra o arquivo baixado. Na primeira vez, o Android pede permissão para instalar apps pelo navegador: permita uma vez.</span></li>
+            <li><span class="es">Listo: la app se actualiza sola, porque carga siempre la versión más nueva del juego.</span><span class="en">Done: the app updates itself, because it always loads the newest version of the game.</span><span class="pt">Pronto: o app se atualiza sozinho, porque sempre carrega a versão mais nova do jogo.</span></li></ol>
+        <p class="opt"><b><span class="es">Opción 2 · app web</span><span class="en">Option 2 · web app</span><span class="pt">Opção 2 · app web</span></b></p>
+        <ol><li><span class="es">Toca <b>Instalar desde Chrome</b> para abrir el juego.</span><span class="en">Tap <b>Install from Chrome</b> to open the game.</span><span class="pt">Toque em <b>Instalar pelo Chrome</b> para abrir o jogo.</span></li>
+            <li><span class="es">Toca <b>Instalar la app</b> (o el menú ⋮ → <b>Instalar app</b>). Funciona sin conexión.</span><span class="en">Tap <b>Install the app</b> (or the ⋮ menu → <b>Install app</b>). It works offline.</span><span class="pt">Toque em <b>Instalar o app</b> (ou no menu ⋮ → <b>Instalar app</b>). Funciona sem internet.</span></li></ol>
+        <p class="muted" style="font-size:.9rem"><span class="es">Todas las versiones del APK están en <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">la página de descargas</a>.</span><span class="en">Every APK build is on <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">the downloads page</a>.</span><span class="pt">Todas as versões do APK estão na <a href="https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android" target="_blank" rel="noopener">página de downloads</a>.</span></p></div>
+      <div class="step" id="st-ios"><h3>iPhone / iPad</h3>
+        <div class="ibtns">
+          <a class="btn" href="www/"><span class="es">Abrir el juego en Safari</span><span class="en">Open the game in Safari</span><span class="pt">Abrir o jogo no Safari</span></a>
+          <button class="btn ghost" type="button" data-copy="game"><span class="es">Copiar el enlace</span><span class="en">Copy the link</span><span class="pt">Copiar o link</span></button>
+        </div>
+        <ol><li><span class="es">Toca <b>Abrir el juego en Safari</b> (en otro navegador, copia el enlace y pégalo en Safari).</span><span class="en">Tap <b>Open the game in Safari</b> (in another browser, copy the link and paste it into Safari).</span><span class="pt">Toque em <b>Abrir o jogo no Safari</b> (em outro navegador, copie o link e cole no Safari).</span></li>
+            <li><span class="es">Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> → <b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</span><span class="en">Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> → <b>Add to Home Screen</b> → <b>Add</b>.</span><span class="pt">Toque em <b>Compartilhar</b> <span aria-hidden="true">⬆︎</span> → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</span></li>
+            <li><span class="es">Ábrelo desde el ícono: pantalla completa y sin conexión.</span><span class="en">Open it from the icon: full screen and offline.</span><span class="pt">Abra pelo ícone: tela cheia e sem internet.</span></li></ol></div>
+    </div>
+    <div class="cta" style="margin-top:22px"><a class="btn big" href="www/"><span aria-hidden="true">▶</span><span class="es">Abrir el juego</span><span class="en">Open the game</span><span class="pt">Abrir o jogo</span></a></div>
+  </section>
+</div>
+
+</div>
+<div class="panel" id="p-apps">
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <section id="apps" aria-labelledby="h-apps">
+    <p class="eyebrow"><span class="es">Más apps</span><span class="en">More apps</span><span class="pt">Mais apps</span></p>
+    <h2 id="h-apps"><span class="es">Sigue aprendiendo fuera del juego</span><span class="en">Keep learning outside the game</span><span class="pt">Continue aprendendo fora do jogo</span></h2>
+    <p class="muted" style="margin-top:10px;max-width:70ch"><span class="es">Kewün Newen es parte de una familia de apps gratuitas para aprender mapudungun. Todas están juntas en un solo lugar, que también se instala como app: un ícono para todas.</span><span class="en">Kewün Newen is part of a family of free apps for learning Mapudungun. They are all together in one place, which also installs as an app: one icon for all of them.</span><span class="pt">Kewün Newen faz parte de uma família de apps gratuitos para aprender mapudungun. Todos estão juntos num só lugar, que também se instala como app: um ícone para todos.</span></p>
+    <div class="apps">
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/"><img src="https://brogers36.github.io/Mapudungukeain/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Juego para aprender</span><span class="en">Learning game</span><span class="pt">Jogo para aprender</span></small><b>Mapudungukeaiñ Fill Püle</b><span class="d"><span class="es">Niveles desde Principiante hasta Kimche: lecturas, pronunciación, vestuario, lof, palin y epew.</span><span class="en">Levels from Beginner to Kimche: readings, pronunciation, clothing, the lof, palin and epew.</span><span class="pt">Níveis de Iniciante até Kimche: leituras, pronúncia, vestuário, lof, palin e epew.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/diccionario/"><img src="https://brogers36.github.io/Mapudungukeain/diccionario/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Diccionario</span><span class="en">Dictionary</span><span class="pt">Dicionário</span></small><b>Tañi Nemülkawe</b><span class="d"><span class="es">Diccionario mapudungun, español e inglés, con juegos de vocabulario.</span><span class="en">Mapudungun, Spanish and English dictionary, with vocabulary games.</span><span class="pt">Dicionário mapudungun, espanhol e inglês, com jogos de vocabulário.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/verbos/"><img src="https://brogers36.github.io/Mapudungukeain/verbos/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">Constructor de verbos</span><span class="en">Verb builder</span><span class="pt">Construtor de verbos</span></small><b>Verbos</b><span class="d"><span class="es">Arma y conjuga verbos del mapudungun, con la fuente de cada forma.</span><span class="en">Build and conjugate Mapudungun verbs, with the source of every form.</span><span class="pt">Monte e conjugue verbos do mapudungun, com a fonte de cada forma.</span></span></a>
+      <a class="app rv" href="https://brogers36.github.io/Mapudungukeain/ruka/"><img src="https://brogers36.github.io/Mapudungukeain/ruka/icon-192.png" alt="" width="52" height="52" loading="lazy"><small><span class="es">En familia</span><span class="en">At home</span><span class="pt">Em família</span></small><b>Ruka mew</b><span class="d"><span class="es">Frases cortas en mapudungun para la vida diaria en familia.</span><span class="en">Short Mapudungun phrases for everyday family life.</span><span class="pt">Frases curtas em mapudungun para o dia a dia em família.</span></span></a>
+    </div>
+    <div class="hubbar"><a class="btn" href="https://brogers36.github.io/apps/"><span class="es">Ver todas las apps</span><span class="en">See all the apps</span><span class="pt">Ver todos os apps</span></a><span class="muted" style="font-size:.9rem">brogers36.github.io/apps</span></div>
+  </section>
+</div>
+
+</div>
+</main>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
   <footer>
     <span>Kewün Newen · <span class="es">gratuito</span><span class="en">free</span><span class="pt">gratuito</span></span>
     <nav aria-label="Más"><a href="www/"><span class="es">Jugar</span><span class="en">Play</span><span class="pt">Jogar</span></a><a href="https://brogers36.github.io/Mapudungukeain/acerca/">Mapudungukeaiñ Fill Püle</a><a href="https://brogers36.github.io/Mapudungukeain/diccionario/acerca/">Tañi Nemülkawe</a><a href="manual/">Manual</a><a href="https://brogers36.github.io/apps/"><span class="es">Todas las apps</span><span class="en">All the apps</span><span class="pt">Todos os apps</span></a><a href="#top" aria-label="Arriba">↑</a></nav>
@@ -740,12 +780,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&nav.classList.contains("open")){ nav.classList.remove("open"); mb.setAttribute("aria-expanded","false"); mb.focus(); } });
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if("IntersectionObserver" in window){
-    var links={}; nav.querySelectorAll('a[href^="#"]').forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
-    var so=new IntersectionObserver(function(es){ es.forEach(function(en){ var a=links[en.target.id]; if(a) a.classList.toggle("on",en.isIntersecting); }); },{rootMargin:"-45% 0px -50% 0px"});
-    Object.keys(links).forEach(function(id){ var s=document.getElementById(id); if(s) so.observe(s); });
     var ro=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); } }); },{rootMargin:"0px 0px -8% 0px"});
     document.querySelectorAll(".rv").forEach(function(el){ ro.observe(el); });
   } else document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+
+  /* ---- tabs: the hash picks the panel (a section id or a panel's own first section); old links keep working ---- */
+  (function(){
+    var panels=[].slice.call(document.querySelectorAll(".panel")), cur=null;
+    function show(h,jump){
+      var t=h&&document.getElementById(h), p=t&&t.closest?t.closest(".panel"):null;
+      if(!p){ if(t&&h!=="main"){ t.scrollIntoView(); return; } p=panels[0]; t=null; }
+      if(p!==cur){ panels.forEach(function(x){ x.classList.toggle("on",x===p); }); cur=p;
+        p.querySelectorAll(".rv").forEach(function(el){ if(!("IntersectionObserver" in window)) el.classList.add("in"); }); }
+      nav.querySelectorAll('a[href^="#"]').forEach(function(a){ var x=document.getElementById(a.getAttribute("href").slice(1)); if(x&&x.closest(".panel")===p) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+      var first=p.querySelector("section");
+      if(!t||t===first||t.contains(first)){ window.scrollTo(0,0); setTimeout(function(){ window.scrollTo(0,0); },0); } else if(jump!==false) t.scrollIntoView();
+    }
+    window.addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
+    show(location.hash.slice(1),!!location.hash);
+  })();
 
   /* ---- hero slideshow ---- */
   (function(){
