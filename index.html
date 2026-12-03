@@ -142,6 +142,13 @@ nav.links a.play{background:var(--gold);color:#141233;margin-left:4px}
 .stage span{font-size:.82rem;color:var(--muted)}
 .stage.q{border-style:dashed}
 .stage:last-child{border-color:var(--gold)}
+/* videos */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.vid{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vid video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:12px;border:4px solid #06050b;box-shadow:0 0 0 2px var(--panel2);background:#000}
+.vid h3{font-size:1.05rem;color:var(--bright)}
+.vid p{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.vids{grid-template-columns:1fr}}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
 .gal button{all:unset;cursor:zoom-in;border-radius:10px;overflow:hidden;border:3px solid #06050b;box-shadow:0 0 0 1.5px var(--panel2);display:block;position:relative;aspect-ratio:960/644;background:var(--panel)}
@@ -247,6 +254,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
     <a class="brand" href="#main"><img src="www/icon-192.png" alt="" width="30" height="30"><span>Kewün Newen</span></a>
     <nav class="links" id="nav" aria-label="Secciones">
       <a href="#como"><span class="es">Cómo se juega</span><span class="en">How it plays</span><span class="pt">Como se joga</span></a>
+      <a href="#videos"><span class="es">Videos</span><span class="en">Videos</span><span class="pt">Vídeos</span></a>
       <a href="#galeria"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></a>
       <a href="#novedades"><span class="es">Novedades</span><span class="en">News</span><span class="pt">Novidades</span></a>
       <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span><span class="pt">Perguntas</span></a>
@@ -375,7 +383,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
         </div>
       </div>
       <div class="feat rv">
-        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/olvido-480.webp 480w, acerca/img/olvido.webp 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/olvido.jpg?v=3" alt="Millaray en una tierra gris de Ngoyman mapu, robada por el olvido, junto a una persona cautiva que pide ayuda" width="960" height="644" loading="lazy" decoding="async"></picture></div>
+        <div class="shot"><picture><source type="image/webp" srcset="acerca/img/olvido-480.webp?v=4 480w, acerca/img/olvido.webp?v=4 960w" sizes="(max-width:860px) 96vw, 540px"><img src="acerca/img/olvido.jpg?v=4" alt="Millaray en una tierra gris de Ngoyman mapu, robada por el olvido, junto a una persona cautiva que pide ayuda" width="960" height="644" loading="lazy" decoding="async"></picture></div>
         <div class="copy">
           <h3><span class="es">Y, al final, lo que olvidaste</span><span class="en">And, at the very end, what you forgot</span><span class="pt">E, no fim, o que você esqueceu</span></h3>
           <p class="muted"><span class="es">Quien encuentre todos los secretos, hasta el último, verá algo raro en el primer camino del juego: su sombra ya no le sigue los pasos. Detrás de ella hay un lugar gris donde va a parar todo lo que se olvida, y que solo recupera el color palabra por palabra. Al fondo espera la sombra, que conoce cada respuesta que fallaste en el viaje y te las va a preguntar todas. Quien la vence se gana un título que no se compra: <span class="mapu">kimche</span>.</span><span class="en">Whoever finds every secret, down to the last one, will notice something strange on the game's very first road: their shadow no longer follows them. Behind it lies a grey place where everything forgotten ends up, and which only gets its colour back word by word. At the far end waits the shadow, which knows every answer you missed on the journey and will ask you all of them. Whoever beats it earns a title that cannot be bought: <span class="mapu">kimche</span>.</span><span class="pt">Quem encontrar todos os segredos, até o último, vai notar algo estranho no primeiro caminho do jogo: sua sombra não segue mais os seus passos. Atrás dela há um lugar cinzento para onde vai tudo o que se esquece, e que só recupera a cor palavra por palavra. No fundo espera a sombra, que conhece cada resposta que você errou na viagem e vai perguntar todas. Quem a vencer ganha um título que não se compra: <span class="mapu">kimche</span>.</span></p>
@@ -398,6 +406,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 
 <div class="band" aria-hidden="true"></div>
 <div class="wrap">
+  <section id="videos" aria-labelledby="h-vid">
+    <p class="eyebrow"><span class="es">Videos</span><span class="en">Videos</span><span class="pt">Vídeos</span></p>
+    <h2 id="h-vid"><span class="es">Míralo en movimiento</span><span class="en">See it in motion</span><span class="pt">Veja em movimento</span></h2>
+    <p class="muted" style="margin-top:10px;max-width:70ch"><span class="es">Partidas reales, con su música. Las explicaciones salen aquí en castellano; en el juego también se pueden ver en inglés o en portugués.</span><span class="en">Real play, with the game's own music. The explanations here are in Spanish; in the game you can also have them in English or Portuguese.</span><span class="pt">Partidas reais, com a música do jogo. As explicações aqui aparecem em espanhol; no jogo dá para vê-las também em inglês ou em português.</span></p>
+    <div class="vids">
+      <div class="vid rv"><video controls preload="none" playsinline poster="acerca/vid/batalla.jpg" width="1280" height="720"><source src="acerca/vid/batalla.mp4" type="video/mp4"></video>
+        <h3><span class="es">Una batalla en la costa</span><span class="en">A battle on the coast</span><span class="pt">Uma batalha no litoral</span></h3><p><span class="es">Millaray arma sus órdenes: <span class="mapu">amutumu</span>, «váyanse (ustedes dos)», y después <span class="mapu">amutunge</span>, «vete», a uno solo.</span><span class="en">Millaray builds her orders: <span class="mapu">amutumu</span>, “go away (you two)”, then <span class="mapu">amutunge</span>, “go away”, to just one.</span><span class="pt">Millaray monta suas ordens: <span class="mapu">amutumu</span>, “vão embora (vocês dois)”, e depois <span class="mapu">amutunge</span>, “vá embora”, para um só.</span></p></div>
+      <div class="vid rv"><video controls preload="none" playsinline poster="acerca/vid/lof.jpg" width="1280" height="720"><source src="acerca/vid/lof.mp4" type="video/mp4"></video>
+        <h3><span class="es">La primera clase en el lof</span><span class="en">The first lesson in the lof</span><span class="pt">A primeira aula no lof</span></h3><p><span class="es">La kimeltuchefe muestra la tabla de sonidos y después pregunta por el <span class="mapu">kofke</span>.</span><span class="en">The kimeltuchefe shows the sounds chart, then asks about the <span class="mapu">kofke</span>.</span><span class="pt">A kimeltuchefe mostra a tabela de sons e depois pergunta pelo <span class="mapu">kofke</span>.</span></p></div>
+      <div class="vid rv"><video controls preload="none" playsinline poster="acerca/vid/jefe.jpg" width="1280" height="720"><source src="acerca/vid/jefe.mp4" type="video/mp4"></video>
+        <h3><span class="es">El Cherufe</span><span class="en">The Cherufe</span><span class="pt">O Cherufe</span></h3><p><span class="es">Un jefe pintado a mano, con su tema de kultrun y metal. Los golpes rebotan: hay que encontrar el verbo justo.</span><span class="en">A hand-painted boss with its own kultrun-and-metal theme. Blows bounce off: you have to find the right verb.</span><span class="pt">Um chefão pintado à mão, com seu tema de kultrun e metal. Os golpes ricocheteiam: é preciso achar o verbo certo.</span></p></div>
+      <div class="vid rv"><video controls preload="none" playsinline poster="acerca/vid/waria.jpg" width="1280" height="720"><source src="acerca/vid/waria.mp4" type="video/mp4"></video>
+        <h3><span class="es">El metro de Santiago</span><span class="en">The Santiago metro</span><span class="pt">O metrô de Santiago</span></h3><p><span class="es">En la waria, Ngamleftripael espera en el andén, protegida por barreras de luz.</span><span class="en">In the city, Ngamleftripael waits on the platform, shielded by barriers of light.</span><span class="pt">Na waria, Ngamleftripael espera na plataforma, protegida por barreiras de luz.</span></p></div>
+    </div>
+  </section>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
   <section id="galeria" aria-labelledby="h-gal">
     <p class="eyebrow"><span class="es">Imágenes</span><span class="en">Screens</span><span class="pt">Imagens</span></p>
     <h2 id="h-gal"><span class="es">Míralo antes de jugar</span><span class="en">See it before you play</span><span class="pt">Veja antes de jogar</span></h2>
@@ -409,7 +436,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       <button type="button" data-i="4"><img src="acerca/img/dungeon-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
       <button type="button" data-i="5"><img src="acerca/img/boss-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
       <button type="button" data-i="6"><img src="acerca/img/waria-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
-      <button type="button" data-i="7"><img src="acerca/img/olvido-480.webp" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
+      <button type="button" data-i="7"><img src="acerca/img/olvido-480.webp?v=4" alt="" width="480" height="322" loading="lazy" decoding="async"></button>
     </div>
     <noscript><p class="muted" style="margin-top:12px">Las imágenes grandes están en <a href="acerca/img/battle.jpg">acerca/img/</a>.</p></noscript>
   </section>
@@ -736,6 +763,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
     btn.addEventListener("click",function(){ if(!fr.getAttribute("src")) fr.setAttribute("src","www/"); pd.showModal(); setTimeout(function(){ try{ fr.focus(); fr.contentWindow.focus(); }catch(e){} },300); });
     pd.addEventListener("close",function(){ fr.removeAttribute("src"); }); // stops the game and its music
   })();
+
+  /* ---- videos: one at a time ---- */
+  document.querySelectorAll(".vid video").forEach(function(v){ v.addEventListener("play",function(){ document.querySelectorAll(".vid video").forEach(function(o){ if(o!==v&&!o.paused) o.pause(); }); }); });
 
   /* ---- install hint ---- */
   (function(){

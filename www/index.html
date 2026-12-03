@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='1b8993f-202612021817';
+window.KEWUN_BUILD='a44498a-202612021850';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2457,33 +2457,33 @@ ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:__pt('La tierra del olvido: 
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:__pt('La costa robada'),en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
  edges:{right:{to:'ngoyman',x:1,y:6},left:{to:'g_nag',x:30,y:7}},konew:{'24,3':K18},dive:{'6,10':'piwke'},digs:{'15,8':{}},
- ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kelluen!']},
+ ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kelluaen!']},
    {kind:'enemy',x:16,y:3,party:['nidol','ngoyam']},{kind:'enemy',x:24,y:8,party:['piwichen','nidol']},{kind:'enemy',x:8,y:8,party:['ngoyam','ngoyam','piwichen']},
    {kind:'enemy',x:13,y:5,party:['nidol', 'piwichen']},{kind:'enemy',x:5,y:1,party:['piwichen', 'ngoyam', 'ngoyam']},{kind:'enemy',x:18,y:1,party:['nidol', 'nidol', 'piwichen']}]},
 g_nag:{region:'ngoyman',name:'Ngoyman lelfün',g:{es:__pt('Los llanos robados'),en:'The stolen lowlands'},floor:',',bg:'field',song:'ngoy',pal:'ngoynag',trees:'koyam',fog:1,
  tablets:{'25,10':'rakizuam'},
  edges:{right:{to:'g_lafken',x:1,y:7},left:{to:'g_pewen',x:30,y:7}},chests:{'6,3':'mawgift','28,2':'piwke'},digs:{'24,10':{}},
- ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kelluen!']},
+ ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kelluaen!']},
    {kind:'enemy',x:10,y:3,party:['fkolokolo','ngoyam']},{kind:'enemy',x:25,y:8,party:['nguruvilu','fkolokolo']},{kind:'enemy',x:13,y:9,party:['ngoyam','nguruvilu','fkolokolo']},
    {kind:'enemy',x:25,y:1,party:['fkolokolo', 'nguruvilu']},{kind:'enemy',x:12,y:5,party:['nguruvilu', 'ngoyam', 'ngoyam']},{kind:'enemy',x:18,y:11,party:['fkolokolo', 'fkolokolo', 'nguruvilu']}]},
 g_pewen:{region:'ngoyman',name:'Ngoyman pire',g:{es:__pt('La cordillera robada'),en:'The stolen heights'},floor:'.',bg:'mount',song:'ngoy',pal:'ngoypew',trees:'pewen',fog:1,
  edges:{right:{to:'g_nag',x:1,y:7},left:{to:'g_wil',x:30,y:7}},chests:{'28,2':'puelgift'},digs:{'14,9':{}},
  pz:{kind:'N',tiles:{'22,3':{lab:'kiñe warangka',i:0},'24,3':{lab:'epu warangka',i:1},'26,3':{lab:'kechu warangka',i:2}}},
  signs:{'22,5':[N(__pt('Una piedra tallada: «de lo menor a lo mayor». Tres piedras heladas esperan.'),'A carved stone: «from the smallest to the largest». Three frozen stones wait.')]},
- ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kelluen!']},
+ ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kelluaen!']},
    {kind:'enemy',x:12,y:3,party:['fkura','ngoyam']},{kind:'enemy',x:26,y:9,party:['nirivilu','fkura']},{kind:'enemy',x:16,y:10,party:['fkura','nirivilu','ngoyam']},
    {kind:'enemy',x:10,y:1,party:['fkura', 'nirivilu']},{kind:'enemy',x:17,y:2,party:['nirivilu', 'ngoyam', 'ngoyam']},{kind:'enemy',x:3,y:2,party:['fkura', 'fkura', 'nirivilu']}]},
 g_wil:{region:'ngoyman',name:'Ngoyman mawida',g:{es:__pt('El bosque robado'),en:'The stolen rainforest'},floor:',',bg:'rainforest',song:'ngoy',pal:'ngoywil',trees:'lawal',fog:1,
  edges:{right:{to:'g_pewen',x:1,y:7},left:{to:'g_puel',x:30,y:7}},chests:{'27,9':'numgift'},
  pz:{kind:'J',tiles:{'6,3':{lab:'kelü',col:'#d84040',i:0},'8,3':{lab:'lig',col:'#f0ead8',i:1},'10,3':{lab:'kurü',col:'#303030',i:2}}},
  signs:{'8,4':[L('','Kiñe wirintukungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.',__pt('Una piedra tallada dice: «rojo, blanco, negro». Tienes que encender tres braseros.'),'A carved stone says: «red, white, black». You have to light three braziers.')]},
- ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kelluen!']},
+ ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kelluaen!']},
    {kind:'enemy',x:11,y:8,party:['kamawetu','ngoyam']},{kind:'enemy',x:23,y:3,party:['basilisko','kamawetu']},{kind:'enemy',x:5,y:10,party:['ngoyam','basilisko','kamawetu']},
    {kind:'enemy',x:19,y:2,party:['kamawetu', 'basilisko']},{kind:'enemy',x:14,y:1,party:['basilisko', 'ngoyam', 'ngoyam']},{kind:'enemy',x:22,y:6,party:['kamawetu', 'kamawetu', 'basilisko']}]},
 g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:__pt('La pampa robada'),en:'The stolen plain'},floor:',',bg:'pampa',song:'ngoy',pal:'ngoypuel',trees:'chacay',fog:1,
  edges:{right:{to:'g_wil',x:1,y:7},left:{to:'g_wulngin',x:16,y:7}},digs:{'6,9':{}},
  sbt:{t:['22,8','23,8','24,8','22,9','23,9','24,9'],boss:'kalku',flag:'sb6',req:'gm_all'},
- ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kelluen!']},
+ ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kelluaen!']},
    {kind:'enemy',x:16,y:3,party:['fmewlen','ngoyam']},{kind:'enemy',x:26,y:4,party:['kurutoro','fmewlen']},{kind:'enemy',x:14,y:10,party:['kurutoro','ngoyam','fmewlen']},
    {kind:'enemy',x:27,y:1,party:['fmewlen', 'kurutoro']},{kind:'enemy',x:3,y:5,party:['kurutoro', 'ngoyam', 'ngoyam']},{kind:'enemy',x:19,y:2,party:['fmewlen', 'fmewlen', 'kurutoro']}]},
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:__pt('La puerta del gran olvido'),en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
@@ -4805,7 +4805,7 @@ function capQuiz(id,gm,label,intro,qs,who,whoen,reward,rewardEn,give){
 }
 function gLafTalk(){
   capQuiz('cap1','gm1','Pichiche',
-    [L('Pichiche','K-kelluen...',__pt('A-ayúdame...'),'H-help me...'),
+    [L('Pichiche','K-kelluaen...',__pt('A-ayúdame...'),'H-help me...'),
      N(__pt('Un niño lafkenche está envuelto en hilos de niebla. Sus palabras se están borrando: ayúdalo a recordarlas y la niebla lo soltará.'),'A Lafkenche child is wrapped in threads of fog. His words are being erased: help him remember them and the fog will let him go.')],
     [{q:L('Pichiche','Chumleymi? ...Chem pin?',__pt('Si te preguntan "¿cómo estás?", ¿qué respondes?'),'If they ask "how are you?", what do you answer?'),o:['Kümelen','Kümeleymi','Kümeley'],a:'Kümelen'},
      {q:L('Pichiche','Chumngechi pingekey "gracias"?',__pt('¿Cómo se dice "gracias"?'),'How do you say "thank you"?'),o:['chaltu may','mari mari','pewkayael'],a:'chaltu may'},
@@ -4815,7 +4815,7 @@ function gLafTalk(){
 }
 function gNagTalk(){
   capQuiz('cap2','gm2','Challwafe',
-    [L('Challwafe','Kelluen... Ponwitu Ngoyman mew mülen.',__pt('Ayúdame... Estoy dentro del olvido.'),'Help me... I am inside the forgetting.'),
+    [L('Challwafe','Kelluaen... Ponwitu Ngoyman mew mülen.',__pt('Ayúdame... Estoy dentro del olvido.'),'Help me... I am inside the forgetting.'),
      N(__pt('Un pescador nagche está atrapado en la niebla. Olvidó lo que viene: el futuro. Devuélvele el -a- y la niebla lo soltará.'),'A Nagche fisherman is trapped in the fog. He has forgotten what is to come: the future. Give him back the -a- and the fog will let him go.')],
     [{q:L('Challwafe','Wüle iñche ___',__pt('Mañana yo pescaré.')+__pt(rh('challwatu')),'Tomorrow I will fish.'+rh('challwatu')),o:['challwatun','challwatuan','challwatuy'],a:'challwatuan'},
      {q:L('Challwafe','Eymi ___',__pt('Tú irás.')+__pt(rh('amu')),'You will go.'+rh('amu')),o:['amuymi','amuaymi','amuan'],a:'amuaymi'},
@@ -4825,7 +4825,7 @@ function gNagTalk(){
 }
 function gPewTalk(){
   capQuiz('cap3','gm3','Ngülliwfe',
-    [L('Ngülliwfe','Kelluen... Rakin ngoyman.',__pt('Ayúdame... Olvidé los números.'),'Help me... I have forgotten the numbers.'),
+    [L('Ngülliwfe','Kelluaen... Rakin ngoyman.',__pt('Ayúdame... Olvidé los números.'),'Help me... I have forgotten the numbers.'),
      N(__pt('Una recolectora pewenche cuenta ngülliw que ya no sabe contar. Devuélvele los números y la niebla la soltará.'),'A Pewenche gatherer counts pine nuts she no longer knows how to count. Give her back the numbers and the fog will let her go.')],
     [{q:L('Ngülliwfe','Kechu mari... chumten am?',__pt('Kechu mari, ¿cuánto es?'),'Kechu mari, how many is that?'),o:['15','50','500'],a:'50'},
      {q:L('Ngülliwfe','Pataka... chumten am?',__pt('Pataka, ¿cuánto es?'),'Pataka, how many is that?'),o:['100','1000','40'],a:'100'},
@@ -4836,7 +4836,7 @@ function gPewTalk(){
 function gWilTalk(){
   const en=S.gloss==='en';
   capQuiz('cap4','gm4','Challwafe domo',
-    [L('Challwafe domo','Kelluen... Chumül? Chumül am?',__pt('Ayúdame... ¿Cuándo? ¿Cuándo?'),'Help me... When? When?'),
+    [L('Challwafe domo','Kelluaen... Chumül? Chumül am?',__pt('Ayúdame... ¿Cuándo? ¿Cuándo?'),'Help me... When? When?'),
      N(__pt('Una pescadora williche perdió los días en la niebla: ayer, hoy y mañana se le mezclan. Ordénaselos y la niebla la soltará.'),'A Williche fisherwoman has lost the days in the fog: yesterday, today and tomorrow blur together. Set them in order and the fog will let her go.')],
     [{q:L('Challwafe domo','"Wiya"... chem am?',__pt('"Wiya", ¿qué es?'),'"Wiya", what is it?'),o:[en?'yesterday':__pt('ayer'),en?'tomorrow':__pt('mañana'),en?'today':__pt('hoy')],a:en?'yesterday':__pt('ayer')},
      {q:L('Challwafe domo','"Wüle"... chem am?',__pt('"Wüle", ¿qué es?'),'"Wüle", what is it?'),o:[en?'today':__pt('hoy'),en?'tomorrow':__pt('mañana'),en?'yesterday':__pt('ayer')],a:en?'tomorrow':__pt('mañana')},
@@ -4846,7 +4846,7 @@ function gWilTalk(){
 }
 function gPuelTalk(){
   capQuiz('cap5','gm5','Werken',
-    [L('Werken','Kelluen... Ñi werken dungu ñamyawi.',__pt('Ayúdame... Mis mensajes de werken andan perdidos.'),'Help me... My werken messages have gone astray.'),
+    [L('Werken','Kelluaen... Ñi werken dungu ñamyawi.',__pt('Ayúdame... Mis mensajes de werken andan perdidos.'),'Help me... My werken messages have gone astray.'),
      N(__pt('Un werken puelche lleva mensajes que la niebla le borró. Son los más difíciles: ir y venir, y lo que dicen otros. Devuélveselos y la niebla lo soltará.'),'A Puelche messenger carries messages the fog erased. They are the hardest ones: going and coming, and what others say. Give them back and the fog will let him go.')],
     [{q:L('Werken','___ ("fui a buscar allá")',__pt('"Fui a buscar (allá y volví)".')+__pt(rh('kintu')),'"I went looking (over there and back)".'+rh('kintu')),o:['kintun','kintumen','kintupan'],a:'kintumen'},
      {q:L('Werken','___ ("vino a ayudar acá")',__pt('"Vino a ayudar (hacia acá)".')+__pt(rh('kellu')),'"He came here to help".'+rh('kellu')),o:['kellumey','kellupay','kelluy'],a:'kellupay'},
