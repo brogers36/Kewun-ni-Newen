@@ -624,6 +624,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
     ["waria",{es:"El metro de Santiago y Ngamleftripael, la araña de las líneas del metro.",en:"The Santiago metro and Ngamleftripael, the spider of the metro lines.",pt:"O metrô de Santiago e Ngamleftripael, a aranha das linhas do metrô."}],
     ["olvido",{es:"Una tierra gris robada por el olvido, y alguien que pide ayuda.",en:"A grey land stolen by forgetting, and someone asking for help.",pt:"Uma terra cinzenta roubada pelo esquecimento, e alguém pedindo ajuda."}]
   ];
+  // screenshot alt text follows the language too (captions above)
+  function alts(){ var by={}; SHOTS.forEach(function(x){ by[x[0]]=x[1]; });
+    document.querySelectorAll(".feat img, #slides img").forEach(function(im){ var m=(im.getAttribute("src")||im.getAttribute("data-src")||"").match(/img\/(\w+)/); if(m&&by[m[1]]) im.alt=by[m[1]][cur]||by[m[1]].es; }); }
   function t(k){ return (T[k]&&T[k][cur])||T[k].es; }
   function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -645,6 +648,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
     var mb=document.getElementById("menubtn"); if(mb) mb.setAttribute("aria-label",t("menu"));
     document.getElementById("lbprev").setAttribute("aria-label",t("prev")); document.getElementById("lbnext").setAttribute("aria-label",t("next"));
     if(save) store("kewun_promo_lang",l);
+    alts();
     listeners.forEach(function(f){ try{ f(); }catch(e){} });
   }
   set(pick(),false);
@@ -710,7 +714,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
       new Image().src="acerca/img/"+SHOTS[(i+1)%SHOTS.length][0]+".webp"; }
     function go(d){ i=(i+d+SHOTS.length)%SHOTS.length; draw(); }
     document.querySelectorAll("#gal button").forEach(function(b){
-      var k=+b.getAttribute("data-i"); b.setAttribute("aria-label",SHOTS[k][1].es);
+      var k=+b.getAttribute("data-i"); b.setAttribute("aria-label",SHOTS[k][1][cur]);
       b.addEventListener("click",function(){ i=k; draw(); lb.showModal(); });
     });
     listeners.push(function(){ document.querySelectorAll("#gal button").forEach(function(b){ b.setAttribute("aria-label",SHOTS[+b.getAttribute("data-i")][1][cur]); }); if(lb.open) draw(); });
