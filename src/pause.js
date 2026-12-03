@@ -172,7 +172,7 @@ const BOOK={
     L('','epu wentru peyngu · pu wentru peyngün','dos hombres ven · los hombres ven','two men see · the men see')]},
   dir:{m:'Pikun, puel...',es:'Los rumbos',en:'Directions',lines:[
     N('Los cuatro rumbos. Con püle se dice «hacia»: pikun püle, «hacia el norte».','The four directions. With püle you say «toward»: pikun püle, «toward the north».'),
-    L('','pikun · willi · puel · ngulu','norte · sur · este · oeste','north · south · east · west'),
+    L('','pikun · willi · puel · ngulu','norte · sur · este · oeste (en la costa el oeste también es lafken, el mar)','north · south · east · west (on the coast the west is also lafken, the sea)'),
     N('Por eso la gente del sur es williche y la tierra del este es Puelmapu.','That is why the people of the south are williche and the land of the east is Puelmapu.')]},
   kin:{m:'Pu che',es:'La familia',en:'The family',lines:[
     L('','chaw · ñuke','papá · mamá','father · mother'),
@@ -189,7 +189,7 @@ const BOOK={
     N('-fe convierte una acción en la persona que la hace, como «-dor» en español:','-fe turns an action into the person who does it, like "-er" in English:'),
     L('','challwan → challwafe','pescar → pescador(a)','to fish → fisher'),
     L('','ngillakan → ngillakafe','comprar y vender → comerciante','to trade → trader'),
-    L('','ngüren → ngürekafe','tejer → tejedor(a)','to weave → weaver'),
+    L('','ngüreka- → ngürekafe','tejer → tejedor(a)','to weave → weaver'),
     L('','trutrukatun → trutrukatufe','tocar la trutruka → trutruquero',"to play the trutruka → trutruka player"),
     L('','lawentun → lawentuchefe','dar remedios → persona que sana con lawen','to heal with remedies → healer')]},
   ke:{m:'-ke-',es:'Lo que se hace siempre',en:'What is always done',lines:[
@@ -223,7 +223,7 @@ const BOOK={
     L('','kelü · kallfü · lig · kurü · karü · chod','rojo · azul · blanco · negro · verde · amarillo','red · blue · white · black · green · yellow')]}};
 function openBook(back){
   const en=S.gloss==='en';
-  choose(L('','Chillka',en?'Your book of words. What do you want to look up?':'Tu libro de palabras. ¿Qué quieres consultar?',''),
+  choose(L('','Chillka','Tu libro de palabras. ¿Qué quieres consultar?','Your book of words. What do you want to look up?'),
     Object.keys(BOOK).filter(k=>!BOOK[k].req||S.flags[BOOK[k].req]).map(k=>({m:BOOK[k].m,g:G(BOOK[k]),v:k})).concat([{m:en?'Close':'Cerrar',v:'x'}]),k=>{
       if(!k||k==='x')return back&&back();
       if(BOOK[k].fn)return BOOK[k].fn(()=>openBook(back));

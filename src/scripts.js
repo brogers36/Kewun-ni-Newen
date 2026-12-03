@@ -273,7 +273,7 @@ const STONES={
     qs:[{q:L('Kura','___ ruka','Mi casa.','My house.'),o:['tami','taiñ','tañi'],a:'tañi'},
         {q:L('Kura','___ kawellu','Tu caballo.','Your horse.'),o:['tañi','tami','ñi'],a:'tami'},
         {q:L('Kura','___ trewa','Su perro (de él o de ella).','His / her dog.'),o:['ñi','taiñ','tami'],a:'ñi'}],hq:{q:L('Kura','___ ruka','Nuestra casa (de muchos).','Our house (of many).'),o:['tañi','tayiñ','tami'],a:'tayiñ'}},
-  kin:{intro:[L('Kura','Mari mari! Kimniefimi tami pu che?','¡Hola! ¿Conoces a tu familia?','Hello! Do you know your family?'),N('Di quién es cada uno y te abro el paso.','Say who each one is and I will open the way.')],
+  kin:{intro:[L('Kura','Mari mari! Kimniefimi tami pu che?','¡Hola! ¿Conoces a tu familia?','Hello! Do you know your family?'),N('Di quién es cada uno y te abro el paso. (Los tíos también tienen nombre: el hermano de tu papá es tu malle y su hermana, tu palu; el hermano de tu mamá es tu weku y su hermana, tu ñukentu. Sus hijos son tus müna, tus primos.)','Say who each one is and I will open the way. (Aunts and uncles have names too: your father\'s brother is your malle and his sister your palu; your mother\'s brother is your weku and her sister your ñukentu. Their children are your müna, your cousins.)')],
     qs:[{q:L('Kura','Tañi chaw ñi ñuke: ___','La mamá de mi papá.','My father\'s mother.'),o:['chuchu','kuku','laku'],a:'kuku'},
         {q:L('Kura','Tañi ñuke ñi ñuke: ___','La mamá de mi mamá.','My mother\'s mother.'),o:['kuku','cheche','chuchu'],a:'chuchu'},
         {q:L('Kura','Tañi chaw ñi chaw: ___','El papá de mi papá.','My father\'s father.'),o:['laku','cheche','kuku'],a:'laku'},
@@ -855,7 +855,7 @@ const MACHIQ={
   remind:N('«Las hojas del foye viejo, en Fotra mapu: el árbol solo entre los dos brazos de agua. Párate a su pie, por el lado norte, y pídele permiso.»','"The leaves of the old foye, in Fotra mapu: the lone tree between the two arms of water. Stand at its foot, on the north side, and ask its leave."'),
   thanks:L('Machi','Küme foye! Chaltu may.','¡Buen foye! Gracias.','Good foye! Thank you.'),
   after:N('Machuca las hojas, las hierve y le lleva el remedio al niño. Después vuelve y pone dos lawen en tus manos. «El lonko habló por ti y tú caminaste por el lof. Así se cuida una comunidad. Cuando estés '+GA('herido','herida')+', ven a verme.»','She crushes the leaves, boils them and takes the remedy to the child. Then she returns and puts two lawen in your hands. "The lonko spoke for you and you walked for the lof. That is how a community is cared for. When you are hurt, come and see me."'),
-  give:L('Machi','Epu lawen eluaeyu.','Te doy dos lawen.','I give you two lawen.'),
+  give:L('Machi','Epu lawen eluaeyu.','Te voy a dar dos lawen.','I will give you two lawen.'),
   reward:()=>{S.items.lawen+=2}},
  nag:{gate:'nag_lonko',
   prob:[L('Machi','Kiñe papay kutranküley.','Una papay está enferma.','A papay is sick.'),
@@ -864,7 +864,7 @@ const MACHIQ={
   remind:N('«Con el metawe del lonko, saca agua del ojo de agua del rincón del amanecer, el del nororiente del menoko: el agua más quieta.»','"With the lonko\'s metawe, draw water from the pool in the sunrise corner, the north-east of the menoko: the stillest water."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
   after:N('Prepara el remedio y se lo lleva a la papay. Al volver te da un mate caliente y un lawen. «El lonko puso el metawe y tú pusiste el camino. Así trabajamos la machi y el lonko. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy and takes it to the papay. When she returns she hands you a hot mate and a lawen. "The lonko gave the metawe and you gave the walking. That is how machi and lonko work. When you are hurt, come and see me."'),
-  give:L('Machi','Kiñe mate ka kiñe lawen eluaeyu.','Te doy un mate y un lawen.','I give you a mate and a lawen.'),
+  give:L('Machi','Kiñe mate ka kiñe lawen eluaeyu.','Te voy a dar un mate y un lawen.','I will give you a mate and a lawen.'),
   reward:()=>{S.items.mate+=1;S.items.lawen+=1}},
  pew:{gate:'pew_lonko',
   prob:[L('Machi','Müley llellipun.','Viene una rogativa.','A rogation is coming.'),
@@ -873,7 +873,7 @@ const MACHIQ={
   remind:N('«La abuela pewen está en el bosque de abajo de Pewen mapu, en lo más tupido. Párate entre los árboles, donde apenas entra la luz, y recoge solo lo que está en el suelo.»','"The grandmother pewen is in the lower forest of Pewen mapu, where it grows thickest. Stand among the trees, where the light barely enters, and gather only what lies on the ground."'),
   thanks:L('Machi','Küme ngülliw! Chaltu may.','¡Buenos piñones! Gracias.','Good ngülliw! Thank you.'),
   after:N('Guarda los ngülliw para el llellipun y te da dos kofke recién hechos y un lawen. «La palabra del lonko abrió el bosque y tus pies hicieron el resto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She sets the ngülliw aside for the llellipun and gives you two fresh kofke and a lawen. "The lonko\'s word opened the forest and your feet did the rest. When you are hurt, come and see me."'),
-  give:L('Machi','Epu kofke ka kiñe lawen eluaeyu.','Te doy dos kofke y un lawen.','I give you two kofke and a lawen.'),
+  give:L('Machi','Epu kofke ka kiñe lawen eluaeyu.','Te voy a dar dos kofke y un lawen.','I will give you two kofke and a lawen.'),
   reward:()=>{S.items.kofke+=2;S.items.lawen+=1}},
  wil:{gate:'wil_lonko',
   prob:[L('Machi','Kiñe papay kutranküley.','Una papay está enferma.','A papay is sick.'),
@@ -882,7 +882,7 @@ const MACHIQ={
   remind:N('«Con el yiwe del lonko, llena agua al pie del salto de Trayen mapu, donde el agua golpea la piedra, por el lado derecho.»','"With the lonko\'s yiwe, fill water at the foot of the falls in Trayen mapu, where the water strikes the rock, on the right-hand side."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
   after:N('Prepara el remedio con el trayenko y le devuelve el yiwe al lonko. A ti te da dos lawen. «Él puso su yiwe, tú pusiste el valor. Así se cuida un lof. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy with the trayenko and returns the yiwe to the lonko. To you she gives two lawen. "He gave his yiwe, you gave your courage. That is how a lof is cared for. When you are hurt, come and see me."'),
-  give:L('Machi','Epu lawen eluaeyu.','Te doy dos lawen.','I give you two lawen.'),
+  give:L('Machi','Epu lawen eluaeyu.','Te voy a dar dos lawen.','I will give you two lawen.'),
   reward:()=>{S.items.lawen+=2}},
  puel:{gate:'puel_lonko',
   prob:[L('Machi','Chadi duamnien.','Necesito sal.','I need salt.'),
@@ -891,7 +891,7 @@ const MACHIQ={
   remind:N('«En el lelfün de abajo, junto al chacay solo, el suelo se pone blanco: ahí está la chadi. Escarba junto al árbol.»','"In the lower lelfün, by the lone chacay, the ground turns white: that is where the chadi lies. Dig beside the tree."'),
   thanks:L('Machi','Küme chadi! Chaltu may.','¡Buena sal! Gracias.','Good salt! Thank you.'),
   after:N('Guarda la chadi en bolsitas de cuero y te da dos kofke y epu mari (20) ngülliw por el trabajo. «La memoria del lonko y tus manos: con las dos cosas se hizo esto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She stores the chadi in small leather pouches and gives you two kofke and epu mari (20) ngülliw for the work. "The lonko\'s memory and your hands: this was done with both. When you are hurt, come and see me."'),
-  give:L('Machi','Epu kofke eluaeyu.','Te doy dos kofke.','I give you two kofke.'),
+  give:L('Machi','Epu kofke eluaeyu.','Te voy a dar dos kofke.','I will give you two kofke.'),
   reward:()=>{S.items.kofke+=2;S.gold+=20}}};
 function machiTalk(r){
   const q=MACHIQ[r];
@@ -1204,7 +1204,7 @@ function eLonkoTalk(){
     {q:L('Lonko','Mari mari. Chumleymi am?','Hola. ¿Cómo estás?','Hello. How are you?'),
      o:[{m:'Kümelen, chaltu. Eymi kay?',es:'Estoy bien, gracias. ¿Y usted?',en:'I am well, thank you. And you?',ok:1},{m:'Kümeleymi.',es:'Tú estás bien.',en:'You are well.'},{m:'Chew tuwimi?',es:'¿De dónde eres?',en:'Where are you from?'}]},
     {q:L('Lonko','Iñche ka kümelen. Iney pingeymi am?','Yo también estoy bien. ¿Cómo te llamas?','I am well too. What is your name?'),
-     o:[{m:'0 pingen.',es:'Me llamo 0.',en:'My name is 0.',ok:1},{m:'0 pingeymi.',es:'Tú te llamas 0.',en:'Your name is 0.'},{m:'0 pingey.',es:'Él se llama 0.',en:'His name is 0.'}]},
+     o:[{m:'Iñche '+nm()+' pingen.',es:'Me llamo '+nm()+'.',en:'My name is '+nm()+'.',ok:1},{m:nm()+' pingeymi.',es:'Tú te llamas '+nm()+'.',en:'Your name is '+nm()+'.'},{m:nm()+' pingey.',es:'Él se llama '+nm()+'.',en:'His name is '+nm()+'.'}]},
     {q:L('Lonko','Chumngelu küpaymi faw?','¿Por qué viniste hasta acá?','Why did you come all this way?'),
      o:[{m:'Ngen kintupan.',es:'Vine (hacia acá) a buscar al ngen.',en:'I came here looking for the ngen.',ok:1},{m:'Ngen kintuy.',es:'Él busca al ngen.',en:'He is looking for the ngen.'},{m:'Ngen kintulan.',es:'No busco al ngen.',en:'I am not looking for the ngen.'}]}];
   say([N('El lonko puelche se levanta para saludarte. Recuerda el pentukuwün.','The Puelche lonko stands up to greet you. Remember the pentukuwün.')],()=>step(0));

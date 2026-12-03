@@ -723,3 +723,12 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
   - külon (el arbusto) / maki (las bayas): el objeto se llama ahora maki en todos los diálogos, recompensas, la misión de Carmen, la chillka, el combate y el manual. Siguen como külon solo las menciones del arbusto (el arbusto del rincón del chaiwe, «donde crecen los külon», «ramas del külon» y el letrero, que ahora dice «Un külon (el arbusto del maqui) cargado de maki»). ⚠ Incluye la primera frase de Carmen, «Küla maki eluaen» (antes «Küla külon eluaen», escrita por ti).
   - challwatun «comer pescado» / challwan «pescar»: todo el pescar pasa a challwa-: Challwaken, Challwalen, challwamean, challwamen, challwapan, challwan, challway; pistas (challwa-). ⚠ Futuros con raíz en -a: challwaan, challwaay (como nütramkaan); confirmar.
   - ⚠ No tocado, para revisar: «Wüle ka ngürekayan» (¿ngürekaan?) y «amumean» (maps.js, niña williche).
+- (Dec 3, 1:20 pm) Arreglos de los errores que encontraron los jugadores simulados:
+  - Lonko puelche (pentukuwün): las opciones decían «0 pingen»; ahora usan el nombre del jugador.
+  - Machi: «… eluaeyu» se glosaba «Te doy…»; ahora «Te voy a dar…» (cinco líneas). Berta: elueyu «te di» ahora agrega «(o «te doy», en el momento de entregarlo)», que es como lo glosan el pichiche, la recolectora y Carmen.
+  - Piedra de la familia: la introducción ahora enseña malle, palu, weku, ñukentu y müna antes de la pregunta extra sobre malle.
+  - Chillka: el título del menú ya no sale en inglés en la versión en castellano; «ngüren → ngürekafe» corregido a «ngüreka- → ngürekafe»; los puntos cardinales dicen que en la costa el oeste también es lafken.
+  - Variantes: ofisha / ofisa / ufisa (el juego usa ofisha y la nemülwe ufisa).
+  - Nemülwe: kolü «café (color)», no la bebida. Trafkintufe: «Pewkayael!» ahora se glosa «¡Hasta luego!».
+  - PT: las únicas frases sin traducir eran la tabla «Sonidos», el selector de glosa y la opción nueva; ya están.
+  - No eran errores del juego (venían de cómo armé los capítulos del estudio): las preguntas de la radio y «¿Quién fue?» sí muestran la frase; «nge = ojo» es una opción de una adivinanza; las «preguntas extra» repetidas; la clave «pingeymi» es correcta (Iney pingeymi am?). La primera frase de Carmen va sin traducción a propósito.

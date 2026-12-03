@@ -8,7 +8,7 @@ const VARIANTS=[
   [['tunten','chunten'],['tunten','chunten'],'¿cuánto?','how much?','t'],
   [['taiñ','tayiñ'],['taiñ','tayiñ'],'nuestro (de tres o más)','our (three or more)','t'],
   [['warangka','waranka'],['warangka','waranka'],'mil','thousand','t'],
-  [['ofisa','ufisa'],['ofisa','ufisa'],'oveja','sheep','t'],
+  [['ofisha','ofisa','ufisa'],['ofisha','ofisa','ufisa'],'oveja','sheep','t'],
   [['ayüw\\w*','ayiw\\w*'],['ayüw-','ayiw-'],'alegrarse','to be glad','t'],
   [['eluen','elumuen'],['eluen','elumuen'],'dame','give me','t'],
   [['imün','iymün'],['imün','iymün'],'ustedes (tres o más) comen','you (three or more) eat','t'],

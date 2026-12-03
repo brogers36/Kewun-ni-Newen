@@ -103,7 +103,7 @@ function qsTile(tx,ty){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return fa
     say([L(S.name,'Pewen, eluen ngülliw.','Pewen, dame piñones.','Pewen, give me piñones.'),
       N('Las ramas se mueven sin viento y caen piñones a tus pies. Recoges '+numW(n)+' ngülliw.','The branches move without wind and piñones fall at your feet. You gather '+numW(n)+' ngülliw.'),
       L(S.name,'Chaltu may, pewen.','Gracias, pewen.','Thank you, pewen.')])};
-  if(!S.flags.bq_teach){S.flags.bq_teach=1;return say([N('Antes de pedir: eluen es «dame». Eluaeyu es «te voy a dar», elueyu «te di» y elufiñ «le di».','Before you ask: eluen is "give me". Eluaeyu is "I will give you", elueyu "I gave you" and elufiñ "I gave him".')],ask),true}
+  if(!S.flags.bq_teach){S.flags.bq_teach=1;return say([N('Antes de pedir: eluen es «dame». Eluaeyu es «te voy a dar», elueyu «te di» (o «te doy», en el momento de entregarlo) y elufiñ «le di».','Before you ask: eluen is "give me". Eluaeyu is "I will give you", elueyu "I gave you" (or "here you go", as you hand it over) and elufiñ "I gave him".')],ask),true}
   ask();return true}
 function qsDraw(c,cx,cy){if(CUR!=='p_pewen'||!S.flags.bq_q||S.flags.bq_d)return;
   for(const key in QS_PEWEN){const [k]=QS_PEWEN[key];if(S.flags['bq_t'+k])continue;const [x,y]=key.split(',').map(Number),px=x*T-cx+8,py=y*T-cy+VY+2;
@@ -123,7 +123,7 @@ function bertaShare(){const F=S.flags,en=enL();
       F.bq_g=3;S.xp+=3;S.items.kulon=(S.items.kulon||0)+1;persist();sfx('lvl');
       say([L(S.name,'Elufiñ ngülliw tañi laku.','Le di piñones a mi laku.','I gave my laku piñones.'),
         L(BQ,'Feley! Kümey.','«¡Así se hace! Lo que el pewen te da, se comparte.» Berta te pasa un maki.','"That\'s the way! What the pewen gives you, you share." Berta hands you a maki.'),
-        L('','+3 kimün · kiñe maki','Eluen «dame», eluaeyu «te voy a dar», elueyu «te di», elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elueyu "I gave you", elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
+        L('','+3 kimün · kiñe maki','Eluen «dame», eluaeyu «te voy a dar», elueyu «te di» (o «te doy», al entregarlo), elufiñ «le di».','Eluen "give me", eluaeyu "I will give you", elueyu "I gave you" (or "here you go"), elufiñ "I gave him".')],()=>{if(S.xp>=xpNeed())levelUpCheck()})},false,true);
     return ask(),true}
   if(F.bq_g===1)return say([L(BQ,'','«¿Ya le llevaste los piñones a tu laku? Vive al otro lado del lof, cerca de la leña.»','"Have you taken the piñones to your laku yet? He lives on the other side of the lof, near the woodpile."')]),true;
   if(!F.bq_g){
