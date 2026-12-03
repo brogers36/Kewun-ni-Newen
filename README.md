@@ -8,7 +8,7 @@ The player is a young wariache: Millaray, Ayelen, Llanka or Kallfürüngi, chose
 
 | Region | State |
 |---|---|
-| Lafkenche (coast) | Playable: 5 overworld maps, a 3-floor cave, Trelke-wekufü, Ngen-lafken |
+| Lafkenche (coast) | Playable: 5 overworld maps, a 3-floor cave, Trülke-wekufü, Ngen-lafken |
 | Nagche (lowlands) | Playable: 5 overworld maps, a 3-floor lair, the Witranalwe, Ngen-mawida |
 | Pewenche (mountains) | Playable: 5 overworld maps, a 3-floor lair inside the volcano, the Cherufe, Ngen-pewen |
 | Williche (south) | Playable: 5 overworld maps, a 3-floor sea cave, the Kaleuche, Ngen-kürüf |

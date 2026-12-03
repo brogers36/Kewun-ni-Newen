@@ -183,7 +183,7 @@ const BOOK={
     L('','wiya · fachantü · wüle','ayer · hoy · mañana','yesterday · today · tomorrow'),
     N('Sin -a-, el verbo puede contar lo que pasa o lo que ya pasó; con -a-, lo que todavía no pasa.','Without -a-, the verb can tell what happens or what already happened; with -a-, what has not happened yet.')]},
   quest:{m:'Chem, iney, chew...',es:'Preguntas',en:'Questions',lines:[
-    L('','chem · iney · chew · chumül · chumten','qué · quién · dónde · cuándo · cuánto','what · who · where · when · how much'),
+    L('','chem · iney · chew · chumül · chunten','qué · quién · dónde · cuándo · cuánto','what · who · where · when · how much'),
     L('','Chem pimi? · Iney eymi? · Chew amuaymi?','¿Qué dijiste? · ¿Quién eres? · ¿A dónde irás?','What did you say? · Who are you? · Where will you go?')]},
   fe:{m:'-fe',es:'Los oficios',en:'Trades and doers',lines:[
     N('-fe convierte una acción en la persona que la hace, como «-dor» en español:','-fe turns an action into the person who does it, like "-er" in English:'),

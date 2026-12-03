@@ -5,7 +5,7 @@
    ====================================================================== */
 const VARIANTS=[
   // [forms (regex sources, matched as whole words), shown forms, meaning es, meaning en, kind: t = territory, g = grafemario]
-  [['tunten','chumten'],['tunten','chumten'],'¿cuánto?','how much?','t'],
+  [['tunten','chunten'],['tunten','chunten'],'¿cuánto?','how much?','t'],
   [['taiñ','tayiñ'],['taiñ','tayiñ'],'nuestro (de tres o más)','our (three or more)','t'],
   [['warangka','waranka'],['warangka','waranka'],'mil','thousand','t'],
   [['ofisa','ufisa'],['ofisa','ufisa'],'oveja','sheep','t'],

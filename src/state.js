@@ -75,11 +75,11 @@ const VG={
 /* ---------- enemies ---------- */
 const ET={
   laftrache:{name:'laftrache',hp:10,atk:4,xp:4,gold:[2,4],bs:44},
-  chonchon:{name:'chonchon',hp:9,atk:4,xp:5,gold:[3,5],fly:true,bs:44},
+  chonchon:{name:'choñchoñ',hp:9,atk:4,xp:5,gold:[3,5],fly:true,bs:44},
   anchi:{name:'anchümalleñ',hp:14,atk:5,xp:6,gold:[4,6],bs:40},
   nidol:{name:'ñidol laftrache',hp:30,atk:6,xp:16,gold:[10,14],bs:62,mini:1},
   piwichen:{name:'pichi piwüchen',hp:32,atk:6,xp:18,gold:[12,16],fly:true,drain:true,bs:66,mini:1},
-  trelke:{name:'Trelke-wekufü',hp:125,atk:9,xp:50,gold:[40,40],boss:true,bs:104},
+  trelke:{name:'Trülke-wekufü',hp:125,atk:9,xp:50,gold:[40,40],boss:true,bs:104},
   kolokolo:{name:'kolokolo',hp:13,atk:6,xp:7,gold:[4,7],bs:42,curse:1},
   fkolokolo:{name:'fütra kolokolo',hp:38,atk:8,xp:20,gold:[12,16],bs:64,curse:1,mini:1},
   nguruvilu:{name:'ngürüfilu',hp:40,atk:8,xp:24,gold:[14,18],bs:70,twice:1,mini:1},
@@ -122,7 +122,7 @@ const ET={
   ngoyam:{name:'ngoyman ñi püllü',hp:34,atk:12,xp:22,gold:[12,16],bs:46},
   kalku:{name:'Fütra Kalku',hp:250,atk:18,xp:260,gold:[350,350],boss:true,bs:92,spres:1,seals:['llüka','wüñotreka','ñamkil']},
   // shades (am) of the five ngen bosses that Ti Fütra Ngoymatulfe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
-  strelke:{name:'Trelke-wekufü ñi püllü',hp:110,atk:15,xp:50,gold:[26,32],bs:80,mini:1,art:'trelke'},
+  strelke:{name:'Trülke-wekufü ñi püllü',hp:110,atk:15,xp:50,gold:[26,32],bs:80,mini:1,art:'trelke'},
   switra:{name:'Witranalwe ñi püllü',hp:100,atk:15,xp:50,gold:[26,32],bs:84,mini:1,art:'witranalwe'},
   scherufe:{name:'Cherufe ñi püllü',hp:105,atk:16,xp:52,gold:[26,32],bs:84,mini:1,armor:1,fire:1,art:'cherrufe'},
   skaleuche:{name:'Kaleuche ñi püllü',hp:110,atk:16,xp:54,gold:[28,34],bs:86,mini:1,hide:1,art:'kaleuche'},

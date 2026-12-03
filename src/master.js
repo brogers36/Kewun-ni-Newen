@@ -6,8 +6,8 @@
 const MCHK=[
   {m:'Lafkenche · inicio',es:'Desde el principio, sin la escena inicial',en:'From the start, skipping the opening scene',lvl:1,at:['rupu',1,6],set:[]},
   {m:'Lafkenche · lof',es:'Con el pentukuwün ya hecho',en:'With the pentukuwün already done',lvl:3,at:['lof',17,9],set:['intro','pentu']},
-  {m:'Lafkenche · cueva',es:'Entrada de la cueva del trelke-wekufü',en:"Entrance of the trelke-wekufü's cave",lvl:4,at:['inaltu',21,5],set:['intro','pentu']},
-  {m:'Lafkenche · jefe',es:'Frente a Trelke-wekufü',en:'Facing Trelke-wekufü',lvl:6,at:['ngen',8,9],set:['intro','pentu','lafcave']},
+  {m:'Lafkenche · cueva',es:'Entrada de la cueva del trülke-wekufü',en:"Entrance of the trülke-wekufü's cave",lvl:4,at:['inaltu',21,5],set:['intro','pentu']},
+  {m:'Lafkenche · jefe',es:'Frente a Trülke-wekufü',en:'Facing Trülke-wekufü',lvl:6,at:['ngen',8,9],set:['intro','pentu','lafcave']},
   {m:'Lafkenche · pantanos',es:'Fotra mapu: la diweñfe y la piedra -fe',en:'The marshes: the diweñfe and the -fe stone',lvl:5,at:['l_wapi',8,1],set:['intro','pentu','lafcave','lafdone']},
   {m:'Lafkenche · islotes (difícil)',es:'Külakura wapi: zona difícil, piedra -fu-',en:'The stone islets: hard area, the -fu- stone',lvl:12,at:['l_islote',5,1],set:['intro','pentu','lafcave','lafdone']},
   {m:'Lafkenche · wekufü secreto',es:'Junto al barro del Chiñifilu (pantanos): camina un paso al este para despertarlo',en:'Beside the Chiñifilu\'s mud (marshes): walk one step east to wake it',lvl:12,at:['l_wapi',19,11],set:['intro','pentu','lafcave','lafdone']},
