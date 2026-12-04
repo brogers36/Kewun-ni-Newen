@@ -717,12 +717,12 @@ function diwenfeTalk(){
       N('Te regala dos diweñ para el camino y küla mari (30) ngülliw.','She gives you two diweñ for the road and küla mari (30) ngülliw.'),
       L('Diweñfe','Iñche diweñfe: diweñ kintuken. Eymi kay? Challwafe? Ngürekafe?','Yo soy diweñfe: busco digüeñes. ¿Y tú? ¿Pescador? ¿Tejedora?','I am a diweñfe: I gather diweñ. And you? A fisher? A weaver?'),
       N('-fe convierte un trabajo en la persona que lo hace. La piedra tallada del este pregunta justo por eso... y guarda algo rojo.','-fe turns a trade into the person who does it. The carved stone to the east asks exactly that... and it guards something red.')]);}
-  if(S.flags.l_diwq)return say([L('Diweñfe','Küpaen küla diweñ!','¡Búscame tres diweñes!','Find me three diweñ!'),
+  if(S.flags.l_diwq)return say([L('Diweñfe','Kintulelen küla diweñ!','¡Búscame tres diweñes!','Find me three diweñ!'),
     N('Crecen en los ñirres del pantano: bolitas anaranjadas en las ramas.','They grow on the marsh ñirre trees: little orange balls on the branches.')]);
   S.flags.l_diwq=1;persist();
   say([L('Diweñfe','Mari mari, '+addr(true)+'! Iñche diweñfe.','¡Hola! Yo soy recolectora de digüeñes.','Hello! I am a diweñ gatherer.'),
     N('El diweñ es un hongo redondo y dulce que crece en los ñirres. Se come crudo, en ensalada... ¡o en kurantu!','The diweñ is a round, sweet fungus that grows on ñirre trees. People eat it raw, in salads... or in kurantu!'),
-    L('Diweñfe','Küpaen küla diweñ! Müna kushengen.','¡Búscame tres diweñes! Ya estoy vieja para trepar.','Find me three diweñ! I am too old to climb.'),
+    L('Diweñfe','Kintulelen küla diweñ! Müna kushengen.','¡Búscame tres diweñes! Ya estoy vieja para trepar.','Find me three diweñ! I am too old to climb.'),
     N('Hay tres ñirres con diweñ en este pantano. Interactúa con ellos para sacarlos.','There are three ñirre trees with diweñ in this marsh. Interact with them to pick the fungi.')]);
 }
 function lawenfeTalk(){
@@ -735,7 +735,7 @@ function lawenfeTalk(){
   S.flags.n_lawq=1;persist();
   say([L('Lawentuchefe','Mari mari. Iñche lawentuchefe.','Hola. Yo sano con lawen (remedios de plantas).','Hello. I heal with lawen (plant remedies).'),
     N('El menoko es un humedal sagrado: aquí crecen los lawen más fuertes. Se entra con respeto y se saca solo lo necesario.','The menoko is a sacred wetland: the strongest healing plants grow here. One enters with respect and takes only what is needed.'),
-    L('Lawentuchefe','Küla lawen kachu küpayafen.','Búscame tres matas de lawen, por favor.','Find me three lawen plants, please.')]);
+    L('Lawentuchefe','Küla lawen kachu kintulelen.','Búscame tres matas de lawen, por favor.','Find me three lawen plants, please.')]);
 }
 function trutfeTalk(){
   if(S.gear.trutruka)return say([L('Trutrukatufe','Pefimi am ñi trutruka! Niekayafimi: iñche kangelu nien tati.','¡La encontraste! Quédatela: yo tengo otra.','You found it! Keep it: I have another one.'),
@@ -851,7 +851,7 @@ const MACHIQ={
  laf:{gate:'pentukun',
   prob:[L('Machi','Kiñe pichiche kutranküley.','Un niño del lof está enfermo.','A child of the lof is sick.'),
    N('«Tiene un susto metido en el cuerpo y no duerme. Para su lawen necesito hojas de foye, el canelo, el árbol sagrado de las machi. El lonko conoce esta tierra mejor que nadie: él y yo cuidamos juntos el lof. Pídele que te diga dónde crece el foye viejo.»','"A fright has settled in his body and he cannot sleep. For his remedy I need leaves of the foye, the canelo, the sacred tree of the machi. The lonko knows this land better than anyone: he and I look after the lof together. Ask him where the old foye grows."')],
-  ask:L('Machi','Kintumuen foye tapül, chaltu may. Lonko mew dungunge.','Búscame hojas de foye, por favor. Habla con el lonko.','Find me foye leaves, please. Speak with the lonko.'),
+  ask:L('Machi','Kintulelen foye tapül, chaltu may. Lonko mew dungunge.','Búscame hojas de foye, por favor. Habla con el lonko.','Find me foye leaves, please. Speak with the lonko.'),
   remind:N('«Las hojas del foye viejo, en Fotra mapu: el árbol solo entre los dos brazos de agua. Párate a su pie, por el lado norte, y pídele permiso.»','"The leaves of the old foye, in Fotra mapu: the lone tree between the two arms of water. Stand at its foot, on the north side, and ask its leave."'),
   thanks:L('Machi','Küme foye! Chaltu may.','¡Buen foye! Gracias.','Good foye! Thank you.'),
   after:N('Machuca las hojas, las hierve y le lleva el remedio al niño. Después vuelve y pone dos lawen en tus manos. «El lonko habló por ti y tú caminaste por el lof. Así se cuida una comunidad. Cuando estés '+GA('herido','herida')+', ven a verme.»','She crushes the leaves, boils them and takes the remedy to the child. Then she returns and puts two lawen in your hands. "The lonko spoke for you and you walked for the lof. That is how a community is cared for. When you are hurt, come and see me."'),
@@ -860,7 +860,7 @@ const MACHIQ={
  nag:{gate:'nag_lonko',
   prob:[L('Machi','Kiñe papay kutranküley.','Una papay está enferma.','A papay is sick.'),
    N('«Tiene una tos vieja que no la suelta. Su lawen se prepara con agua del menoko, sacada con respeto. El lonko guarda el metawe antiguo del lof, el cántaro de greda: él y yo trabajamos juntos en esto. Pídeselo.»','"An old cough will not let her go. Her remedy is made with water from the menoko, drawn with respect. The lonko keeps the lof\'s old metawe, the clay jug: he and I work together in this. Ask him for it."')],
-  ask:L('Machi','Kintumuen menoko ko, chaltu may. Lonko mew dungunge.','Búscame agua del menoko, por favor. Habla con el lonko.','Find me menoko water, please. Speak with the lonko.'),
+  ask:L('Machi','Kintulelen menoko ko, chaltu may. Lonko mew dungunge.','Búscame agua del menoko, por favor. Habla con el lonko.','Find me menoko water, please. Speak with the lonko.'),
   remind:N('«Con el metawe del lonko, saca agua del ojo de agua del rincón del amanecer, el del nororiente del menoko: el agua más quieta.»','"With the lonko\'s metawe, draw water from the pool in the sunrise corner, the north-east of the menoko: the stillest water."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
   after:N('Prepara el remedio y se lo lleva a la papay. Al volver te da un mate caliente y un lawen. «El lonko puso el metawe y tú pusiste el camino. Así trabajamos la machi y el lonko. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy and takes it to the papay. When she returns she hands you a hot mate and a lawen. "The lonko gave the metawe and you gave the walking. That is how machi and lonko work. When you are hurt, come and see me."'),
@@ -869,7 +869,7 @@ const MACHIQ={
  pew:{gate:'pew_lonko',
   prob:[L('Machi','Müley llellipun.','Viene una rogativa.','A rogation is coming.'),
    N('«Antes de las nieves grandes haremos un llellipun, una rogativa, para que el invierno pase liviano. Necesito ngülliw del pewen más viejo, la abuela de todos los pewenes. La familia del lonko la ha cuidado por generaciones: él sabe dónde está. Habla con él.»','"Before the great snows we will hold a llellipun, a rogation, so the winter passes lightly. I need ngülliw from the oldest pewen, the grandmother of all the pewen trees. The lonko\'s family has watched over her for generations: he knows where she stands. Speak with him."')],
-  ask:L('Machi','Kintumuen ngülliw, chaltu may. Lonko mew dungunge.','Búscame piñones, por favor. Habla con el lonko.','Find me pewen nuts, please. Speak with the lonko.'),
+  ask:L('Machi','Kintulelen ngülliw, chaltu may. Lonko mew dungunge.','Búscame piñones, por favor. Habla con el lonko.','Find me pewen nuts, please. Speak with the lonko.'),
   remind:N('«La abuela pewen está en el bosque de abajo de Pewen mapu, en lo más tupido. Párate entre los árboles, donde apenas entra la luz, y recoge solo lo que está en el suelo.»','"The grandmother pewen is in the lower forest of Pewen mapu, where it grows thickest. Stand among the trees, where the light barely enters, and gather only what lies on the ground."'),
   thanks:L('Machi','Küme ngülliw! Chaltu may.','¡Buenos piñones! Gracias.','Good ngülliw! Thank you.'),
   after:N('Guarda los ngülliw para el llellipun y te da dos kofke recién hechos y un lawen. «La palabra del lonko abrió el bosque y tus pies hicieron el resto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She sets the ngülliw aside for the llellipun and gives you two fresh kofke and a lawen. "The lonko\'s word opened the forest and your feet did the rest. When you are hurt, come and see me."'),
@@ -878,7 +878,7 @@ const MACHIQ={
  wil:{gate:'wil_lonko',
   prob:[L('Machi','Kiñe papay kutranküley.','Una papay está enferma.','A papay is sick.'),
    N('«Le duelen los huesos con la lluvia. Su lawen pide trayenko: agua del salto, agua que cae con newen. La garganta de la cascada es brava; el lonko quiere ayudar y te prestará su yiwe, su vaso de madera, para traerla. Habla con él primero.»','"Her bones ache with the rain. Her remedy calls for trayenko: water of the waterfall, water that falls with newen. The gorge of the falls is fierce; the lonko wants to help and will lend you his yiwe, his wooden cup, to carry it. Speak with him first."')],
-  ask:L('Machi','Kintumuen trayen ko, chaltu may. Lonko mew dungunge.','Búscame agua del salto, por favor. Habla con el lonko.','Find me waterfall water, please. Speak with the lonko.'),
+  ask:L('Machi','Kintulelen trayen ko, chaltu may. Lonko mew dungunge.','Búscame agua del salto, por favor. Habla con el lonko.','Find me waterfall water, please. Speak with the lonko.'),
   remind:N('«Con el yiwe del lonko, llena agua al pie del salto de Trayen mapu, donde el agua golpea la piedra, por el lado derecho.»','"With the lonko\'s yiwe, fill water at the foot of the falls in Trayen mapu, where the water strikes the rock, on the right-hand side."'),
   thanks:L('Machi','Küme ko! Chaltu may.','¡Buena agua! Gracias.','Good water! Thank you.'),
   after:N('Prepara el remedio con el trayenko y le devuelve el yiwe al lonko. A ti te da dos lawen. «Él puso su yiwe, tú pusiste el valor. Así se cuida un lof. Cuando estés '+GA('herido','herida')+', ven a verme.»','She prepares the remedy with the trayenko and returns the yiwe to the lonko. To you she gives two lawen. "He gave his yiwe, you gave your courage. That is how a lof is cared for. When you are hurt, come and see me."'),
@@ -887,7 +887,7 @@ const MACHIQ={
  puel:{gate:'puel_lonko',
   prob:[L('Machi','Chadi duamnien.','Necesito sal.','I need salt.'),
    N('«Para los remedios y para la comida del trawün hace falta chadi, sal de la tierra. Antes había un camino de la sal; el lonko lo caminó de joven y todavía lo recuerda. Pídele que te diga dónde queda.»','"For the remedies and for the food of the gathering we need chadi, salt of the earth. There used to be a salt path; the lonko walked it when he was young and still remembers it. Ask him to tell you where it lies."')],
-  ask:L('Machi','Kintumuen chadi, chaltu may. Lonko mew dungunge.','Búscame sal, por favor. Habla con el lonko.','Find me salt, please. Speak with the lonko.'),
+  ask:L('Machi','Kintulelen chadi, chaltu may. Lonko mew dungunge.','Búscame sal, por favor. Habla con el lonko.','Find me salt, please. Speak with the lonko.'),
   remind:N('«En el lelfün de abajo, junto al chacay solo, el suelo se pone blanco: ahí está la chadi. Escarba junto al árbol.»','"In the lower lelfün, by the lone chacay, the ground turns white: that is where the chadi lies. Dig beside the tree."'),
   thanks:L('Machi','Küme chadi! Chaltu may.','¡Buena sal! Gracias.','Good salt! Thank you.'),
   after:N('Guarda la chadi en bolsitas de cuero y te da dos kofke y epu mari (20) ngülliw por el trabajo. «La memoria del lonko y tus manos: con las dos cosas se hizo esto. Cuando estés '+GA('herido','herida')+', ven a verme.»','She stores the chadi in small leather pouches and gives you two kofke and epu mari (20) ngülliw for the work. "The lonko\'s memory and your hands: this was done with both. When you are hurt, come and see me."'),
@@ -1242,7 +1242,7 @@ function choykeKidTalk(){
   S.flags.puel_kidq=1;persist();
   say([L('Pichiche','Mari mari! Choyke pichuñ nien... niefun.','¡Hola! Tengo una pluma de choyke... tenía.','Hello! I have a choyke plume... I had one.'),
     N('El niño bailaba el choyke purun, el baile del ñandú, con una pluma larga y gris. Pero el viento se la llevó a la pampa del este.','The boy was dancing the choyke purun, the rhea dance, with a long grey feather. But the wind carried it off to the eastern grassland.'),
-    L('Pichiche','Kintumuen, chaltu! Llingüdkülechi kachu mew müley.','¡Búscamela, porfa! Está en el pasto aplastado.','Please find it for me! It is in the flattened grass.')]);
+    L('Pichiche','Kintulelen, chaltu! Llingüdkülechi kachu mew müley.','¡Búscamela, porfa! Está en el pasto aplastado.','Please find it for me! It is in the flattened grass.')]);
 }
 function malenTalk(){
   const en=S.gloss==='en';
@@ -1448,7 +1448,7 @@ function chChildTalk(){
   S.flags.ch2q=1;persist();
   say([L('Pichi chumpall','Ngümaley... Ñi lüq kura ñami.','(Está llorando.) Se me perdió mi lüq kura, mi piedra blanca.','(He is crying.) I lost my lüq kura, my white stone.'),
     N('Es una perla que canta. Cuando el Millalobo pasó, la onda se la llevó a la fosa profunda, al este. Quedó enterrada en la arena blanda.','It is a pearl that sings. When the Millalobo passed, the wave carried it to the deep trench, to the east. It lies buried in the soft sand.'),
-    L('Pichi chumpall','Kintumuen, chaltu!','¡Búscamela, porfa!','Please find it for me!'),
+    L('Pichi chumpall','Kintulelen, chaltu!','¡Búscamela, porfa!','Please find it for me!'),
     N('Entre sollozos agrega: «El Millalobo no es malo... Antes se quedaba abajo, en su palacio, tranquilo, con el canto de los grandes. Cuando vuelva a oír su ül, se va a calmar y volverá a su casa.»','Between sobs he adds: "The Millalobo is not bad... He used to stay down there in his palace, so calm, with the grown-ups\' song. When he hears his ül again, he will calm down and go back home."')]);
 }
 function chSingerTalk(){
