@@ -93,6 +93,8 @@ The game is installable on phones two ways, both fed by this repo:
 
 **Installable web app (PWA), iPhone and Android.** `www/` now carries `manifest.webmanifest`, a service worker (`sw.js`) and icons, so the GitHub Pages site is installable: open <https://brogers36.github.io/Kewun-ni-Newen/> on the phone, then *Add to Home Screen* (Safari: Share menu; Android Chrome offers an install prompt). It launches fullscreen with its own kultrung icon and keeps working offline after the first load; when online again it picks up the latest build automatically: each build carries an id, the game compares it against `www/version.txt` on launch and on returning to the app, reloads itself at the title screen when a newer build exists, and shows a tap-to-update notice if a game is in progress. Saves live in the installed app's own localStorage.
 
+**Claude artifact copies.** `build.py` also writes `art/player/` and `art/master/` (not committed): the same game with its ~1,500 embedded images moved into `a/00.js`, `a/01.js`… by `tools/artsplit.py`. Publish those folders (index.html plus every `a/*.js`) to the two Claude artifacts, never the single-file build: the artifact reviewer cannot clear one file with hundreds of embedded images, and then people outside the organization cannot open the public link. GitHub Pages and the APK keep using the single file.
+
 **Downloadable Android APK.** `.github/workflows/android.yml` wraps `www/` with [Capacitor](https://capacitorjs.com/) on every push and publishes a signed APK to the rolling release, always at the same link:
 
 > <https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk>

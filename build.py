@@ -24,6 +24,8 @@ if MASTER:
 out=os.path.join(ROOT,'master' if MASTER else 'www')
 os.makedirs(out,exist_ok=True)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(head+js+'\n</script>\n</body>\n</html>\n')
+# split copy for publishing as a Claude artifact (images moved into a/NN.js; see tools/artsplit.py)
+subprocess.run([sys.executable,os.path.join(ROOT,'tools','artsplit.py'),os.path.join(out,'index.html'),os.path.join(ROOT,'art','master' if MASTER else 'player')],check=True,capture_output=True)
 if not MASTER:open(os.path.join(out,'version.txt'),'w',encoding='utf-8').write(BUILD+'\n')
 print('built',os.path.relpath(os.path.join(out,'index.html'),ROOT),BUILD)
 if not MASTER and '--no-stats' not in sys.argv:  # refresh the website's numbers (www/stats.json); skipped quietly without playwright
