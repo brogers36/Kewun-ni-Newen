@@ -16,11 +16,14 @@ function kchOutdoor(){return M&&!M.interior&&!M.dungeon&&!M.under&&!M.boss}
 function kchSpawn(){   // enters from the map edge farthest from the player
   const W=M.w*T,H=M.h*T,px=P.x*T+8,py=P.y*T+8,c=[[8,py],[W-8,py],[px,8],[px,H-8]];
   c.sort((a,b)=>Math.hypot(b[0]-px,b[1]-py)-Math.hypot(a[0]-px,a[1]-py));KCH={x:c[0][0],y:c[0][1],map:CUR,wait:90,t:0}}
+const KCH_FADE=150;   // frames of the mysterious fade
 let KCH_BYE=false;   // set when a review ends while it was chasing you: it says goodbye on the map
 function kchStep(){
+  if(KCH&&KCH.fade){if(--KCH.fade<=0)KCH=null;return}   // fading out after the goodbye
   if(KCH_BYE&&mode==='map'&&!active){KCH_BYE=false;sfx('ok');
-    say([L('Afeluwuchi choñchoñ','Tutelu llemay! Kümey tami pin. Pewayu!','¡Bien hecho! Contestaste bien. ¡Hasta la próxima!','Well done! You answered well. See you next time!'),
-      N('El afeluwuchi choñchoñ se va volando.','The afeluwuchi choñchoñ flies away.')]);return}
+    say([L('Afeluwuchi choñchoñ','Tutelu llemay! Kümey tami pin. Pewayu!','¡Bien hecho! Contestaste bien. ¡Hasta la próxima!','Well done! You answered well. See you next time!')],
+      ()=>{if(KCH){KCH.fade=KCH_FADE;sfx('lvl')}});return}
+  if(KCH&&KCH.bye)return;   // waiting to say goodbye
   if(!kchDue()){KCH=null;return}
   if(mode!=='map'||!kchOutdoor())return;
   if(!KCH||KCH.map!==CUR)kchSpawn();
@@ -44,8 +47,17 @@ function kchCry(answer,again){KCH_CRY=200;sfx('bad');
 function kchDraw(c,cx,cy){
   if(!KCH||KCH.map!==CUR||!kchOutdoor()||!KCH_IMG.complete)return;
   const bob=Math.sin(frame/(KCH_CRY>0?4:9))*2,flap=(frame>>3)&1,w=58,h=Math.round(58*47/82)-(flap?2:0);
-  c.save();c.globalAlpha=.35;c.fillStyle='#000';c.beginPath();c.ellipse(Math.round(KCH.x-cx),Math.round(KCH.y-cy+VY+16),10,3,0,0,7);c.fill();c.restore();
+  c.save();c.globalAlpha=.35*(KCH.fade?KCH.fade/KCH_FADE:1);c.fillStyle='#000';c.beginPath();c.ellipse(Math.round(KCH.x-cx),Math.round(KCH.y-cy+VY+16),10,3,0,0,7);c.fill();c.restore();
   const img=KCH_CRY>0&&KCH_CRYIMG.complete?KCH_CRYIMG:KCH_IMG;if(KCH_CRY>0)KCH_CRY--;
-  const up=KCH_REV?Math.min(48,Math.max(0,KCH.y-cy+VY-h/2-VY-6)):0;   // during the review it hovers above you, clear of the text box
-  c.drawImage(img,Math.round(KCH.x-cx-w/2),Math.round(KCH.y-cy+VY-h/2+bob-up),w,h);
-  if(!KCH_REV&&(frame%200)<70)bubble(KCH.x-cx,KCH.y-cy+VY-h/2-4,'Tue… tue…')}
+  const up=(KCH_REV||KCH.bye)?Math.min(48,Math.max(0,KCH.y-cy+VY-h/2-VY-6)):0;   // during the review it hovers above you, clear of the text box
+  const X0=Math.round(KCH.x-cx-w/2),Y0=Math.round(KCH.y-cy+VY-h/2+bob-up);
+  if(KCH.fade){   // mysterious fade: it flickers, drifts up and thins into sparkles
+    const k=KCH.fade/KCH_FADE,a=Math.pow(k,1.4)*(.7+.3*Math.sin(frame*.9)),rise=(1-k)*14;
+    c.save();c.globalAlpha=Math.max(0,a);c.drawImage(img,X0+Math.round(Math.sin(frame*.5)*(1-k)*3),Math.round(Y0-rise),w,h);c.restore();
+    c.save();c.fillStyle='#e8f4ff';
+    for(let i=0;i<16;i++){const s=(i*97+frame*3)%60,px=X0+w/2+Math.sin(i*2.3+frame*.07)*(10+(1-k)*26),py=Y0+h/2-rise-s*(1-k)*.9;
+      const g=Math.max(0,Math.min(1,(1-k)*k*3.2))*((i+frame>>2)&1?1:.5),X=Math.round(px),Y=Math.round(py);
+      c.globalAlpha=g;c.fillRect(X-1,Y,3,1);c.fillRect(X,Y-1,1,3);c.globalAlpha=g*.35;c.fillRect(X-2,Y-2,5,5)}
+    c.restore();return}
+  c.drawImage(img,X0,Y0,w,h);
+  if(!KCH_REV&&!KCH.bye&&(frame%200)<70)bubble(KCH.x-cx,KCH.y-cy+VY-h/2-4,'Tue… tue…')}
