@@ -90,6 +90,10 @@ function gpix(gx,gy,f,gov){
   const tx=gx>>4,ty=gy>>4,lx=gx&15,ly=gy&15,g=gov||GT[ty][tx];
   if(g==='~'){
     let dl=edgeDist(tx,ty,lx,ly,isLand);
+    if(!M.lava&&!M.urban&&WB){   // round the convex corners of lakes and ponds (small enclosed water gets a wider radius)
+      const E=15.5,dx=Math.min(isLand(gAt(tx-1,ty))?lx+.5:99,isLand(gAt(tx+1,ty))?E-lx:99),dy=Math.min(isLand(gAt(tx,ty-1))?ly+.5:99,isLand(gAt(tx,ty+1))?E-ly:99);
+      const nar=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx+1,ty)))||(isLand(gAt(tx,ty-1))&&isLand(gAt(tx,ty+1))),r=nar?5:WB[ty][tx]<=40?13:8;
+      if(dx<r&&dy<r)dl=Math.min(dl,r-Math.hypot(r-dx,r-dy))}
     if(!M.lava&&!M.urban&&dl<12){const off=coastOff(tx,ty,gx,gy);if(dl<off){const lg=nearLand(tx,ty,lx,ly);if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}
     if(dl<1)return M.lava?[40,16,12]:PL.W0;
     if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:PL.WF;
@@ -166,9 +170,14 @@ function gpix(gx,gy,f,gov){
 function wdep(gx,gy){const fx=(gx-8)/16,fy=(gy-8)/16,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;
   const W=(x,y)=>{x=Math.max(0,Math.min(M.w-1,x));y=Math.max(0,Math.min(M.h-1,y));return WD[y][x]};
   const v=(W(x0,y0)*(1-ax)+W(x0+1,y0)*ax)*(1-ay)+(W(x0,y0+1)*(1-ax)+W(x0+1,y0+1)*ax)*ay;return v*16-8}
-let WD=null;
+let WD=null,WB=null;
+function waterBodies(){WB=GT.map(r=>r.map(()=>0));const seen=GT.map(r=>r.map(()=>0));
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(GT[y][x]!=='~'||seen[y][x])continue;const q=[[x,y]],cells=[];seen[y][x]=1;let edge=false;
+    while(q.length){const [a,b]=q.pop();cells.push([a,b]);if(a===0||b===0||a===M.w-1||b===M.h-1)edge=true;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=a+dx,yy=b+dy;if(xx<0||yy<0||xx>=M.w||yy>=M.h||seen[yy][xx]||GT[yy][xx]!=='~')continue;seen[yy][xx]=1;q.push([xx,yy])}}
+    const n=edge?999:cells.length;for(const [a,b] of cells)WB[b][a]=n}}
 function buildLayers(){
-  applyPal();GT=grid.map(r=>r.map(gtype));
+  applyPal();GT=grid.map(r=>r.map(gtype));waterBodies();
   WD=GT.map(r=>r.map(g=>g==='~'?99:0));
   for(let it=0;it<40;it++){let ch=0;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(WD[y][x]===0)continue;let m=WD[y][x];
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;const n=(xx<0||yy<0||xx>=M.w||yy>=M.h)?6:WD[yy][xx];if(n+1<m)m=n+1}
