@@ -39,10 +39,10 @@ function openSounds(after){
   const T={es:['Cómo suenan las letras','Letra','Cómo suena','Ejemplo','Pronto, con audio. Las letras siguen el grafemario que elegiste ('+GRAF_NAME[GRAF]+').','Cerrar'],
     en:['How the letters sound','Letter','How it sounds','Example','Audio coming soon. Letters follow your grafemario ('+GRAF_NAME[GRAF]+').','Close'],
     pt:['Como soam as letras','Letra','Como soa','Exemplo','Em breve, com áudio. As letras seguem o grafemario escolhido ('+GRAF_NAME[GRAF]+').','Fechar']}[l==='en'?'en':l==='pt'?'pt':'es'];
-  p.innerHTML='<div class="sh"><b>Sonidos</b> · '+esc(T[0])+'<button class="opt sx">'+esc(T[5])+'</button></div><div class="sn">'+esc(T[4])+'</div><table><tr><th>'+esc(T[1])+'</th><th>'+esc(T[2])+'</th><th>'+esc(T[3])+'</th></tr>'+
-    SND.map(r=>'<tr><td class="sl">'+esc(r[ci])+'<span>['+esc(r[3])+']</span></td><td>'+esc(r[gi])+'</td><td class="se">'+esc(r[7]?GR(r[7]):'—')+'</td></tr>').join('')+'</table>';
-  p.style.display='block';p.scrollTop=0;sfx('ok');
+  p.innerHTML='<div class="sh"><b>Sonidos</b> · '+esc(T[0])+'<button class="opt sx">'+esc(T[5])+'</button></div><div class="sc"><div class="sn">'+esc(T[4])+'</div><table><tr><th>'+esc(T[1])+'</th><th>'+esc(T[2])+'</th><th>'+esc(T[3])+'</th></tr>'+
+    SND.map(r=>'<tr><td class="sl">'+esc(r[ci])+'<span>['+esc(r[3])+']</span></td><td>'+esc(r[gi])+'</td><td class="se">'+esc(r[7]?GR(r[7]):'—')+'</td></tr>').join('')+'</table></div>';
+  p.style.display='flex';const sc=p.querySelector('.sc');sc.scrollTop=0;sfx('ok');
   const close=()=>{sndHide();active=null;after&&after()};
   p.querySelector('.sx').onclick=e=>{e.stopPropagation();close()};
-  active={kind:'snd',a:close,b:close,mv:d=>{p.scrollTop+=d*56}}}
+  active={kind:'snd',a:close,b:close,mv:d=>{sc.scrollTop+=d*56}}}
 BOOK.sonidos={m:'Sonidos',es:'Cómo suenan las letras del mapudungun',en:'How the letters of Mapudungun sound',fn:openSounds};

@@ -59,8 +59,8 @@ function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div
   for(const [w,d] of list){const gl=[d.r[en?1:0]].concat(d.m.map(x=>x[en?1:0]));
     h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span><em>'+(i?'-':'')+esc(GR(p))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div></div>')}
   if(list.some(x=>!x[1].ok))h.push('<div class="dnote">⚠ '+(en?'not yet reviewed':'sin revisar todavía')+'</div>');
-  h.push('<div style="position:absolute;right:8px;top:4px;font:bold 1.1em ui-monospace,monospace;color:#c8f0d8;cursor:pointer">✕</div>');
-  pn.innerHTML=h.join('');pn.style.display='block';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
+  pn.innerHTML='';h.unshift('<div class="sc">');h.push('</div>');h.push('<div style="position:absolute;right:8px;top:calc(3px*var(--s) + 6px);font:bold 1.1em ui-monospace,monospace;color:#c8f0d8;cursor:pointer">✕</div>');
+  pn.innerHTML=h.join('');pn.style.display='flex';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
   const prev=active,close=()=>{pn.style.display='none';active=prev};
   active={kind:'desg',a:close,b:close};pn.onclick=e=>{e.stopPropagation();close()}}
 dlg.addEventListener('click',()=>{if(active&&active.kind==='desg'){active.a();return}if(active&&active.kind==='say'&&performance.now()-SAYT>180)active.a()});
