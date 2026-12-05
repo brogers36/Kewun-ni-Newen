@@ -449,7 +449,7 @@ const PANGI_EPEW=[
   L('Lonko','Kiñe antü, kiñe pangi umawtuy mawida mew.','Un día, un pangi (un puma) se quedó dormido en el monte.','One day, a pangi (a puma) fell asleep in the forest.'),
   L('Lonko','Kiñe pichi dewü lefi pangi ñi furi mew.','Un ratoncito corrió por la espalda del pangi.','A little mouse ran across the puma\'s back.'),
   L('Lonko','Pangi trepey ka nüfi dewü.','El pangi despertó y atrapó al ratón.','The puma woke up and caught the mouse.'),
-  L('Lonko','Dewü pi: «Pangi, iykilen! Kiñe antü kelluaeyu.»','El ratón dijo: «¡Pangi, no me comas! Un día te ayudaré.»','The mouse said: "Puma, don\'t eat me! One day I will help you."'),
+  L('Lonko','Dewü pi: «Pangi, ikilen! Kiñe antü kelluaeyu.»','El ratón dijo: «¡Pangi, no me comas! Un día te ayudaré.»','The mouse said: "Puma, don\'t eat me! One day I will help you."'),
   L('Lonko','Pangi ayey ka amulfi dewü.','El pangi se rió y dejó ir al ratón.','The puma laughed and let the mouse go.'),
   L('Lonko','Kiñe antü, kiñe wentru trarifi pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
   L('Lonko','Pangi wirari.','El pangi gritó.','The puma roared.'),
@@ -469,7 +469,7 @@ function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
      L('Lonko','Kisu ta ngünewkelaiñ tüfachi mapu mew.','No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.'),
      L('Lonko','Eymi ta dewü reke. Wechengefulmi rume nga, fentren fütake dungu pepi dewmayafimi petu tati.','Eres como el ratón. Aunque eres joven, todavía puedes realizar muchas cosas grandes e importantes, po.','You are like the mouse. Even though you are young, you can still accomplish many great and important things.')]),
     ()=>{EPEWV=null;back();if(again||S.flags.epew_pangi_q)return done&&done();ask(0)});
-  const QS=[{q:L('Lonko','Dewü pi: «Pangi, iykilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
+  const QS=[{q:L('Lonko','Dewü pi: «Pangi, ikilen!» Chem pi?','¿Qué le pidió el ratón al pangi?','What did the mouse ask the puma?'),o:['¡No me comas!','¡Despierta!','¡Corre al monte!'],a:'¡No me comas!'},
     {q:N('¿Quién soltó las amarras del pangi?','Who untied the puma\'s bonds?'),o:['el dewü','el wentru','el pangi'],a:'el dewü'},
     {q:L('Lonko','Mañumeyu, pichi dewü.','¿Qué significa?','What does it mean?'),o:['Te lo agradezco, ratoncito.','Ven, ratoncito.','Corre, ratoncito.'],a:'Te lo agradezco, ratoncito.'},
     {q:N('¿Qué nos enseña el epew?','What does the epew teach us?'),o:['El más chico puede hacer una gran diferencia, y nos necesitamos unos a otros.','El más fuerte no necesita a nadie.','Es mejor no ayudar a los demás.'],a:'El más chico puede hacer una gran diferencia, y nos necesitamos unos a otros.'}];
