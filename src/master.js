@@ -57,6 +57,7 @@ const MCHK=[
   {m:'Santiago · blocks · jefe Mapudungukenoael fillantü',es:'Cena y teléfono resueltos: el patio de los blocks',en:'Dinner and phone solved: the blocks courtyard',lvl:31,at:['s_blocks',16,6],set:['intro','pentu','lafcave','lafdone','naglof','nagcave','nagdone','pewlof','pewcave','pewdone','willof','wilcave','wildone','puellof','puelcave','pueldone','ngoylands','finalwon','stgocall','stgoseen','sw3pre']},
   {m:'Santiago · Yewen',es:'La waria: las cinco personas ayudadas; el Yewen espera en la cancha',en:'The city: the five people helped; the Yewen waits on the cancha',lvl:31,at:['s_poblacion',14,6],set:['intro','pentu','lafcave','lafdone','naglof','nagcave','nagdone','pewlof','pewcave','pewdone','willof','wilcave','wildone','puellof','puelcave','pueldone','ngoylands','finalwon','sbosses','kalkudone','epuwon','chq','chdone','stgocall','stgofive','swall']}];
 {const yw=['intro','pentu','lafcave','lafdone','naglof','nagcave','nagdone','pewlof','pewcave','pewdone','willof','wilcave','wildone','puellof','puelcave','pueldone','ngoylands','finalwon','sbosses','kalkudone','epuwon','chq','chdone','stgocall','stgofive','swall','yewenwon'];
+ MCHK.push({m:'Afeluwuchi choñchoñ · prueba',es:'Lof nagche con el repaso atrasado (5 palabras pendientes, último repaso hace 4 días): el choñchoñ aparece en unos segundos',en:'Nagche lof with an overdue review (5 pending words, last review 4 days ago): the choñchoñ shows up in a few seconds',lvl:9,at:['n_lof',17,9],set:['intro','pentu','lafcave','lafdone'],kch:1});
  MCHK.push({m:'Upewtuwün mapu · secreto',es:'Todos los secretos hechos: tu sombra se va por una grieta en el camino del mar',en:'Every secret done: your shadow walks off through a crack on the sea road',lvl:32,at:['rupu',2,6],set:yw},
    {m:'Upewtuwün mapu · jefe secreto (tu sombra)',es:'Camino y lof restaurados: tu sombra espera en la ruka de tu kuku',en:'Road and lof restored: your shadow waits in your kuku\'s ruka',lvl:32,at:['y_ruka',6,7],set:yw.concat(['ngoyrest'])})}
 const MSET={
@@ -100,7 +101,12 @@ function mBuild(c){
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
   if(/jefe|secreto|Epunamun|Yewen/.test(c.m))s.items.mate=25;   // boss checkpoints: plenty of mate for testing
   return s}
-function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist()}
+function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);if(c.kch)mKchTest();persist()}
+function mKchTest(){   // make the review overdue so the afeluwuchi choñchoñ comes at once
+  S.lastRev=Date.now()-4*864e5;S.kch=1;S.miss=S.miss||{};
+  const pool=typeof lanPool==='function'?lanPool():[];let n=0;
+  for(const p of pool){if(n>=5)break;if(!p||!p.q||!p.o||!p.a)continue;const k='kchtest'+n;S.miss[k]={q:p.q,o:p.o.slice(),a:p.a,n:2,t:'prueba',last:Date.now()};n++}
+  if(typeof KCH!=='undefined'){KCH=null;KCH_TOLD=false;KCH_BYE=false}}
 function mCheckpoints(back){
   choose({es:'Maestro · ¿Desde dónde empiezas?',en:'Master · Where do you start?'},MCHK.map((c,i)=>({m:c.m,g:G(c),v:i})).concat([{m:LANG==='en'?'Back':'Volver',v:'x'}]),v=>{
     if(v===null||v==='x')return back&&back();
