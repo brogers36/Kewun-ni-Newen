@@ -25,7 +25,7 @@ function kchStep(){
   if(!KCH||KCH.map!==CUR)kchSpawn();
   if(active)return;
   if(!KCH_TOLD){KCH_TOLD=true;sfx('lvl');
-    say([L('Afeluwuchi choñchoñ','Tue… tue… Ngoymalerpulefimi tami pu nemül.','«Tue… tue…» Te estás olvidando tus palabras.','"Tue… tue…" You are forgetting your words.'),
+    say([L('Afeluwuchi choñchoñ','Tue… tue… Ngoymalerpulefimi tami pu nemül.','«Tue… tue…» Estás olvidando tus palabras.','"Tue… tue…" You are forgetting your words.'),
       N('Un choñchoñ te sigue: viene por las palabras que no has repasado. Si te alcanza, ¡repaso! Puedes repasar antes desde el menú (Kimeltun → Wiñochillkatun).',
         'A choñchoñ is following you: it has come for the words you have not reviewed. If it catches you, review time! You can review first from the menu (Kimeltun → Wiñochillkatun).')]);return}
   if(KCH.wait>0){KCH.wait--;return}
