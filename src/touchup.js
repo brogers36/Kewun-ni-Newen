@@ -94,7 +94,7 @@ function sandFeet(c,x,y,w){if(!B||String(B.area).replace('fog:','').split('@')[0
 
 /* 3) snow fields (see the header) */
 (function(){const _gp=gpix,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t|0,a[1]+(b[1]-a[1])*t|0,a[2]+(b[2]-a[2])*t|0],SH=[164,180,206];
-  gpix=function(gx,gy,f){const col=_gp(gx,gy,f);
+  gpix=function(gx,gy,f,gov){const col=_gp(gx,gy,f,gov);if(gov)return col;
     if(!CT||M.pal!=='pewenche'||M.interior||M.dungeon)return col;
     const tx=gx>>4,ty=gy>>4;if(GT[ty][tx]!=='.'||!(col[0]>185&&col[2]>205))return col;
     if(h2(gx,gy,93)<.010)return [255,255,255];

@@ -78,10 +78,19 @@ function grassPix(gx,gy,base){
   for(let k=0;k<3;k++){const fx=2+Math.floor(h2(tx,ty,20+k)*12),fy=3+Math.floor(h2(tx,ty,30+k)*11),dx=lx-fx,dy=ly-fy;
     if((dx===0&&dy===0)||(dy===1&&Math.abs(dx)===1))return PL.G1;if(dx===0&&dy===-1&&k===0)return PL.G3}
   return base}
-function gpix(gx,gy,f){
-  const tx=gx>>4,ty=gy>>4,lx=gx&15,ly=gy&15,g=GT[ty][tx];
+/* organic edges (Dec 2026): the sand of a shore reaches a few pixels into the water tiles beside it, never the other way, so nothing
+   the player can walk on ever looks like water; grass and sand meet along a soft noisy line instead of tile squares */
+function nearLand(tx,ty,lx,ly){let best=null,bd=99;const E=15.5;
+  for(const [dx,dy,d] of [[-1,0,lx+.5],[1,0,E-lx],[0,-1,ly+.5],[0,1,E-ly],[-1,-1,Math.hypot(lx+.5,ly+.5)],[1,-1,Math.hypot(E-lx,ly+.5)],[-1,1,Math.hypot(lx+.5,E-ly)],[1,1,Math.hypot(E-lx,E-ly)]]){
+    const g=gAt(tx+dx,ty+dy);if(isLand(g)&&d<bd){bd=d;best=g}}return best}
+function coastOff(tx,ty,gx,gy){const narrow=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx+1,ty)))||(isLand(gAt(tx,ty-1))&&isLand(gAt(tx,ty+1)));
+  const o=.5+vnoise(gx,gy,15,93)*7.5+vnoise(gx,gy,5,94)*1.8;return narrow?Math.min(o,3):o}
+const gsb=(gx,gy)=>-3.5+vnoise(gx,gy,11,95)*9+vnoise(gx,gy,4,96)*1.5;   // where grass meets sand: >0 grass reaches into the sand tile, <0 sand into the grass tile
+function gpix(gx,gy,f,gov){
+  const tx=gx>>4,ty=gy>>4,lx=gx&15,ly=gy&15,g=gov||GT[ty][tx];
   if(g==='~'){
-    const dl=edgeDist(tx,ty,lx,ly,isLand);
+    let dl=edgeDist(tx,ty,lx,ly,isLand);
+    if(!M.lava&&!M.urban&&dl<12){const off=coastOff(tx,ty,gx,gy);if(dl<off){const lg=nearLand(tx,ty,lx,ly);if(lg&&lg!=='~'){if(off-dl<1.6&&(lg==='.'||lg==='='))return PL.S1;return gpix(gx,gy,f,lg==='='?'.':lg)}}dl-=off}
     if(dl<1)return M.lava?[40,16,12]:PL.W0;
     if(dl<2.2+(((gx>>1)+f)%3===0?1:0))return M.lava?[255,236,150]:PL.WF;
     if(dl<3.6)return M.lava?[255,170,60]:PL.W3;
@@ -132,10 +141,11 @@ function gpix(gx,gy,f){
     if(g==='Y'){const de=edgeDist(tx,ty,lx,ly,x=>x!==null&&x!=='Y');if(de<1)return [150,140,110];if(de<2)return [98,90,64];return AO(ctGrass?ctGrass(gx,gy):grassPix(gx,gy,PL.G2))}
   }
   if(g==='.'||g==='='){
-    const dg=edgeDist(tx,ty,lx,ly,isGrass),thr=1.6+((gx*7+gy*3)%3)*.7;
+    const dg=gov?99:edgeDist(tx,ty,lx,ly,isGrass),thr=(M.urban||M.pave||g!=='.'?1.6+((gx*7+gy*3)%3)*.7:gsb(gx,gy)+1);
     if(dg<thr-1)return grassPix(gx,gy,PL.G2);if(dg<thr)return PL.G0;
-    if(g==='.'&&CT){const dw=edgeDist(tx,ty,lx,ly,isWater);if(dw<2.2)return PL.S1;return ditherRamp([PL.S1,lerp3(PL.S1,PL.S2,.5),PL.S2,lerp3(PL.S2,PL.S3,.5)],vnoise(gx,gy,14,21)*.6+vnoise(gx,gy,5,22)*.4,gx,gy)}
-    if(g==='.'){const dw=edgeDist(tx,ty,lx,ly,isWater);if(dw<2.2)return PL.S1;
+    if(!M.urban&&!M.pave&&g==='.'&&dg<thr+5&&h2(gx,gy,97)<.035)return (h2(gx,gy,98)<.5?PL.G1:PL.G2);   // stray tufts out on the sand
+    if(g==='.'&&CT){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;return ditherRamp([PL.S1,lerp3(PL.S1,PL.S2,.5),PL.S2,lerp3(PL.S2,PL.S3,.5)],vnoise(gx,gy,14,21)*.6+vnoise(gx,gy,5,22)*.4,gx,gy)}
+    if(g==='.'){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;
       const n=h2(gx,gy,1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
       if(gy%4===0&&(gx+((gy>>2)%3)*5)%14<3&&h2(gx>>4,gy>>2,5)<.5)return PL.S1;return PL.S2}
     if(M.pave){const u=gx%8,v=gy%8;if(u===7||v===7)return PL.GM;if(u===0||v===0)return lerp3(PL.GL,[255,255,255],.25);return PL.GL}
@@ -143,7 +153,7 @@ function gpix(gx,gy,f){
     if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (gy&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
     if(h2(gx>>1,gy>>1,8)<.07)return (gy&1)?PL.D1:PL.D3;return PL.D2}
   if(g==='b'){if(ly<2||ly>13)return ly===0||ly===15?[60,36,20]:[120,78,40];return (gx%4===0)?[90,58,30]:(h2(gx>>2,gy,3)<.2?[150,100,56]:[170,118,66])}
-  if(g===',')return grassPix(gx,gy,PL.G2);
+  if(g===','){if(!M.urban&&!M.pave&&!gov){const ds=edgeDist(tx,ty,lx,ly,x=>x==='.'),b=-gsb(gx,gy);if(ds<b)return gpix(gx,gy,f,'.');if(ds<b+1)return PL.G0}return grassPix(gx,gy,PL.G2)}
   if(g==='Y')return grassPix(gx,gy,PL.GY);
   if(g==='"'&&CT){const u=gx%8,v=gy%8,ox=(gx>>3)%2?1:0,d=Math.hypot(u-3.5-ox*.5,v-4);if(d>3.9)return ctGrass(gx,gy);if(d>3.2)return PL.G0;
     if(h2(gx,gy,77)<.07&&d<2.8)return PL.FY;const leaf=((u*2+v+((gx>>3)*3))%4);return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
