@@ -56,6 +56,7 @@ const BUILDERS=[
   {q:{es:'Arma «no comemos (muchos)».',en:'Build "we (many) do not eat".'},slots:[[{m:'i-',v:'i'},{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'-iñ',v:'iñ'},{m:'-yu',v:'yu'},{m:'-ymün',v:'ymün'}]],target:'ilaiñ'},
   {q:{es:'Arma la pregunta «¿cuándo vas a ir?».',en:'Build the question "when will you go?".'},words:1,slots:[[{m:'Chumül',v:'Chumül'},{m:'Chew',v:'Chew'},{m:'Iney',v:'Iney'}],[{m:'amuaymi?',v:'amuaymi?'},{m:'amuan?',v:'amuan?'},{m:'mülimi?',v:'mülimi?'}]],target:'Chumül amuaymi?'}];
 function practice(back){
+  if(typeof KCH!=='undefined')KCH_REV=!!KCH;
   const en=S.gloss==='en',ms=missList();const qs=[];
   for(const m of ms){if(qs.length>=7)break;if(!m.q.m||m.q.m[0]!=='⧉')qs.push({q:m.q,o:m.o,a:m.a,from:'miss'})}
   const pool=typeof lanPool==='function'?lanPool():[];while(qs.length<8&&pool.length){const p=pool.splice(rnd(pool.length),1)[0];if(!qs.some(x=>_qkey(x.q)===_qkey(p.q)))qs.push(p)}
@@ -63,13 +64,13 @@ function practice(back){
   let ok=0;
   say([L('','Wiñochillkatun',ms.length?'Repaso: primero lo que te ha costado ('+ms.length+' pendientes), después un poco de todo.':'Repaso de lo aprendido en tu viaje.',ms.length?'Review: first what has been hard for you ('+ms.length+' pending), then a bit of everything.':'A review of what you have learned on your journey.')],()=>ask(0));
   function ask(i){
-    if(i>=qs.length){const n=qs.length;S.xp+=ok;S.lastRev=Date.now();if(typeof KCH!=='undefined'){if(KCH)KCH_BYE=true;KCH=null}persist();return say([N(ok+'/'+n+' · +'+ok+' kimün.',ok+'/'+n+' · +'+ok+' kimün.'),L('',ok>=n-1?'Kümey!':'Kimnierpuken!',ok>=n-1?'¡Muy bien!':'¡Voy aprendiendo!',ok>=n-1?'Very good!':'I am learning!')],()=>{if(S.xp>=xpNeed())levelUpCheck();else back&&back()})}
+    if(i>=qs.length){const n=qs.length;S.xp+=ok;S.lastRev=Date.now();if(typeof KCH!=='undefined'){if(KCH)KCH_BYE=true;KCH=null;KCH_REV=false}persist();return say([N(ok+'/'+n+' · +'+ok+' kimün.',ok+'/'+n+' · +'+ok+' kimün.'),L('',ok>=n-1?'Kümey!':'Kimnierpuken!',ok>=n-1?'¡Muy bien!':'¡Voy aprendiendo!',ok>=n-1?'Very good!':'I am learning!')],()=>{if(S.xp>=xpNeed())levelUpCheck();else back&&back()})}
     const Q=qs[i];
-    if(Q.b)return buildVerb(Q.b,(good,got)=>{if(good){ok++;sfx('ok');say([L('','Kümey!',Q.b.target,Q.b.target)],()=>ask(i+1))}else{sfx('bad');say([N('Armaste «'+got+'». Era: '+Q.b.target+'.','You built "'+got+'". It was: '+Q.b.target+'.')],()=>ask(i+1))}});
+    if(Q.b)return buildVerb(Q.b,(good,got)=>{if(good){ok++;sfx('ok');say([L('','Kümey!',Q.b.target,Q.b.target)],()=>ask(i+1))}else if(typeof KCH_REV!=='undefined'&&KCH_REV)kchCry(Q.b.target,()=>ask(i));else{sfx('bad');say([N('Armaste «'+got+'». Era: '+Q.b.target+'.','You built "'+got+'". It was: '+Q.b.target+'.')],()=>ask(i+1))}});
     const opts=Q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
     choose(Object.assign({},Q.q,{es:'('+(i+1)+'/'+qs.length+') '+(Q.q.es||''),en:'('+(i+1)+'/'+qs.length+') '+(Q.q.en||'')}),opts,v=>{
       const good=v===Q.a;track('wiñochillkatun',good,Q.q,Q.o,Q.a);
-      if(good){ok++;sfx('ok');ask(i+1)}else{sfx('bad');say([N('Era: '+Q.a+'.','It was: '+(OPT_EN[Q.a]||Q.a)+'.')],()=>ask(i+1))}},false,true)}
+      if(good){ok++;sfx('ok');ask(i+1)}else if(typeof KCH_REV!=='undefined'&&KCH_REV)kchCry(Q.a,()=>ask(i));else{sfx('bad');say([N('Era: '+Q.a+'.','It was: '+(OPT_EN[Q.a]||Q.a)+'.')],()=>ask(i+1))}},false,true)}
 }
 
 /* ---------- 5. wekufü chillka: a page for every creature you have beaten ---------- */

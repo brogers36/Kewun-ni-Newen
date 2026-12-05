@@ -116,7 +116,7 @@ const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
 let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
-function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof KCH_REV!=='undefined'&&KCH_REV)||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
   ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
   let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
   for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
