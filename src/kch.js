@@ -15,20 +15,24 @@ function kchOutdoor(){return M&&!M.interior&&!M.dungeon&&!M.under&&!M.boss}
 function kchSpawn(){   // enters from the map edge farthest from the player
   const W=M.w*T,H=M.h*T,px=P.x*T+8,py=P.y*T+8,c=[[8,py],[W-8,py],[px,8],[px,H-8]];
   c.sort((a,b)=>Math.hypot(b[0]-px,b[1]-py)-Math.hypot(a[0]-px,a[1]-py));KCH={x:c[0][0],y:c[0][1],map:CUR,wait:90,t:0}}
+let KCH_BYE=false;   // set when a review ends while it was chasing you: it says goodbye on the map
 function kchStep(){
+  if(KCH_BYE&&mode==='map'&&!active){KCH_BYE=false;sfx('ok');
+    say([L('Afeluwuchi choñchoñ','Tutelu llemay! Kümey tami pin. Pewayu!','¡Bien hecho! Contestaste bien. ¡Hasta la próxima!','Well done! You answered well. See you next time!'),
+      N('El afeluwuchi choñchoñ se va volando.','The afeluwuchi choñchoñ flies away.')]);return}
   if(!kchDue()){KCH=null;return}
   if(mode!=='map'||!kchOutdoor())return;
   if(!KCH||KCH.map!==CUR)kchSpawn();
   if(active)return;
   if(!KCH_TOLD){KCH_TOLD=true;sfx('lvl');
-    say([L('Afeluwuchi choñchoñ','Tue… tue…','«Tue… tue…»','"Tue… tue…"'),
+    say([L('Afeluwuchi choñchoñ','Tue… tue… Ngoymalerpulefimi tami pu nemül.','«Tue… tue…» Te estás olvidando tus palabras.','"Tue… tue…" You are forgetting your words.'),
       N('Un choñchoñ te sigue: viene por las palabras que no has repasado. Si te alcanza, ¡repaso! Puedes repasar antes desde el menú (Kimeltun → Wiñochillkatun).',
         'A choñchoñ is following you: it has come for the words you have not reviewed. If it catches you, review time! You can review first from the menu (Kimeltun → Wiñochillkatun).')]);return}
   if(KCH.wait>0){KCH.wait--;return}
   KCH.t++;const px=P.fx*T+8,py=P.fy*T+4,dx=px-KCH.x,dy=py-KCH.y,d=Math.hypot(dx,dy);
   if(d>1){KCH.x+=dx/d*KCH_SPD;KCH.y+=dy/d*KCH_SPD}
   if(d<10&&!P.moving&&(typeof grace==='undefined'||grace<=0)){KCH.wait=240;sfx('bad');
-    say([L('Afeluwuchi choñchoñ','Tue! Tue!','«¡Tue! ¡Tue!»','"Tue! Tue!"'),
+    say([L('Afeluwuchi choñchoñ','Dipapeeyu. Leftripalmi inaltumekeaeyu kom tami mongen mew.','Te alcancé. Si huyes, te seguiré el resto de tu vida.','I caught you. If you run away, I will follow you for the rest of your life.'),
       N('¡Te alcanzó el afeluwuchi choñchoñ! Repasa tus palabras y se irá volando.','The afeluwuchi choñchoñ caught you! Review your words and it will fly away.')],()=>practice(()=>{}))}}
 function kchDraw(c,cx,cy){
   if(!KCH||KCH.map!==CUR||mode!=='map'||!kchOutdoor()||!KCH_IMG.complete)return;
