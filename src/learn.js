@@ -63,7 +63,7 @@ function practice(back){
   let ok=0;
   say([L('','Wiñochillkatun',ms.length?'Repaso: primero lo que te ha costado ('+ms.length+' pendientes), después un poco de todo.':'Repaso de lo aprendido en tu viaje.',ms.length?'Review: first what has been hard for you ('+ms.length+' pending), then a bit of everything.':'A review of what you have learned on your journey.')],()=>ask(0));
   function ask(i){
-    if(i>=qs.length){const n=qs.length;S.xp+=ok;persist();return say([N(ok+'/'+n+' · +'+ok+' kimün.',ok+'/'+n+' · +'+ok+' kimün.'),L('',ok>=n-1?'Kümey!':'Kimnierpuken!',ok>=n-1?'¡Muy bien!':'¡Voy aprendiendo!',ok>=n-1?'Very good!':'I am learning!')],()=>{if(S.xp>=xpNeed())levelUpCheck();else back&&back()})}
+    if(i>=qs.length){const n=qs.length;S.xp+=ok;S.lastRev=Date.now();if(typeof KCH!=='undefined')KCH=null;persist();return say([N(ok+'/'+n+' · +'+ok+' kimün.',ok+'/'+n+' · +'+ok+' kimün.'),L('',ok>=n-1?'Kümey!':'Kimnierpuken!',ok>=n-1?'¡Muy bien!':'¡Voy aprendiendo!',ok>=n-1?'Very good!':'I am learning!')],()=>{if(S.xp>=xpNeed())levelUpCheck();else back&&back()})}
     const Q=qs[i];
     if(Q.b)return buildVerb(Q.b,(good,got)=>{if(good){ok++;sfx('ok');say([L('','Kümey!',Q.b.target,Q.b.target)],()=>ask(i+1))}else{sfx('bad');say([N('Armaste «'+got+'». Era: '+Q.b.target+'.','You built "'+got+'". It was: '+Q.b.target+'.')],()=>ask(i+1))}});
     const opts=Q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}

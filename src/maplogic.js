@@ -188,6 +188,7 @@ function updateMap(){
   if(P.moving){P.t+=P.spd;if(P.t>=1){P.moving=false;P.fx=P.x;P.fy=P.y;onStep()}else{P.fx=P.ox+(P.x-P.ox)*P.t;P.fy=P.oy+(P.y-P.oy)*P.t}}
   if(!P.moving&&!active&&mode==='map'){const d=heldDir();if(d)tryMove(d)}
   for(const e of ents){const sp=e.kind==='enemy'?.25:.18;e.fx+=(e.x-e.fx)*sp;e.fy+=(e.y-e.fy)*sp;if(Math.abs(e.x-e.fx)<.02)e.fx=e.x;if(Math.abs(e.y-e.fy)<.02)e.fy=e.y}
+  if(typeof kchStep==='function')kchStep();
   if(active||mode!=='map')return;
   for(const e of ents){
     if(e.kind==='npc'){npcStep(e);continue}
