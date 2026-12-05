@@ -115,8 +115,14 @@ function renderCut(){
 const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
-function bubble(x,y,text){text=GRm(text);OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by=Math.round(y*2-26);
-  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by+20,2,2);
+let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+  ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
+  let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
+  for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
+  OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';
+  if(by!==by0){ctx.fillStyle='#181018';ctx.fillRect(x*2-1,by+22,2,by0-by)}
+  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by0+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by0+20,2,2);
   ctx.fillStyle='#2a1a3a';ctx.textAlign='center';ctx.fillText(text,x*2,by+15);ctx.textAlign='left'})}
 function renderMap(){
   const c=lx;R(c,0,0,LW,LH,'#000');
@@ -1047,7 +1053,7 @@ function loopBody(ts){
     else if(mode==='palin'&&PG)updatePalin();
   }
   if(!steps)return;
-  OV=[];
+  OV=[];BUBR=[];
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);
