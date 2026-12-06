@@ -52,15 +52,21 @@ function say(lines,cb){
 let SAYT=0;
 /* word breakdown: approved rows of docs/Kewun_desglose.xlsx (src/desglose.js); the master build also shows unreviewed ones with ⚠ */
 function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],seen=new Set();
-  for(const t of String(m).split(/\s+/)){const k=t.toLowerCase().replace(/^[^\p{L}']+|[^\p{L}']+$/gu,'');const d=DESG[k];
-    if(!d||seen.has(k)||d.p.length<2||!(d.ok||window.KEWUN_MASTER))continue;seen.add(k);out.push([t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),d])}return out}
+  let prev='';
+  for(const t of String(m).split(/\s+/)){let k=t.toLowerCase().replace(/^[^\p{L}']+|[^\p{L}']+$/gu,'');let d=DESG[k];const pv=prev;prev=k;
+    if(!d||seen.has(k)||(d.p.length<2&&!d.k)||!(d.ok||window.KEWUN_MASTER))continue;
+    const L=d.p.length;   // a verb in -n right after a possessive or a demonstrative is a verbal noun (ñi mülen, taiñ mapuchengen, tüfachi awkantun)
+    if(DESG_VN.has(pv)&&L>=2&&/^(ü?n|en)$/.test(d.p[L-1])){d=Object.assign({},d,{vn:pv,m:d.m.slice(0,-1).concat([['nominalizador (-n)','nominalizer (-n)']])});k+=' '+pv}
+    seen.add(k);out.push([t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),d])}return out}
+const DESG_VN=new Set(['ñi','tañi','tami','taiñ','tayiñ','tamün','tamu','tayu','taiyu','iñ','mi','mün','ñingu','ñingün','tüfachi','fachi','feychi'])
 function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div');pn.id='desgp';pn.className='box';dlg.parentNode.appendChild(pn)}
   const en=LANG!=='es',h=[];
   for(const [w,d] of list){const gl=[d.r[en?1:0]].concat(d.m.map(x=>x[en?1:0]));
     const k=d.k,pt=typeof ptOn==='function'&&ptOn();   // compound or reduplicated root: the root piece shows its parts joined by +, and a line names the kind
-    const rt=k?(k.t==='r'?(en?'reduplicated root':pt?'raiz reduplicada':'raíz reduplicada'):(en?'compound root':pt?'raiz composta':'raíz compuesta')):'';
+    const rt=k?(k.t==='r'?(en?'reduplicated root':pt?'raiz reduplicada':'raíz reduplicada'):k.t==='d'?(en?'derived stem':pt?'tema derivado':'tema derivado'):(en?'compound root':pt?'raiz composta':'raíz compuesta')):'';
     h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span'+(i||!k?'':' class="dk"')+'><em>'+(i?'-':'')+esc(GR(i||!k?p:k.p.join('+')))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div>'
-      +(k?'<div class="drt">'+(k.t==='r'?'⟲ ':'⊕ ')+rt+': '+k.p.map(x=>esc(GR(x))).join(' + ')+'</div>':'')+'</div>')}
+      +(k?'<div class="drt">'+(k.t==='r'?'⟲ ':k.t==='d'?'◇ ':'⊕ ')+rt+': '+k.p.map(x=>esc(GR(x))).join(' + ')+'</div>':'')
+      +(d.vn?'<div class="drt">▭ '+(en?'verbal noun':pt?'substantivo verbal':'sustantivo verbal')+': '+esc(GR(d.vn+' '+w))+'</div>':'')+'</div>')}
   if(list.some(x=>!x[1].ok))h.push('<div class="dnote">⚠ '+(en?'not yet reviewed':'sin revisar todavía')+'</div>');
   pn.innerHTML='';h.unshift('<div class="sc">');h.push('</div>');h.push('<div style="position:absolute;right:8px;top:calc(3px*var(--s) + 6px);font:bold 1.1em ui-monospace,monospace;color:#c8f0d8;cursor:pointer">✕</div>');
   pn.innerHTML=h.join('');pn.style.display='flex';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
