@@ -447,15 +447,15 @@ function runPentukun(practice){
    talk to the lonko; afterwards he tells it again on request. At the very end the kuku answers it: «Mañumeyu, pichi dewü». ---------- */
 const PANGI_EPEW=[
   L('Lonko','Kiñe antü, kiñe pangi umawtuy mawida mew.','Un día, un pangi (un puma) se quedó dormido en el monte.','One day, a pangi (a puma) fell asleep in the forest.'),
-  L('Lonko','Kiñe pichi dewü lefi pangi ñi furi mew.','Un ratoncito corrió por la espalda del pangi.','A little mouse ran across the puma\'s back.'),
-  L('Lonko','Pangi trepey ka nüfi dewü.','El pangi despertó y atrapó al ratón.','The puma woke up and caught the mouse.'),
+  L('Lonko','Kiñe pichi dewü lefürkey pangi ñi furi mew.','Un ratoncito corrió por la espalda del pangi.','A little mouse ran across the puma\'s back.'),
+  L('Lonko','Pangi treperkey ka nüfi dewü.','El pangi despertó y atrapó al ratón.','The puma woke up and caught the mouse.'),
   L('Lonko','Dewü pi: «Pangi, ikilen! Kiñe antü kelluaeyu.»','El ratón dijo: «¡Pangi, no me comas! Un día te ayudaré.»','The mouse said: "Puma, don\'t eat me! One day I will help you."'),
-  L('Lonko','Pangi ayey ka müñalkünufi dewü.','El pangi se rió y dejó en libertad al ratón.','The puma laughed and set the mouse free.'),
-  L('Lonko','Kiñe antü, kiñe wentru trarifi pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
-  L('Lonko','Pangi wirari.','El pangi gritó.','The puma roared.'),
-  L('Lonko','Dewü allkütufi ka küpay.','El ratón lo oyó y vino.','The mouse heard him and came.'),
-  L('Lonko','Dewü ünafi pangi ñi trarin.','El ratón mordió las amarras del pangi.','The mouse gnawed through the puma\'s bonds.'),
-  L('Lonko','Pangi tripay ka lefi mawida mew.','El pangi salió y corrió al monte.','The puma got free and ran to the forest.'),
+  L('Lonko','Pangi ayürkey ka müñalkünufi dewü.','El pangi se rió y dejó en libertad al ratón.','The puma laughed and set the mouse free.'),
+  L('Lonko','Kiñe antü, kiñe wentru trarürkefi pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
+  L('Lonko','Pangi wirarwirarkey.','El pangi gritaba y gritaba.','The puma roared and roared.'),
+  L('Lonko','Dewü allkütufi ka amupurkey pangi mew.','El ratón lo oyó y fue adonde estaba el pangi.','The mouse heard him and went to the puma.'),
+  L('Lonko','Dewü ünafi pangi ñi traintukun.','El ratón mordió las amarras del pangi.','The mouse gnawed through the puma\'s bonds.'),
+  L('Lonko','Pangi triparkey ka lefürkey mawida mew.','El pangi salió y corrió al monte.','The puma got free and ran to the forest.'),
   L('Lonko','Pangi pi: «Mañumeyu, pichi dewü.»','El pangi dijo: «Te lo agradezco, ratoncito.»','The puma said: "Thank you, little mouse."'),
   L('Lonko','Fey mew, pangi ka dewü wenüyngeyngu.','Desde entonces, el pangi y el ratón fueron amigos.','From then on, the puma and the mouse were friends.')];
 function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
