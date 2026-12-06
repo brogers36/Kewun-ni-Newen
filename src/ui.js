@@ -57,7 +57,10 @@ function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],see
 function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div');pn.id='desgp';pn.className='box';dlg.parentNode.appendChild(pn)}
   const en=LANG!=='es',h=[];
   for(const [w,d] of list){const gl=[d.r[en?1:0]].concat(d.m.map(x=>x[en?1:0]));
-    h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span><em>'+(i?'-':'')+esc(GR(p))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div></div>')}
+    const k=d.k,pt=typeof ptOn==='function'&&ptOn();   // compound or reduplicated root: the root piece shows its parts joined by +, and a line names the kind
+    const rt=k?(k.t==='r'?(en?'reduplicated root':pt?'raiz reduplicada':'raíz reduplicada'):(en?'compound root':pt?'raiz composta':'raíz compuesta')):'';
+    h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span'+(i||!k?'':' class="dk"')+'><em>'+(i?'-':'')+esc(GR(i||!k?p:k.p.join('+')))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div>'
+      +(k?'<div class="drt">'+(k.t==='r'?'⟲ ':'⊕ ')+rt+': '+k.p.map(x=>esc(GR(x))).join(' + ')+'</div>':'')+'</div>')}
   if(list.some(x=>!x[1].ok))h.push('<div class="dnote">⚠ '+(en?'not yet reviewed':'sin revisar todavía')+'</div>');
   pn.innerHTML='';h.unshift('<div class="sc">');h.push('</div>');h.push('<div style="position:absolute;right:8px;top:calc(3px*var(--s) + 6px);font:bold 1.1em ui-monospace,monospace;color:#c8f0d8;cursor:pointer">✕</div>');
   pn.innerHTML=h.join('');pn.style.display='flex';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
