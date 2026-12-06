@@ -748,3 +748,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Dec 6, 11:45 am) ✓ Brandon: en el epew Pangi ka dewü, «Pangi ayey ka müñalkünufi dewü» («El pangi se rió y dejó en libertad al ratón») reemplaza a «amulfi» («lo dejó ir»).
 - ⚠ Desglose de müñalkünufi (#993 en el Coding hub, sin aprobar): el diccionario del parser tiene la raíz müñalkünu- «dejar o poner en libertad», así que va müñalkünu-fi (objeto directo). ¿Lo segmentas müñal-künu-fi?
 - (Dec 6, 11:50 am) Corregida la ortografía: el cambio anterior escribió «mülalkünufi»; Brandon escribió müñalkünufi. Corregido en el texto del juego, el desglose y el Coding hub.
+- (Dec 6, 12:00 pm) ✓ Brandon aprobó el desglose müñalkünu-fi («dejar en libertad» · objeto directo).
