@@ -117,7 +117,7 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
   const w=Math.round(LH*EPL.bg.w/EPL.bg.h),x0=Math.round((LW-w)/2),X=n=>x0+n*w,Y=n=>n*LH,GY=Math.round(Y(.82));
   const ease=q=>q<0?0:q>1?1:q*q*(3-2*q),fin=t>EPL_TOT-16?Math.max(0,(EPL_TOT-t)/16):1,fin0=Math.min(1,t/12);
   let shx=0,shy=0;const shk=(a,t0,len)=>{if(t>=t0&&t<t0+len){const q=a*(1-(t-t0)/len);shx+=Math.round((Math.random()-.5)*2*q);shy+=Math.round((Math.random()-.5)*2*q)}};
-  shk(2,62,16);shk(5,246,18);
+  shk(2,62,16);shk(7,244,22);
   c.save();c.globalAlpha=fin0*fin;c.fillStyle='#0b0d16';c.fillRect(0,0,LW,LH);c.translate(shx,shy);
   c.imageSmoothingEnabled=true;c.drawImage(I.bg,x0,0,w,LH);c.imageSmoothingEnabled=false;
   const spr=(im,d,x,a,tint)=>{const dx=Math.round(x-d.ax),dy=GY-d.h;c.save();c.globalAlpha*=a;c.drawImage(im,dx,dy);
@@ -132,7 +132,8 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
   // the Epunamun
   const ex0=cx,ex1=X(.69),ep=t<60?-1:t<150?(t<110?0:1):t<230?2:3,exq=ease((t-60)/50),ex=ex0+(ex1-ex0)*exq;
   let eDx=0,eDy=0;
-  if(ep>=0){const d=EPL.epu[ep],a=Math.min(1,(t-60)/20);[eDx,eDy]=spr(I.epu[ep],d,ep===0?ex:ex1,a,Math.max(0,1-(t-60)/40))}
+  const lean=ep===2&&t>=214?Math.round(2*Math.min(1,(t-214)/10)):ep===3?-Math.round(4*Math.max(0,1-(t-230)/12)):0;   // he leans back before the throw and lunges into it
+  if(ep>=0){const d=EPL.epu[ep],a=Math.min(1,(t-60)/20);[eDx,eDy]=spr(I.epu[ep],d,(ep===0?ex:ex1)+lean,a,Math.max(0,1-(t-60)/40))}
   // the hero
   const hp=t<85?0:t<232?1:2;spr(H0[hp],HD[hp],X(.87),1,0);
   c.save();c.globalCompositeOperation='lighter';
@@ -140,18 +141,39 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
   if(ep===2){const d=EPL.epu[2],tx=eDx+d.tip[0],ty=eDy+d.tip[1],pl=.5+.3*Math.sin((t-150)*.25),rr=14;
     const g=c.createRadialGradient(tx+4,ty+4,1,tx+4,ty+4,rr);g.addColorStop(0,'rgba(255,215,130,'+(.7*pl).toFixed(3)+')');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(tx-rr,ty-rr,rr*2+8,rr*2+8);
     if(t%2===0)s.pt.push({x:tx+Math.random()*16,y:ty+Math.random()*10,vx:(Math.random()-.5)*.4,vy:-.3-Math.random()*.6,l:26+Math.random()*16})}
-  // the throw: the spear flies from his hand into the giant
-  const tgx=X(.25),tgy=Y(.40);
-  if(t>=230){const d=EPL.epu[3],hx=eDx+d.hand[0],hy=eDy+d.hand[1],q=Math.min(1,(t-230)/16),sx=hx+(tgx-hx)*q,sy=hy+(tgy-hy)*q,SD=EPL.spear;
-    if(q<1){const tl=48;const g=c.createLinearGradient(sx,0,sx+tl,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(Math.round(sx+SD.w*.3),Math.round(sy)-2,tl+SD.w*.6,4);
-      for(let k=0;k<2;k++)s.pt.push({x:sx+SD.w*.6,y:sy+(Math.random()-.5)*5,vx:.8+Math.random(),vy:(Math.random()-.5)*.5,l:18+Math.random()*10})}
-    if(t===246)for(let k=0;k<26;k++){const a=Math.random()*6.28,v=.6+Math.random()*1.8;s.pt.push({x:tgx,y:tgy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:22+Math.random()*16})}
-    c.restore();c.save();c.drawImage(I.spear,Math.round(sx-SD.w*.08),Math.round(sy-SD.h/2));c.restore();c.save();c.globalCompositeOperation='lighter'}
+  // the throw: the spear speeds from his hand in a low arc, turning with its path, and pierces the giant's chest:
+  // a short hit-stop, a shockwave, stone chips, glowing cracks; the head sinks in (only the shaft outside stays visible) and quivers
+  const tgx=X(.29),tgy=Y(.385),SK=.7,SD={w:Math.round(EPL.spear.w*SK),h:Math.round(EPL.spear.h*SK)},TF=230,TH=244;   // the spear drawn a bit smaller: the throw is short on a narrow screen
+  if(t>=TF){const d=EPL.epu[3],hx=eDx+d.hand[0]-6,hy=eDy+d.hand[1]+2;   // the point leaves from just in front of his hand
+    if(!s.sp)s.sp={hx,hy,cr:[...Array(7)].map((_,k)=>{const a0=k/7*6.28+Math.random()*.5;let x=0,y=0;const pts=[[0,0]];for(let j=0;j<4;j++){x+=Math.cos(a0+(Math.random()-.5)*.9)*(3+Math.random()*4);y+=Math.sin(a0+(Math.random()-.5)*.9)*(3+Math.random()*4);pts.push([x,y])}return pts})};
+    const P0=s.sp,qq=Math.min(1,(t-TF)/(TH-TF)),q=qq*qq*(1.6-.6*qq),arc=-Math.sin(q*Math.PI)*5;   // speeding up, a low arc
+    let tx=P0.hx+(tgx-P0.hx)*q,ty=P0.hy+(tgy-P0.hy)*q+arc,ang=Math.atan2((tgy-P0.hy)-Math.cos(q*Math.PI)*5*Math.PI,(tgx-P0.hx));
+    const angF=Math.atan2((tgy-P0.hy)+5*Math.PI,tgx-P0.hx),hs=t===TH&&(s.hs=(s.hs||0)+1)<6,dep=t<TH?0:Math.min(18,(t-TH)*4.5);   // hs: hit-stop; dep: how deep the head sinks in
+    if(t>=TH){tx=tgx+Math.cos(angF)*dep;ty=tgy+Math.sin(angF)*dep;ang=angF}
+    const quiv=t>TH+4?Math.sin((t-TH)*1.4)*.09*Math.max(0,1-(t-TH)/45):0;
+    // the trail and speed lines while it flies
+    if(t<TH){const tl=40+30*q;c.save();c.translate(tx,ty);c.rotate(ang-Math.PI);const g=c.createLinearGradient(SD.w*.3,0,SD.w+tl,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(Math.round(SD.w*.3),-2,Math.round(SD.w*.7+tl),4);   // the golden trail, along the spear
+      c.fillStyle='rgba(255,230,170,.35)';for(let k=0;k<3;k++)c.fillRect(Math.round(SD.w*.5+k*9),Math.round((k-1)*6+((t*7+k*5)%5)-2),24+k*8,1);c.restore();   // speed lines
+      for(let k=0;k<2;k++)s.pt.push({x:tx+SD.w*.55,y:ty+(Math.random()-.5)*5,vx:.8+Math.random(),vy:(Math.random()-.5)*.5,l:18+Math.random()*10})}
+    if(t===TH&&!s.boom){s.boom=1;for(let k=0;k<22;k++){const a=Math.random()*6.28,v=.6+Math.random()*1.8;s.pt.push({x:tgx,y:tgy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:20+Math.random()*14})}
+      for(let k=0;k<16;k++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=.8+Math.random()*1.6;(s.ch=s.ch||[]).push({x:tgx,y:tgy,vx:Math.cos(a)*v+.4,vy:Math.sin(a)*v,l:40+Math.random()*20,c:['#b8ab90','#8e826c','#d8ccb0'][k%3]})}}
+    // the wound: dark cracks lined with light, spreading from where the spear went in
+    if(t>=TH){const g2=Math.min(1,(t-TH)/10);c.restore();c.save();c.lineCap='round';
+      for(const pts of P0.cr){const m=Math.max(1,Math.round(g2*(pts.length-1)));c.beginPath();c.moveTo(tgx+pts[0][0],tgy+pts[0][1]);for(let j=1;j<=m;j++)c.lineTo(tgx+pts[j][0],tgy+pts[j][1]);
+        c.strokeStyle='rgba(255,140,50,.85)';c.lineWidth=2.5;c.stroke();c.strokeStyle='rgba(40,20,10,.95)';c.lineWidth=1;c.stroke()}
+      c.restore();c.save();c.globalCompositeOperation='lighter';
+      const rq=Math.min(1,(t-TH)/16);if(rq<1){c.strokeStyle='rgba(255,230,170,'+(1-rq).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(tgx,tgy,4+rq*34,3+rq*20,0,0,6.28);c.stroke()}}   // the shockwave
+    // the spear itself, drawn normally; once it is in, everything left of the entry point is hidden inside the giant
+    c.restore();c.save();if(t>=TH){c.beginPath();c.rect(tgx,0,LW,LH);c.clip()}
+    c.translate(Math.round(tx),Math.round(ty));c.rotate(ang-Math.PI+quiv);c.drawImage(I.spear,0,-Math.round(SD.h/2),SD.w,SD.h);c.restore();
+    if(hs)s.t--;   // hit-stop: the moment of impact holds for a few frames
+    if(s.ch){for(const p of s.ch){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l--;c.fillStyle=p.c;c.fillRect(Math.round(p.x),Math.round(p.y),2,2)}s.ch=s.ch.filter(p=>p.l>0)}
+    c.save();c.globalCompositeOperation='lighter'}
   for(const p of s.pt){p.x+=p.vx;p.y+=p.vy;p.l--;c.fillStyle=p.l>18?'#fff2c0':'#ffb050';c.fillRect(Math.round(p.x),Math.round(p.y),1,1)}s.pt=s.pt.filter(p=>p.l>0);
   c.restore();
   // fog drifting in front; flashes
   {const fg=epuFog(),ox=-((t*.45)%fg.width);c.save();c.globalAlpha*=.5;c.drawImage(fg,Math.round(ox),0);c.drawImage(fg,Math.round(ox+fg.width),0);c.restore()}
   if(t>=230&&t<238){c.fillStyle='rgba(255,250,235,'+(.35*(1-(t-230)/8)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
-  if(t>=246&&t<256){c.fillStyle='rgba(255,250,235,'+(.6*(1-(t-246)/10)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
+  if(t>=244&&t<253){c.fillStyle='rgba(255,250,235,'+(.55*(1-(t-244)/9)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
   c.restore();
-  if(t===62)sfx('cast');if(t===150)sfx('cast');if(t===230)sfx('zap');if(t===246)sfx('hit')}
+  if(t===62)sfx('cast');if(t===150)sfx('cast');if(t===230)sfx('zap');if(t===244&&!s.hitS){s.hitS=1;sfx('hit');setTimeout(()=>sfx('shatter'),60)}}
