@@ -787,5 +787,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ Root help page in battle lists the -nge/-mu/-mün (and -kil-) forms from VG with the hint "a uno / a dos / a tres o más"; check the layout reads well for weather roots, which show only their pf form.
 
 ## Dec 7 · Beta feedback (exits, Küdaw pill, Kuku tour)
-- ⚠ Kuku's tour opener: "Ka kiñe dungu, [name]." for "Una cosa más / One more thing". The rest of the tour is narration in ES/EN/PT.
+- ✓ Kuku's tour opener: "Ka dungu, [name]." (Brandon, Dec 7; replaced my "Ka kiñe dungu").
 - ⚠ PT glosses for the tour lines (14 new).

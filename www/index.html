@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='d00318a-202612071256';
+window.KEWUN_BUILD='7f60a88-202612071338';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -3583,7 +3583,7 @@ function introAfterTut(){
    The button she is talking about glows; it can be seen again from Configuración. */
 function kukuTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
   const st=[
-    [null,L('Kuku','Ka kiñe dungu, '+nm()+'.',__pt('Una cosa más, ')+__pt(nm())+'.','One more thing, '+nm()+'.')],
+    [null,L('Kuku','Ka dungu, '+nm()+'.',__pt('Una cosa más, ')+__pt(nm())+'.','One more thing, '+nm()+'.')],
     [null,touch?N(__pt('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.'),'Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
               :N(__pt('Camina con las flechas. Para hablar con alguien o mirar algo, ponte frente a él y presiona Z o Enter.'),'Walk with the arrow keys. To talk to someone or look at something, face it and press Z or Enter.')],
     [null,N(__pt('Los caminos a otras tierras están marcados con flechas doradas en el borde del mapa. Al acercarte aparece el nombre de la tierra. Si las flechas están grises, ese camino todavía está cerrado.'),'The roads to other lands are marked with gold arrows at the edge of the map. As you come close, the name of the land appears. If the arrows are grey, that road is still closed.')],

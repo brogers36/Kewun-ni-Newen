@@ -53,7 +53,7 @@ function introAfterTut(){
    The button she is talking about glows; it can be seen again from Configuración. */
 function kukuTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
   const st=[
-    [null,L('Kuku','Ka kiñe dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.')],
+    [null,L('Kuku','Ka dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.')],
     [null,touch?N('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.','Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
               :N('Camina con las flechas. Para hablar con alguien o mirar algo, ponte frente a él y presiona Z o Enter.','Walk with the arrow keys. To talk to someone or look at something, face it and press Z or Enter.')],
     [null,N('Los caminos a otras tierras están marcados con flechas doradas en el borde del mapa. Al acercarte aparece el nombre de la tierra. Si las flechas están grises, ese camino todavía está cerrado.','The roads to other lands are marked with gold arrows at the edge of the map. As you come close, the name of the land appears. If the arrows are grey, that road is still closed.')],
