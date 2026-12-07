@@ -114,6 +114,30 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (hover:none),(pointer:coarse){#mbtn{display:block}}
 #fsbtn.low{top:auto;bottom:.6em;font-size:1.9em;line-height:1;padding:.3em .5em}
 #fsbtn{position:absolute;right:.6em;top:.6em;z-index:9;font:inherit;font-size:1em;padding:.15em .5em;border-radius:4px;border:2px solid #4a3d5c;background:#2a223880;color:#f4ecd8cc;cursor:pointer;display:none}
+#lbtn{position:absolute;left:.6em;bottom:.6em;z-index:7;font:inherit;font-size:1.9em;line-height:1;padding:.3em .45em;border-radius:4px;border:2px solid #e2c27a;background:#2a2238b0;color:#f4ecd8;cursor:pointer;visibility:hidden}
+@media (hover:none),(pointer:coarse){#lbtn{left:2.55em}}
+#lbtn.bt{left:.6em;bottom:auto;top:.6em}
+#lbtn em{position:absolute;right:-.45em;top:-.45em;font:bold .42em ui-monospace,monospace;font-style:normal;background:#c0392b;color:#fff;border-radius:1em;padding:.15em .45em;border:2px solid #f4ecd8}
+#ab #pL{font-size:20px;line-height:1}
+#hubp{display:none;top:3%;bottom:auto;z-index:21;max-height:90%;overflow:hidden;flex-direction:column;padding:calc(3px*var(--s) + 10px) .9em}
+#hubp .hh{display:flex;align-items:center;gap:.5em;margin-bottom:.35em}
+#hubp .hh b{color:#ffe48a;font-size:1.2em}
+#hubp .hh span{color:#c8d2f0}
+#hubp .hh .hx{margin-left:auto;flex:0 0 auto;padding:.25em .8em}
+#hubp .hrow,.lchips{display:flex;flex-wrap:wrap;align-items:center;gap:.3em;font-size:.85em;color:#c8d2f0;margin-bottom:.4em}
+#hubp .hs{margin-left:.6em}
+.hc{font:inherit;font-size:.92em;padding:.15em .55em;border-radius:4px;border:2px solid #4a3d5c;background:#2a2238;color:#f4ecd8;cursor:pointer}
+.hc.on{background:#e8d49a;color:#2a2238;border-color:#e8d49a;font-weight:bold}
+#hubp .hn{font-size:.82em;color:#ffd9a0;margin-bottom:.4em}
+#hubp .sc{overflow-y:auto;min-height:0;flex:1 1 auto}
+#hubp .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.45em}
+#hubp .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.15em;text-align:left;font:inherit;padding:.55em .65em;border-radius:5px;border:2px solid #4a3d5c;background:#2a2238d0;color:#fff;cursor:pointer;min-height:3.6em}
+#hubp .tile b{font-size:1.05em;color:#fff}
+#hubp .tile i{font-style:normal;font-size:.8em;color:#c8d2f0}
+#hubp .tile.sel{border-color:#ffcf6a;background:#3d3050}
+#hubp .tile.dis{opacity:.38;cursor:default}
+#hubp .bd{position:absolute;right:.4em;top:.35em;font:bold .8em ui-monospace,monospace;font-style:normal;background:#4a6a9e;color:#fff;border-radius:1em;padding:.05em .5em}
+#hubp .bd.hot{background:#c0392b}
 #pad{display:flex;gap:28px;align-items:center;justify-content:center}
 #dpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:3px}
 #dpad button,#ab button{font:bold 16px ui-monospace,monospace;color:#f4ecd8;background:#2a2238;border:2px solid #4a3d5c;border-radius:8px;touch-action:none}
@@ -137,6 +161,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
       <div id="menu" class="box"><div class="p"></div><div class="list"></div></div>
       <button id="skip">Saltar ▶▶</button>
       <button id="mbtn">☰</button>
+      <button id="lbtn" title="Kimeltun (L)"><svg viewBox="0 0 16 14" width="1em" height=".875em" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e8d49a" d="M1 2h5v1h1v10H6v-1H1z"/><path fill="#f4ecd8" d="M9 3h1V2h5v10h-5v1H9z"/><path fill="#8a6a30" d="M7 3h2v10H7z"/><path fill="#5a4a70" d="M2 4h3v1H2zM2 6h3v1H2zM2 8h3v1H2zM11 4h3v1h-3zM11 6h3v1h-3zM11 8h3v1h-3z"/></svg><em></em></button>
       <button id="fsbtn" title="Pantalla completa (F)" data-tes="Pantalla completa (F)" data-ten="Fullscreen (F)">⛶</button>
       <div id="title">
         <h1>Kewün Newen</h1>
@@ -168,6 +193,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
     </div>
     <div id="ab">
       <button class="sm" id="pN">♪</button>
+      <button class="sm" id="pL" title="Kimeltun (L)"><svg viewBox="0 0 16 14" width="1em" height=".875em" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e8d49a" d="M1 2h5v1h1v10H6v-1H1z"/><path fill="#f4ecd8" d="M9 3h1V2h5v10h-5v1H9z"/><path fill="#8a6a30" d="M7 3h2v10H7z"/><path fill="#5a4a70" d="M2 4h3v1H2zM2 6h3v1H2zM2 8h3v1H2zM11 4h3v1h-3zM11 6h3v1h-3zM11 8h3v1h-3z"/></svg></button>
       <button class="sm" id="pM" data-es="MENÚ" data-en="MENU">MENÚ</button>
       <button id="pB">B</button>
       <button id="pA">A</button>

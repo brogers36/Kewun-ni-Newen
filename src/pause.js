@@ -2,39 +2,41 @@
    PAUSE MENU
    ============================================================ */
 function openPause(){
-  const en=S.gloss==='en';
-  choose({es:'Menú',en:'Menu'},[
+  const en=S.gloss==='en',n=missList().length;
+  choose({es:'Menú',en:'Menu',mh:langChips()},[
+    {m:'Kimeltun'+(n?' · '+n:''),g:en?'Learning: sounds, book, words, review, report':'Aprender: sonidos, libro, palabras, repaso, informe',v:'hub'},
     {m:'Chemkün',g:en?'Items':'Cosas',v:'items'},
     {m:'Kimün',g:en?'Status':'Estado',v:'stats'},
-    {m:'Chillka',g:en?'Conjugation book':'Libro de conjugación',v:'book'},
-    {m:'Dungun',g:en?'Words learned':'Palabras aprendidas',v:'words'},
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},
     {m:'Mapa',g:en?'Progress by land':'Avance por tierra',v:'mapa'},
-    {m:'Kimeltun'+(missList().length?' · '+missList().length:''),g:en?'Practice, wekufü chillka, learning report':'Repaso, wekufü chillka, informe de aprendizaje',v:'kim'},
     {m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'},
     {m:en?'Settings':'Configuración',g:en?'Glosses, hints, grafemario, music':'Glosas, pistas, grafemario, música',v:'cfg'},
     {m:en?'Title screen':'Volver al inicio',g:en?'Your progress is saved':'Se guarda tu avance',v:'title'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='title')return goTitle();
+    if(v==='hub')return openHub(openPause);
     if(v==='items'){choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return;if(S.flags.ngw_lock)return say([N('Aquí no: la niebla te tiene agarrado y no te deja recuperarte antes de la pelea.','Not here: the fog has hold of you and will not let you recover before the fight.')]);const l=useItem(k);persist();say([l])},true)}
     else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅';
       say([N(`${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · fuerza ${atk()} · defensa ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · llaves ${S.keys||0}`+(S.curse?' · MALDICIÓN':'')+(S.kutran?' · WEDA KUTRAN':''),
         `${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · strength ${atk()} · defense ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · keys ${S.keys||0}`+(S.curse?' · CURSED':'')+(S.kutran?' · WEDA KUTRAN':'')),
         N('Equipo: '+g,'Gear: '+g)])}
-    else if(v==='words'){const ls=S.roots.map(r=>L('',ROOTS[r].m,ROOTS[r].es,ROOTS[r].en));
-      ls.push(L('','-nge · -mu · -mün','a uno · a dos · a tres o más','to one · to two · to three or more'));
-      if(S.runes.includes('kil'))ls.push(L('','-kil-','prohibición: "¡no...!"','prohibition: "don\'t...!"'));
-      const vl=vocabLines();if(vl.length){ls.push(N('— Pu dungu —','— Words —'));ls.push(...vl)}say(ls)}
     else if(v==='trariwe'){const R5=[['lafkenche','Lafkenche'],['nagche','Nagche'],['pewenche','Pewenche'],['williche','Williche'],['puelche','Puelmapu']];
       say([L('','Trariwe trokiñ · '+(S.pieces||[]).length+'/5',R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   '),R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   ')),
         N('Con los cinco trokiñ, el trariwe completo podrá atravesar la niebla de Ti Fütra Ngoymatulfe, al oeste del camino del mar.','With all five trokiñ, the complete trariwe will be able to pass through the fog of Ti Fütra Ngoymatulfe, west of the sea road.')])}
     else if(v==='kudaw')say(questLines());
     else if(v==='mapa')openAtlas(()=>openPause());
-    else if(v==='kim')openKim();
     else if(v==='cfg')openCfg();
-    else if(v==='book')openBook(()=>openPause());
   },true);
+  langChipBind(openPause);
 }
+/* quick gloss chips in the menu header (Dec 7): ES · EN · PT without opening Configuración */
+function langChips(){return '<span class="lchips">'+['es','en','pt'].map(l=>'<button class="hc'+(S.gloss===l?' on':'')+'" data-ql="'+l+'">'+l.toUpperCase()+'</button>').join('')+'</span>'}
+function langChipBind(again){menu.querySelectorAll('[data-ql]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(S.gloss===b.dataset.ql)return;hubLang(b.dataset.ql);sfx('move');menu.style.display='none';active=null;again()})}
+/* the words learned (Dungun), from the menu or the Kimeltun panel */
+function showWords(cb){const ls=S.roots.map(r=>L('',ROOTS[r].m,ROOTS[r].es,ROOTS[r].en));
+  ls.push(L('','-nge · -mu · -mün','a uno · a dos · a tres o más','to one · to two · to three or more'));
+  if(S.runes.includes('kil'))ls.push(L('','-kil-','prohibición: "¡no...!"','prohibition: "don\'t...!"'));
+  const vl=vocabLines();if(vl.length){ls.push(N('— Pu dungu —','— Words —'));ls.push(...vl)}say(ls,cb)}
 
 
 function openCfg(){const en=S.gloss==='en';
