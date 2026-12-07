@@ -756,7 +756,7 @@ function renderBattle(){
     vg.fill(c,0,0,LW,LH)}
   if(B.intro>0)B.intro--;
   const al=B.en.filter(e=>!e.dead||e.fadeT>0),n=al.length,base=138;
-  al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs=enemyCanvas(e.t,sz,(GEM_ON&&GEMI.idl&&GEMI.idl[e.t])?10+idleFr(i):(GEM_ON&&!Tt.fly&&!Tt.boss)?0:Math.floor(frame/12)%2);   // the new art's second frame only lifts the sprite a pixel: walkers keep their feet down
+  al.forEach((e,i)=>{const Tt=ET[e.t],sz=Tt.bs,cvs0=enemyCanvas(e.t,sz,(GEM_ON&&GEMI.idl&&GEMI.idl[e.t])?10+idleFr(i):(GEM_ON&&!Tt.fly&&!Tt.boss)?0:Math.floor(frame/12)%2),cvs=(e.wnd&&typeof woundCanvas==='function')?woundCanvas(e,cvs0):cvs0;   // Dec 6: the Epunamun's wound (and his spear) are painted into the sprite itself, so they move with the body   // the new art's second frame only lifts the sprite a pixel: walkers keep their feet down
     const bossI=al.findIndex(x=>ET[x.t].boss),others=al.filter(x=>!ET[x.t].boss),oi=others.indexOf(e);
     // enemies line up in a diagonal column on the left, all facing the hero
     let cx,bse;

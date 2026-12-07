@@ -190,20 +190,28 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
    for the rest of the battle, and goes away only when it is defeated. */
 function drawLaySpear(c,sp){if(typeof EPL_IMG==='undefined')return;const e=sp.e,cv=e._cvs;if(!cv||e.dead||B.defA||!B.en.includes(e))return;sp.t++;
   const L=sp.lay,FT=14,tx=e._cx+15,ty=e._y+(e._ly||0)+Math.round(cv.height*.5),SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),ca=Math.cos(L.ang),sa=Math.sin(L.ang);
-  const k=L.fly?sp.t-FT:sp.t+40;   // frames since the spear went in (option 2: it went in during the scene)
+  const k=L.fly?sp.t-FT:sp.t+40;sp.k=k;   // frames since the spear went in (option 2: it went in during the scene)
+  if(k>=0)e.wnd=sp;   // from here the wound and the spear are part of the sprite (woundCanvas)
   if(L.fly&&k===0){epuSpearHit();for(let i=0;i<16;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=.8+Math.random()*1.6;B.parts.push({x:tx,y:ty,vx:Math.cos(a)*v+.4,vy:Math.sin(a)*v,t:34+rnd(16),col:['#b8ab90','#8e826c','#d8ccb0'][i%3],big:i%3===0})}
     for(let i=0;i<18;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.8;B.parts.push({x:tx,y:ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:20+rnd(14),col:['#fff2c0','#ffd27a','#ffb050'][i%3]})}}
-  // the wound: it stays
-  if(k>=0){const g=Math.min(1,k/10);c.save();c.lineCap='round';
-    for(const pts of L.cr){const m=Math.max(1,Math.round(g*(pts.length-1)));c.beginPath();c.moveTo(tx+pts[0][0],ty+pts[0][1]);for(let j=1;j<=m;j++)c.lineTo(tx+pts[j][0],ty+pts[j][1]);
-      c.strokeStyle='rgba(255,140,50,'+(.7+.15*Math.sin(frame/9)).toFixed(2)+')';c.lineWidth=2.5;c.stroke();c.strokeStyle='rgba(40,20,10,.95)';c.lineWidth=1;c.stroke()}
-    c.fillStyle='rgba(25,12,8,.95)';c.beginPath();c.ellipse(tx,ty,2.5,2,0,0,6.28);c.fill();c.restore();
-    if(L.fly&&k<16){const q=k/16;c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,230,170,'+(1-q).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(tx,ty,4+q*34,3+q*20,0,0,6.28);c.stroke();c.restore()}}
-  // the spear: flying in (option 1), then in the chest, quivering, then fading
-  const al=k>95?Math.max(0,1-(k-95)/30):1;if(al<=0)return;
-  let px,py,qv=0;
-  if(k<0){const q=(k+FT)/FT,D=230*(1-q*q*(1.6-.6*q));px=tx-ca*D;py=ty-sa*D;   // flying in along the same line, speeding up
-    const tl=50;c.save();c.translate(px,py);c.rotate(L.ang-Math.PI);const gr=c.createLinearGradient(w*.3,0,w+tl,0);gr.addColorStop(0,'rgba(255,240,190,.95)');gr.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=gr;c.fillRect(Math.round(w*.3),-2,Math.round(w*.7+tl),4);c.restore()}
-  else{const dep=L.fly?Math.min(L.dep,k*4.5):L.dep;px=tx+ca*dep;py=ty+sa*dep;qv=k>4?Math.sin(k*1.4)*.09*Math.max(0,1-k/45):0;if(L.fly&&k<5)sp.t-=k===0?0:0}
-  c.save();c.globalAlpha=al;if(k>=0){c.beginPath();c.rect(tx,0,LW,LH);c.clip()}
-  c.translate(Math.round(px),Math.round(py));c.rotate(L.ang-Math.PI+qv);c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}
+  if(L.fly&&k>=0&&k<16){const q=k/16;c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,230,170,'+(1-q).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(tx,ty,4+q*34,3+q*20,0,0,6.28);c.stroke();c.restore()}   // the shockwave
+  if(k<0){const q=(k+FT)/FT,D=230*(1-q*q*(1.6-.6*q)),px=tx-ca*D,py=ty-sa*D,tl=50;   // option 1: flying in along the same line, speeding up
+    c.save();c.translate(px,py);c.rotate(L.ang-Math.PI);const gr=c.createLinearGradient(w*.3,0,w+tl,0);gr.addColorStop(0,'rgba(255,240,190,.95)');gr.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=gr;c.fillRect(Math.round(w*.3),-2,Math.round(w*.7+tl),4);
+    c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}}
+/* The wound painted into a copy of the sprite, in the sprite's own pixels: the cracks and the hole only where the body is
+   (source-atop), the spear on top, cut where it enters. The battle draws sprites mirrored, so the copy is drawn through
+   the same mirror: offsets are the screen offsets from the sprite's centre. It moves with every bob, lunge and frame. */
+function woundCanvas(e,src){const sp=e.wnd,L=sp.lay,W=src.width,H=src.height;
+  if(!e._wc||e._wc.width!==W||e._wc.height!==H){e._wc=document.createElement('canvas');e._wc.width=W;e._wc.height=H}
+  const g=e._wc.getContext('2d'),k=sp.k==null?999:sp.k,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK);
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);g.imageSmoothingEnabled=false;g.drawImage(src,0,0);
+  g.save();g.translate(Math.ceil(W/2),0);g.scale(-1,1);const tx=15,ty=Math.round(H*.5),gr=Math.min(1,Math.max(0,k)/10);
+  g.globalCompositeOperation='source-atop';g.lineCap='round';
+  for(const pts of L.cr){const m=Math.max(1,Math.round(gr*(pts.length-1)));g.beginPath();g.moveTo(tx+pts[0][0],ty+pts[0][1]);for(let j=1;j<=m;j++)g.lineTo(tx+pts[j][0],ty+pts[j][1]);
+    g.strokeStyle='rgba(255,140,50,'+(.7+.15*Math.sin(frame/9)).toFixed(2)+')';g.lineWidth=2.5;g.stroke();g.strokeStyle='rgba(40,20,10,.95)';g.lineWidth=1;g.stroke()}
+  g.fillStyle='rgba(25,12,8,.95)';g.beginPath();g.ellipse(tx,ty,2.5,2,0,0,6.28);g.fill();
+  g.globalCompositeOperation='source-over';
+  const al=k>95?Math.max(0,1-(k-95)/30):1;
+  if(al>0&&typeof EPL_IMG!=='undefined'){const dep=L.fly?Math.min(L.dep,Math.max(0,k)*4.5):L.dep,qv=k>4?Math.sin(k*1.4)*.09*Math.max(0,1-k/45):0;
+    g.save();g.globalAlpha=al;g.beginPath();g.rect(tx,-H,W*2,H*3);g.clip();g.translate(Math.round(tx+Math.cos(L.ang)*dep),Math.round(ty+Math.sin(L.ang)*dep));g.rotate(L.ang-Math.PI+qv);g.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);g.restore()}
+  g.restore();return e._wc}

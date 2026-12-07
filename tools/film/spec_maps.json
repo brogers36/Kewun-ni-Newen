@@ -1,0 +1,137 @@
+[
+{
+"name": "m_A",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='llanka';S.name=HEROES['llanka'].name;loadMap('lof',16,8);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['left']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 67
+},
+{
+"name": "m_B",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='ayelen';S.name=HEROES['ayelen'].name;loadMap('rupu',14,5);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 45
+},
+{
+"name": "m_C",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='millaray';S.name=HEROES['millaray'].name;loadMap('n_lof',20,9);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['left']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 86
+},
+{
+"name": "m_D",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='kallfurungi';S.name=HEROES['kallfurungi'].name;loadMap('e_salitral',8,6);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['down']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 104
+},
+{
+"name": "m_E",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='millaray';S.name=HEROES['millaray'].name;loadMap('g_wil',12,4);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['down']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 92
+},
+{
+"name": "m_F",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='llanka';S.name=HEROES['llanka'].name;loadMap('g_wil',14,3);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['left']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 70
+},
+{
+"name": "m_G",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='ayelen';S.name=HEROES['ayelen'].name;loadMap('e_lof',16,9);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 137
+},
+{
+"name": "m_H",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='kallfurungi';S.name=HEROES['kallfurungi'].name;loadMap('w_mawida',14,4);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['down']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 83
+},
+{
+"name": "m_K",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='millaray';S.name=HEROES['millaray'].name;loadMap('rupu',12,5);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['left']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 25
+},
+{
+"name": "m_L",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='llanka';S.name=HEROES['llanka'].name;loadMap('inaltu',14,8);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 26
+},
+{
+"name": "m_M",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='ayelen';S.name=HEROES['ayelen'].name;loadMap('n_kullin',10,7);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 26
+},
+{
+"name": "m_N",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='kallfurungi';S.name=HEROES['kallfurungi'].name;loadMap('w_lof',16,10);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['up']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 27
+},
+{
+"name": "m_O",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='millaray';S.name=HEROES['millaray'].name;loadMap('w_trayen',18,6);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['left']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 26
+},
+{
+"name": "m_P",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='ayelen';S.name=HEROES['ayelen'].name;loadMap('e_salitral',8,7);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 25
+},
+{
+"name": "m_Q",
+"pre": "(()=>{window.FILM=1;const i=MCHK.findIndex(c=>/Yewen/.test(c.m));mStart(MCHK[i]);drawHUD=()=>{};})()",
+"setup": "active=null;document.getElementById('dlg').style.display='none';S.hero='llanka';S.name=HEROES['llanka'].name;loadMap('w_lof',12,8);MNOENC=true;for(const k in held)held[k]=0;window.__k=0;",
+"warm": 100,
+"after": "WXS.toast=0;document.getElementById('dlg').style.display='none';active=null",
+"each": "WXS.toast=0;window.__k++;for(const k in held)held[k]=0;held['right']=(__k%40<26)?1:0;if(active&&active.kind==='say'){document.getElementById('dlg').style.display='none';active=null}",
+"n": 26
+}
+]
