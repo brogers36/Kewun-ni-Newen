@@ -117,7 +117,8 @@ function mCheckpoints(back){
 const MROOTFLAGS=[['intro','küpa'],['pentukun','umawtu'],['pentukun','nagtu'],['nag_lonko','llüka'],['root_winotu','wüñotreka'],
   ['pew_lonko','trafo'],['root_wutre','wütre'],['root_lupum','lüpüm'],['root_llufke','nag'],['root_tralkan','tralkantu'],['ngen3','ñam'],['root_nam','ñam'],['wil_lonko','lef'],['root_tripa','tripa'],
   ['puel_lonko','trana'],['root_nepe','nepe'],['chboss','llako'],['stgocall','llako']];
-function mFixRoots(){if(!S||!S.roots)return;let add=0;for(const [f,r] of MROOTFLAGS)if(S.flags[f]&&!S.roots.includes(r)){S.roots.push(r);add=1}if(add)persist()}
+const MWX=['wütre','lüpüm','nag','tralkantu'];   // master copy only: every weather word from the start, so Brandon can test them all anywhere
+function mFixRoots(){if(!S||!S.roots)return;let add=0;for(const [f,r] of MROOTFLAGS)if(S.flags[f]&&!S.roots.includes(r)){S.roots.push(r);add=1}for(const r of MWX)if(!S.roots.includes(r)){S.roots.push(r);add=1}if(add)persist()}
 const _mLoadMap=loadMap;loadMap=function(){mFixRoots();return _mLoadMap.apply(this,arguments)};
 const _mStartBattle=startBattle;startBattle=function(){mFixRoots();return _mStartBattle.apply(this,arguments)};
 let MNOENC=false;
