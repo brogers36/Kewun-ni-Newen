@@ -189,7 +189,7 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
    The spear quivers and fades after about two seconds; the wound (a dark hole and glowing cracks) stays on the giant
    for the rest of the battle, and goes away only when it is defeated. */
 function drawLaySpear(c,sp){if(typeof EPL_IMG==='undefined')return;const e=sp.e,cv=e._cvs;if(!cv||e.dead||B.defA||!B.en.includes(e))return;sp.t++;
-  const L=sp.lay,FT=14,tx=e._cx+15,ty=e._y+(e._ly||0)+Math.round(cv.height*.5),SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),ca=Math.cos(L.ang),sa=Math.sin(L.ang);
+  const L=sp.lay,FT=14,tx=e._cx+Math.ceil(cv.width/2)-EPU_WX,ty=e._y+(e._ly||0)+EPU_WY,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),ca=Math.cos(L.ang),sa=Math.sin(L.ang);
   const k=L.fly?sp.t-FT:sp.t+40;sp.k=k;   // frames since the spear went in (option 2: it went in during the scene)
   if(k>=0)e.wnd=sp;   // from here the wound and the spear are part of the sprite (woundCanvas)
   if(L.fly&&k===0){epuSpearHit();for(let i=0;i<16;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=.8+Math.random()*1.6;B.parts.push({x:tx,y:ty,vx:Math.cos(a)*v+.4,vy:Math.sin(a)*v,t:34+rnd(16),col:['#b8ab90','#8e826c','#d8ccb0'][i%3],big:i%3===0})}
@@ -198,20 +198,24 @@ function drawLaySpear(c,sp){if(typeof EPL_IMG==='undefined')return;const e=sp.e,
   if(k<0){const q=(k+FT)/FT,D=230*(1-q*q*(1.6-.6*q)),px=tx-ca*D,py=ty-sa*D,tl=50;   // option 1: flying in along the same line, speeding up
     c.save();c.translate(px,py);c.rotate(L.ang-Math.PI);const gr=c.createLinearGradient(w*.3,0,w+tl,0);gr.addColorStop(0,'rgba(255,240,190,.95)');gr.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=gr;c.fillRect(Math.round(w*.3),-2,Math.round(w*.7+tl),4);
     c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}}
-/* The wound painted into a copy of the sprite, in the sprite's own pixels: the cracks and the hole only where the body is
-   (source-atop), the spear on top, cut where it enters. The battle draws sprites mirrored, so the copy is drawn through
-   the same mirror: offsets are the screen offsets from the sprite's centre. It moves with every bob, lunge and frame. */
+/* Dec 6: the wound itself is ChatGPT's (Brandon's wounded-giant sheet): its hole, cracks and glow were cut out of that
+   drawing, flipped for the battle's mirror, and are laid onto the giant's own frames at the same spot on the body.
+   The giant alternates two slightly different drawings, so for each frame the chest is matched against the first one
+   (a small search for the best fit) and the wound is shifted with it: it stays on the stone, it does not slide. */
+const EPU_WOUND=(()=>{const im=new Image();im.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAEzklEQVR4Xu1VW1BTVxRd9+YBSVCQIJiEGN6hRBwFBRFRIeqIilqr4rO1th2r5aPTdqzjaMc6tdqOWj5qX4O2Hz7q6DioU7VYK77xUYUK46MgKsozgURCws3j7g6X8SpNHP3ww4+uv7vvPmudtc8++wCvCnasWUovYy/ss0iykvS0YUYmyVxOMWXy+CxBtOzn9aL4G/m5L7QR5r9CY9KGUH2LFYNYH/LiohAeH4PEIYngOA92/X4FR8ov+K3pwek9X9PY+SsD/uuBn6MBqmDwHi/qOxyobOnE7WYbZn+0ldFHawWR/HGZNL/ATNPNo2lO/njRjc1iFQjnTHmOwwv7v6GdG1fQ4mm5lBw7WCAwqkPp7RHJIll5cRHt3fxhn1Kd379V/J4+YewLlVFEqjGeYrRRpO6noALDQHp9aCLNyE4TSEpWv0P7tnzsR5iXnUGjhpvEeMbQlD45AWsarR1EUVJAKWPQbLFjhUmL8y4WDbwEmtAQ9FcGAUTo4Lxw+wi2TicieBcKctMQOzwVk5Z85scrntHx7eto28pFwi7kLIMOHzAzcSA0CgkeuruxPCUMM8IUSCU3tA4b9JwDh8ovMqHkRkVlNfPpEjNSMtIDigiYOSG7j8XeM9JTnF4rxEsXDKcMjYoOLh5K99ZNpXMrZ9GZtfOobM1i4f+PBclUt+uT556Nn8VZuaPowMkKZkTiYBoZrcFsYyhsrB1rfq3CxqUJ0EX0gywkDLfL/kG1w4vCwkkwLftJ5FkyMZNUXjdG56Rj4foSMS593AGb3p1JN+614K7VLoRcPh7fn7zIZOnyaV7+YFy+2YbCzdVQBssAtxdvxirx+YbpuNYqx94vlhPXYUdHqxWX65pg6XKisfZenyvK7ivu7aBVJaWMw+OD5ZGrV6jbjSJzBkWqWLR2utDR0gmFRAYOEnQxMhy08LhUUQvjo9uwVFxCedlZHC6/gpM19TjbZMNvNx4IPDvWvifwS4PloinYur2oqa0X7MqlElid3XB6ONRcb8fRmjbIFQq4eB5geTTYPVi27TJy9SqcetCNZp6FUaNGRLgS7ZwH1++3wGiIpmNn/+6dDAUrvhKIJ48ZQScqroo1JVYCYlk02TioI/vDGKkC6+UxIFgOtUyOUBAMmhDsuNPFmE16vJWZgqsNzYwpPhrpr8UhWT8I7Q4nTly7JQgJdhZMGUe7j5zq0xherw/BSiU+OHCGqRxmpqlpA+E8dh/eTh4NPCEmQonv3h8GV5eK/mpiIdPqgHNV2P3Hk1k4d3IOVdc9gNVmC3xhexCriaIEgwYpqiCYJF3YU1mHoqkGROvVqKlqxC+XmjBtZBxi4tIwt3inX/fu3VREhau+FePPfCakUimCACSESFF6oxnZhlDEaPQIDtNBHdQfEw0aXLvVDkvjfZRuKvK7R0+LiKULBM7nQ8/qgzcbwbg5JMbGI/3L48yW2Wa6et2ONokEZbeaGauDI1NT7+R+jIK8LDr8Z9/nxM/y00jQRdEAhkeOLgz2EDW2n6gQ8nNiNMQpFEgy6LDz2BlmnCGSvBIZwrQ68CyDo6cv+vE+6e0AqH3YIixIigqnxnaHmNHo9qHu7h0mSR0ulGzhomlwtbbh3M0GtHkkASv00nDoh9XPnXf/49XGv9Hs8fK8Ni9MAAAAAElFTkSuQmCC";return im})(),EPU_WX=79,EPU_WY=77,EPU_WR=13;
+function woundOffset(e,src){e._woff=e._woff||new Map();if(e._woff.has(src))return e._woff.get(src);
+  const W=src.width,H=src.height,lum=c=>{const d=c.getContext('2d').getImageData(0,0,W,H).data,o=new Float32Array(W*H);for(let i=0;i<W*H;i++)o[i]=d[i*4+3]>40?d[i*4]*.3+d[i*4+1]*.55+d[i*4+2]*.15:-60;return o};
+  if(!e._wref){e._wref=lum(src);e._woff.set(src,[0,0]);return[0,0]}
+  const A=e._wref,Bv=lum(src);let best=[0,0],bs=1e18;
+  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let sum=0;for(let y=EPU_WY-16;y<EPU_WY+16;y++)for(let x=EPU_WX-18;x<EPU_WX+18;x++){const v=A[y*W+x]-Bv[(y+dy)*W+x+dx];sum+=v*v}if(sum<bs){bs=sum;best=[dx,dy]}}
+  e._woff.set(src,best);return best}
 function woundCanvas(e,src){const sp=e.wnd,L=sp.lay,W=src.width,H=src.height;
   if(!e._wc||e._wc.width!==W||e._wc.height!==H){e._wc=document.createElement('canvas');e._wc.width=W;e._wc.height=H}
-  const g=e._wc.getContext('2d'),k=sp.k==null?999:sp.k,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK);
+  const g=e._wc.getContext('2d'),k=sp.k==null?999:sp.k,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),[ox,oy]=woundOffset(e,src);
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);g.imageSmoothingEnabled=false;g.drawImage(src,0,0);
-  g.save();g.translate(Math.ceil(W/2),0);g.scale(-1,1);const tx=15,ty=Math.round(H*.5),gr=Math.min(1,Math.max(0,k)/10);
-  g.globalCompositeOperation='source-atop';g.lineCap='round';
-  for(const pts of L.cr){const m=Math.max(1,Math.round(gr*(pts.length-1)));g.beginPath();g.moveTo(tx+pts[0][0],ty+pts[0][1]);for(let j=1;j<=m;j++)g.lineTo(tx+pts[j][0],ty+pts[j][1]);
-    g.strokeStyle='rgba(255,140,50,'+(.7+.15*Math.sin(frame/9)).toFixed(2)+')';g.lineWidth=2.5;g.stroke();g.strokeStyle='rgba(40,20,10,.95)';g.lineWidth=1;g.stroke()}
-  g.fillStyle='rgba(25,12,8,.95)';g.beginPath();g.ellipse(tx,ty,2.5,2,0,0,6.28);g.fill();
-  g.globalCompositeOperation='source-over';
+  const lx=EPU_WX+ox,ly=EPU_WY+oy;
+  if(EPU_WOUND.complete&&EPU_WOUND.naturalWidth){g.save();g.globalCompositeOperation='source-atop';g.globalAlpha=Math.min(1,Math.max(0,k+2)/6);g.drawImage(EPU_WOUND,lx-EPU_WR,ly-EPU_WR);g.restore()}
   const al=k>95?Math.max(0,1-(k-95)/30):1;
-  if(al>0&&typeof EPL_IMG!=='undefined'){const dep=L.fly?Math.min(L.dep,Math.max(0,k)*4.5):L.dep,qv=k>4?Math.sin(k*1.4)*.09*Math.max(0,1-k/45):0;
-    g.save();g.globalAlpha=al;g.beginPath();g.rect(tx,-H,W*2,H*3);g.clip();g.translate(Math.round(tx+Math.cos(L.ang)*dep),Math.round(ty+Math.sin(L.ang)*dep));g.rotate(L.ang-Math.PI+qv);g.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);g.restore()}
-  g.restore();return e._wc}
+  if(al>0&&typeof EPL_IMG!=='undefined'){const dep=L.fly?Math.min(L.dep,Math.max(0,k)*4.5):L.dep,qv=k>4?Math.sin(k*1.4)*.09*Math.max(0,1-k/45):0,tx=Math.ceil(W/2)-lx,ty=ly;
+    g.save();g.translate(Math.ceil(W/2),0);g.scale(-1,1);g.globalAlpha=al;g.beginPath();g.rect(tx,-H,W*2,H*3);g.clip();g.translate(Math.round(tx+Math.cos(L.ang)*dep),Math.round(ty+Math.sin(L.ang)*dep));g.rotate(L.ang-Math.PI+qv);g.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);g.restore()}
+  return e._wc}
