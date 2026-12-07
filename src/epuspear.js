@@ -53,7 +53,7 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
    Then the spear animation above takes over. If the frames have not loaded, it goes straight to the spear.
    ====================================================================== */
 const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
-function epuScene(cb){if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
+function epuScene(cb){if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
 function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;B.epuSc=null;s.cb()}
