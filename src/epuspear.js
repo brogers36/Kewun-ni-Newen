@@ -58,7 +58,7 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
 const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
 let EPU_STYLE='paint';   // 'paint': the four animated paintings (in the game); 'layers': option 2, the scene built from separate pieces (for comparison)
 const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&S.hero]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
-function epuScene(cb){if(EPU_STYLE==='layers'&&B&&eplReady()){const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;B.epuSc={t:0,cb,lay:1,pt:[]};B.epuLaid=1;if(typeof ngenWake==='function')ngenWake();return}
+function epuScene(cb){if((EPU_STYLE==='layers'||(S&&S.flags&&S.flags.epu_opt2))&&B&&eplReady()){const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;B.epuSc={t:0,cb,lay:1,pt:[]};B.epuLaid=1;if(typeof ngenWake==='function')ngenWake();return}
   if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
