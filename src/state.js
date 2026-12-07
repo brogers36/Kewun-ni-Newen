@@ -34,7 +34,9 @@ const ROOTS={
   'wüñotreka':{m:'wüñotreka-',es:'volver atrás, retroceder',en:'step back'},
   trafo:{m:'trafo-',es:'quebrarse, romperse',en:'break'},
   'wütre':{m:'wütrenge-',es:'hacer frío',en:'be cold (weather)',imp:1},
-  'lüpüm':{m:'lüpümnge-',es:'quemarse, ser quemado',en:'be burned',imp:1,kom:1},   // impersonal with -pe and kom: lüpümngepe kom «que se queme todo»   // impersonal: commanded with 3rd-person -pe, wütrengepe «que haga frío»
+  'lüpüm':{m:'lüpümnge-',es:'quemarse, ser quemado',en:'be burned',imp:1,kom:1},
+  'nag':{m:'nag- (llüfke)',es:'bajar (el relámpago)',en:'come down (lightning)',imp:1,pf:k=>'nag'+(k?'kil':'')+'pe llüfke'},   // nagpe llüfke «que baje el relámpago»: -pe with its own subject after it
+  'tralkantu':{m:'tralkantu-',es:'tronar',en:'thunder',imp:1,pf:k=>'tralkantu'+(k?'kil':'')+'pe'},   // tralkantupe «que truene» (Brandon, Dec 6)   // impersonal with -pe and kom: lüpümngepe kom «que se queme todo»   // impersonal: commanded with 3rd-person -pe, wütrengepe «que haga frío»
   lef:{m:'lef-',es:'correr, huir',en:'run away'},
   tripa:{m:'tripa-',es:'salir',en:'come out'},
   trana:{m:'trana-',es:'caerse',en:'fall down'},
@@ -64,6 +66,10 @@ const VG={
        nes:['¡No te quiebres!','¡No se quiebren (ustedes dos)!','¡No se quiebren (todos)!'],nen:["Don't break!","Don't break, you two!","Don't break, all of you!"]},
   'lüpüm':{es:['¡Que se queme todo!','¡Que se queme todo!','¡Que se queme todo!'],en:['Let it all burn!','Let it all burn!','Let it all burn!'],
        nes:['¡Que no se queme todo!','¡Que no se queme todo!','¡Que no se queme todo!'],nen:["Let it not all burn!","Let it not all burn!","Let it not all burn!"]},
+  'nag':{es:['¡Que baje el relámpago!','¡Que baje el relámpago!','¡Que baje el relámpago!'],en:['Let the lightning come down!','Let the lightning come down!','Let the lightning come down!'],
+       nes:['¡Que no baje el relámpago!','¡Que no baje el relámpago!','¡Que no baje el relámpago!'],nen:["Let the lightning not come down!","Let the lightning not come down!","Let the lightning not come down!"]},
+  'tralkantu':{es:['¡Que truene!','¡Que truene!','¡Que truene!'],en:['Let it thunder!','Let it thunder!','Let it thunder!'],
+       nes:['¡Que no truene!','¡Que no truene!','¡Que no truene!'],nen:["Let it not thunder!","Let it not thunder!","Let it not thunder!"]},
   'wütre':{es:['¡Que haga frío!','¡Que haga frío!','¡Que haga frío!'],en:['Let it be cold!','Let it be cold!','Let it be cold!'],
        nes:['¡Que no haga frío!','¡Que no haga frío!','¡Que no haga frío!'],nen:["Let it not be cold!","Let it not be cold!","Let it not be cold!"]},
   trana:{es:['¡Cáete!','¡Cáiganse (ustedes dos)!','¡Cáiganse (todos)!'],en:['Fall down!','Fall down, you two!','Fall down, all of you!'],

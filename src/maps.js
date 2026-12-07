@@ -358,7 +358,10 @@ w_ruka1:{region:'williche',name:'Kintul ñi ruka',g:{es:'La ruka del chachay Kin
 w_trayen:{region:'williche',name:'Trayen mapu',g:{es:'La garganta de la cascada (zona difícil)',en:'The waterfall gorge (hard area)'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{up:{to:'w_mawida',x:16,y:11}},konew:{'5,8':K14},digs:{'13,9':{what:'trayenko',req:'mql_wil'},'24,10':{}},sbt:{t:['13,7','14,7','15,7','13,8','14,8','15,8'],boss:'trawko',flag:'sb4',req:'ngen4'},
  ents:[{kind:'enemy',x:20,y:6,party:['basilisko','kowek']},{kind:'enemy',x:7,y:4,party:['mawek','mawek','mawek']},{kind:'enemy',x:28,y:6,party:['kamawetu','mawek']},{kind:'enemy',x:13,y:8,party:['basilisko','mawek','kowek']}]},
-w_inaltu:{region:'williche',name:'Lafken inaltu',g:{es:'Los acantilados',en:'The cliffs'},floor:'.',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
+w_inaltu:{pz:{kind:'N',tiles:{'3,9':{lab:'mawün',i:2},'6,9':{lab:'tromü',i:0},'9,9':{lab:'llüfke',i:1}},
+   hint:N('Pista: así llega una tormenta: primero se juntan las nubes (tromü), después baja el relámpago (llüfke) y al final cae la lluvia (mawün).','Hint: this is how a storm comes: first the clouds gather (tromü), then the lightning comes down (llüfke), and last the rain falls (mawün).'),
+   done:()=>llufkeLearn()},   // the secret of the cliffs: touch the three storm stones in the order a storm comes and nag- (llüfke) appears
+ region:'williche',name:'Lafken inaltu',g:{es:'Los acantilados',en:'The cliffs'},floor:'.',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{left:{to:'w_lafken',x:30,y:7}},stairs:{to:'wd1',x:22,y:3},
  ents:[{id:'kona4',kind:'npc',look:'kona',x:21,y:7,talk:()=>kona4Talk(),bub:['Kaleuche...']},
    {kind:'enemy',x:8,y:3,party:['kowek','mawek','kowek']},{kind:'enemy',x:15,y:9,party:['mawek','mawek']},{kind:'enemy',x:12,y:5,party:['kowek','kowek','mawek']}]},
@@ -447,7 +450,10 @@ e_salitral:{region:'puelmapu',name:'Chadi mapu',g:{es:'El salitral (zona difíci
  stones:{'12,3':'rke'},konew:{'26,10':K17},digs:{'20,3':{}},sbt:{t:['15,8','16,8','15,9','16,9','15,10','16,10'],boss:'chadikura',flag:'sb5',req:'ngen5'},
  ents:[{id:'chadife',kind:'npc',look:'gatherer',fem:1,x:16,y:6,dir:'down',fixed:1,talk:()=>chadifeTalk(),bub:['Chadi!']},
    {kind:'enemy',x:10,y:8,party:['fmewlen','mewlen']},{kind:'enemy',x:20,y:6,party:['kurutoro','kurutrewa']},{kind:'enemy',x:6,y:4,party:['kurutrewa','kurutrewa','mewlen']},{kind:'enemy',x:27,y:5,party:['fmewlen','kurutoro']}]},
-e_meseta:{region:'puelmapu',name:'Wingkul lelfün',g:{es:'El borde de la meseta',en:'The rim of the meseta'},floor:'.',bg:'pampa',song:'puel',pal:'puelmapu',trees:'chacay',
+e_meseta:{pz:{kind:'N',tiles:{'3,6':{lab:'pura',i:2},'7,6':{lab:'kayu',i:0},'11,6':{lab:'aylla',i:3},'17,6':{lab:'regle',i:1}},
+   hint:N('Pista: cuando ves el relámpago, cuentas hasta que llega el trueno: kayu (6), regle (7), pura (8), aylla (9)...','Hint: when you see the lightning, you count until the thunder comes: kayu (6), regle (7), pura (8), aylla (9)...'),
+   done:()=>tralkanLearn()},   // the secret of the meseta rim: count the four stones from the flash to the thunder and tralkantu- appears
+ region:'puelmapu',name:'Wingkul lelfün',g:{es:'El borde de la meseta',en:'The rim of the meseta'},floor:'.',bg:'pampa',song:'puel',pal:'puelmapu',trees:'chacay',
  edges:{left:{to:'e_kura',x:30,y:7}},stairs:{to:'ed1',x:23,y:6},chests:{},digs:{'6,9':{}},
  ents:[{id:'kona5',kind:'npc',look:'kona',x:19,y:8,talk:()=>kona5Talk(),bub:['Walichu...']},
    {kind:'enemy',x:8,y:3,party:['mewlen','kurutrewa','mewlen']},{kind:'enemy',x:14,y:10,party:['kurutrewa','kurutrewa']},{kind:'enemy',x:11,y:5,party:['kura','mewlen','mewlen']}]},

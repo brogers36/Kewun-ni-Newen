@@ -181,7 +181,7 @@ function llawTurn(e,hitP,fx,fxe,hitsFx){
   if(t>0&&t%4===2&&!B.llawPending){B.llawPending=e;
     fx.push(e.label+' abre la boca, y de adentro salen, una por una, las palabras que se te olvidaron...');fxe.push(e.label+' opens its mouth, and out come, one by one, the words you forgot...');
     hitsFx.push(()=>{sfx('cast');B.flash=12;B.shake=8});return}
-  if(e.seals&&!e.seals.length&&t>0&&t%5===0){const pool=S.roots.filter(r=>VG[r]);let code=pool[rnd(pool.length)];if(Math.random()<.4)code+='kil';e.seals=[code];
+  if(e.seals&&!e.seals.length&&t>0&&t%5===0){const pool=S.roots.filter(r=>VG[r]&&!ROOTS[r].imp);let code=pool[rnd(pool.length)];if(Math.random()<.4)code+='kil';e.seals=[code];
     fx.push('¡Tu sombra alza una barrera con tus propias palabras! '+sealGloss(code,'es'));fxe.push('Your shadow raises a barrier made of your own words! '+sealGloss(code,'en'));hitsFx.push(()=>{sfx('cast');B.flash=10});return}
   if(B.last&&ROOTS[B.last.r]&&Math.random()<.4){const f=B.last.r+(B.last.k?'kil':'')+'nge';
     hitP(e,1.5,{es:' te devuelve tu última orden, con tu misma voz: «'+f+'!»',en:' throws your last command back at you, in your own voice: "'+f+'!"'});hitsFx.push(()=>B.shake=8);return}

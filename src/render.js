@@ -831,6 +831,7 @@ function renderBattle(){
       tg.fillStyle=ph?'rgba(255,150,40,.55)':'rgba(255,55,25,.55)';tg.fillRect(0,0,cvs.width,cvs.height);
       c.save();c.scale(-1,1);c.drawImage(tcv,-(cx+Math.ceil(cvs.width/2)),y+ly);c.restore();
     }
+    if(e.zap>0){if(e.zap<52)drawZap(c,e,cx,y+ly,cvs);e.zap--}
     if(e.scorch>0||e.flare>0){drawHot(c,e,cx,y+ly,cvs);if(e.scorch>0)e.scorch--;if(e.flare>0)e.flare--}
     if(e.icy>0||(e.icy===0&&e.stun>0&&e.wasIcy)){if(e.icy>0){e.icy--;e.wasIcy=1}drawIcy(c,{icy:Math.max(e.icy,e.stun>0?18:0),doused:e.doused},cx,y+ly,cvs)}else{e.wasIcy=0;e.doused=0}   // frozen: the ice stays while it is stunned
     if(e.dead)return;
@@ -873,6 +874,8 @@ function renderBattle(){
   if(typeof drawTrafoFx==='function')drawTrafoFx(c);
   if(typeof drawFreezeFx==='function')drawFreezeFx(c);
   if(typeof drawBurnFx==='function')drawBurnFx(c);
+  if(typeof drawBoltFx==='function')drawBoltFx(c);
+  if(typeof drawThunFx==='function')drawThunFx(c);
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;const z=p.big?(p.t>20?4:p.t>10?3:2):(p.t>15?2:1);R(c,p.x,p.y,z,z,p.col)}B.parts=B.parts.filter(p=>p.t>0);
   if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks)/.test(B.area))dayTint(c);   // the city backdrops already carry their hour
   else if(/@night$/.test(B.area)){c.fillStyle='rgba(14,18,48,.16)';c.fillRect(0,0,LW,LH)}   // ...but the fighters still stand in the dark

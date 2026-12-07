@@ -597,6 +597,8 @@ function sfx(n){
   case 'heal':['C5','E5','G5','C6'].forEach((x,i)=>tone('triangle',nf(x),nf(x),.09,.35,i*.06));break;
   case 'pick':tone('square',nf('E6'),nf('E6'),.06,.18);tone('square',nf('B6'),nf('B6'),.1,.18,.06);break;
   case 'lvl':['C5','E5','G5','C6','E6','G6'].forEach((x,i)=>tone('square',nf(x),nf(x),.1,.16,i*.07));break;
+  case 'zap':noiseBurst(.18,.6,2600);tone('sawtooth',2200,180,.2,.22);noiseBurst(.35,.45,900,.08);break;   // lightning crack
+  case 'boom':noiseBurst(.9,.7,60);tone('sine',90,32,1.1,.45);noiseBurst(.7,.4,40,.25);tone('triangle',60,30,.8,.25,.3);break;   // thunder rumble
   case 'cast':tone('square',300,1200,.22,.14);tone('triangle',600,2400,.22,.2,.02);break;
   case 'enc':noiseBurst(.35,.3,2000);['A5','E5','A4','E4'].forEach((x,i)=>tone('square',nf(x),nf(x),.07,.15,i*.06));break;
   case 'swirl':
