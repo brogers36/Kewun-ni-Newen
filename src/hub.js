@@ -73,7 +73,7 @@ function hubGo(k){
   else if(k==='best')openBestiary(re);
   else if(k==='rep')openReport(re);
   else re()}
-function hubBtnSync(){const b=$('lbtn');if(!b)return;const v=hubCan()?'visible':'hidden';if(b.style.visibility!==v)b.style.visibility=v;
+function hubBtnSync(){const b=$('lbtn');if(!b)return;const v=(hubCan()||(typeof TOUR!=='undefined'&&TOUR&&TOUR.l&&mode==='map'))?'visible':'hidden';if(b.style.visibility!==v)b.style.visibility=v;
   b.classList.toggle('bt',mode==='battle');const n=S?hubBadge():0,d=b.querySelector('em');if(d){const t=n?String(n):'';if(d.textContent!==t)d.textContent=t;d.style.display=n?'':'none'}}
 (function(){const go=e=>{e.preventDefault();e.stopPropagation();if(typeof auInit==='function')auInit();if(hubCan())openHub()};
   const b=$('lbtn');if(b)b.addEventListener('pointerdown',go);const pl=$('pL');if(pl)pl.addEventListener('pointerdown',go);

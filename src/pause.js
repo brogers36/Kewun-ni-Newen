@@ -46,7 +46,9 @@ function openCfg(){const en=S.gloss==='en';
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
     {m:'Afeluwuchi choñchoñ: '+(S.kch!==0?(en?'on':'sí'):'no'),g:en?'A choñchoñ chases you when your review is overdue':'Un choñchoñ te persigue si tienes el repaso atrasado',v:'kch'},
+    {m:en?"Kuku's tour":'Recorrido de la kuku',g:en?'See again how the screen works':'Ver otra vez cómo funciona la pantalla',v:'tour'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
+    if(v==='tour')return kukuTour();
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
     else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='es'?'en':S.gloss==='en'?'pt':'es';try{localStorage.setItem('kw_gloss',S.gloss)}catch(_){}LANG=S.gloss;persist();openCfg()}
@@ -63,9 +65,10 @@ function openKim(){const en=S.gloss==='en',n=missList().length,b=Object.keys(S.b
     if(v==='p')practice();else if(v==='b')openBestiary(openKim);else if(v==='r')openReport(openKim);else openPause()},true)}
 
 /* ---------- Küdaw: quest log ---------- */
+let QL=[];   // the quests as data (title, done, es, en), refreshed by every questLines() call
 function questLines(){
   const F=S.flags,ls=[],pcs=(S.pieces||[]).length;
-  const Q=(t,done,es,en)=>ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en));
+  QL=[];const Q=(t,done,es,en)=>{QL.push({t,done:!!done,es,en});ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en))};
   if(!F.pentukun)Q('Chalin',0,'Preséntate con el lonko del lof lafkenche.','Introduce yourself to the lonko of the Lafkenche lof.');
   if(F.sbAll&&!F.epu_won)Q('Epunamun',0,'El Epunamun espera a quien venció a los cinco males escondidos de las cinco tierras: un kona de dos caras, en el umbral de la niebla.','The Epunamun awaits the one who defeated the five hidden evils of the five lands: a two-faced warrior at the threshold of the fog.');
   if(F.pentukun&&!F.won){

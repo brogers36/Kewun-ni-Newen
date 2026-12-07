@@ -265,6 +265,7 @@ function renderMap(){
     // the lip of the fall at the top of the gorge
     {const X=10*T-cx,Y=1*T-cy+VY;c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X,Y-1,3*T,2)}
   }
+  if(typeof drawExits==='function')drawExits(c,cx,cy);   // Dec 7: gold chevrons at every way out
   // trawün rukas carry a small woven banner over the door so players find the lesson
   if(M.doors)for(const k in M.doors){if(!/_(trawun|nemulwe)$/.test(M.doors[k].to))continue;const nemw=/_nemulwe$/.test(M.doors[k].to);const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
@@ -1055,7 +1056,7 @@ function loopBody(ts){
   let steps=0;
   while(_acc>=1000/60&&steps<4){_acc-=1000/60;steps++;
     frame++;
-    if(frame%6===0){if(typeof hubBtnSync==='function'){hubBtnSync();if(frame%30===0)hubNewCheck()}const mb=$('mbtn');if(mb){const v=(mode==='map'&&!active)?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
+    if(frame%6===0){if(typeof hubBtnSync==='function'){hubBtnSync();if(frame%30===0){hubNewCheck();if(typeof qboxSync==='function')qboxSync()}}const mb=$('mbtn');if(mb){const v=(mode==='map'&&(!active||(typeof TOUR!=='undefined'&&TOUR&&TOUR.m)))?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
       const fb=$('fsbtn');if(fb){const t=mode==='title',v=(t||!active)?'':'hidden';if(fb.style.visibility!==v)fb.style.visibility=v;if(fb.classList.contains('low')===t)fb.classList.toggle('low',!t)}}
     if(mode==='map'&&M)updateMap();
     else if(mode==='palin'&&PG)updatePalin();
