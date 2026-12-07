@@ -1055,7 +1055,7 @@ function loopBody(ts){
   let steps=0;
   while(_acc>=1000/60&&steps<4){_acc-=1000/60;steps++;
     frame++;
-    if(frame%6===0){if(typeof hubBtnSync==='function')hubBtnSync();const mb=$('mbtn');if(mb){const v=(mode==='map'&&!active)?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
+    if(frame%6===0){if(typeof hubBtnSync==='function'){hubBtnSync();if(frame%30===0)hubNewCheck()}const mb=$('mbtn');if(mb){const v=(mode==='map'&&!active)?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
       const fb=$('fsbtn');if(fb){const t=mode==='title',v=(t||!active)?'':'hidden';if(fb.style.visibility!==v)fb.style.visibility=v;if(fb.classList.contains('low')===t)fb.classList.toggle('low',!t)}}
     if(mode==='map'&&M)updateMap();
     else if(mode==='palin'&&PG)updatePalin();

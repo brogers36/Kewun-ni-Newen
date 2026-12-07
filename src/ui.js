@@ -40,11 +40,12 @@ function say(lines,cb){
     const pt=portraitFor(l);if(pt&&pc){pc.width=pt.width;pc.height=pt.height;pc.getContext('2d').drawImage(pt,0,0);dlg.classList.add('hasp')}else dlg.classList.remove('hasp');
     w.textContent=l.who||'';w.style.display=l.who?'':'none';
     m.textContent=GR(l.m)||'';m.style.display=l.m?'':'none';
+    const dw0=desgWords(l.m);if(dw0.length)desgWrap(m,l.m,dw0);   // Dec 7: tap a word in the line for its breakdown
     const full=G(l),hid=!!(S&&S.nogloss&&l.m&&full);g.textContent=hid?'':full;g.style.display=full&&!hid?'':'none';
     let rv=dlg.querySelector('.rv');if(!rv){rv=document.createElement('button');rv.className='rv';rv.textContent='?';dlg.appendChild(rv)}
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}
-    const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen(dw)};
+    const dw=dw0;ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen(dw)};
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();};
   active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
@@ -58,6 +59,12 @@ function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],see
     const L=d.p.length;   // a verb in -n right after a possessive or a demonstrative is a verbal noun (ñi mülen, taiñ mapuchengen, tüfachi awkantun)
     if(DESG_VN.has(pv)&&L>=2&&/^(ü?n|en)$/.test(d.p[L-1])){d=Object.assign({},d,{vn:pv,m:d.m.slice(0,-1).concat([['nominalizador (-n)','nominalizer (-n)']])});k+=' '+pv}
     seen.add(k);out.push([t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),d])}return out}
+function desgWrap(el,raw,dw){const a=String(raw).split(/(\s+)/),b=String(GR(raw)).split(/(\s+)/);if(a.length!==b.length)return;
+  const by=new Map(dw.map(x=>[x[0],x]));el.textContent='';
+  a.forEach((t,i)=>{const k=t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),hit=by.get(k);
+    if(!hit){el.appendChild(document.createTextNode(b[i]));return}
+    const sp=document.createElement('span');sp.className='dwk';sp.textContent=b[i];
+    sp.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen([hit])};el.appendChild(sp)})}
 const DESG_VN=new Set(['ñi','tañi','tami','taiñ','tayiñ','tamün','tamu','tayu','taiyu','iñ','mi','mün','ñingu','ñingün','tüfachi','fachi','feychi'])
 function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div');pn.id='desgp';pn.className='box';dlg.parentNode.appendChild(pn)}
   const en=LANG!=='es',h=[];

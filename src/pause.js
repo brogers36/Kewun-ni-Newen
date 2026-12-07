@@ -4,7 +4,7 @@
 function openPause(){
   const en=S.gloss==='en',n=missList().length;
   choose({es:'Menú',en:'Menu',mh:langChips()},[
-    {m:'Kimeltun'+(n?' · '+n:''),g:en?'Learning: sounds, book, words, review, report':'Aprender: sonidos, libro, palabras, repaso, informe',v:'hub'},
+    {m:'Adümkan'+(n?' · '+n:''),g:en?'Learning: sounds, book, words, review, report':'Aprendizaje: sonidos, libro, palabras, repaso, informe',v:'hub'},
     {m:'Chemkün',g:en?'Items':'Cosas',v:'items'},
     {m:'Kimün',g:en?'Status':'Estado',v:'stats'},
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},

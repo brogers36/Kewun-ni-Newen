@@ -98,13 +98,16 @@ function pickRoot(){
   const en=S.gloss==='en';
   if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],pickRoot)}
   const sky=B.sky||0,opts=S.roots.map(r=>({m:ROOTS[r].m,g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:r}));opts.push({m:en?'Back':'Volver',v:'x'});
+  pickRoot.help=0;
   choose({m:'___',es:'Elige la raíz del verbo.',en:'Choose the verb root.'},opts,r=>{
+    if(pickRoot.help&&r&&r!=='x'){pickRoot.help=0;return say(rootHelpLines(r),pickRoot)}   // "?" armed: show the root instead of using it
     if(!r||r==='x')return battleMenu();
     if(ROOTS[r].imp&&(B.sky||0)>0){sfx('bad');return say([N('El cielo descansa: todavía no puedes pedirle nada. ☁ '+B.sky+(B.sky===1?' turno más.':' turnos más.'),'The sky is resting: you cannot call on it yet. ☁ '+B.sky+(B.sky===1?' more turn.':' more turns.'))],pickRoot)}   // weather words share one cooldown, so no chaining cold, fire, lightning, thunder
     if(S.runes.includes('kil'))choose({m:ROOTS[r].m+'___',es:'¿Agregas -kil- (prohibición)?',en:'Add -kil- (prohibition)?'},
       [{m:'∅',g:en?'no -kil-':'sin -kil-',v:0},{m:'-kil-',g:en?"don't...!":'¡no...!',v:1}],k=>{if(k===null)return pickRoot();pickTarget(r,k)},true);
     else pickTarget(r,0);
-  },true);
+  },true,false,i=>{pickRoot.sel=opts[i]&&opts[i].v});
+  if(typeof rootHelpBtn==='function'){pickRoot.sel=opts[0].v;rootHelpBtn(()=>pickRoot.sel,pickRoot,on=>{pickRoot.help=on?1:0})}
 }
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
