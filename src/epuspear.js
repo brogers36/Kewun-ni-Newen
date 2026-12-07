@@ -5,7 +5,7 @@
    with dark wounds where it goes in and out. Flash, shake, a big damage number; it quivers and fades.
    Damage is 15% of the form's newen (was a flat 15).
    ====================================================================== */
-function epuSpear(e,d){if(!B)return;B.spear={e,d,t:0,hit:0}}
+function epuSpear(e,d){if(!B)return;B.spear={e,d,t:B.epuLaid?17:0,hit:0}}   // after the layered scene the spear is already in flight: it lands at once
 function epuSpearHit(){const sp=B&&B.spear;if(!sp||sp.hit)return;sp.hit=1;const e=sp.e;e.hp=Math.max(1,e.hp-sp.d);e.hit=16;
   B.flash=16;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90);const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
 /* a spear lying along +x with its point at (0,0) and its butt at (-len,0) */
@@ -53,7 +53,10 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
    Then the spear animation above takes over. If the frames have not loaded, it goes straight to the spear.
    ====================================================================== */
 const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
-function epuScene(cb){if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
+let EPU_STYLE='paint';   // 'paint': the four animated paintings (in the game); 'layers': option 2, the scene built from separate pieces (for comparison)
+const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&S.hero]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
+function epuScene(cb){if(EPU_STYLE==='layers'&&B&&eplReady()){const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;B.epuSc={t:0,cb,lay:1,pt:[]};B.epuLaid=1;if(typeof ngenWake==='function')ngenWake();return}
+  if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
 function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;B.epuSc=null;s.cb()}
@@ -67,6 +70,7 @@ function epuFog(){if(EPU_FOG)return EPU_FOG;const W=LW*2,[cv,g]=mk(W,LH);let sd=
     gr.addColorStop(0,'rgba(220,225,240,'+(.10+rn()*.12).toFixed(3)+')');gr.addColorStop(1,'rgba(220,225,240,0)');g.save();g.translate(x,y);g.scale(1,ry/rx);g.translate(-x,-y);g.fillStyle=gr;g.fillRect(x-rx,y-rx,rx*2,rx*2);g.restore()}
   return EPU_FOG=cv}
 (function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const s=B&&B.epuSc;if(!s)return r;
+  if(s.lay){drawEpuLayers(lx,s);OV=[];if(s.t>=EPL_TOT)epuSceneEnd();return r}
   const c=lx,t=s.t++;let i=0,t0=0;while(i<3&&t>=t0+EPU_T[i]){t0+=EPU_T[i];i++}
   const u=t-t0,fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1,FX=EPU_FX[S&&S.hero]||EPU_FX.llanka;
   const geo=im=>{const k=LH/im.naturalHeight;return{w:im.naturalWidth*k,x0:Math.round((LW-im.naturalWidth*k)/2)}};
@@ -101,3 +105,53 @@ function epuFog(){if(EPU_FOG)return EPU_FOG;const W=LW*2,[cv,g]=mk(W,LH);let sd=
   if(t>=EPU_TOT)epuSceneEnd();return r}})();
 const _epuPA=pressA;pressA=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=Math.max(B.epuSc.t,EPU_TOT-EPU_X);return}return _epuPA()};
 const _epuPB=pressB;pressB=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=Math.max(B.epuSc.t,EPU_TOT-EPU_X);return}return _epuPB()};
+
+/* ======================================================================
+   Option 2 (Dec 6, for comparison): the same scene built from separate pieces and moved in code.
+   0-70: the crack of light opens behind the worn-out hero. 60-110: the Epunamun steps out of it, glowing, and walks to the
+   hero's side (a small shake); the hero looks up. 150: he raises a spear, which pulses and sheds sparks. 230: the throw:
+   the spear flies across the screen with a golden trail into the giant; flash, shake, sparks; the hero stands firm.
+   ====================================================================== */
+const EPL_TOT=300;
+function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero.llanka,HD=EPL.hero[S&&S.hero]||EPL.hero.llanka;
+  const w=Math.round(LH*EPL.bg.w/EPL.bg.h),x0=Math.round((LW-w)/2),X=n=>x0+n*w,Y=n=>n*LH,GY=Math.round(Y(.82));
+  const ease=q=>q<0?0:q>1?1:q*q*(3-2*q),fin=t>EPL_TOT-16?Math.max(0,(EPL_TOT-t)/16):1,fin0=Math.min(1,t/12);
+  let shx=0,shy=0;const shk=(a,t0,len)=>{if(t>=t0&&t<t0+len){const q=a*(1-(t-t0)/len);shx+=Math.round((Math.random()-.5)*2*q);shy+=Math.round((Math.random()-.5)*2*q)}};
+  shk(2,62,16);shk(5,246,18);
+  c.save();c.globalAlpha=fin0*fin;c.fillStyle='#0b0d16';c.fillRect(0,0,LW,LH);c.translate(shx,shy);
+  c.imageSmoothingEnabled=true;c.drawImage(I.bg,x0,0,w,LH);c.imageSmoothingEnabled=false;
+  const spr=(im,d,x,a,tint)=>{const dx=Math.round(x-d.ax),dy=GY-d.h;c.save();c.globalAlpha*=a;c.drawImage(im,dx,dy);
+    if(tint>0){const [k,g]=mk(d.w,d.h);g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(255,210,150,1)';g.fillRect(0,0,d.w,d.h);c.globalCompositeOperation='lighter';c.globalAlpha*=tint;c.drawImage(k,dx,dy)}c.restore();return[dx,dy]};
+  // the crack of light
+  const cx=X(.79),cy0=Y(.2),cy1=Y(.62),open=ease(t/25),shut=1-ease((t-95)/35);
+  if(open*shut>0){const fl=.65+.2*Math.sin(t*.9)+.15*Math.sin(t*2.3);c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=open*shut;
+    const g=c.createRadialGradient(cx,(cy0+cy1)/2,1,cx,(cy0+cy1)/2,(cy1-cy0)*.7);g.addColorStop(0,'rgba(255,110,60,'+(.45*fl).toFixed(3)+')');g.addColorStop(1,'rgba(255,50,30,0)');
+    c.save();c.translate(cx,(cy0+cy1)/2);c.scale(.35,1);c.translate(-cx,-(cy0+cy1)/2);c.fillStyle=g;c.fillRect(cx-(cy1-cy0),cy0-20,(cy1-cy0)*2,cy1-cy0+40);c.restore();
+    c.strokeStyle='rgba(255,220,170,'+fl.toFixed(2)+')';c.lineWidth=1.5;c.beginPath();const len=(cy1-cy0)*open;let x=cx,y=(cy0+cy1)/2-len/2;c.moveTo(x,y);
+    for(let k=1;k<=9;k++){y+=len/9;x=cx+((k*37+Math.floor(t/4)*13)%7-3)*.8;c.lineTo(x,y)}c.stroke();c.restore()}
+  // the Epunamun
+  const ex0=cx,ex1=X(.69),ep=t<60?-1:t<150?(t<110?0:1):t<230?2:3,exq=ease((t-60)/50),ex=ex0+(ex1-ex0)*exq;
+  let eDx=0,eDy=0;
+  if(ep>=0){const d=EPL.epu[ep],a=Math.min(1,(t-60)/20);[eDx,eDy]=spr(I.epu[ep],d,ep===0?ex:ex1,a,Math.max(0,1-(t-60)/40))}
+  // the hero
+  const hp=t<85?0:t<232?1:2;spr(H0[hp],HD[hp],X(.87),1,0);
+  c.save();c.globalCompositeOperation='lighter';
+  // the raised spear pulses and sheds sparks
+  if(ep===2){const d=EPL.epu[2],tx=eDx+d.tip[0],ty=eDy+d.tip[1],pl=.5+.3*Math.sin((t-150)*.25),rr=14;
+    const g=c.createRadialGradient(tx+4,ty+4,1,tx+4,ty+4,rr);g.addColorStop(0,'rgba(255,215,130,'+(.7*pl).toFixed(3)+')');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(tx-rr,ty-rr,rr*2+8,rr*2+8);
+    if(t%2===0)s.pt.push({x:tx+Math.random()*16,y:ty+Math.random()*10,vx:(Math.random()-.5)*.4,vy:-.3-Math.random()*.6,l:26+Math.random()*16})}
+  // the throw: the spear flies from his hand into the giant
+  const tgx=X(.25),tgy=Y(.40);
+  if(t>=230){const d=EPL.epu[3],hx=eDx+d.hand[0],hy=eDy+d.hand[1],q=Math.min(1,(t-230)/16),sx=hx+(tgx-hx)*q,sy=hy+(tgy-hy)*q,SD=EPL.spear;
+    if(q<1){const tl=48;const g=c.createLinearGradient(sx,0,sx+tl,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(Math.round(sx+SD.w*.3),Math.round(sy)-2,tl+SD.w*.6,4);
+      for(let k=0;k<2;k++)s.pt.push({x:sx+SD.w*.6,y:sy+(Math.random()-.5)*5,vx:.8+Math.random(),vy:(Math.random()-.5)*.5,l:18+Math.random()*10})}
+    if(t===246)for(let k=0;k<26;k++){const a=Math.random()*6.28,v=.6+Math.random()*1.8;s.pt.push({x:tgx,y:tgy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:22+Math.random()*16})}
+    c.restore();c.save();c.drawImage(I.spear,Math.round(sx-SD.w*.08),Math.round(sy-SD.h/2));c.restore();c.save();c.globalCompositeOperation='lighter'}
+  for(const p of s.pt){p.x+=p.vx;p.y+=p.vy;p.l--;c.fillStyle=p.l>18?'#fff2c0':'#ffb050';c.fillRect(Math.round(p.x),Math.round(p.y),1,1)}s.pt=s.pt.filter(p=>p.l>0);
+  c.restore();
+  // fog drifting in front; flashes
+  {const fg=epuFog(),ox=-((t*.45)%fg.width);c.save();c.globalAlpha*=.5;c.drawImage(fg,Math.round(ox),0);c.drawImage(fg,Math.round(ox+fg.width),0);c.restore()}
+  if(t>=230&&t<238){c.fillStyle='rgba(255,250,235,'+(.35*(1-(t-230)/8)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
+  if(t>=246&&t<256){c.fillStyle='rgba(255,250,235,'+(.6*(1-(t-246)/10)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
+  c.restore();
+  if(t===62)sfx('cast');if(t===150)sfx('cast');if(t===230)sfx('zap');if(t===246)sfx('hit')}
