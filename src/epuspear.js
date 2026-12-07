@@ -5,9 +5,9 @@
    with dark wounds where it goes in and out. Flash, shake, a big damage number; it quivers and fades.
    Damage is 15% of the form's newen (was a flat 15).
    ====================================================================== */
-function epuSpear(e,d){if(!B)return;B.spear={e,d,t:B.epuLaid?17:0,hit:0}}   // after the layered scene the spear is already in flight: it lands at once
-function epuSpearHit(){const sp=B&&B.spear;if(!sp||sp.hit)return;sp.hit=1;const e=sp.e;e.hp=Math.max(1,e.hp-sp.d);e.hit=16;
-  B.flash=16;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90);const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
+function epuSpear(e,d){if(!B)return;if(B.epuLay){B.spear={e,d,t:0,hit:0,lay:B.epuLay};epuSpearHit(1);return}B.spear={e,d,t:0,hit:0}}   // after the layered scene the spear is already in: it stays where the scene left it
+function epuSpearHit(quiet){const sp=B&&B.spear;if(!sp||sp.hit)return;sp.hit=1;const e=sp.e;e.hp=Math.max(1,e.hp-sp.d);e.hit=16;
+  if(!quiet){B.flash=16;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90)}const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
 /* a spear lying along +x with its point at (0,0) and its butt at (-len,0) */
 function drawSpear(c,x,y,ang,al,len){len=len||70;c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(ang);if(Math.cos(ang)<0)c.scale(1,-1);
   c.fillStyle='#2a160a';c.fillRect(-len,-2,len-16,4);c.fillStyle='#7a4a22';c.fillRect(-len,-1,len-16,2);c.fillStyle='#b07a40';c.fillRect(-len,-1,len-16,1);
@@ -22,6 +22,7 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
   if(SPMASK&&SPMASK.k===k)return SPMASK;const [m,g]=mk(LW,LH);g.save();g.scale(-1,1);g.drawImage(cv,-(e._cx+Math.ceil(cv.width/2)),e._y+(e._ly||0));g.restore();
   const d=g.getImageData(0,0,LW,LH).data;return SPMASK={k,m,a:(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=LW||y>=LH?0:d[(y*LW+x)*4+3]}}}
 (function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const sp=B&&B.spear;if(!sp||sp.t>140)return r;
+  if(sp.lay){drawLaySpear(lx,sp);return r}
   const c=lx,e=sp.e,p=epos(e),F=18,sx=LW+40,sy=-10,M=spearMask(e);sp.t++;
   // aim at the body: the middle of the silhouette, a little above centre
   const tx=e._cx!=null?e._cx:p.x,ty=e._y!=null&&e._cvs?Math.round(e._y+e._cvs.height*.42):p.y;
@@ -59,7 +60,7 @@ function epuScene(cb){if(EPU_STYLE==='layers'&&B&&eplReady()){const d=document.g
   if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
-function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;B.epuSc=null;s.cb()}
+function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;if(s.lay&&s.sp)B.epuLay={ang:s.sp.angF,dep:18,cr:s.sp.cr};B.epuSc=null;s.cb()}
 /* Dec 6: the frames move. Each frame pushes in slowly; fog drifts across; the crack of light flickers (frames 1-2);
    a small shake as he steps out (2); the raised spear pulses and sheds sparks (3); a flash, a shake and a streak of
    light along the thrown spear (4). Where the light is in each painting was measured from the frames (EPU_FX). */
@@ -118,8 +119,10 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
   const ease=q=>q<0?0:q>1?1:q*q*(3-2*q),fin=t>EPL_TOT-16?Math.max(0,(EPL_TOT-t)/16):1,fin0=Math.min(1,t/12);
   let shx=0,shy=0;const shk=(a,t0,len)=>{if(t>=t0&&t<t0+len){const q=a*(1-(t-t0)/len);shx+=Math.round((Math.random()-.5)*2*q);shy+=Math.round((Math.random()-.5)*2*q)}};
   shk(2,62,16);shk(7,244,22);
-  c.save();c.globalAlpha=fin0*fin;c.fillStyle='#0b0d16';c.fillRect(0,0,LW,LH);c.translate(shx,shy);
-  c.imageSmoothingEnabled=true;c.drawImage(I.bg,x0,0,w,LH);c.imageSmoothingEnabled=false;
+  // at the end the camera drifts so the painted giant lands where the battle sprite stands (head centre at .232 of the painting)
+  const be=B.en&&B.en[0],cam=ease((t-250)/40),camX=be&&be._cx!=null?Math.round(cam*(be._cx-(x0+.232*w))):0,camY=be&&be._y!=null&&be._cvs?Math.round(cam*((be._y+(be._ly||0)+be._cvs.height*.5)-Y(.385))):0;
+  c.save();c.globalAlpha=fin0*fin;c.fillStyle='#0b0d16';c.fillRect(0,0,LW,LH);c.translate(shx+camX,shy+camY);
+  c.imageSmoothingEnabled=true;c.drawImage(I.bg,x0,0,w,LH);c.drawImage(I.bg,0,0,8,EPL.bg.h,x0-60,0,61,LH);c.drawImage(I.bg,0,EPL.bg.h-8,EPL.bg.w,8,x0-60,LH-1,w+120,40);c.imageSmoothingEnabled=false;   // the painting's own edges fill any gap the drift opens
   const spr=(im,d,x,a,tint)=>{const dx=Math.round(x-d.ax),dy=GY-d.h;c.save();c.globalAlpha*=a;c.drawImage(im,dx,dy);
     if(tint>0){const [k,g]=mk(d.w,d.h);g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(255,210,150,1)';g.fillRect(0,0,d.w,d.h);c.globalCompositeOperation='lighter';c.globalAlpha*=tint;c.drawImage(k,dx,dy)}c.restore();return[dx,dy]};
   // the crack of light
@@ -149,7 +152,7 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
     const P0=s.sp,qq=Math.min(1,(t-TF)/(TH-TF)),q=qq*qq*(1.6-.6*qq),arc=-Math.sin(q*Math.PI)*5;   // speeding up, a low arc
     let tx=P0.hx+(tgx-P0.hx)*q,ty=P0.hy+(tgy-P0.hy)*q+arc,ang=Math.atan2((tgy-P0.hy)-Math.cos(q*Math.PI)*5*Math.PI,(tgx-P0.hx));
     const angF=Math.atan2((tgy-P0.hy)+5*Math.PI,tgx-P0.hx),hs=t===TH&&(s.hs=(s.hs||0)+1)<6,dep=t<TH?0:Math.min(18,(t-TH)*4.5);   // hs: hit-stop; dep: how deep the head sinks in
-    if(t>=TH){tx=tgx+Math.cos(angF)*dep;ty=tgy+Math.sin(angF)*dep;ang=angF}
+    if(t>=TH){tx=tgx+Math.cos(angF)*dep;ty=tgy+Math.sin(angF)*dep;ang=angF;P0.angF=angF}
     const quiv=t>TH+4?Math.sin((t-TH)*1.4)*.09*Math.max(0,1-(t-TH)/45):0;
     // the trail and speed lines while it flies
     if(t<TH){const tl=40+30*q;c.save();c.translate(tx,ty);c.rotate(ang-Math.PI);const g=c.createLinearGradient(SD.w*.3,0,SD.w+tl,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(Math.round(SD.w*.3),-2,Math.round(SD.w*.7+tl),4);   // the golden trail, along the spear
@@ -177,3 +180,13 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero
   if(t>=244&&t<253){c.fillStyle='rgba(255,250,235,'+(.55*(1-(t-244)/9)).toFixed(3)+')';c.fillRect(-10,-10,LW+20,LH+20)}
   c.restore();
   if(t===62)sfx('cast');if(t===150)sfx('cast');if(t===230)sfx('zap');if(t===244&&!s.hitS){s.hitS=1;sfx('hit');setTimeout(()=>sfx('shatter'),60)}}
+
+/* after the layered scene: the spear sits in the battle sprite's chest exactly where the scene put it. The point on the chest
+   was matched between the painted giant and the battle sprite (same proportions: 15 px right of centre, about half way
+   from the antler tips to the foot of the throne); same angle, same depth, same cracks. It fades as the old one did. */
+function drawLaySpear(c,sp){if(typeof EPL_IMG==='undefined')return;const e=sp.e,cv=e._cvs;if(!cv)return;sp.t++;
+  const L=sp.lay,tx=e._cx+15,ty=e._y+(e._ly||0)+Math.round(cv.height*.5),al=sp.t>95?Math.max(0,1-(sp.t-95)/30):1,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK);
+  c.save();c.globalAlpha=al;c.lineCap='round';
+  for(const pts of L.cr){c.beginPath();c.moveTo(tx+pts[0][0],ty+pts[0][1]);for(let j=1;j<pts.length;j++)c.lineTo(tx+pts[j][0],ty+pts[j][1]);c.strokeStyle='rgba(255,140,50,.85)';c.lineWidth=2.5;c.stroke();c.strokeStyle='rgba(40,20,10,.95)';c.lineWidth=1;c.stroke()}
+  c.beginPath();c.rect(tx,0,LW,LH);c.clip();const ax=tx+Math.cos(L.ang)*L.dep,ay=ty+Math.sin(L.ang)*L.dep;
+  c.translate(Math.round(ax),Math.round(ay));c.rotate(L.ang-Math.PI);c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}
