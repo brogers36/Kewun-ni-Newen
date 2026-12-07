@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='05c6091-202612071449';
+window.KEWUN_BUILD='5aa0d3c-202612071452';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -6498,11 +6498,14 @@ function mkEnemy(t){const sc=mkEnemy0(t),bl=balance(t);if(bl){sc.hp=sc.max=Math.
      one with every heart and secret takes bigger ones (up to ×1.5), so a hit costs about the same share of your newen;
    · their own newen scales with your strength (×0.75 to ×1.5), so fights take about as many turns.
    Bosses move half as far, the tutorial and weichafe mode (which has its own scaling) are left alone. */
+/* Dec 7 (Brandon): the middle regions' ordinary wekufü fell in one or two hits even for a player on the expected
+   level, so they get more newen; this brings an on-curve fight to about two turns, like Lafkenche and Ngoyman mapu. */
+const REGHP={nagche:1.6,pewenche:1.6,williche:1.3,puelmapu:1.6};
 function regExp(){if(typeof M==='undefined'||!M||REGLV[M.region]==null)return null;
   const L=REGLV[M.region],k=progK();return{hp:24+HPQ*(L-1)+4*k,atk:5+(L-1)+(k>=1?3:0)}}
 function balance(t){if(S.hm)return null;const X=regExp();if(!X)return null;
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),bs=ET[t].boss?.5:1;
-  const dm=Math.pow(cl(maxHP()/X.hp,.6,1.5),bs),hm=Math.pow(cl(atk()/X.atk,.75,1.5),bs);
+  const dm=Math.pow(cl(maxHP()/X.hp,.6,1.5),bs),hm=Math.pow(cl(atk()/X.atk,.75,1.5),bs)*(ET[t].boss?1:(REGHP[M.region]||1));
   return{dm:+dm.toFixed(3),hm:+hm.toFixed(3)}}
 function mkEnemy0(t){const k=progK(),bs=ET[t].boss?.5:1,hp0=Math.round(ET[t].hp*(1+.07*k*bs)*(S.hm?1+(heroMul()*Math.max(1,atk()/heroExp().atk)-1)*(ET[t].boss?.75:1):1));return{t,hp:hp0,max:hp0,gr:0,sl:0,hit:0,dead:false,fadeT:0,fear:0,stun:0,tall:t==='witranalwe'||ET[t].tower?1:0,armor:ET[t].armor?1:0,burn:ET[t].fire?1:0,hidden:ET[t].hide?1:0,dreaming:ET[t].dream?1:0,dreamT:0,down:0,seals:ET[t].seals?ET[t].seals.slice():null}}
 function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?wxNow():null;
