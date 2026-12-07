@@ -780,3 +780,7 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Dec 6, 9:35 pm) Opción 2 de la escena del Epunamun (piezas separadas de ChatGPT, movidas en código) armada para comparar; el juego sigue usando las pinturas animadas (EPU_STYLE='paint') hasta que Brandon elija. Originales en docs/art_src_epunamun_pieces_*.png.
 - (Dec 6, 10:05 pm) El Epunamun: su lanza ahora se clava en el pecho del gigante en las dos opciones (en la 1 vuela desde su lado después de las pinturas), y la herida (un hoyo oscuro y grietas que brillan) se queda en el gigante el resto de la pelea.
 - (Dec 6, 10:10 pm) Brandon: se queda la opción 1 (pinturas animadas) en el juego; la opción 2 (piezas) queda de reserva en el código. En la copia maestra hay dos puntos nuevos: «jefe final · con Epunamun» (opción 1) y «… (opción 2)».
+
+## Dec 7 · Kimeltun hub (menu accessibility)
+- ⚠ Hub title pairs "Kimeltun" with the gloss "Aprender / Learning". Kimeltun is closer to "teaching"; is it the right label for a learner's panel, or would another word fit better?
+- ⚠ New PT glosses for the hub tiles (Seu livro de palavras, Revisão, Relatório, Para você ou seu professor, A árvore da família, etc.).
