@@ -269,7 +269,10 @@ p_pire:{region:'pewenche',name:'Pire mapu',g:{es:'Los campos de nieve',en:'The s
 p_degin:{region:'pewenche',name:'Wente degiñ',g:{es:'El filo ventoso de la cordillera',en:'The windy ridge of the mountains'},floor:'.',bg:'mount',song:'pew',pal:'pewenche',trees:'pewen',
  signs:{'26,10':[L('Kura','Kiñe wirintukungechi kura pi: «Puel püle: Puel rüpü.»','Una piedra tallada señala al este: «Hacia el puel: el camino a Puelmapu». El filo se abre por ahí, bajando.','A carved stone points east: «Toward the puel: the road to Puelmapu». The ridge opens that way, going down.')]},edges:{down:{to:'p_pire',x:6,y:1}},chests:{'25,4':'nam'},konew:{'25,7':K12},digs:{'16,9':{}},
  ents:[{kind:'enemy',x:7,y:5,party:['pire','pire','kura']},{kind:'enemy',x:18,y:2,party:['kutral','kura']},{kind:'enemy',x:26,y:9,party:['pire','kutral','kura']}]},
-p_lil:{region:'pewenche',name:'Lil mapu',g:{es:'Los riscos de lava (zona difícil)',en:'The lava crags (hard area)'},floor:'.',bg:'crater',song:'pew',pal:'ash',trees:'pewen',lava:1,
+p_lil:{pz:{kind:'J',tiles:{'2,1':{lab:'fütra kütral',col:'#ff5020',i:1},'5,1':{lab:'trufken',col:'#9a9a9a',i:2},'8,1':{lab:'pichi kütral',col:'#ffb040',i:0}},
+   hint:N('Pista: el fuego nace chico, crece y se vuelve ceniza: pichi kütral (el fuego chico), fütra kütral (el fuego grande), trufken (la ceniza).','Hint: fire is born small, grows, and turns to ash: pichi kütral (the small fire), fütra kütral (the big fire), trufken (the ash).'),
+   done:()=>lupumLearn()},   // the secret of the lava crags: light the three braziers in the life order of a fire and lüpüm- appears
+ region:'pewenche',name:'Lil mapu',g:{es:'Los riscos de lava (zona difícil)',en:'The lava crags (hard area)'},floor:'.',bg:'crater',song:'pew',pal:'ash',trees:'pewen',lava:1,
  edges:{up:{to:'p_pillan',x:16,y:11}},chests:{'26,3':'mawgift'},stones:{'20,5':'num2'},digs:{'17,6':{}},
  ents:[{kind:'enemy',x:10,y:5,party:['kutral','kutral','kutral']},{kind:'enemy',x:20,y:8,party:['fkura','kutral']},{kind:'enemy',x:7,y:10,party:['nirivilu','kutral','kura']},{kind:'enemy',x:28,y:5,party:['fkura','fkura']}]},
 p_pillan:{region:'pewenche',name:'Pillañ inaltu',g:{es:'Al pie del volcán',en:'At the foot of the volcano'},floor:',',bg:'mount',song:'pew',pal:'ash',trees:'pewen',

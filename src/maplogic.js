@@ -189,7 +189,6 @@ function updateMap(){
   if(!P.moving&&!active&&mode==='map'){const d=heldDir();if(d)tryMove(d)}
   for(const e of ents){const sp=e.kind==='enemy'?.25:.18;e.fx+=(e.x-e.fx)*sp;e.fy+=(e.y-e.fy)*sp;if(Math.abs(e.x-e.fx)<.02)e.fx=e.x;if(Math.abs(e.y-e.fy)<.02)e.fy=e.y}
   if(typeof kchStep==='function')kchStep();
-  if(S.flags.boss3&&!S.roots.includes('lüpüm')&&!active&&mode==='map'&&typeof lupumLearn==='function')lupumLearn();   // after the Cherufe (also for saves made before this root existed)
   if(active||mode!=='map')return;
   for(const e of ents){
     if(e.kind==='npc'){npcStep(e);continue}

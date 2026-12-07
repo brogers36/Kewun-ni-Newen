@@ -2,8 +2,8 @@
    NPC SCRIPTS
    ============================================================ */
 const nm=()=>S.name;
-function lupumLearn(){learnRoot('lüpüm');S.flags.root_lupum=1;persist();sfx('lvl');return say([   // lüpümngepe kom: earned by putting out the Cherufe
-    N('Donde estuvo el Cherufe, las brasas todavía arden. Entre ellas brilla una palabra.','Where the Cherufe stood, the embers still glow. Among them a word is shining.'),
+function lupumLearn(){learnRoot('lüpüm');S.flags.root_lupum=1;persist();sfx('lvl');return say([   // lüpümngepe kom: the secret of the three braziers in the lava crags
+    N('Los tres braseros arden juntos y el calor sube en remolino. En el humo brilla una palabra.','The three braziers burn together and the heat rises in a whirl. In the smoke a word is shining.'),
     L('','lüpümnge-','Encontraste una raíz nueva: lüpüm-, «quemar». Con -nge-: lüpümnge-, «ser quemado».','You found a new root: lüpüm-, «burn». With -nge-: lüpümnge-, «be burned».'),
     L('','lüpümngepe kom!','Como al frío, al fuego no se le habla: se pide, con -pe. Y kom, «todo»: lüpümngepe kom, «¡que se queme todo!».','As with the cold, you do not speak to fire: you call for it, with -pe. And kom, «all»: lüpümngepe kom, «let it all burn!».'),
     L('','lüpümngekilpe kom','Con -kil-: lüpümngekilpe kom, «¡que no se queme todo!».','With -kil-: lüpümngekilpe kom, «let it not all burn!».'),
