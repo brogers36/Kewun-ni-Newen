@@ -163,5 +163,7 @@ function mMenu(){
   const open=()=>{if(!S||!M)return;if(mode==='battle'&&active&&active.kind==='menu'){menu.style.display='none';active=null;return mMenu()}if(!active)mMenu()};
   pb.onclick=open;
   addEventListener('keydown',e=>{if(e.key==='g'||e.key==='G'){e.preventDefault();open()}});
-  const tag=document.createElement('div');tag.textContent='MAESTRO';tag.style.cssText='position:fixed;top:4px;left:6px;font:bold 11px monospace;color:#ffd060;background:#000a;padding:2px 6px;border-radius:3px;z-index:99;pointer-events:none';document.body.appendChild(tag);
+  // the MAESTRO tag in the corner is also a button: on phones the pad (and the MAE button in it) is hidden, so tap this instead
+  const tag=document.createElement('button');tag.id='mTag';tag.textContent='MAESTRO ▾';tag.style.cssText='position:fixed;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));font:bold 13px monospace;color:#ffd060;background:#000c;border:1px solid #ffd06088;padding:8px 12px;border-radius:6px;z-index:99;touch-action:manipulation;cursor:pointer';
+  tag.onclick=e=>{e.stopPropagation();auInit();if(S&&M)open();else mCheckpoints()};['touchstart','pointerdown','mousedown'].forEach(ev=>tag.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));document.body.appendChild(tag);
 })();
