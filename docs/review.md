@@ -782,5 +782,6 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Dec 6, 10:10 pm) Brandon: se queda la opción 1 (pinturas animadas) en el juego; la opción 2 (piezas) queda de reserva en el código. En la copia maestra hay dos puntos nuevos: «jefe final · con Epunamun» (opción 1) y «… (opción 2)».
 
 ## Dec 7 · Kimeltun hub (menu accessibility)
-- ⚠ Hub title pairs "Kimeltun" with the gloss "Aprender / Learning". Kimeltun is closer to "teaching"; is it the right label for a learner's panel, or would another word fit better?
+- ✓ Hub renamed Adümkan = aprendizaje (Brandon, Dec 7).
 - ⚠ New PT glosses for the hub tiles (Seu livro de palavras, Revisão, Relatório, Para você ou seu professor, A árvore da família, etc.).
+- ⚠ Root help page in battle lists the -nge/-mu/-mün (and -kil-) forms from VG with the hint "a uno / a dos / a tres o más"; check the layout reads well for weather roots, which show only their pf form.
