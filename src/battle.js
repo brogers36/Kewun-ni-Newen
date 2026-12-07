@@ -18,13 +18,26 @@ const YEWEN_CALL={wenangkun:['la pena que se queda callada. Despiértala (nepe-)
   ayentufe:['la burla del patio. Se esconde entre la gente: hazlo salir (tripa-).','the schoolyard mockery. It hides in the crowd: make it come out (tripa-).'],
   profe:['la escuela que prohibió la lengua. Su regla es dura como piedra: quiébrala (trafo-).','the school that banned the language. Its rule is hard as stone: break it (trafo-).'],
   ngoysum:['el gran olvido en persona, que vuelve cuando la palabra se te escapa. Te roba las palabras: ¡háblale fuerte!','the great forgetting itself, back because the word slipped away. It steals your words: speak to it loudly!']};
-/* Nov 29: enemies scale up with the hero, to an extent. Each region has the level a player usually reaches it at;
+/* (Replaced on Dec 7 by balance(), below mkEnemy; lvGap is no longer called.) Nov 29: enemies scale up with the hero, to an extent. Each region has the level a player usually reaches it at;
    for every level above that the wekufü get +3% newen, +2.5% strength and shrug off 1.5% more of your damage
    (capped at +60%, +50% and 30%; bosses half as much). Not in weichafe mode (it has its own scaling) or the tutorial. */
 const REGLV={lafkenche:4,nagche:10,pewenche:15,williche:20,puelmapu:24,ngoyman:28,chumpall:29,santiago:31,ngoyun:33};
 function lvGap(t){if(S.hm||typeof M==='undefined'||!M||REGLV[M.region]==null)return 0;return Math.max(0,S.lvl-REGLV[M.region])*(ET[t].boss?.5:1)}
 function eRed(e,d){return e&&e.dr?Math.max(1,Math.round(d*(1-e.dr))):d}
-function mkEnemy(t){const g=lvGap(t),sc=mkEnemy0(t);if(g>0){const hm=1+Math.min(.6,g*.03);sc.hp=sc.max=Math.round(sc.max*hm);sc.am=1+Math.min(.5,g*.025);sc.dr=Math.min(.3,g*.015)}return sc}
+function mkEnemy(t){const sc=mkEnemy0(t),bl=balance(t);if(bl){sc.hp=sc.max=Math.max(1,Math.round(sc.max*bl.hm));sc.am=bl.dm}return sc}
+/* Dec 7 (Brandon: easier for beginners, not a walkover once you have every heart and secret). Replaces the Nov 29
+   level-gap rule. The wekufü are measured against the hero this region expects (its usual level, plus the hearts and
+   weapon a player normally has by then) and against the hero who actually walks in:
+   · their hits scale with your newen: a hero with fewer hearts than expected takes smaller hits (down to ×0.6),
+     one with every heart and secret takes bigger ones (up to ×1.5), so a hit costs about the same share of your newen;
+   · their own newen scales with your strength (×0.75 to ×1.5), so fights take about as many turns.
+   Bosses move half as far, the tutorial and weichafe mode (which has its own scaling) are left alone. */
+function regExp(){if(typeof M==='undefined'||!M||REGLV[M.region]==null)return null;
+  const L=REGLV[M.region],k=progK();return{hp:24+HPQ*(L-1)+4*k,atk:5+(L-1)+(k>=1?3:0)}}
+function balance(t){if(S.hm)return null;const X=regExp();if(!X)return null;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),bs=ET[t].boss?.5:1;
+  const dm=Math.pow(cl(maxHP()/X.hp,.6,1.5),bs),hm=Math.pow(cl(atk()/X.atk,.75,1.5),bs);
+  return{dm:+dm.toFixed(3),hm:+hm.toFixed(3)}}
 function mkEnemy0(t){const k=progK(),bs=ET[t].boss?.5:1,hp0=Math.round(ET[t].hp*(1+.07*k*bs)*(S.hm?1+(heroMul()*Math.max(1,atk()/heroExp().atk)-1)*(ET[t].boss?.75:1):1));return{t,hp:hp0,max:hp0,gr:0,sl:0,hit:0,dead:false,fadeT:0,fear:0,stun:0,tall:t==='witranalwe'||ET[t].tower?1:0,armor:ET[t].armor?1:0,burn:ET[t].fire?1:0,hidden:ET[t].hide?1:0,dreaming:ET[t].dream?1:0,dreamT:0,down:0,seals:ET[t].seals?ET[t].seals.slice():null}}
 function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?wxNow():null;
   let snap=null;try{snap=document.createElement('canvas');snap.width=LW;snap.height=LH;const sg=snap.getContext('2d');sg.imageSmoothingEnabled=false;sg.drawImage(cv,0,0,LW,LH)}catch(e){snap=null}
