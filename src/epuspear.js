@@ -45,3 +45,30 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
   c.save();c.globalAlpha=al;c.drawImage(sc,0,0);c.restore();
   if(k<10){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(G.inX,G.inY,2,G.inX,G.inY,40);g.addColorStop(0,'rgba(255,236,180,'+(.7*(1-k/10))+')');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(G.inX-40,G.inY-40,80,80);c.restore()}
   return r}})();
+
+/* ======================================================================
+   The Epunamun's scene (Dec 6): before his spear flies, four painted frames, about 5 seconds:
+   the fog and a crack of light behind the worn-out hero; the Epunamun steps out of it at the hero's side;
+   he raises a spear as light gathers on it; the throw. Cross-fades between frames; A or B skips.
+   Then the spear animation above takes over. If the frames have not loaded, it goes straight to the spear.
+   ====================================================================== */
+const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
+function epuScene(cb){if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
+  const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
+  B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
+function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;B.epuSc=null;s.cb()}
+(function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const s=B&&B.epuSc;if(!s)return r;
+  const c=lx,t=s.t++;let i=0,t0=0;while(i<3&&t>=t0+EPU_T[i]){t0+=EPU_T[i];i++}
+  const fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1;
+  const draw=(im,a)=>{const k=LH/im.naturalHeight,w=im.naturalWidth*k,x0=Math.round((LW-w)/2);c.save();c.globalAlpha=a;c.imageSmoothingEnabled=true;   // fitted to the screen height, so nothing (the hero!) is cut off
+    if(x0>0){const sw=Math.min(40,im.naturalWidth*.06);c.drawImage(im,0,0,sw,im.naturalHeight,0,0,x0+1,LH);c.drawImage(im,im.naturalWidth-sw,0,sw,im.naturalHeight,LW-x0-1,0,x0+1,LH);   // wide screens: the frame's own edges stretched into the side bands, darkened
+      c.fillStyle='rgba(10,12,20,.55)';c.fillRect(0,0,x0,LH);c.fillRect(LW-x0,0,x0,LH)}
+    c.drawImage(im,x0,0,Math.round(w),LH);c.restore()};
+  c.save();c.fillStyle='rgba(0,0,0,'+(.85*fin0*fin).toFixed(2)+')';c.fillRect(0,0,LW,LH);c.restore();
+  draw(EPU_IMG[i],fin0*fin);
+  const into=t-t0;if(i>0&&into<EPU_X)draw(EPU_IMG[i-1],(1-into/EPU_X)*fin);   // cross-fade from the frame before
+  if(i===2&&into===10)sfx('cast');
+  OV=[];   // no names or bars over the painting
+  if(t>=EPU_TOT)epuSceneEnd();return r}})();
+const _epuPA=pressA;pressA=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=Math.max(B.epuSc.t,EPU_TOT-EPU_X);return}return _epuPA()};
+const _epuPB=pressB;pressB=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=Math.max(B.epuSc.t,EPU_TOT-EPU_X);return}return _epuPB()};
