@@ -12,7 +12,7 @@ const KONTRA={   // by how many speak back: [their line, gloss es, gloss en, rig
   3:['Amutulayaiñ!','¡No nos vamos a ir!',"We won't go!",['Amutuaymün!','¡Ustedes se van a ir!','You (many) will go!'],[['Amutuaymu!','Ustedes dos se van a ir.','You two will go.'],['Amutulaymün!','Ustedes no se van.','You are not going.']]]};
 function kontraOk(r,kil,tg,ei){
   if(r!=='amutu'||kil||!B||!B.o||B.o.tut||B.o.boss||B.o.final||B.o.mini||B.ctr)return false;
-  if(!S.flags.intro||(S.lvl||1)<3)return false;
+  if(!S.flags.intro||(S.lvl||1)<3||ROOTS[r].imp)return false;   // nobody to talk back to an impersonal wish
   const al=aliveE(),coll=tg==='all',targets=coll?al:[B.en[tg]];if(!targets.length||targets.some(e=>!e||e.hidden||e.tall||(ET[e.t].fly&&e.gr<=0)||ET[e.t].boss))return false;
   const need=coll?endFor(targets.length):0;if(ei!==need)return false;
   if(!B.ctrRoll){B.ctrRoll=1;B.ctrOn=Math.random()<.22}

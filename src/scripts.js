@@ -206,8 +206,9 @@ function openChest(x,y,what){
     L('','nepenge · nepemu · nepemün','¡Despierta! (a uno) · (a dos) · (a tres o más)','Wake up! (to one) · (to two) · (to three or more)'),
     N('Lo que duerme, despierta de golpe cuando se le grita: el susto lo sacude. Y dicen que el Walichu pelea dormido, envuelto en un sueño gris que los golpes no atraviesan...','What sleeps wakes with a start when you shout at it: the shock rattles it. And they say the Walichu fights in its sleep, wrapped in a grey dream that blows cannot pass through...')])}
   if(what==='wutre'){learnRoot('wütre');S.flags.root_wutre=1;persist();sfx('lvl');return say([
-    L('','wütre-','Encontraste una raíz nueva: wütre-, «tener frío».','You found a new root: wütre-, «be cold».'),
-    L('','wütrenge · wütremu · wütremün','¡Ten frío! (a uno) · (a dos) · (a tres o más)','Be cold! (to one) · (to two) · (to three or more)'),
+    L('','wütrenge-','Encontraste una raíz nueva: wütrenge-, «hacer frío». (Una persona que tiene frío dice wütren: «tengo frío».)','You found a new root: wütrenge-, «be cold (the weather)». (A person who feels cold says wütren: «I am cold».)'),
+    L('','wütrengepe!','Al frío no se le habla: se pide. Con -pe, el imperativo de tercera persona: wütrengepe, «¡que haga frío!». Sirve igual para uno, dos o muchos wekufü.','You do not speak to the cold: you call for it. With -pe, the third-person imperative: wütrengepe, «let it be cold!». It is the same for one, two or many wekufü.'),
+    L('','wütrengekilpe','Y con -kil-: wütrengekilpe, «¡que no haga frío!».','And with -kil-: wütrengekilpe, «let it not be cold!».'),
     N('El frío apaga el fuego de los wekufü de fuego, y hace tiritar a los demás. Pero a los wekufü de nieve... les encanta.','The cold puts out the fire of fire wekufü, and makes the others shiver. But snow wekufü... love it.')])}
   if(what==='pewgift'){S.gold+=60;S.items.lawen++;persist();return say([L('','Kayu mari ngülliw!','Dentro hay kayu mari (60) ngülliw y un lawen.','Inside are kayu mari (60) ngülliw and a lawen.')])}
   if(what==='lawen1'){S.items.lawen++;persist();return say([L('','Lawen!','Encontraste un lawen (remedio).','You found a lawen (medicine).')])}
@@ -833,7 +834,7 @@ function sbossWake(sb){
     piwuchen:[N('La loma tiembla bajo tus pasos y de la cima baja un silbido agudo. Una culebra con alas de murciélago cae del cielo: ¡el Piwüchen!','The knoll trembles under your steps and a shrill whistle comes down from the summit. A snake with bat wings drops from the sky: the Piwüchen!'),
       N('Tres sellos de luz lo protegen. El primero susurra: «¡Baja!»','Three seals of light protect it. The first whispers: «Come down!»')],
     wallipen:[N('Pisas la orilla helada y el agua del ojo de agua se agita. Una criatura deforme, mitad oveja y mitad ternero, sale arrastrando las patas: ¡el Wallepeñ!','You tread the icy edge and the pool stirs. A misshapen creature, half sheep and half calf, drags itself out: the Wallepeñ!'),
-      N('Tres sellos de luz lo protegen. El primero susurra: «¡Ten frío!»','Three seals of light protect it. The first whispers: «Be cold!»')],
+      N('Tres sellos de luz lo protegen. El primero susurra: «¡Que haga frío!»','Three seals of light protect it. The first whispers: «Let it be cold!»')],
     trawko:[N('Un hacha de piedra se clava en un tronco, a un palmo de tu cabeza. Del helecho sale un hombrecito retorcido con sombrero de fibra: ¡el Trawko!','A stone axe thuds into a trunk, a hand\'s width from your head. Out of the ferns steps a twisted little man in a fiber hat: the Trawko!'),
       N('Tres sellos de luz lo protegen. El primero susurra: «¡Sal!»','Three seals of light protect it. The first whispers: «Come out!»')],
     chadikura:[N('La tierra blanda cruje bajo tus pies... y la sal entera se levanta y se arma sola: un gigante de cristal blanco con grietas que brillan verdes. El Elëngasëm, el gigante acorazado de las llanuras del este, despierta a medias.','The soft ground crunches under your feet... and the salt itself rises and assembles: a giant of white crystal with cracks that glow green. The Elëngasëm, the armored giant of the eastern plains, half-wakes.'),

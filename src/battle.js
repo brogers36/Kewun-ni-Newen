@@ -107,6 +107,7 @@ function pickRoot(){
 }
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
+  if(ROOTS[r].imp)return resolve(r,k,'all',endFor(al.length));   // wütrengepe: said about the weather, to no one, so no target and no ending to choose
   if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
   const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)})));
   choose({m:base+'-___',es:'¿A quién le hablas? ¿A todos juntos o a uno solo?',en:'Who are you speaking to? All of them together, or just one?'},opts,v=>{
@@ -199,10 +200,10 @@ function sealGloss(code,lg){
 function resolve(r,kil,tg,ei){
   const al=aliveE(),coll=tg==='all',targets=coll?al:[B.en[tg]],n=targets.length,need=coll?endFor(n):0;
   B.cursor=null;
-  const form=r+(kil?'kil':'')+ENDS[ei];
+  const imp=ROOTS[r].imp,form=imp?r+'nge'+(kil?'kil':'')+'pe':r+(kil?'kil':'')+ENDS[ei];
   const vg=VG[r],gl={es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
   const lines=[L(S.name,form+'!',gl.es,gl.en)];
-  if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
+  if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
     sfx('bad');
     if(coll)lines.push(N('Los wekufü se miran confundidos. Les hablas a todos y son '+numP(n)+': para '+(n===2?'dos':'tres o más')+' se usa -'+ENDS[need]+'.',
@@ -213,7 +214,7 @@ function resolve(r,kil,tg,ei){
   }
   const pr=praise();B.last={r,k:kil};if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
   {const e0=targets[0];
-  if((!coll||n===1)&&e0.seals&&e0.seals.length&&(r+(kil?'kil':''))===e0.seals[0]){
+  if((!coll||n===1||imp)&&e0.seals&&e0.seals.length&&(r+(kil?'kil':''))===e0.seals[0]){
     e0.seals.shift();lines[0].fx=()=>{sfx('lvl');B.flash=14;B.shake=6};
     if(e0.seals.length)lines.push(N('¡CRAC! Un sello de luz se quiebra sobre '+e0.label+'. Quedan '+e0.seals.length+'. '+sealGloss(e0.seals[0],'es'),
       'CRACK! A seal of light shatters over '+e0.label+'. '+e0.seals.length+' left. '+sealGloss(e0.seals[0],'en')));
@@ -268,7 +269,7 @@ function resolve(r,kil,tg,ei){
       else if(e.burn){e.burn=0;e.cool=T.boss?3:0;if(!T.boss)e.stun=1;fx.push(e.label+': ¡su fuego se apaga!');fxe.push(e.label+': its fire goes out!')}
       else if(!T.boss&&Math.random()<(coll?.4:.6)){e.stun=1;fx.push(e.label+' tirita de frío y pierde su turno.');fxe.push(e.label+' shivers with cold and loses its turn.')}
       else{fx.push(e.label+' tirita, pero sigue ahí.');fxe.push(e.label+' shivers, but stays put.')}}}
-  else if(r==='wütre'){fx.push('Les dijiste que no tuvieran frío. Se ven contentos.');fxe.push('You told them not to be cold. They look pleased.')}
+  else if(r==='wütre'){fx.push('Pediste que no hiciera frío. Los wekufü se ven contentos.');fxe.push('You asked for it not to be cold. The wekufü look pleased.')}
   else if(r==='llüka'&&!kil){for(const e of targets){const T=ET[e.t];
       if(T.boss&&e.tall){fx.push(e.label+' no siente miedo mientras está erguido.');fxe.push(e.label+' feels no fear while it stands tall.');continue}
       if(T.boss||Math.random()<(coll?.75:.92)){e.fear=3;fx.push(e.label+' tiembla de miedo: golpeará más débil.');fxe.push(e.label+' trembles with fear: it will hit weaker.')}else{fx.push(e.label+' no se asusta.');fxe.push(e.label+' is not scared.')}}}
