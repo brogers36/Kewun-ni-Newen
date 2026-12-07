@@ -187,17 +187,22 @@ function metalTxt(s,x,y,size,t){const c=ctx,px=size*2,X=x*2,Y=Math.max(y*2,px*.9
 /* wütrengepe ("let it be cold"): the air turns icy blue, frost creeps in from the corners, snow swirls down,
    ice crystallizes over every wekufü; fire wekufü hiss out in steam, snow wekufü glitter with delight */
 function freezeFx(targets){const fl=[];for(let i=0;i<70;i++)fl.push({x:Math.random()*LW,y:-Math.random()*LH,v:.5+Math.random()*1.1,s:Math.random()*6.28,z:Math.random()<.25?2:1});
-  const st=[];B.frz={t:0,fl,st};B.flash=Math.max(B.flash||0,8);sfx('cast');setTimeout(()=>sfx('shatter'),260);
+  const st=[];B.frz={t:0,fl,st,sp:fxSpots(targets)};B.flash=Math.max(B.flash||0,8);sfx('cast');setTimeout(()=>sfx('shatter'),260);
   for(const e of targets){if(e.dead)continue;const p=epos(e),T=ET[e.t];e.icy=T.snow?0:120;
     if(T.fire||e.burn){e.doused=1;for(let i=0;i<9;i++)st.push({x:p.x+(Math.random()-.5)*26,y:p.y+(Math.random()-.5)*10,r:4+Math.random()*4,d:i*4,v:.5+Math.random()*.5})}
     if(T.fire||e.burn)for(let i=0;i<26;i++)B.parts.push({x:p.x+(Math.random()-.5)*30,y:p.y+(Math.random()-.5)*16,vx:(Math.random()-.5)*.8,vy:-1.6-Math.random()*1.6,t:30+rnd(24),col:['#f4f6fa','#d8dee8','#b8c0cc','#ffffff'][i%4],big:i%3===0});
     else if(T.snow)for(let i=0;i<20;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.4;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,t:34+rnd(16),col:['#e8fbff','#9fe0ff','#ffffff','#c8f0ff'][i%4]})}
     else for(let i=0;i<14;i++){const a=Math.random()*6.28,v=.8+Math.random()*1.6;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:26+rnd(14),col:['#ffffff','#bfe8ff','#8fd0ff'][i%3]})}}
   B.pops.push({x:LW/2,y:44,txt:'WÜTRE!',col:'#cfeeff',t:50,sz:30})}
+function fxFrame(c,key,i,x,y,o){const im=FXIMG&&FXIMG[key],A=FXART&&FXART[key];if(!im||!im.complete||!im.naturalWidth)return false;   // o: {fx,fy (flip), a (alpha), cx (centre x), by (bottom y)}
+  o=o||{};const w=A.w,h=A.h,f=Math.max(0,Math.min(A.n-1,i|0));c.save();if(o.a!=null)c.globalAlpha*=o.a;
+  const dx=o.cx!=null?Math.round(o.cx-w/2):x,dy=o.by!=null?Math.round(o.by-h):y;
+  c.translate(dx+(o.fx?w:0),dy+(o.fy?h:0));c.scale(o.fx?-1:1,o.fy?-1:1);c.drawImage(im,f*w,0,w,h,0,0,w,h);c.restore();return true}
+function fxSpots(targets){return targets.filter(e=>!e.dead).map(e=>{const p=epos(e),cv=e._cvs;return{x:e._cx!=null?e._cx:p.x,b:cv?e._y+cv.height-2:p.y+24,fire:!!ET[e.t].fire,snow:!!ET[e.t].snow}})}
 /* lüpümngepe kom ("let it all burn"): the air goes hot orange and shimmers, flames lick up from the ground,
    embers rise; snow wekufü melt into drips, fire wekufü flare up bigger */
 function burnFx(targets){const em=[];for(let i=0;i<70;i++)em.push({x:Math.random()*LW,y:LH+Math.random()*LH*.6,v:.6+Math.random()*1.3,s:Math.random()*6.28,z:Math.random()<.3?2:1});
-  const fl=[];B.brn={t:0,em,fl};B.flash=Math.max(B.flash||0,10);B.shake=Math.max(B.shake||0,6);sfx('cast');setTimeout(()=>sfx('hit'),220);
+  const fl=[];B.brn={t:0,em,fl,sp:fxSpots(targets)};B.flash=Math.max(B.flash||0,10);B.shake=Math.max(B.shake||0,6);sfx('cast');setTimeout(()=>sfx('hit'),220);
   for(const e of targets){if(e.dead)continue;const p=epos(e),T=ET[e.t],w=(e._cvs?e._cvs.width:40),base=T.fly&&e.gr<=0&&e._cvs?e._y+e._cvs.height-4:(e._bse||p.y+20);   // flyers burn where they hang, not on the ground below
     if(T.fire){e.flare=90;for(let i=0;i<18;i++){const a=Math.random()*6.28,v=.8+Math.random()*1.8;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,t:30+rnd(16),col:['#fff2a0','#ffb030','#ff6a20'][i%3]})}continue}
     for(let k=0;k<7;k++)fl.push({x:p.x+(k-3)*w*.13,b:base,h:14+Math.random()*16,d:k*2,ph:Math.random()*6.28});
@@ -207,6 +212,11 @@ function burnFx(targets){const em=[];for(let i=0;i<70;i++)em.push({x:Math.random
 function drawBurnFx(c){const f=B.brn;if(!f)return;f.t++;const t=f.t,T=110,a=t<12?t/12:t>T-30?Math.max(0,(T-t)/30):1;
   c.save();c.fillStyle='rgba(255,120,40,'+(.2*a).toFixed(3)+')';c.fillRect(0,0,LW,LH);   // the air goes hot
   const g=c.createLinearGradient(0,LH,0,LH*.55);g.addColorStop(0,'rgba(255,90,20,'+(.35*a).toFixed(3)+')');g.addColorStop(1,'rgba(255,90,20,0)');c.fillStyle=g;c.fillRect(0,LH*.55,LW,LH*.45);
+  if(FXIMG&&FXIMG.fire_r1&&FXIMG.fire_r1.complete&&FXIMG.fire_r1.naturalWidth){c.globalAlpha=a;
+    const ti=Math.floor(t/5)%4,EA=FXART.fire_a;for(let y=0;y<LH;y+=EA.h)for(let x=0;x<LW;x+=EA.w)fxFrame(c,'fire_a',(ti+((x/80+y/77)|0))%4,x,y-((t*.7)%EA.h)+EA.h*.5);   // embers rising
+    const gi=t<20?Math.floor(t/7):2+Math.floor(t/8)%2,GB=FXART.fire_b;for(let x=-((t>>1)%GB.w);x<LW;x+=GB.w)fxFrame(c,'fire_b',gi,x,158-GB.h,{a:.95});   // flames along the ground, just above the text box
+    for(const s of f.sp){if(s.fire)continue;const fr=Math.floor(t/7);if(fr<8)fxFrame(c,'fire_r1',fr,0,0,{cx:s.x,by:s.b+4})}   // fire rising around each wekufü, then smoke and ash
+    c.restore();if(t>=T)B.brn=null;return}
   for(const fz of f.fl){const u=t-fz.d;if(u<0||u>T-20)continue;const k=Math.min(1,u/10)*(u>T-45?Math.max(0,(T-20-u)/25):1),h=fz.h*k*(1+.25*Math.sin(u/3+fz.ph));   // flames licking up from the ground
     for(const [col,s] of [['rgba(255,70,20,.8)',1],['rgba(255,170,40,.85)',.68],['rgba(255,240,170,.9)',.36]]){c.fillStyle=col;c.beginPath();c.moveTo(fz.x-5*s,fz.b);
       c.quadraticCurveTo(fz.x-4*s+Math.sin(u/4+fz.ph)*2,fz.b-h*s*.6,fz.x+Math.sin(u/5+fz.ph)*3,fz.b-h*s);c.quadraticCurveTo(fz.x+4*s,fz.b-h*s*.5,fz.x+5*s,fz.b);c.fill()}}
@@ -216,7 +226,13 @@ function drawBurnFx(c){const f=B.brn;if(!f)return;f.t++;const t=f.t,T=110,a=t<12
 function drawFreezeFx(c){const f=B.frz;if(!f)return;f.t++;const t=f.t,T=110;
   const a=t<14?t/14:t>T-30?Math.max(0,(T-t)/30):1;
   c.save();c.fillStyle='rgba(170,214,255,'+(.22*a).toFixed(3)+')';c.fillRect(0,0,LW,LH);   // the air goes icy
-  const grow=Math.min(1,t/28);c.strokeStyle='rgba(235,248,255,'+(.75*a).toFixed(2)+')';c.lineWidth=1;   // frost creeping in from the four corners
+  const art=FXIMG&&FXIMG.ice_r1&&FXIMG.ice_r1.complete&&FXIMG.ice_r1.naturalWidth;
+  if(art){c.globalAlpha=a;const ti=Math.floor(t/6)%4;for(let y=0;y<LH;y+=FXART.ice_a.h)for(let x=0;x<LW;x+=FXART.ice_a.w)fxFrame(c,'ice_a',(ti+((x/80+y/78)|0))%4,x,y+((t*.6)%FXART.ice_a.h)-FXART.ice_a.h);   // snow falling (the sheet's loop)
+    const fi=Math.min(3,Math.floor(t/7)),B2=FXART.ice_b;fxFrame(c,'ice_b',fi,LW-B2.w,LH-B2.h,{});fxFrame(c,'ice_b',fi,0,LH-B2.h,{fx:1});fxFrame(c,'ice_b',fi,0,0,{fx:1,fy:1});fxFrame(c,'ice_b',fi,LW-B2.w,0,{fy:1});   // frost from the four corners
+    for(const s of f.sp){if(s.snow)continue;const fr=Math.floor(t/7);if(fr<8)fxFrame(c,'ice_r1',fr,0,0,{cx:s.x,by:s.b+3,a:fr>=4&&fr<=6?.88:1})}   // ice growing over each wekufü, then shattering
+    c.restore();for(const p of f.st){const u=t-p.d;if(u<0||u>60)continue;const k=u/60,r=p.r*(1+k*1.6);c.save();c.globalAlpha=.6*(1-k);c.fillStyle='#eef3f8';c.beginPath();c.ellipse(p.x+Math.sin(u/9+p.r)*3,p.y-u*p.v,r,r*.7,0,0,6.28);c.fill();c.restore()}
+    if(t>=T)B.frz=null;return}
+  const grow=Math.min(1,t/28);c.strokeStyle='rgba(235,248,255,'+(.75*a).toFixed(2)+')';c.lineWidth=1;   // (fallback, if the sheet has not loaded) frost creeping in from the four corners
   for(const [ox,oy,sx,sy] of [[0,0,1,1],[LW,0,-1,1],[0,LH,1,-1],[LW,LH,-1,-1]])for(let k=0;k<5;k++){const ang=(k/4)*Math.PI/2,len=(22+k*7%13)*grow*1.6;
     const x2=ox+sx*Math.cos(ang)*len,y2=oy+sy*Math.sin(ang)*len;c.beginPath();c.moveTo(ox,oy);c.lineTo(x2,y2);
     for(let j=1;j<=3;j++){const bx=ox+sx*Math.cos(ang)*len*j/4,by=oy+sy*Math.sin(ang)*len*j/4,bl=6*grow*(4-j)/3;
