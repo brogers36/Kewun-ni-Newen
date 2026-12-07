@@ -74,7 +74,7 @@ const MSET={
   wildone:s=>{Object.assign(s.flags,{ngen4:1,wind:1,boss4:1});s.pieces.push('williche')},
   pewlof:s=>{Object.assign(s.flags,{laku:1,pew_lonko:1,pew_ke:1,'pz:p_pewen':1});s.roots.push('trafo')},
   pewcave:s=>{Object.assign(s.flags,{root_wutre:1,pmini1:1,pmini2:1,pmini3:1,'pz:pd1':1,'pz:pd2':1,pew_ngu1:1,pew_ngu2:1,pew_chaiwe:1,pew_basket:1,pew_llawe:1});s.roots.push('wütre');s.items.lawen+=2},
-  pewdone:s=>{Object.assign(s.flags,{ngen3:1,snow:1,boss3:1,root_nam:1});s.pieces.push('pewenche');if(!s.roots.includes('ñam'))s.roots.push('ñam')},
+  pewdone:s=>{Object.assign(s.flags,{ngen3:1,snow:1,boss3:1,root_nam:1,root_lupum:1});if(!s.roots.includes('lüpüm'))s.roots.push('lüpüm');s.pieces.push('pewenche');if(!s.roots.includes('ñam'))s.roots.push('ñam')},
   nagdone:s=>{Object.assign(s.flags,{ngen2:1,bramble:1,boss2:1});s.pieces.push('nagche')},
   puellof:s=>{Object.assign(s.flags,{weku:1,puel_lonko:1,puel_dir:1,'pz:e_lelfun':1});s.roots.push('trana')},
   puelcave:s=>{Object.assign(s.flags,{root_nepe:1,emini1:1,emini2:1,emini3:1,'pz:ed1':1,'pz:ed2':1});s.roots.push('nepe');s.items.lawen+=2},
@@ -115,7 +115,7 @@ function mCheckpoints(back){
 /* Master saves made before a root was added to a checkpoint (or reached by 'go to a map') can lack words the
    region already taught. Backfill them from the story flags whenever a map loads or a battle starts. */
 const MROOTFLAGS=[['intro','küpa'],['pentukun','umawtu'],['pentukun','nagtu'],['nag_lonko','llüka'],['root_winotu','wüñotreka'],
-  ['pew_lonko','trafo'],['root_wutre','wütre'],['ngen3','ñam'],['root_nam','ñam'],['wil_lonko','lef'],['root_tripa','tripa'],
+  ['pew_lonko','trafo'],['root_wutre','wütre'],['root_lupum','lüpüm'],['ngen3','ñam'],['root_nam','ñam'],['wil_lonko','lef'],['root_tripa','tripa'],
   ['puel_lonko','trana'],['root_nepe','nepe'],['chboss','llako'],['stgocall','llako']];
 function mFixRoots(){if(!S||!S.roots)return;let add=0;for(const [f,r] of MROOTFLAGS)if(S.flags[f]&&!S.roots.includes(r)){S.roots.push(r);add=1}if(add)persist()}
 const _mLoadMap=loadMap;loadMap=function(){mFixRoots();return _mLoadMap.apply(this,arguments)};

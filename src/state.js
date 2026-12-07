@@ -33,7 +33,8 @@ const ROOTS={
   'llüka':{m:'llüka-',es:'tener miedo',en:'be afraid'},
   'wüñotreka':{m:'wüñotreka-',es:'volver atrás, retroceder',en:'step back'},
   trafo:{m:'trafo-',es:'quebrarse, romperse',en:'break'},
-  'wütre':{m:'wütrenge-',es:'hacer frío',en:'be cold (weather)',imp:1},   // impersonal: commanded with 3rd-person -pe, wütrengepe «que haga frío»
+  'wütre':{m:'wütrenge-',es:'hacer frío',en:'be cold (weather)',imp:1},
+  'lüpüm':{m:'lüpümnge-',es:'quemarse, ser quemado',en:'be burned',imp:1,kom:1},   // impersonal with -pe and kom: lüpümngepe kom «que se queme todo»   // impersonal: commanded with 3rd-person -pe, wütrengepe «que haga frío»
   lef:{m:'lef-',es:'correr, huir',en:'run away'},
   tripa:{m:'tripa-',es:'salir',en:'come out'},
   trana:{m:'trana-',es:'caerse',en:'fall down'},
@@ -61,6 +62,8 @@ const VG={
        nes:['¡No te pierdas!','¡No se pierdan (ustedes dos)!','¡No se pierdan (todos)!'],nen:["Don't get lost!","Don't get lost, you two!","Don't get lost, all of you!"]},
   trafo:{es:['¡Quiébrate!','¡Quiébrense (ustedes dos)!','¡Quiébrense (todos)!'],en:['Break!','Break, you two!','Break, all of you!'],
        nes:['¡No te quiebres!','¡No se quiebren (ustedes dos)!','¡No se quiebren (todos)!'],nen:["Don't break!","Don't break, you two!","Don't break, all of you!"]},
+  'lüpüm':{es:['¡Que se queme todo!','¡Que se queme todo!','¡Que se queme todo!'],en:['Let it all burn!','Let it all burn!','Let it all burn!'],
+       nes:['¡Que no se queme todo!','¡Que no se queme todo!','¡Que no se queme todo!'],nen:["Let it not all burn!","Let it not all burn!","Let it not all burn!"]},
   'wütre':{es:['¡Que haga frío!','¡Que haga frío!','¡Que haga frío!'],en:['Let it be cold!','Let it be cold!','Let it be cold!'],
        nes:['¡Que no haga frío!','¡Que no haga frío!','¡Que no haga frío!'],nen:["Let it not be cold!","Let it not be cold!","Let it not be cold!"]},
   trana:{es:['¡Cáete!','¡Cáiganse (ustedes dos)!','¡Cáiganse (todos)!'],en:['Fall down!','Fall down, you two!','Fall down, all of you!'],

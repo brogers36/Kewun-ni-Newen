@@ -194,6 +194,25 @@ function freezeFx(targets){const fl=[];for(let i=0;i<70;i++)fl.push({x:Math.rand
     else if(T.snow)for(let i=0;i<20;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.4;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,t:34+rnd(16),col:['#e8fbff','#9fe0ff','#ffffff','#c8f0ff'][i%4]})}
     else for(let i=0;i<14;i++){const a=Math.random()*6.28,v=.8+Math.random()*1.6;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:26+rnd(14),col:['#ffffff','#bfe8ff','#8fd0ff'][i%3]})}}
   B.pops.push({x:LW/2,y:44,txt:'WÜTRE!',col:'#cfeeff',t:50,sz:30})}
+/* lüpümngepe kom ("let it all burn"): the air goes hot orange and shimmers, flames lick up from the ground,
+   embers rise; snow wekufü melt into drips, fire wekufü flare up bigger */
+function burnFx(targets){const em=[];for(let i=0;i<70;i++)em.push({x:Math.random()*LW,y:LH+Math.random()*LH*.6,v:.6+Math.random()*1.3,s:Math.random()*6.28,z:Math.random()<.3?2:1});
+  const fl=[];B.brn={t:0,em,fl};B.flash=Math.max(B.flash||0,10);B.shake=Math.max(B.shake||0,6);sfx('cast');setTimeout(()=>sfx('hit'),220);
+  for(const e of targets){if(e.dead)continue;const p=epos(e),T=ET[e.t],w=(e._cvs?e._cvs.width:40),base=T.fly&&e.gr<=0&&e._cvs?e._y+e._cvs.height-4:(e._bse||p.y+20);   // flyers burn where they hang, not on the ground below
+    if(T.fire){e.flare=90;for(let i=0;i<18;i++){const a=Math.random()*6.28,v=.8+Math.random()*1.8;B.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,t:30+rnd(16),col:['#fff2a0','#ffb030','#ff6a20'][i%3]})}continue}
+    for(let k=0;k<7;k++)fl.push({x:p.x+(k-3)*w*.13,b:base,h:14+Math.random()*16,d:k*2,ph:Math.random()*6.28});
+    if(T.snow)for(let i=0;i<24;i++)B.parts.push({x:p.x+(Math.random()-.5)*w*.6,y:p.y+(Math.random()-.5)*20,vx:(Math.random()-.5)*.4,vy:.6+Math.random()*1.2,t:30+rnd(20),col:['#bfe8ff','#8fd0ff','#e8fbff'][i%3]});
+    else e.scorch=90}
+  B.pops.push({x:LW/2,y:44,txt:'LÜPÜM!',col:'#ffcf6a',t:50,sz:30})}
+function drawBurnFx(c){const f=B.brn;if(!f)return;f.t++;const t=f.t,T=110,a=t<12?t/12:t>T-30?Math.max(0,(T-t)/30):1;
+  c.save();c.fillStyle='rgba(255,120,40,'+(.2*a).toFixed(3)+')';c.fillRect(0,0,LW,LH);   // the air goes hot
+  const g=c.createLinearGradient(0,LH,0,LH*.55);g.addColorStop(0,'rgba(255,90,20,'+(.35*a).toFixed(3)+')');g.addColorStop(1,'rgba(255,90,20,0)');c.fillStyle=g;c.fillRect(0,LH*.55,LW,LH*.45);
+  for(const fz of f.fl){const u=t-fz.d;if(u<0||u>T-20)continue;const k=Math.min(1,u/10)*(u>T-45?Math.max(0,(T-20-u)/25):1),h=fz.h*k*(1+.25*Math.sin(u/3+fz.ph));   // flames licking up from the ground
+    for(const [col,s] of [['rgba(255,70,20,.8)',1],['rgba(255,170,40,.85)',.68],['rgba(255,240,170,.9)',.36]]){c.fillStyle=col;c.beginPath();c.moveTo(fz.x-5*s,fz.b);
+      c.quadraticCurveTo(fz.x-4*s+Math.sin(u/4+fz.ph)*2,fz.b-h*s*.6,fz.x+Math.sin(u/5+fz.ph)*3,fz.b-h*s);c.quadraticCurveTo(fz.x+4*s,fz.b-h*s*.5,fz.x+5*s,fz.b);c.fill()}}
+  for(const s of f.em){s.y-=s.v;s.s+=.08;const x=Math.round(s.x+Math.sin(s.s)*3),y=Math.round(s.y);if(y<0||y>LH)continue;   // embers rising
+    c.globalAlpha=a;c.fillStyle=s.z>1?'#ffd060':'#ff8030';c.fillRect(x,y,s.z,s.z)}
+  c.restore();if(t>=T)B.brn=null}
 function drawFreezeFx(c){const f=B.frz;if(!f)return;f.t++;const t=f.t,T=110;
   const a=t<14?t/14:t>T-30?Math.max(0,(T-t)/30):1;
   c.save();c.fillStyle='rgba(170,214,255,'+(.22*a).toFixed(3)+')';c.fillRect(0,0,LW,LH);   // the air goes icy
@@ -207,6 +226,13 @@ function drawFreezeFx(c){const f=B.frz;if(!f)return;f.t++;const t=f.t,T=110;
   for(const p of f.st){const u=t-p.d;if(u<0||u>60)continue;const k=u/60,r=p.r*(1+k*1.6);   // steam hissing off the doused fire
     c.globalAlpha=.6*(1-k);c.fillStyle='#eef3f8';c.beginPath();c.ellipse(p.x+Math.sin(u/9+p.r)*3,p.y-u*p.v,r,r*.7,0,0,6.28);c.fill()}
   c.restore();if(t>=T)B.frz=null}
+function drawHot(c,e,cx,y,cvs){   // scorched (orange-dark tint) or flaring (a bright glow behind a fire wekufü)
+  const k=Math.min(1,(e.scorch||e.flare)/30);
+  if(e.flare){c.save();c.globalCompositeOperation='lighter';const r=cvs.width*.7,gy=y+cvs.height*.5,g=c.createRadialGradient(cx,gy,2,cx,gy,r);
+    g.addColorStop(0,'rgba(255,200,90,'+(.55*k).toFixed(2)+')');g.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=g;c.fillRect(cx-r,gy-r,r*2,r*2);c.restore();return}
+  const [tcv,tg]=mk(cvs.width,cvs.height);tg.drawImage(cvs,0,0);tg.globalCompositeOperation='source-atop';
+  const g=tg.createLinearGradient(0,cvs.height,0,0);g.addColorStop(0,'rgba(60,20,10,.75)');g.addColorStop(.6,'rgba(255,110,30,.45)');g.addColorStop(1,'rgba(255,200,90,.2)');tg.fillStyle=g;tg.fillRect(0,0,cvs.width,cvs.height);
+  c.save();c.globalAlpha=.8*k;c.scale(-1,1);c.drawImage(tcv,-(cx+Math.ceil(cvs.width/2)),y);c.restore()}
 function drawIcy(c,e,cx,y,cvs){   // a crust of ice over the sprite: tinted body, bright rim, little crystals
   const k=Math.min(1,e.icy/30),[tcv,tg]=mk(cvs.width,cvs.height),dz=e.doused;tg.drawImage(cvs,0,0);tg.globalCompositeOperation='source-atop';
   const g=tg.createLinearGradient(0,0,0,cvs.height);g.addColorStop(0,dz?'rgba(150,170,190,.9)':'rgba(235,250,255,.75)');g.addColorStop(1,dz?'rgba(70,95,130,.85)':'rgba(120,190,255,.55)');tg.fillStyle=g;tg.fillRect(0,0,cvs.width,cvs.height);
@@ -229,7 +255,7 @@ function sealGloss(code,lg){
 function resolve(r,kil,tg,ei){
   const al=aliveE(),coll=tg==='all',targets=coll?al:[B.en[tg]],n=targets.length,need=coll?endFor(n):0;
   B.cursor=null;
-  const imp=ROOTS[r].imp,form=imp?r+'nge'+(kil?'kil':'')+'pe':r+(kil?'kil':'')+ENDS[ei];
+  const imp=ROOTS[r].imp,form=imp?r+'nge'+(kil?'kil':'')+'pe'+(ROOTS[r].kom?' kom':''):r+(kil?'kil':'')+ENDS[ei];
   const vg=VG[r],gl={es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
   const lines=[L(S.name,form+'!',gl.es,gl.en)];
   if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
@@ -293,6 +319,19 @@ function resolve(r,kil,tg,ei){
   else if(r==='tripa'){fx.push('Les dijiste que no salieran. Nada cambia.');fxe.push('You told them not to come out. Nothing changes.')}
   else if(r==='trafo'&&!kil){for(const e of targets){if(e.armor){e.armor=0;e.armorT=ET[e.t].boss?4:0;e.trB=1;fx.push(e.label+': ¡se le quiebra la coraza de piedra!');fxe.push(e.label+': its stone crust cracks apart!')}else{fx.push(e.label+' no tiene coraza que quebrar.');fxe.push(e.label+' has no crust to break.')}}}
   else if(r==='trafo'){fx.push('Les dijiste que no se quebraran. Nada cambia.');fxe.push('You told them not to break. Nothing changes.')}
+  else if(r==='lüpüm'&&!kil){for(const e of targets){const T=ET[e.t];   // the opposite of wütrengepe: fire feeds on it, snow melts, the rest get scorched
+      if(T.fire){e.hp=Math.min(e.max,e.hp+4);e.burn=1;fx.push(e.label+' es de fuego: ¡le encanta! (+4)');fxe.push(e.label+' is made of fire: it loves it! (+4)');continue}
+      if(e.hidden){fx.push(e.label+' está escondido en la niebla: el fuego no lo encuentra.');fxe.push(e.label+' is hidden in the fog: the fire cannot find it.');e.miss=1;continue}
+      let d=Math.max(1,Math.round((atk()+rnd(4))*(coll?.7:.9)));
+      if(T.snow){d=Math.round(d*2)+4;if(!T.boss)e.stun=1;fx.push(e.label+' es de nieve: ¡se derrite!');fxe.push(e.label+' is made of snow: it melts!')}
+      else if(e.armor){d=Math.max(1,Math.round(d*.4));fx.push(e.label+': su coraza de piedra apenas se calienta.');fxe.push(e.label+': its stone crust barely warms.')}
+      if(e.seals&&e.seals.length)d=Math.min(2,d);
+      d=eRed(e,d);e.pend=d;e.hp-=d;
+      if(e.hp<=0&&quizPend(e)){fx.push(e.label+' se tambalea (−'+d+')...');fxe.push(e.label+' staggers (−'+d+')...')}
+      else if(e.hp<=0){fx.push(e.label+' se va entre las llamas (−'+d+').');fxe.push(e.label+' goes off in the flames (−'+d+').')}
+      else if(!T.snow){fx.push(e.label+' se chamusca (−'+d+').');fxe.push(e.label+' gets scorched (−'+d+').')}
+      else{fx.push('(−'+d+')');fxe.push('(−'+d+')')}}}
+  else if(r==='lüpüm'){fx.push('Pediste que no se quemara todo. Los wekufü siguen igual.');fxe.push('You asked for it not all to burn. The wekufü stay as they are.')}
   else if(r==='wütre'&&!kil){for(const e of targets){const T=ET[e.t];
       if(T.snow){e.hp=Math.min(e.max,e.hp+4);fx.push(e.label+' es de nieve: ¡le encanta el frío! (+4)');fxe.push(e.label+' is made of snow: it loves the cold! (+4)')}
       else if(e.burn){e.burn=0;e.cool=T.boss?3:0;if(!T.boss)e.stun=1;fx.push(e.label+': ¡su fuego se apaga!');fxe.push(e.label+': its fire goes out!')}
@@ -334,7 +373,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
   const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));
-  eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);if(r==='wütre'&&!kil)freezeFx(targets);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
+  eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);if(r==='wütre'&&!kil)freezeFx(targets);if(r==='lüpüm'&&!kil)burnFx(targets);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
       else if(r==='umawtu'&&e.sl){pop(p.x,p.y-10,'zZ','#c0e0ff');sfx('sleep')}

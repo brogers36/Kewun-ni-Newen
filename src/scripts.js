@@ -2,6 +2,12 @@
    NPC SCRIPTS
    ============================================================ */
 const nm=()=>S.name;
+function lupumLearn(){learnRoot('lüpüm');S.flags.root_lupum=1;persist();sfx('lvl');return say([   // lüpümngepe kom: earned by putting out the Cherufe
+    N('Donde estuvo el Cherufe, las brasas todavía arden. Entre ellas brilla una palabra.','Where the Cherufe stood, the embers still glow. Among them a word is shining.'),
+    L('','lüpümnge-','Encontraste una raíz nueva: lüpüm-, «quemar». Con -nge-: lüpümnge-, «ser quemado».','You found a new root: lüpüm-, «burn». With -nge-: lüpümnge-, «be burned».'),
+    L('','lüpümngepe kom!','Como al frío, al fuego no se le habla: se pide, con -pe. Y kom, «todo»: lüpümngepe kom, «¡que se queme todo!».','As with the cold, you do not speak to fire: you call for it, with -pe. And kom, «all»: lüpümngepe kom, «let it all burn!».'),
+    L('','lüpümngekilpe kom','Con -kil-: lüpümngekilpe kom, «¡que no se queme todo!».','With -kil-: lüpümngekilpe kom, «let it not all burn!».'),
+    N('Es lo contrario del frío: derrite a los wekufü de nieve y chamusca a los demás. Pero a los wekufü de fuego... les encanta.','It is the opposite of the cold: it melts snow wekufü and scorches the rest. But fire wekufü... love it.')])}
 function learnRoot(r){if(S.roots.includes(r))return;S.roots.push(r);
   if(r==='nagtu'&&typeof ents!=='undefined'){   // flyers held back before nagtu- come back now
     for(const e of ents)if(e.kind==='enemy'&&e.p0){e.party=e.p0.slice();delete e.p0}
