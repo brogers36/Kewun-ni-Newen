@@ -876,7 +876,7 @@ function sbossWake(sb){
     chadikura:[N('La tierra blanda cruje bajo tus pies... y la sal entera se levanta y se arma sola: un gigante de cristal blanco con grietas que brillan verdes. El Elëngasëm, el gigante acorazado de las llanuras del este, despierta a medias.','The soft ground crunches under your feet... and the salt itself rises and assembles: a giant of white crystal with cracks that glow green. The Elëngasëm, the armored giant of the eastern plains, half-wakes.'),
       N('Tres sellos de luz lo protegen. El primero susurra: «¡Despierta!»','Three seals of light protect it. The first whispers: «Wake up!»')],
     kalku:[N('El pasto gris se abre y una figura flaca sale de la tierra agrietada, envuelta en un manto de plumas negras, con un bastón de hueso: el Fütra Kalku, el que vendió las tierras a la niebla.','The grey grass parts and a gaunt figure rises from the cracked earth, wrapped in a cloak of black feathers, carrying a bone staff: the Fütra Kalku, the one who sold the lands to the fog.'),
-      L('Fütra Kalku','Ngoyman ñi duam mew küdawken. Eymi... ngoymangeaymi.','Trabajo para el olvido. Y tú... serás '+GA('olvidado','olvidada')+'.','I work for the forgetting. And you... will be forgotten.'),
+      L('Fütra Kalku','Ngoyman ñi duam mew küdawken. Eymi... ngoymangeaymi.','Trabajo para que la gente se olvide de su lengua y de sus raíces. Tú también... serás '+GA('olvidado','olvidada')+'.','I work so that people forget their language and their roots. You too... will be forgotten.'),
       N('Tres sellos de sombra lo protegen. El primero susurra: «¡Ten miedo!»','Three seals of shadow protect him. The first whispers: «Be afraid!»')]}[sb.boss];
   say(pre,()=>startBattle([sb.boss],{boss:1,sflag:sb.flag}));
 }
