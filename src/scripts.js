@@ -857,7 +857,7 @@ function kulonBush(x,y){
   const found=S.flags.pew_basket;
   if(S.flags.pew_chaiwe&&!found&&x+','+y==='28,14'){S.flags.pew_basket=1;persist();sfx('lvl');
     return say([N('Entre las ramas del külon hay un chaiwe viejo, lleno de frutitos morados.','Among the maqui branches there is an old chaiwe, full of little purple berries.'),
-      L('','Chaiwe!','¡Encontraste el chaiwe del chachay Nawel!','You found chachay Nawel\'s chaiwe!')]);}
+      L('','Pefimi chachay Nawel ñi chaiwe!','¡Encontraste el chaiwe del chachay Nawel!','You found chachay Nawel\'s chaiwe!')]);}
   if(S.flags.pew_chaiwe&&!found)return say([N('Buscas entre las ramas... pero aquí no hay ningún chaiwe.','You search among the branches... but there is no chaiwe here.'),
     L('','Külon','Un külon (el arbusto del maqui) cargado de maki, sus frutitos morados.','A külon (maqui bush) loaded with maki, its little purple berries.')]);
   say([L('','Külon','Un külon (el arbusto del maqui) cargado de maki, sus frutitos morados. Con el maki se hace remedio y mushay.','A külon (maqui bush) loaded with maki, its little purple berries. Maki makes medicine and mushay.')]);

@@ -205,8 +205,8 @@ const BOOK={
     L('','lawentun → lawentuchefe','dar remedios → persona que sana con lawen','to heal with remedies → healer')]},
   ke:{m:'-ke-',es:'Lo que se hace siempre',en:'What is always done',lines:[
     N('-ke- va antes de la terminación de persona y dice lo que se hace siempre, por costumbre. Ejemplo con pe- ("ver"):','-ke- goes before the person ending and says what is always done, as a habit. Example with pe- ("see"):'),
-    L('','peken · pekeimi · pekey','yo veo siempre · tú ves siempre · él/ella ve siempre','I always see · you always see · he/she always sees'),
-    L('','pekeingu · pekeingün','ellos dos ven siempre · ellos ven siempre','they two always see · they always see')]},
+    L('','peken · pekeimi · pekey','yo suelo ver · tú sueles ver · él/ella suele ver','I usually see · you usually see · he/she usually sees'),
+    L('','pekeingu · pekeingün','ellos dos suelen ver · ellos suelen ver','they two usually see · they usually see')]},
   seasons:{m:'Pewü, walüng...',es:'Las estaciones',en:'The seasons',lines:[
     L('','pewü · walüng · rimü · pukem','primavera · verano · otoño · invierno','spring · summer · autumn · winter'),
     N('El año empieza a florecer en pewü; en rimü caen los ngülliw de los pewenes, y en pukem llega la nieve.','The year begins to bloom in pewü; in rimü the nuts fall from the pewen trees, and in pukem the snow arrives.')]},

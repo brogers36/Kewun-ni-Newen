@@ -6,7 +6,7 @@ const WXT={coast:[['antu',4],['tromu',3],['mawun',2],['kuruf',1]],field:[['antu'
   rainforest:[['mawun',5],['tromu',3],['antu',2]],fjord:[['mawun',5],['tromu',3],['kuruf',2]],pampa:[['antu',45],['kuruf',45],['tromu',10]],
   waria:[['antu',4],['tromu',3],['mawun',3]]};
 const WXL={antu:['Antü','Sale el sol','The sun is out'],tromu:['Tromü','Se nubla','Clouds roll in'],mawun:['Mawün','Llueve','It is raining'],
-  pire:['Pire','Nieva','It is snowing'],kuruf:['Kürüf','Sopla el viento','The wind is blowing']};
+  pire:['Pire','Nieve','Snow'],kuruf:['Kürüf','Sopla el viento','The wind is blowing']};
 const WXB={antu:['Küme antüngey!','Küme antüngey.'],tromu:['Tromüley.','Tromüley...'],mawun:['Mawünküley!','Alün mawi!'],pire:['Pireley!','Pireley...'],kuruf:['Kürüfküley!','Kürüfküley...']};
 const WXE={mawun:'mawek',pire:'pire',kuruf:'chonchon'};   // wekufü that ride this weather
 const WXS={last:null,key:null,toast:0,txt:null};
