@@ -789,3 +789,6 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 ## Dec 7 · Beta feedback (exits, Küdaw pill, Kuku tour)
 - ✓ Kuku's tour opener: "Ka dungu, [name]." (Brandon, Dec 7; replaced my "Ka kiñe dungu").
 - ⚠ PT glosses for the tour lines (14 new).
+
+## Dec 8 · Lof names
+- ✓ The five lofs are named "Pu X ñi lof" (Pu lafkenche / nagche / pewenche / williche / puelche ñi lof) (Brandon, Dec 8): map names, exit labels, the warp list and the land-review list. English prose such as "the Nagche lof" is unchanged.

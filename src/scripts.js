@@ -380,11 +380,11 @@ function stoneTalk(id){
       if(v==='_book')return openBook(()=>ask(i));
       if(trk('kura (piedras)',v,q)){sfx('ok');ask(i+1)}else{sfx('bad');const hd=S.hm?heroHurt():0;say([L('Kura','Fey no...','Eso no...','Not that...'),N((hd?'La piedra te golpea (−'+hd+'). ':'')+'Vuelve a intentarlo desde el principio.',(hd?'The stone strikes you (−'+hd+'). ':'')+'Try again from the beginning.')],()=>ask(0))}},false,false)}
 }
-const WARPS={lafkenche:[{m:'Lafken inaltu',es:'Entrada de la cueva (orilla)',en:'Cave entrance (lagoon shore)',to:['inaltu',21,5]},{m:'Lafkenche lof',es:'El lof de la costa',en:'The coast lof',to:['lof',17,9]}],
-  nagche:[{m:'Fütra mawida',es:'Entrada de la guarida (monte)',en:'Lair entrance (forest)',to:['n_mawida',28,4]},{m:'Nagche lof',es:'El lof de los llanos',en:'The lowland lof',to:['n_lof',17,9]}],
-  pewenche:[{m:'Pillañ inaltu',es:'Entrada de la morada (volcán)',en:'Lair entrance (volcano)',to:['p_pillan',28,4]},{m:'Pewenche lof',es:'El lof de los pewenes',en:'The pewen lof',to:['p_lof',17,9]}],
-  williche:[{m:'Willi lafken inaltu',es:'Entrada de la cueva (acantilados)',en:'Cave entrance (cliffs)',to:['w_inaltu',24,6]},{m:'Williche lof',es:'El lof del lago',en:'The lake lof',to:['w_lof',17,9]}],
-  puelmapu:[{m:'Wingkul lelfün',es:'Entrada del chenque (meseta)',en:'Chenque entrance (meseta)',to:['e_meseta',24,6]},{m:'Puelche lof',es:'El lof del este',en:'The eastern lof',to:['e_lof',17,9]}]};
+const WARPS={lafkenche:[{m:'Lafken inaltu',es:'Entrada de la cueva (orilla)',en:'Cave entrance (lagoon shore)',to:['inaltu',21,5]},{m:'Pu lafkenche ñi lof',es:'El lof de la costa',en:'The coast lof',to:['lof',17,9]}],
+  nagche:[{m:'Fütra mawida',es:'Entrada de la guarida (monte)',en:'Lair entrance (forest)',to:['n_mawida',28,4]},{m:'Pu nagche ñi lof',es:'El lof de los llanos',en:'The lowland lof',to:['n_lof',17,9]}],
+  pewenche:[{m:'Pillañ inaltu',es:'Entrada de la morada (volcán)',en:'Lair entrance (volcano)',to:['p_pillan',28,4]},{m:'Pu pewenche ñi lof',es:'El lof de los pewenes',en:'The pewen lof',to:['p_lof',17,9]}],
+  williche:[{m:'Willi lafken inaltu',es:'Entrada de la cueva (acantilados)',en:'Cave entrance (cliffs)',to:['w_inaltu',24,6]},{m:'Pu williche ñi lof',es:'El lof del lago',en:'The lake lof',to:['w_lof',17,9]}],
+  puelmapu:[{m:'Wingkul lelfün',es:'Entrada del chenque (meseta)',en:'Chenque entrance (meseta)',to:['e_meseta',24,6]},{m:'Pu puelche ñi lof',es:'El lof del este',en:'The eastern lof',to:['e_lof',17,9]}]};
 function warpMenu(){
   const opts=[];for(const r in WARPS)if(awake(r))for(const w of WARPS[r])opts.push({m:w.m,g:G(w),v:w.to});
   opts.push({m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'});

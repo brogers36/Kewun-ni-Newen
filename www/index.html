@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='43c9e8d-202612080923'</script>
+<script>window.KEWUN_BUILD='4a8ac25-202612080946'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='43c9e8d-202612080923';
+window.KEWUN_BUILD='4a8ac25-202612080946';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2067,7 +2067,7 @@ rupu:{name:'Lafken rüpü',g:{es:__pt('El camino del mar'),en:'The sea road'},fl
  ents:[{id:'kuku1',kind:'npc',look:'kuku',fem:1,x:3,y:5,talk:()=>kukuRupu()},
    {kind:'enemy',x:11,y:4,party:['laftrache']},{kind:'enemy',x:20,y:7,party:['laftrache','laftrache']},
    {kind:'enemy',x:15,y:10,party:['laftrache']},{kind:'enemy',x:26,y:3,party:['laftrache','laftrache']}]},
-lof:{name:'Lof',g:{es:__pt('La comunidad'),en:'The community'},floor:',',bg:'coast',song:'lof',pave:1,
+lof:{name:'Pu lafkenche ñi lof',g:{es:__pt('La comunidad'),en:'The community'},floor:',',bg:'coast',song:'lof',pave:1,
  doors:{'3,3':{to:'l_ruka1',x:6,y:7},'3,8':{to:'l_ruka2',x:6,y:7},'29,3':{to:'l_trawun',x:6,y:7}},
  edges:{left:{to:'rupu',x:28,y:6},right:{to:'kuyum',x:1,y:7,req:'pentukun',reqMsg:[N(__pt('Antes de seguir, haz el pentukuwün con el lonko. Si no sabes cómo, habla primero con tu kuku.'),'Before you go on, do the pentukuwün with the lonko. If you do not know how, talk to your kuku first.')]}},
  scenes:[{type:'palin',x:11,y:3,w:12,h:3}],
@@ -2178,7 +2178,7 @@ n_rupu:{region:'nagche',name:'Nagche rüpü',g:{es:__pt('El camino a los llanos'
  digs:{'11,9':'nrupu'},
  ents:[{kind:'enemy',x:9,y:4,party:['kolokolo']},{kind:'enemy',x:16,y:9,party:['kolokolo','kolokolo']},{kind:'enemy',x:25,y:3,party:['chonchon','kolokolo']},
    {kind:'enemy',x:24,y:10,party:['anchi','kolokolo','kolokolo']}]},
-n_lof:{region:'nagche',name:'Nagche lof',g:{es:__pt('La comunidad de los llanos'),en:'The lowland community'},floor:',',bg:'field',song:'lof',
+n_lof:{region:'nagche',name:'Pu nagche ñi lof',g:{es:__pt('La comunidad de los llanos'),en:'The lowland community'},floor:',',bg:'field',song:'lof',
  doors:{'3,3':{to:'n_ruka1',x:6,y:7},'10,6':{to:'n_trawun',x:6,y:7}},
  edges:{left:{to:'n_rupu',x:30,y:7},right:{to:'n_kullin',x:1,y:7,req:'nag_lonko',reqMsg:[N(__pt('Antes de seguir, habla con el lonko de este lof. Está junto al kütral.'),'Before you go on, speak with the lonko of this lof. He is by the fire.')]}},
  ents:[{id:'palife',kind:'npc',look:'walker',x:31,y:7,dir:'left',fixed:1,talk:()=>palinTalk(),bub:['Palituaiñ?','Kom pu che!']},{id:'ntk',kind:'npc',look:'kona',x:11,y:3,dir:'down',fixed:1,talk:()=>nutkTalk('n_lof'),bub:['Nütramkayaiñ?','Mari mari!']},
@@ -2274,7 +2274,7 @@ p_rupu:{region:'pewenche',name:'Pewenche rüpü',g:{es:__pt('El camino a la cord
  edges:{left:{to:'n_mawida',x:30,y:7},right:{to:'p_lof',x:1,y:9}},
  ents:[{id:'arriero',kind:'npc',look:'walker',x:25,y:8,dir:'left',fixed:1,talk:()=>arrieroTalk(),bub:['Kawelltuken.']},
    {kind:'enemy',x:8,y:3,party:['pire']},{kind:'enemy',x:12,y:10,party:['kura','pire']},{kind:'enemy',x:22,y:3,party:['kutral','kutral']},{kind:'enemy',x:26,y:10,party:['pire','pire','kura']}]},
-p_lof:{region:'pewenche',name:'Pewenche lof',g:{es:__pt('La comunidad de los pewenes'),en:'The community of the pewen trees'},floor:',',bg:'mount',song:'lof',pal:'pewenche',trees:'pewen',
+p_lof:{region:'pewenche',name:'Pu pewenche ñi lof',g:{es:__pt('La comunidad de los pewenes'),en:'The community of the pewen trees'},floor:',',bg:'mount',song:'lof',pal:'pewenche',trees:'pewen',
  doors:{'19,3':{to:'p_ruka1',x:6,y:7},'3,7':{to:'p_ruka2',x:6,y:7},'10,6':{to:'p_trawun',x:6,y:7}},digs:{'30,5':{what:'piwke',req:'pew_kidd'}},
  edges:{left:{to:'p_rupu',x:30,y:7},right:{to:'p_pewen',x:1,y:7,req:'pew_lonko',reqMsg:[N(__pt('Antes de seguir, habla con el lonko de este lof. Está junto al kütral.'),'Before you go on, speak with the lonko of this lof. He is by the fire.')]}},
  ents:[{id:'ntk',kind:'npc',look:'weaver',fem:1,x:11,y:3,dir:'down',fixed:1,talk:()=>nutkTalk('p_lof'),bub:['Nütramkayaiñ?','Mari mari!']},
@@ -2370,7 +2370,7 @@ Object.assign(MAPS,{
 w_rupu:{region:'williche',name:'Williche rüpü',g:{es:__pt('El camino al sur'),en:'The road south'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{up:{to:'n_lewfu',x:20,y:11},right:{to:'w_lof',x:1,y:9}},
  ents:[{kind:'enemy',x:10,y:8,party:['kowek']},{kind:'enemy',x:21,y:3,party:['mawek','kowek']},{kind:'enemy',x:24,y:7,party:['kowek','kowek','mawek']},{kind:'enemy',x:13,y:10,party:['mawek','mawek']}]},
-w_lof:{region:'williche',name:'Williche lof',g:{es:__pt('La comunidad del lago'),en:'The lake community'},floor:',',bg:'rainforest',song:'lof',pal:'williche',trees:'lawal',
+w_lof:{region:'williche',name:'Pu williche ñi lof',g:{es:__pt('La comunidad del lago'),en:'The lake community'},floor:',',bg:'rainforest',song:'lof',pal:'williche',trees:'lawal',
  doors:{'3,3':{to:'w_ruka1',x:6,y:7},'10,6':{to:'w_trawun',x:6,y:7}},
  edges:{down:{to:'w_wapi',x:15,y:1},left:{to:'w_rupu',x:30,y:7},right:{to:'w_mawida',x:1,y:7,req:'wil_lonko',reqMsg:[N(__pt('Antes de seguir, habla con el lonko de este lof. Está junto al kütral.'),'Before you go on, speak with the lonko of this lof. He is by the fire.')]}},
  ents:[{id:'ntk',kind:'npc',look:'kona',x:11,y:3,dir:'down',fixed:1,talk:()=>nutkTalk('w_lof'),bub:['Nütramkayaiñ?','Mari mari!']},
@@ -2458,7 +2458,7 @@ e_rupu:{region:'puelmapu',name:'Puel rüpü',g:{es:__pt('La bajada al este de la
  edges:{left:{to:'p_degin',x:30,y:9},right:{to:'e_lof',x:1,y:9}},chests:{'29,2':'puelgift'},digs:{'12,9':{}},
  ents:[{id:'werken',kind:'npc',look:'walker',x:25,y:9,dir:'left',fixed:1,talk:()=>werkenTalk(),bub:['Puelmapu!']},
    {kind:'enemy',x:8,y:3,party:['pire','kura']},{kind:'enemy',x:18,y:3,party:['mewlen']},{kind:'enemy',x:12,y:10,party:['kura','kura','pire']},{kind:'enemy',x:24,y:10,party:['mewlen','pire']}]},
-e_lof:{region:'puelmapu',name:'Puelche lof',g:{es:__pt('La comunidad del este'),en:'The community of the east'},floor:',',bg:'pampa',song:'lof',pal:'puelmapu',trees:'chacay',
+e_lof:{region:'puelmapu',name:'Pu puelche ñi lof',g:{es:__pt('La comunidad del este'),en:'The community of the east'},floor:',',bg:'pampa',song:'lof',pal:'puelmapu',trees:'chacay',
  doors:{'3,3':{to:'e_ruka1',x:6,y:7},'10,6':{to:'e_trawun',x:6,y:7}},
  edges:{left:{to:'e_rupu',x:30,y:7},right:{to:'e_lelfun',x:1,y:7,req:'puel_lonko',reqMsg:[N(__pt('Antes de seguir, habla con el lonko de este lof. Está junto al kütral.'),'Before you go on, speak with the lonko of this lof. He is by the fire.')]}},
  ents:[{id:'ntk',kind:'npc',look:'kona',x:11,y:3,dir:'down',fixed:1,talk:()=>nutkTalk('e_lof'),bub:['Nütramkayaiñ?','Mari mari!']},
@@ -3921,11 +3921,11 @@ function stoneTalk(id){
       if(v==='_book')return openBook(()=>ask(i));
       if(trk('kura (piedras)',v,q)){sfx('ok');ask(i+1)}else{sfx('bad');const hd=S.hm?heroHurt():0;say([L('Kura','Fey no...',__pt('Eso no...'),'Not that...'),N((hd?__pt('La piedra te golpea (−')+__pt(hd)+'). ':'')+__pt('Vuelve a intentarlo desde el principio.'),(hd?'The stone strikes you (−'+hd+'). ':'')+'Try again from the beginning.')],()=>ask(0))}},false,false)}
 }
-const WARPS={lafkenche:[{m:'Lafken inaltu',es:__pt('Entrada de la cueva (orilla)'),en:'Cave entrance (lagoon shore)',to:['inaltu',21,5]},{m:'Lafkenche lof',es:__pt('El lof de la costa'),en:'The coast lof',to:['lof',17,9]}],
-  nagche:[{m:'Fütra mawida',es:__pt('Entrada de la guarida (monte)'),en:'Lair entrance (forest)',to:['n_mawida',28,4]},{m:'Nagche lof',es:__pt('El lof de los llanos'),en:'The lowland lof',to:['n_lof',17,9]}],
-  pewenche:[{m:'Pillañ inaltu',es:__pt('Entrada de la morada (volcán)'),en:'Lair entrance (volcano)',to:['p_pillan',28,4]},{m:'Pewenche lof',es:__pt('El lof de los pewenes'),en:'The pewen lof',to:['p_lof',17,9]}],
-  williche:[{m:'Willi lafken inaltu',es:__pt('Entrada de la cueva (acantilados)'),en:'Cave entrance (cliffs)',to:['w_inaltu',24,6]},{m:'Williche lof',es:__pt('El lof del lago'),en:'The lake lof',to:['w_lof',17,9]}],
-  puelmapu:[{m:'Wingkul lelfün',es:__pt('Entrada del chenque (meseta)'),en:'Chenque entrance (meseta)',to:['e_meseta',24,6]},{m:'Puelche lof',es:__pt('El lof del este'),en:'The eastern lof',to:['e_lof',17,9]}]};
+const WARPS={lafkenche:[{m:'Lafken inaltu',es:__pt('Entrada de la cueva (orilla)'),en:'Cave entrance (lagoon shore)',to:['inaltu',21,5]},{m:'Pu lafkenche ñi lof',es:__pt('El lof de la costa'),en:'The coast lof',to:['lof',17,9]}],
+  nagche:[{m:'Fütra mawida',es:__pt('Entrada de la guarida (monte)'),en:'Lair entrance (forest)',to:['n_mawida',28,4]},{m:'Pu nagche ñi lof',es:__pt('El lof de los llanos'),en:'The lowland lof',to:['n_lof',17,9]}],
+  pewenche:[{m:'Pillañ inaltu',es:__pt('Entrada de la morada (volcán)'),en:'Lair entrance (volcano)',to:['p_pillan',28,4]},{m:'Pu pewenche ñi lof',es:__pt('El lof de los pewenes'),en:'The pewen lof',to:['p_lof',17,9]}],
+  williche:[{m:'Willi lafken inaltu',es:__pt('Entrada de la cueva (acantilados)'),en:'Cave entrance (cliffs)',to:['w_inaltu',24,6]},{m:'Pu williche ñi lof',es:__pt('El lof del lago'),en:'The lake lof',to:['w_lof',17,9]}],
+  puelmapu:[{m:'Wingkul lelfün',es:__pt('Entrada del chenque (meseta)'),en:'Chenque entrance (meseta)',to:['e_meseta',24,6]},{m:'Pu puelche ñi lof',es:__pt('El lof del este'),en:'The eastern lof',to:['e_lof',17,9]}]};
 function warpMenu(){
   const opts=[];for(const r in WARPS)if(awake(r))for(const w of WARPS[r])opts.push({m:w.m,g:G(w),v:w.to});
   opts.push({m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':__pt('Quedarme aquí'),v:'x'});
@@ -7445,7 +7445,7 @@ function postFinal(){
 
 /* ---------- Lan kewün: Ti Fütra Ngoymatulfe's spell of language death (once per form, twice in the last).
    A quiz on what the player has learned; a miss makes one lof forget Mapudungun, a pass makes it send its newen. ---------- */
-const LAN_LOFS=[['lof','Lafkenche lof'],['n_lof','Nagche lof'],['p_lof','Pewenche lof'],['w_lof','Williche lof'],['e_lof','Puelche lof']];
+const LAN_LOFS=[['lof','Pu lafkenche ñi lof'],['n_lof','Pu nagche ñi lof'],['p_lof','Pu pewenche ñi lof'],['w_lof','Pu williche ñi lof'],['e_lof','Pu puelche ñi lof']];
 function lanPool(){const en=S.gloss==='en',P=[],sh=o=>{const a=o.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
   for(const Q of NGENQ){const op=Q.o.map(o=>Array.isArray(o)?(en?o[1]:__pt(o[0])):o);P.push({q:{m:'«'+Q.m+'»',es:__pt(Q.es),en:Q.en},o:sh(op),a:op[Q.a]})}
   if(typeof STONES!=='undefined')for(const k in STONES)for(const q of STONES[k].qs.concat(STONES[k].hq?[STONES[k].hq]:[]))P.push({q:q.q,o:sh(q.o),a:q.a});
