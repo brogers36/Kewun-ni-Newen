@@ -31,8 +31,8 @@ function kchStep(){
   if(!KCH_TOLD){KCH_TOLD=true;sfx('lvl');
     say([L('Afeluwuchi choñchoñ','Tue… tue… Ngoymalerpufimi tami pu nemül.','«Tue… tue…» Estás olvidando tus palabras.','"Tue… tue…" You are forgetting your words.'),
       L('Afeluwuchi choñchoñ','Tüfachi awkantun dewmafiñ tami kimafiel ta mapudungun.','Hice este juego para que aprendieras mapudungun.','I made this game so that you would learn Mapudungun.'),
-      N('Un choñchoñ te sigue: viene por las palabras que no has repasado. Si te alcanza, ¡repaso! Puedes repasar antes desde el menú (Kimeltun → Wiñochillkatun).',
-        'A choñchoñ is following you: it has come for the words you have not reviewed. If it catches you, review time! You can review first from the menu (Kimeltun → Wiñochillkatun).')]);return}
+      N('Un choñchoñ te sigue: viene por las palabras que no has repasado. Si te alcanza, ¡repaso! Puedes repasar antes con el libro (Adümkan → Wiñochillkatun).',
+        'A choñchoñ is following you: it has come for the words you have not reviewed. If it catches you, review time! You can review first with the book (Adümkan → Wiñochillkatun).')]);return}
   if(KCH_REV)return;
   if(KCH.wait>0){KCH.wait--;return}
   KCH.t++;const px=P.fx*T+8,py=P.fy*T+4,dx=px-KCH.x,dy=py-KCH.y,d=Math.hypot(dx,dy);

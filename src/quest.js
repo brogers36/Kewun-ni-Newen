@@ -29,7 +29,7 @@ function qboxOpen(){if(!S||mode!=='map'||active)return;sfx('ok');const P=questPe
    ============================================================ */
 let EXC={k:'',ops:[]};
 function exitOpenings(){
-  const k=CUR+'|'+grid.map(r=>r[0]+r[r.length-1]).join('')+grid[0].join('')+grid[M.h-1].join('');
+  const k=CUR+'|'+grid.map(r=>r.join('')).join('');
   if(EXC.k===k)return EXC.ops;const ops=[];
   const run=(d,cells)=>{let cur=[];const flush=()=>{if(cur.length)ops.push({d,cells:cur});cur=[]};
     for(const [x,y] of cells){if(walk(x,y))cur.push([x,y]);else flush()}flush()};
@@ -38,7 +38,11 @@ function exitOpenings(){
   if(E.down)run('down',[...Array(M.w).keys()].map(x=>[x,M.h-1]));
   if(E.left)run('left',[...Array(M.h).keys()].map(y=>[0,y]));
   if(E.right)run('right',[...Array(M.h).keys()].map(y=>[M.w-1,y]));
-  EXC={k,ops};return ops}
+  // only openings the player can actually walk to (a stray gap in a closed-off corner gets no arrows)
+  const seen=new Set([P.x+','+P.y]),q=[[P.x,P.y]];while(q.length){const [x,y]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,kk=nx+','+ny;
+    if(nx<0||ny<0||nx>=M.w||ny>=M.h||seen.has(kk))continue;if(walk(nx,ny)){seen.add(kk);q.push([nx,ny])}}}
+  const ok=ops.filter(o=>o.cells.some(([x,y])=>seen.has(x+','+y)));
+  EXC={k,ops:ok};return ok}
 function exitName(E){const m=MAPS[E.to];if(!m)return '';return GR(m.name||'')}
 function drawExits(c,cx,cy){
   if(!M||!M.edges||M.noExitMarks)return;
