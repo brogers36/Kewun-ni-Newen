@@ -11,10 +11,12 @@ function openPause(){
     {m:'Mapa',g:en?'Progress by land':'Avance por tierra',v:'mapa'},
     {m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'},
     {m:en?'Settings':'Configuración',g:en?'Glosses, hints, grafemario, music':'Glosas, pistas, grafemario, música',v:'cfg'},
+    {m:en?'Report something':'Informar algo',g:en?'A note for the team: stuck, a bug, an idea':'Una nota para el equipo: atascado, un error, una idea',v:'fb'},
     {m:en?'Title screen':'Volver al inicio',g:en?'Your progress is saved':'Se guarda tu avance',v:'title'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='title')return goTitle();
     if(v==='hub')return openHub(openPause);
+    if(v==='fb')return openFeedback(openPause);
     if(v==='items'){choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return;if(S.flags.ngw_lock)return say([N('Aquí no: la niebla te tiene agarrado y no te deja recuperarte antes de la pelea.','Not here: the fog has hold of you and will not let you recover before the fight.')]);const l=useItem(k);persist();say([l])},true)}
     else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅';
       say([N(`${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · fuerza ${atk()} · defensa ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · llaves ${S.keys||0}`+(S.curse?' · MALDICIÓN':'')+(S.kutran?' · WEDA KUTRAN':''),
@@ -46,9 +48,11 @@ function openCfg(){const en=S.gloss==='en';
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
     {m:'Afeluwuchi choñchoñ: '+(S.kch!==0?(en?'on':'sí'):'no'),g:en?'A choñchoñ chases you when your review is overdue':'Un choñchoñ te persigue si tienes el repaso atrasado',v:'kch'},
+    {m:en?'Auto-advance: '+['off','slow','fast'][S.autoAdv||0]:'Avance automático: '+['no','lento','rápido'][S.autoAdv||0],g:en?'Lines move on by themselves. Hold A (or a finger on the box) to run through them':'Las líneas avanzan solas. Mantén A (o el dedo en el cuadro) para pasarlas rápido',v:'adv'},
     {m:en?"Kuku's tour":'Recorrido de la kuku',g:en?'See again how the screen works':'Ver otra vez cómo funciona la pantalla',v:'tour'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
     if(v==='tour')return kukuTour();
+    if(v==='adv'){S.autoAdv=((S.autoAdv||0)+1)%3;persist();return openCfg()}
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
     else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='es'?'en':S.gloss==='en'?'pt':'es';try{localStorage.setItem('kw_gloss',S.gloss)}catch(_){}LANG=S.gloss;persist();openCfg()}

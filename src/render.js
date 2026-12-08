@@ -265,7 +265,7 @@ function renderMap(){
     // the lip of the fall at the top of the gorge
     {const X=10*T-cx,Y=1*T-cy+VY;c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X,Y-1,3*T,2)}
   }
-  if(typeof drawExits==='function')drawExits(c,cx,cy);   // Dec 7: gold chevrons at every way out
+  if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy)}   // Dec 7: gold chevrons at every way out
   // trawün rukas carry a small woven banner over the door so players find the lesson
   if(M.doors)for(const k in M.doors){if(!/_(trawun|nemulwe)$/.test(M.doors[k].to))continue;const nemw=/_nemulwe$/.test(M.doors[k].to);const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;

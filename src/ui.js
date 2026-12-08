@@ -46,8 +46,11 @@ function say(lines,cb){
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}
     const dw=dw0;ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen(dw)};
-    dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();};
-  active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
+    dlg.classList.toggle('hasds',dw.length>0);dlg.classList.toggle('hasrv',hid);   // Dec 7: keep the ÷ and ? buttons off the words
+    dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
+    if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=(S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50);
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
+  const act=active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
 let SAYT=0;
