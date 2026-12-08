@@ -293,10 +293,10 @@ if len(sys.argv) > 1:
             if hit and '[nombre]' in k and _k(hit[0]) != k:
                 MARKS[(name, mm)] = ('', '', 'Tu corrección «' + str(hit[0]) + '», pero se mantuvo el nombre del personaje: revisa. Antes: ' + str(hit[1])); continue
             if hit:
-                MARKS[(name, mm)] = ('OK', '', 'Corregido (24 nov), con tu forma «' + str(hit[0]) + '». Antes: ' + str(hit[1])); continue
+                MARKS[(name, mm)] = ('OK', '', 'Corregido con la forma de la revisión «' + str(hit[0]) + '». Antes: ' + str(hit[1])); continue
             best = max(corr, key=lambda c: difflib.SequenceMatcher(None, k, c[0]).ratio(), default=None)
             if best and difflib.SequenceMatcher(None, k, best[0]).ratio() >= .86:
-                MARKS[(name, mm)] = ('OK', '', 'Corregido (24 nov). Antes: ' + str(best[1])); continue
+                MARKS[(name, mm)] = ('OK', '', 'Corregido según la revisión. Antes: ' + str(best[1])); continue
             MARKS[(name, mm)] = ('', '', 'Nuevo desde la versión anterior.')
 # ---------------------------------------------------------------- the workbook (same layout as Petu Mongeleiñ)
 HDR = ['#', 'Hablante', 'Mapudungun', 'Glosa (castellano)', 'Contexto', 'Estado', 'Corrección', 'Nota']

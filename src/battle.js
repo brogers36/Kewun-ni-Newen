@@ -56,7 +56,7 @@ function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?w
   const grp=[];for(const t of party){const g=grp.find(x=>x.t===t);if(g)g.n++;else grp.push({t,n:1})}
   const jn=(a,k)=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' '+k+' '+a[a.length-1];
   const mw=jn(grp.map(g=>numW(g.n)+' '+ET[g.t].name),'ka'),NW=(n,l)=>(l==='pt'?['','um','dois','três','quatro','cinco','seis']:l==='en'?['','a','two','three','four','five','six']:['','un','dos','tres','cuatro','cinco','seis'])[n]||String(n),enA=(n,w)=>n===1&&/^[aeiouü]/i.test(w)?'an':NW(n,'en'),me=jn(grp.map(g=>NW(g.n,S.gloss)+' '+ET[g.t].name),S.gloss==='pt'?'e':'y'),mn=jn(grp.map(g=>enA(g.n,ET[g.t].name)+' '+ET[g.t].name),'and');
-  const vb=alive===1?'Wefi':alive===2?'Wefyngu':'Wefyngün';
+  const vb=alive===1?'Wefi':alive===2?'Wefingu':'Wefingün';
   say([L('',vb+' '+mw+'!',(alive>1?'¡Aparecieron ':'¡Apareció ')+me+'!',mn[0].toUpperCase()+mn.slice(1)+(alive>1?' appeared!':' appeared!'))],battleMenu);
 }
 const aliveE=()=>B.en.filter(e=>!e.dead);
@@ -565,10 +565,10 @@ function enemyPhase(){
       hitP(e,e.dreaming?.8:1.3,e.dreaming?{es:' te golpea entre sueños',en:' strikes you from inside its dream'}:{es:' te desgarra con sus garras, bien despierto',en:' tears at you with its claws, wide awake'});continue}
     if(e.t==='kaleuche'){
       if(B.tele){B.tele=false;hitP(e,2.2,{es:' te embiste con su proa',en:' rams you with its prow'});continue}
-      if(!e.hidden&&e.hideT>0){e.hideT--;if(e.hideT<=0){e.hidden=1;fx.push('La niebla se cierra: el Kaleuche desaparece en ella.');fxe.push('The fog closes in: the Kaleuche disappears into it.');continue}}
-      if(!e.hidden&&!e.hideT&&B.turn===0){e.hidden=1;fx.push('El Kaleuche se esconde en la niebla.');fxe.push('The Kaleuche hides in the fog.');continue}
+      if(!e.hidden&&e.hideT>0){e.hideT--;if(e.hideT<=0){e.hidden=1;fx.push('La niebla se cierra: el Kalewche desaparece en ella.');fxe.push('The fog closes in: the Kalewche disappears into it.');continue}}
+      if(!e.hidden&&!e.hideT&&B.turn===0){e.hidden=1;fx.push('El Kalewche se esconde en la niebla.');fxe.push('The Kalewche hides in the fog.');continue}
       const roll=Math.random(),mc=aliveE().filter(x=>x.t==='mawek').length;
-      if(roll<.28&&B.turn>0&&B.turn-(e.lastTele||-9)>2){B.tele=true;e.lastTele=B.turn;fx.push('El Kaleuche despliega sus velas: el viento muerto lo empuja hacia ti.');fxe.push('The Kaleuche unfurls its sails: a dead wind pushes it toward you.');continue}
+      if(roll<.28&&B.turn>0&&B.turn-(e.lastTele||-9)>2){B.tele=true;e.lastTele=B.turn;fx.push('El Kalewche despliega sus velas: el viento muerto lo empuja hacia ti.');fxe.push('The Kalewche unfurls its sails: a dead wind pushes it toward you.');continue}
       if(roll<.45&&mc<1&&B.en.length<5){const ne=mkEnemy('mawek');B.en.push(ne);relabel();fx.push('¡Del barco baja '+ne.label+'!');fxe.push(ne.label+' comes down from the ship!');continue}
       hitP(e);continue}
     if(e.t==='cherrufe'){
@@ -920,7 +920,7 @@ function postBoss3(){
 }
 
 function postBoss4(){
-  say([N('Las velas del Kaleuche se rasgan y sus luces se apagan una a una. El barco se hunde en la niebla... y entonces sopla un viento fresco que la deshace por completo. Sobre el agua aparece una figura de aire, blanca y celeste.','The Kaleuche\'s sails tear and its lights go out one by one. The ship sinks into the fog... and then a fresh wind blows and scatters it completely. Above the water appears a figure made of air, white and sky blue.')],()=>{
+  say([N('Las velas del Kalewche se rasgan y sus luces se apagan una a una. El barco se hunde en la niebla... y entonces sopla un viento fresco que la deshace por completo. Sobre el agua aparece una figura de aire, blanca y celeste.','The Kalewche\'s sails tear and its lights go out one by one. The ship sinks into the fog... and then a fresh wind blows and scatters it completely. Above the water appears a figure made of air, white and sky blue.')],()=>{
     S.flags.ngen4=1;S.flags.wind=1;S.pieces=S.pieces||[];if(!S.pieces.includes('williche'))S.pieces.push('williche');
     grid[7][8]='A';for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='X')grid[y][x]=M.floor;
     S.hp=Math.min(maxHP(),S.hp+HPQ);AU.name=null;playSong(rsong('ngen'));

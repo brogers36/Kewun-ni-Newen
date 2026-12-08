@@ -50,7 +50,7 @@ function buildVerb(Bq,cb){   // Bq: {q:{es,en}, slots:[[ {m,v} ...]...], target,
 /* ---------- 4. Wiñochillkatun: a 10-question practice built from the player's own misses ---------- */
 const BUILDERS=[
   {q:{es:'Arma «tú trabajas».',en:'Build "you work".'},slots:[[{m:'küdaw-',v:'küdaw'},{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'-n',v:'n'},{m:'-ymi',v:'ymi'},{m:'-y',v:'y'}]],target:'küdawimi'},
-  {q:{es:'Arma «ellos dos van».',en:'Build "the two of them go".'},slots:[[{m:'amu-',v:'amu'},{m:'küdaw-',v:'küdaw'}],[{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-ymu',v:'ymu'},{m:'-yngu',v:'yngu'},{m:'-yngün',v:'yngün'}]],target:'amuyngu'},
+  {q:{es:'Arma «ellos dos van».',en:'Build "the two of them go".'},slots:[[{m:'amu-',v:'amu'},{m:'küdaw-',v:'küdaw'}],[{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-ymu',v:'ymu'},{m:'-ingu',v:'ingu'},{m:'-ingün',v:'ingün'}]],target:'amuingu'},
   {q:{es:'Arma «no iré».',en:'Build "I will not go".'},slots:[[{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-ymi',v:'ymi'},{m:'-y',v:'y'}]],target:'amulayan'},
   {q:{es:'Arma «tú sueles ir».',en:'Build "you usually go".'},slots:[[{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'—',g:'nada',v:''},{m:'-ke-',g:'costumbre',v:'ke'}],[{m:'-n',v:'n'},{m:'-ymi',v:'ymi'},{m:'-y',v:'y'}]],target:'amukeymi'},
   {q:{es:'Arma «no comemos (muchos)».',en:'Build "we (many) do not eat".'},slots:[[{m:'i-',v:'i'},{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'-iñ',v:'iñ'},{m:'-yu',v:'yu'},{m:'-ymün',v:'ymün'}]],target:'ilaiñ'},
@@ -94,7 +94,7 @@ const BEST={
   mawek:['La lluvia cuando se enoja: viene con el mal tiempo.','The rain when it gets angry: it comes with bad weather.'],
   kamawetu:['Un ternero con un cuerno brillante que nace en los ríos y corre hacia el mar, desbordando las aguas.','A calf with a shining horn born in the rivers that runs to the sea, flooding the waters.'],
   basilisko:['Un gallo-culebra nacido de un huevo raro; con su aliento seca a la gente de la casa.','A rooster-serpent hatched from a strange egg; its breath withers the people of the house.'],
-  kaleuche:['El Kaleuche, barco fantasma que navega de noche entre la niebla, lleno de luces y música.','The Kaleuche, a ghost ship sailing at night in the fog, full of lights and music.'],
+  kaleuche:['El Kalewche, barco fantasma que navega de noche entre la niebla, lleno de luces y música.','The Kalewche, a ghost ship sailing at night in the fog, full of lights and music.'],
   witranalwe:['Un espíritu alto y huesudo a caballo, que cuida los animales del kalku y castiga a quien se acerca.','A tall, bony spirit on horseback who guards the kalku\'s animals and punishes those who approach.'],
   chinifilu:['La culebra de la ceniza: se enrosca en lo que se olvida.','The serpent of ash: it coils around what is forgotten.'],
   piwuchen:['El gran piwüchen, culebra alada de los ríos del sur. Su silbido seca a los animales.','The great piwüchen, winged serpent of the southern rivers. Its whistle dries the animals.'],
@@ -343,7 +343,7 @@ function trafkintuTalk(){
 
 /* builder steps added to the five trawün lessons */
 [['lof',0,'küdaw- termina en consonante: -ymi se vuelve -imi. Küdawimi, tú trabajas.','küdaw- ends in a consonant: -ymi becomes -imi. Küdawimi, you work.'],
- ['n_lof',1,'-yngu: ellos dos. Amuyngu, ellos dos van.','-yngu: the two of them. Amuyngu, the two of them go.'],
+ ['n_lof',1,'-ingu: ellos dos. Amuingu, ellos dos van.','-ingu: the two of them. Amuingu, the two of them go.'],
  ['p_lof',2,'Primero -la- (no), después -a- (futuro): amu-la-a-n. Entre las dos a aparece una y: amulayan.','First -la- (not), then -a- (future): amu-la-a-n. Between the two a\'s a y appears: amulayan.'],
  ['w_lof',5,'Chumül pregunta «cuándo», y amuaymi es «irás»: Chumül amuaymi?','Chumül asks "when", and amuaymi is "you will go": Chumül amuaymi?'],
  ['e_lof',3,'-ke- va justo antes de la persona: amu-ke-ymi, amukeymi.','-ke- goes right before the person: amu-ke-ymi, amukeymi.']].forEach(([id,k,es,en])=>{

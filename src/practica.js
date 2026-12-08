@@ -22,14 +22,14 @@ const STONE_RULE={
   negfut:['No + futuro: -la- + -a- = -laya-. amulayan «no iré».','Not + future: -la- + -a- = -laya-. amulayan "I will not go".'],
   dirmo:['-me- = ir allá a hacer algo; -pa- = venir acá a hacer algo: ipan «vine a comer».','-me- = go over there to do something; -pa- = come here to do something: ipan "I came here to eat".'],
   rke:['-rke- = dicen que, o ¡resulta que!: amurkey «dicen que se fue».','-rke- = they say, or it turns out!: amurkey "they say he left".'],
-  ngoyst:['Repasa: -la- niega, ñi es «su», -iñ es «nosotros (muchos)», -yngün es «ellos (muchos)».','Review: -la- negates, ñi is "his / her", -iñ is "we (many)", -yngün is "they (many)".'],
+  ngoyst:['Repasa: -la- niega, ñi es «su», -iñ es «nosotros (muchos)», -ingün es «ellos (muchos)».','Review: -la- negates, ñi is "his / her", -iñ is "we (many)", -ingün is "they (many)".'],
   quest:['chem = qué, iney = quién, chew = dónde, chumül = cuándo.','chem = what, iney = who, chew = where, chumül = when.'],
-  du:['Para dos: -yu (nosotros dos), -ymu (ustedes dos), -yngu (ellos dos). Después de consonante va una -i-: küdaw-i-yu.','For two: -yu (we two), -ymu (you two), -yngu (they two). After a consonant add an -i-: küdaw-i-yu.'],
+  du:['Para dos: -yu (nosotros dos), -ymu (ustedes dos), -ingu (ellos dos). Después de consonante va una -i-: küdaw-i-yu.','For two: -yu (we two), -ymu (you two), -ingu (they two). After a consonant add an -i-: küdaw-i-yu.'],
   fe:['-fe = la persona que lo hace: challwafe «pescador», küdawfe «trabajador».','-fe = the person who does it: challwafe "fisher", küdawfe "worker".'],
   fu:['-fu- = así era antes: kümelefun «estaba bien», kimfuymi «tú sabías».','-fu- = it used to be so: kümelefun "I was well", kimfuymi "you knew".'],
   kead:['Con varios, el adjetivo lleva -ke: pichike ruka «casas chicas», fütrake kawellu «caballos grandes».','With several, the adjective takes -ke: pichike ruka "little houses", fütrake kawellu "big horses".'],
   num2:['pataka = 100, warangka = 1000; primero va cuántos: küla warangka = 3000, epu pataka = 200.','pataka = 100, warangka = 1000; how many comes first: küla warangka = 3000, epu pataka = 200.'],
-  plur:['Para tres o más: -yngün (ellos), -ymün (ustedes), -iñ (nosotros). Para dos: -yngu (ellos dos).','For three or more: -yngün (they), -ymün (you), -iñ (we). For two: -yngu (they two).']};
+  plur:['Para tres o más: -ingün (ellos), -ymün (ustedes), -iñ (nosotros). Para dos: -ingu (ellos dos).','For three or more: -ingün (they), -ymün (you), -iñ (we). For two: -ingu (they two).']};
 function ruleLine(id){const r=STONE_RULE[id];return r?N(r[0],r[1]):null}
 stoneTalk=function(id){
   const st=STONES[id],sf=M.pz?'pz:'+CUR+':st':'pz:'+CUR;
@@ -132,7 +132,7 @@ const KT_ITEMS=[
   ['B4','tx',{es:'No voy a ir.',en:'I will not go.'},['amulayan','iñche amulayan']],['B5','tx',{es:'¡No vayas! (a una persona)',en:"Don't go! (to one person)"},['amukilnge']],
   ['B6','tx',{es:'Dame pan.',en:'Give me bread.'},['elumuen kofke','kofke elumuen']],['B7','tx',{es:'¡Vengan! (a dos personas)',en:'Come! (to two people)'},['küpamu']],
   ['B8','tx',{es:'Tengo veinte años.',en:'I am twenty years old.'},['epu mari tripantu nien','iñche epu mari tripantu nien']],
-  ['C1','tx',{m:'Pu wentru ___ (amu-)',es:'Los hombres van.',en:'The men go.'},['amuyngün']],['C2','tx',{m:'Epu domo ___ (küpa-)',es:'Dos mujeres vienen.',en:'Two women come.'},['küpayngu']],
+  ['C1','tx',{m:'Pu wentru ___ (amu-)',es:'Los hombres van.',en:'The men go.'},['amuingün']],['C2','tx',{m:'Epu domo ___ (küpa-)',es:'Dos mujeres vienen.',en:'Two women come.'},['küpaingu']],
   ['C3','tx',{m:'Iñchiw ___ (küdaw-)',es:'Nosotros dos trabajamos.',en:'We two work.'},['küdawiyu']],['C4','tx',{m:'Iñchiñ ___ (amu-)',es:'Nosotros (tres o más) vamos.',en:'We (three or more) go.'},['amuiñ']],
   ['C5','tx',{m:'___ (umawtu-)',es:'Ella está durmiendo.',en:'She is sleeping.'},['umawtuley']],['C6','tx',{m:'___ (mapudungu-)',es:'Antes hablaba mapudungun.',en:'I used to speak Mapudungun.'},['mapudungukefun']],
   ['D1','mc',{m:'amuy → amurkey',es:'¿Qué agrega -rke-?',en:'What does -rke- add?'},[['dicen que / resulta que','they say / it turns out'],['futuro','future'],['negación','negation'],['costumbre','habit']]],
@@ -276,7 +276,7 @@ function kinTreeShow(after,back){const male=!S.fem,en=enL();
   say(ls,()=>{kinHide();(after||back||(()=>{}))()})}
 function kinTree(){const en=enL();
   const hi=[L('Kuyfi lawal','Mari mari, '+nm()+'.','Un lawal enorme, más viejo que todos los lof, abre dos ojos tranquilos en la corteza.','A huge lawal, older than every lof, opens two calm eyes in its bark.'),
-    L('Kuyfi lawal','Kimniefimi am tami tuwün? Kimniefimi tami pu che?','¿Conoces de dónde vienes? ¿Conoces a tu gente?','Do you know where you come from? Do you know your people?')];
+    L('Kuyfi lawal','Kimniefimi am tami tuwün? Kimniefimi am tami pu che?','¿Conoces de dónde vienes? ¿Conoces a tu gente?','Do you know where you come from? Do you know your people?')];
   if(S.flags.kinTree)return say([L('Kuyfi lawal','Mari mari, '+nm()+'.','Las ramas se mueven sin viento. ¿Repasamos tu familia, o me preguntas tú?','The branches move without wind. Shall we go over your family, or will you quiz yourself?')],()=>
     choose({m:'Kuyfi lawal',es:'¿Qué haces?',en:'What do you do?'},[{m:en?'Go over it again':'Repasar otra vez',v:'r'},{m:en?'Answer its questions':'Responder sus preguntas',v:'q'},{m:en?'Family by marriage':'Familia política',g:en?'In-laws: llalla, nanüng, ngillañ...':'Suegros y cuñados: llalla, nanüng, ngillañ...',v:'p'},{m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
       if(v==='r')kinTreeShow();else if(v==='q')kinQuiz();else if(v==='p')kinInlaw()},true));
@@ -333,7 +333,7 @@ function kinInlaw(){const en=enL();kinHide();
   if(!bl){R(c,sx+4,ey,3,3,'#fff2b0');R(c,sx+10,ey,3,3,'#fff2b0');R(c,sx+5,ey+1,1,1,'#2a1408');R(c,sx+11,ey+1,1,1,'#2a1408')}else{R(c,sx+4,ey+1,3,1,'#2a1408');R(c,sx+10,ey+1,3,1,'#2a1408')}
   R(c,sx+6,ey+6,5,1,'#2a1408');R(c,sx+7,ey+7,3,1,'#2a1408');
   c.globalAlpha=.07+.05*Math.sin(frame/24);ell(c,sx+8,sy-30,22,18,'#fff6c8');c.globalAlpha=1}})();
-MAPS.w_mawida.ents.push({id:'kuyfilawal',kind:'npc',look:'kuyfilawal',x:18,y:2,dir:'down',fixed:1,talk:()=>kinTree(),bub:['Kimniefimi am tami tuwün?','Kimniefimi tami pu che?']});
+MAPS.w_mawida.ents.push({id:'kuyfilawal',kind:'npc',look:'kuyfilawal',x:18,y:2,dir:'down',fixed:1,talk:()=>kinTree(),bub:['Kimniefimi am tami tuwün?','Kimniefimi am tami pu che?']});
 /* nd3 stone puzzle (Brandon, Nov 30): the youngest stone is the player, so a father's word: fotüm for a boy, ñawe for a girl */
 (function(){const t=MAPS.nd3&&MAPS.nd3.pz&&MAPS.nd3.pz.tiles['16,1'];if(t)Object.defineProperty(t,'lab',{get:()=>S&&S.fem?'ñawe':'fotüm',configurable:true});
   const h=MAPS.nd3&&MAPS.nd3.pz;if(h)h.hint={get es(){return 'Pista: de joven a viejo. «Tañi chaw ñi chaw» es mi laku, el chaw de mi chaw. Y para tu chaw, tú eres su '+(S&&S.fem?'ñawe (su hija).':'fotüm (su hijo).')},

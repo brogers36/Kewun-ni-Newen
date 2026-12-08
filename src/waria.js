@@ -218,7 +218,7 @@ function radioTune(){
 
 /* ---------- district 2: the Metro (pu mapuche ñi ngamleftripael) ---------- */
 function metroWorkerTalk(){
-  if(S.flags.sw2)return say([L('Trabajador','Mari mari! Kiñekiñe akuyngün.','¡Hola! Van llegando de a uno.','Hello! They keep arriving one by one.'),N('«Los jueves, en la ruka urbana, se juntan los que encontraste. Y cada semana llega uno más.»','"On Thursdays, at the urban ruka, the people you found get together. And every week one more arrives."')]);
+  if(S.flags.sw2)return say([L('Trabajador','Mari mari! Kiñekiñe akuingün.','¡Hola! Van llegando de a uno.','Hello! They keep arriving one by one.'),N('«Los jueves, en la ruka urbana, se juntan los que encontraste. Y cada semana llega uno más.»','"On Thursdays, at the urban ruka, the people you found get together. And every week one more arrives."')]);
   say([L('Trabajador','Mari mari, '+addr(false)+'.','Hola.','Hello.'),
     N('«Trabajo en el metro hace treinta años. Por aquí pasa media ciudad, y en media ciudad hay gente que habla mapudungun. Pero cada uno cree que es el único.»','"I have worked in the metro for thirty years. Half the city passes through here, and in half the city there are people who speak Mapudungun. But each one believes they are the only one."'),
     N('«Allá abajo, en los andenes y en la línea vieja, hay hablantes perdidos entre la gente. Encuéntralos. Y si puedes, ponle nombre a las estaciones: aquí se nos olvidó cómo se llamaban.»','"Down there, on the platforms and the old line, there are speakers lost among the crowd. Find them. And if you can, name the stations: here we forgot what they were called."')])}
