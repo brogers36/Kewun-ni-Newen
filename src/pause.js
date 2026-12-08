@@ -165,9 +165,9 @@ function vocabLines(){
 const BOOK={
   pers:{m:'Iñche, eymi, fey...',es:'Personas (presente)',en:'Persons (present)',lines:[
     N('Ejemplo con pe- ("ver"), que termina en vocal:','Example with pe- ("see"), which ends in a vowel:'),
-    L('','iñche pen · eymi peymi · fey pey','yo veo · tú ves · él/ella ve','I see · you see · he/she sees'),
-    L('','iñchiu peyu · eymu peymu · feyengu peingu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
-    L('','iñchiñ peiñ · eymün peymün · feyengün peingün','nosotros vemos · ustedes ven · ellos ven','we see · you all see · they see'),
+    L('','iñche pen · eymi peimi · fey pey','yo veo · tú ves · él/ella ve','I see · you see · he/she sees'),
+    L('','iñchiu peyu · eymu peimu · feyengu peingu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
+    L('','iñchiñ peiñ · eymün peimün · feyengün peingün','nosotros vemos · ustedes ven · ellos ven','we see · you all see · they see'),
     N('Si la raíz termina en consonante, se agrega -i- o -ü-. Ejemplo con kon- ("entrar"):','If the root ends in a consonant, -i- or -ü- is added. Example with kon- ("enter"):'),
     L('','iñche konün · eymi konimi · fey koni','yo entro · tú entras · él/ella entra','I enter · you enter · he/she enters'),
     L('','feyengu koningu · feyengün koningün','ellos dos entran · ellos entran','they two enter · they enter')]},
@@ -195,7 +195,7 @@ const BOOK={
     N('Sin -a-, el verbo puede contar lo que pasa o lo que ya pasó; con -a-, lo que todavía no pasa.','Without -a-, the verb can tell what happens or what already happened; with -a-, what has not happened yet.')]},
   quest:{m:'Chem, iney, chew...',es:'Preguntas',en:'Questions',lines:[
     L('','chem · iney · chew · chumül · chunten','qué · quién · dónde · cuándo · cuánto','what · who · where · when · how much'),
-    L('','Chem pimi? · Iney am ta eymi? · Chew amuaymi?','¿Qué dijiste? · ¿Quién eres? · ¿A dónde irás?','What did you say? · Who are you? · Where will you go?')]},
+    L('','Chem pimi? · Iney am ta eymi? · Chew amuaimi?','¿Qué dijiste? · ¿Quién eres? · ¿A dónde irás?','What did you say? · Who are you? · Where will you go?')]},
   fe:{m:'-fe',es:'Los oficios',en:'Trades and doers',lines:[
     N('-fe convierte una acción en la persona que la hace, como «-dor» en español:','-fe turns an action into the person who does it, like "-er" in English:'),
     L('','challwan → challwafe','pescar → pescador(a)','to fish → fisher'),
@@ -205,7 +205,7 @@ const BOOK={
     L('','lawentun → lawentuchefe','dar remedios → persona que sana con lawen','to heal with remedies → healer')]},
   ke:{m:'-ke-',es:'Lo que se hace siempre',en:'What is always done',lines:[
     N('-ke- va antes de la terminación de persona y dice lo que se hace siempre, por costumbre. Ejemplo con pe- ("ver"):','-ke- goes before the person ending and says what is always done, as a habit. Example with pe- ("see"):'),
-    L('','peken · pekeymi · pekey','yo veo siempre · tú ves siempre · él/ella ve siempre','I always see · you always see · he/she always sees'),
+    L('','peken · pekeimi · pekey','yo veo siempre · tú ves siempre · él/ella ve siempre','I always see · you always see · he/she always sees'),
     L('','pekeingu · pekeingün','ellos dos ven siempre · ellos ven siempre','they two always see · they always see')]},
   seasons:{m:'Pewü, walüng...',es:'Las estaciones',en:'The seasons',lines:[
     L('','pewü · walüng · rimü · pukem','primavera · verano · otoño · invierno','spring · summer · autumn · winter'),
@@ -216,11 +216,11 @@ const BOOK={
     N('Con -ke- se dice lo que pasaba siempre: pekefun, «yo veía».','With -ke- you say what always happened: pekefun, «I used to see».')]},
   neg:{m:'-la-',es:'Negación',en:'Negation',lines:[
     N('-la- va antes de la terminación de persona y niega el verbo.','-la- goes before the person ending and negates the verb.'),
-    L('','pelan · pelaymi · pelay','no veo · no ves · no ve','I do not see · you do not see · he/she does not see'),
-    L('','konlan · konlaymi · konlay','no entro · no entras · no entra','I do not enter · you do not enter · he/she does not enter')]},
+    L('','pelan · pelaimi · pelay','no veo · no ves · no ve','I do not see · you do not see · he/she does not see'),
+    L('','konlan · konlaimi · konlay','no entro · no entras · no entra','I do not enter · you do not enter · he/she does not enter')]},
   fut:{m:'-a-',es:'Futuro',en:'Future',lines:[
     N('-a- marca lo que todavía no pasa: lo que vas a hacer.','-a- marks what has not happened yet: what you are going to do.'),
-    L('','pean · peaymi · peay','veré · verás · verá','I will see · you will see · he/she will see'),
+    L('','pean · peaimi · peay','veré · verás · verá','I will see · you will see · he/she will see'),
     L('','ngillayafiñ · ngillalayafiñ','lo voy a comprar · no lo voy a comprar','I will buy it · I will not buy it')]},
   imp:{m:'-nge, -mu, -mün, -kil-',es:'Órdenes (imperativo)',en:'Commands (imperative)',lines:[
     L('','amutunge · amutumu · amutumün','¡vete! (a uno) · (a dos) · (a tres o más)','go away! (to one) · (to two) · (to three or more)'),

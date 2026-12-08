@@ -266,7 +266,7 @@ function drawLanScene(c,L){
     for(let k=0;k<30;k++){const p=((frame*1.4+k*29)%160)/160;R(c,Math.round(LW*.5+Math.sin(k*1.3+p*5)*90*(1-p)+p*LW*.42),Math.round(136-p*124),k%3?2:1,k%3?2:1,'rgba(255,236,160,'+(1-p).toFixed(2)+')')}
     const g2=c.createRadialGradient(LW*.5,130,10,LW*.5,130,LW*.7);g2.addColorStop(0,'rgba(255,220,140,.18)');g2.addColorStop(1,'rgba(255,200,100,0)');c.fillStyle=g2;c.fillRect(0,0,LW,LH);c.restore()}
   else{ // Mapudungun words crumbling and falling into the fog, ash in the air
-    const W=['mari mari','chumleymi','kümelen','chaltu may','pewkayael','newen','ruka','lafken','mapu'];
+    const W=['mari mari','chumleimi','kümelen','chaltu may','pewkayael','newen','ruka','lafken','mapu'];
     for(let k=0;k<W.length;k++){const p=((frame*.6+k*37)%180)/180,x=LW*(.1+.8*((k*41)%W.length)/W.length)+Math.sin(p*9+k)*3,y=24+p*90;
       const cut=Math.floor(W[k].length*Math.max(0,p-.35)/.65),w=W[k].slice(0,W[k].length-cut);   // the words lose their letters as they fall
       if(w)OV.push(()=>txt(w,x,y,'rgba(220,224,236,'+(Math.max(0,.85-p)).toFixed(2)+')',11,'center'))}

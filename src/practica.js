@@ -15,7 +15,7 @@ function enL(){return S&&S.gloss==='en'}
 
 /* ---------- 1. stones ---------- */
 const STONE_RULE={
-  conj:['La terminación dice quién lo hace: -n yo, -ymi tú, -y él o ella (después de consonante: -ün, -imi, -i).','The ending says who does it: -n I, -ymi you, -y he or she (after a consonant: -ün, -imi, -i).'],
+  conj:['La terminación dice quién lo hace: -n yo, -imi tú, -y él o ella (después de consonante: -ün, -imi, -i; -imi no cambia).','The ending says who does it: -n I, -imi you, -y he or she (after a consonant: -ün, -imi, -i; -imi does not change).'],
   neg:['-la- niega el verbo: amun «voy» → amulan «no voy».','-la- negates the verb: amun "I go" → amulan "I do not go".'],
   poss:['tañi = mi (o su, según el contexto), tami = tu, ñi = su; para «nuestro» de muchos, tayiñ.','tañi = my (or his / her, by context), tami = your, ñi = his or her; for "our" (many), tayiñ.'],
   kin:['Lado del papá: laku (su papá) y kuku (su mamá). Lado de la mamá: cheche (su papá) y chuchu (su mamá).','Father\'s side: laku (his father) and kuku (his mother). Mother\'s side: cheche (her father) and chuchu (her mother).'],
@@ -24,12 +24,12 @@ const STONE_RULE={
   rke:['-rke- = dicen que, o ¡resulta que!: amurkey «dicen que se fue».','-rke- = they say, or it turns out!: amurkey "they say he left".'],
   ngoyst:['Repasa: -la- niega, ñi es «su», -iñ es «nosotros (muchos)», -ingün es «ellos (muchos)».','Review: -la- negates, ñi is "his / her", -iñ is "we (many)", -ingün is "they (many)".'],
   quest:['chem = qué, iney = quién, chew = dónde, chumül = cuándo.','chem = what, iney = who, chew = where, chumül = when.'],
-  du:['Para dos: -yu (nosotros dos), -ymu (ustedes dos), -ingu (ellos dos). Después de consonante va una -i-: küdaw-i-yu.','For two: -yu (we two), -ymu (you two), -ingu (they two). After a consonant add an -i-: küdaw-i-yu.'],
+  du:['Para dos: -yu (nosotros dos), -imu (ustedes dos), -ingu (ellos dos). Después de consonante va una -i-: küdaw-i-yu.','For two: -yu (we two), -imu (you two), -ingu (they two). After a consonant add an -i-: küdaw-i-yu.'],
   fe:['-fe = la persona que lo hace: challwafe «pescador», küdawfe «trabajador».','-fe = the person who does it: challwafe "fisher", küdawfe "worker".'],
-  fu:['-fu- = así era antes: kümelefun «estaba bien», kimfuymi «tú sabías».','-fu- = it used to be so: kümelefun "I was well", kimfuymi "you knew".'],
+  fu:['-fu- = así era antes: kümelefun «estaba bien», kimfuimi «tú sabías».','-fu- = it used to be so: kümelefun "I was well", kimfuimi "you knew".'],
   kead:['Con varios, el adjetivo lleva -ke: pichike ruka «casas chicas», fütrake kawellu «caballos grandes».','With several, the adjective takes -ke: pichike ruka "little houses", fütrake kawellu "big horses".'],
   num2:['pataka = 100, warangka = 1000; primero va cuántos: küla warangka = 3000, epu pataka = 200.','pataka = 100, warangka = 1000; how many comes first: küla warangka = 3000, epu pataka = 200.'],
-  plur:['Para tres o más: -ingün (ellos), -ymün (ustedes), -iñ (nosotros). Para dos: -ingu (ellos dos).','For three or more: -ingün (they), -ymün (you), -iñ (we). For two: -ingu (they two).']};
+  plur:['Para tres o más: -ingün (ellos), -imün (ustedes), -iñ (nosotros). Para dos: -ingu (ellos dos).','For three or more: -ingün (they), -imün (you), -iñ (we). For two: -ingu (they two).']};
 function ruleLine(id){const r=STONE_RULE[id];return r?N(r[0],r[1]):null}
 stoneTalk=function(id){
   const st=STONES[id],sf=M.pz?'pz:'+CUR+':st':'pz:'+CUR;
@@ -80,7 +80,7 @@ const FIREW=[
   ['tromü','nube','cloud'],['wangülen','estrella','star'],['menoko','humedal, vertiente','wetland, spring'],['foye','canelo (árbol)','canelo (a tree)'],['wampo','canoa','canoe'],
   ['kürüf','viento','wind'],['lelfün','pampa, llano','plain, grassland'],['kultrung','tambor ceremonial','ceremonial drum'],['kuwü','mano','hand'],['kachilla','trigo','wheat'],
   ['rayen','flor','flower'],['lewfü','río','river'],['trarilonko','cinta tejida para la cabeza','woven headband'],['ngülliw','piñones','pewen nuts'],
-  ['Tunten tripantu nieymi?','¿Cuántos años tienes?','How old are you?'],['Wüle ka ngürekayan.','Mañana seguiré tejiendo.','Tomorrow I will keep weaving.'],
+  ['Tunten tripantu nieimi?','¿Cuántos años tienes?','How old are you?'],['Wüle ka ngürekayan.','Mañana seguiré tejiendo.','Tomorrow I will keep weaving.'],
   ['Mamüll yemekefiñ ruka mew.','Llevo leña a la casa.','I am carrying firewood home.'],['Mawünay.','Va a llover.','It is going to rain.']];
 const FIREW_RX=FIREW.map(w=>[w,new RegExp('(^|[^\\p{L}])'+w[0].toLowerCase().replace(/[.?¿!¡]/g,'').replace(/[-/\\^$*+()[\]{}|]/g,'\\$&')+'([^\\p{L}]|$)','u')]);
 function fwScan(lines){if(!S||!Array.isArray(lines))return;S.fw=S.fw||{};
@@ -110,7 +110,7 @@ function ktDue(){if(!S||!S.flags||S.flags.ktOff)return null;const done=s=>(S.kte
   if(S.flags.won&&!done('final'))return 'final';if(S.flags.ngen&&!done('lafkenche'))return 'lafkenche';if(S.flags.intro&&!done('inicio'))return 'inicio';return null}
 fireSave=function(){
   S.hp=maxHP();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  const ls=[L('','Kütral mew ürkütuymi.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
+  const ls=[L('','Kütral mew ürkütuimi.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
   S.fireN=(S.fireN||0)+1;const n=S.fireN,due=n>=(S.ktAt||0)?ktDue():null;   /* review and test offers come every 6th rest, not every rest (Brandon) */
   say(ls,()=>{
     if(due)return choose({es:'Junto al fuego: ¿haces la prueba de kimün? Son 38 preguntas, unos 10 minutos. Sirve para ver cuánto aprendes.',en:'By the fire: do you take the kimün test? It is 38 questions, about 10 minutes. It shows how much you are learning.'},

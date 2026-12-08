@@ -24,7 +24,7 @@ function nicoTalk(){const en=S.gloss==='en';
       if(!v)return say([L('Nico','','«Ya, aquí te espero. Mari mari... mari mari...»','"OK, I\'ll wait here. Mari mari... mari mari..."')]);
       S.flags.nico_q=1;persist();
       convo([{q:N('Primero, el saludo al llegar donde el lonko.','First, the greeting when he reaches the lonko.'),o:['Mari mari, lonko.','Pewkayael, lonko.','Chaltu may, lonko.'],a:'Mari mari, lonko.',hint:['Pewkayael es para despedirse y chaltu may para dar las gracias. Al llegar se dice mari mari.','Pewkayael is for leaving and chaltu may is for thanking. On arriving you say mari mari.']},
-        {q:N('Ahora su nombre: «Me llamo Nico».','Now his name: "My name is Nico".'),o:['Iñche Nico pingen.','Eymi Nico pingeymi.','Fey Nico pingey.'],a:'Iñche Nico pingen.',hint:['Habla de sí mismo: iñche ... pingen.','He is talking about himself: iñche ... pingen.']},
+        {q:N('Ahora su nombre: «Me llamo Nico».','Now his name: "My name is Nico".'),o:['Iñche Nico pingen.','Eymi Nico pingeimi.','Fey Nico pingey.'],a:'Iñche Nico pingen.',hint:['Habla de sí mismo: iñche ... pingen.','He is talking about himself: iñche ... pingen.']},
         {q:N('Y de dónde viene: «Soy de Santiago».','And where he comes from: "I am from Santiago".'),o:['Santiago tuwün.','Santiago pingen.','Santiago amuan.'],a:'Santiago tuwün.',hint:['tuwün dice de dónde vienes; pingen, cómo te llamas; amuan, adónde vas a ir.','tuwün says where you come from; pingen, what you are called; amuan, where you will go.']}],()=>{
         S.flags.nico_t=1;persist();sfx('lvl');ents=ents.filter(e=>e.id!=='nico');
         say([L('Nico','Mari mari, lonko. Iñche Nico pingen. Santiago tuwün.','Lo repite tres veces, cada vez más seguro.','He says it three times, more sure of himself each time.'),
@@ -68,11 +68,11 @@ function nachoTalk(){const en=S.gloss==='en';
     choose(L('Nacho','','¿Lo ayudas con el audio?','Help him with the message?'),[{m:'May',g:en?'Yes, let us record it':'Sí, grabemos',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
       if(!v)return say([L('Nacho','','«Ya, aquí sigo. ¿Cómo era... mari mari?»','"OK, I\'m still here. How did it go... mari mari?"')]);
       convo([{q:N('Primero, saludarla.','First, greet her.'),o:['Mari mari, chuchu!','Pewkayael, chuchu!','Chaltu may, chuchu!'],a:'Mari mari, chuchu!',hint:['Para saludar: mari mari.','To greet: mari mari.']},
-        {q:N('Después, preguntarle cómo está.','Then, ask her how she is.'),o:['Chumleymi?','Kümelen.','Chew müleymi?'],a:'Chumleymi?',hint:['¿Cómo estás?: chumleymi. Kümelen es la respuesta.','How are you?: chumleymi. Kümelen is the answer.']},
+        {q:N('Después, preguntarle cómo está.','Then, ask her how she is.'),o:['Chumleimi?','Kümelen.','Chew müleimi?'],a:'Chumleimi?',hint:['¿Cómo estás?: chumleimi. Kümelen es la respuesta.','How are you?: chumleimi. Kümelen is the answer.']},
         {q:N('Ahora, darle las gracias por las sopaipillas.','Now, thank her for the sopaipillas.'),o:['Chaltu may!','Mari mari!','Pewkayael!'],a:'Chaltu may!',hint:['Para agradecer: chaltu may.','To thank: chaltu may.']},
         {q:N('Y despedirse.','And say goodbye.'),o:['Pewkayael!','Chaltu may!','Kümelen.'],a:'Pewkayael!',hint:['Para despedirse: pewkayael.','To say goodbye: pewkayael.']}],()=>{
         S.flags.nacho_d=1;S.gold+=60;persist();sfx('lvl');
-        say([L('Nacho','Mari mari, chuchu! Chumleymi? Chaltu may! Pewkayael!','Graba, escucha, borra, vuelve a grabar. A la tercera queda conforme y lo manda.','He records, listens, deletes, records again. On the third try he is happy and sends it.'),
+        say([L('Nacho','Mari mari, chuchu! Chumleimi? Chaltu may! Pewkayael!','Graba, escucha, borra, vuelve a grabar. A la tercera queda conforme y lo manda.','He records, listens, deletes, records again. On the third try he is happy and sends it.'),
           N('El celular vibra casi al tiro: la chuchu le contesta con un audio de cinco minutos. Nacho se ríe y se pone colorado.','The phone buzzes almost at once: his chuchu answers with a five-minute voice message. Nacho laughs and turns red.'),
           L('Nacho','Chaltu may, '+addr(false)+'!','«Toma, para ti: yo invito las sopaipillas la próxima vez.»','"Here, this is for you: the sopaipillas are on me next time."'),
           L('','+'+numW(60)+' ngülliw','Ganas '+numP(60)+' ngülliw.','You get '+numP(60)+' ngülliw.')])},'Nacho (audio)')},true,true))}

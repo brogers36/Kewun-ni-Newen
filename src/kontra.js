@@ -1,15 +1,15 @@
 /* ======================================================================
    Contra (Nov 30): sometimes a wekufü talks back when you tell it to go away.
    It refuses in the negative future ("Amutulayan!", I will not go!), and you may answer it in the future
-   with the right person and number ("Amutuaymi!", you WILL go!). Right: your command hits twice as hard.
+   with the right person and number ("Amutuaimi!", you WILL go!). Right: your command hits twice as hard.
    Wrong: the command is lost. Or let it be: the command lands at half strength.
    It only happens on amutu- commands, at most once per fight, about one fight in five, never in the tutorial
    or against bosses, so the fights stay quick. New Mapudungun forms are logged in docs/review.md (⚠).
    ====================================================================== */
 const KONTRA={   // by how many speak back: [their line, gloss es, gloss en, right answer, two wrong answers]
-  1:['Amutulayan!','¡No me voy a ir!',"I won't go!",['Amutuaymi!','¡Te vas a ir!','You will go!'],[['Amutulaymi!','No te vas.','You are not going.'],['Amutuaymu!','Ustedes dos se van a ir.','You two will go.']]],
-  2:['Amutulayayu!','¡No nos vamos a ir (los dos)!',"We two won't go!",['Amutuaymu!','¡Ustedes dos se van a ir!','You two will go!'],[['Amutuaymün!','Ustedes (muchos) se van a ir.','You (many) will go.'],['Amutulaymu!','Ustedes dos no se van.','You two are not going.']]],
-  3:['Amutulayaiñ!','¡No nos vamos a ir!',"We won't go!",['Amutuaymün!','¡Ustedes se van a ir!','You (many) will go!'],[['Amutuaymu!','Ustedes dos se van a ir.','You two will go.'],['Amutulaymün!','Ustedes no se van.','You are not going.']]]};
+  1:['Amutulayan!','¡No me voy a ir!',"I won't go!",['Amutuaimi!','¡Te vas a ir!','You will go!'],[['Amutulaimi!','No te vas.','You are not going.'],['Amutuaimu!','Ustedes dos se van a ir.','You two will go.']]],
+  2:['Amutulayayu!','¡No nos vamos a ir (los dos)!',"We two won't go!",['Amutuaimu!','¡Ustedes dos se van a ir!','You two will go!'],[['Amutuaimün!','Ustedes (muchos) se van a ir.','You (many) will go.'],['Amutulaimu!','Ustedes dos no se van.','You two are not going.']]],
+  3:['Amutulayaiñ!','¡No nos vamos a ir!',"We won't go!",['Amutuaimün!','¡Ustedes se van a ir!','You (many) will go!'],[['Amutuaimu!','Ustedes dos se van a ir.','You two will go.'],['Amutulaimün!','Ustedes no se van.','You are not going.']]]};
 function kontraOk(r,kil,tg,ei){
   if(r!=='amutu'||kil||!B||!B.o||B.o.tut||B.o.boss||B.o.final||B.o.mini||B.ctr)return false;
   if(!S.flags.intro||(S.lvl||1)<3||ROOTS[r].imp)return false;   // nobody to talk back to an impersonal wish
@@ -24,9 +24,9 @@ function kontraOk(r,kil,tg,ei){
     const who=coll&&n>1?(en?'The wekufü':'Los wekufü')+' ('+n+')':(coll?al[0]:B.en[tg]).label;
     const form=r+ENDS[ei],vg=VG[r];
     const lines=[L(S.name,form+'!',vg.es[ei],vg.en[ei]),L(who,K[0],K[1],K[2])];
-    const cnt=n===1?(en?'one':'uno'):n===2?(en?'two':'dos'):(en?'three or more':'tres o más'),end=n===1?'-ymi':n===2?'-ymu':'-ymün';
-    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Su «-la-» quiere decir «no». Respóndele sin el -la-: con -a- (futuro) dile que SÍ se va a ir. Para uno -ymi, para dos -ymu, para tres o más -ymün. Aquí son '+cnt+': '+end+'. Si aciertas, tu orden pega el doble.',
-      'It talks back! Its "-la-" means "not". Answer without the -la-: with -a- (future) tell it that it WILL go. For one -ymi, for two -ymu, for three or more -ymün. Here there are '+cnt+': '+end+'. Get it right and your command hits twice as hard.'));
+    const cnt=n===1?(en?'one':'uno'):n===2?(en?'two':'dos'):(en?'three or more':'tres o más'),end=n===1?'-imi':n===2?'-imu':'-imün';
+    if(!S.flags.ctr1)lines.push(N('¡Te contesta! Su «-la-» quiere decir «no». Respóndele sin el -la-: con -a- (futuro) dile que SÍ se va a ir. Para uno -imi, para dos -imu, para tres o más -imün. Aquí son '+cnt+': '+end+'. Si aciertas, tu orden pega el doble.',
+      'It talks back! Its "-la-" means "not". Answer without the -la-: with -a- (future) tell it that it WILL go. For one -imi, for two -imu, for three or more -imün. Here there are '+cnt+': '+end+'. Get it right and your command hits twice as hard.'));
     else if(!S.flags['ctrN'+n])lines.push(N('Son '+cnt+'. Sin -la-, con -a-: '+end+'.','There are '+cnt+'. No -la-, with -a-: '+end+'.'));
     say(lines,()=>{S.flags.ctr1=1;S.flags['ctrN'+n]=1;
       const hint=S.hints&&!S.hm,plain=t=>t.replace(/^[¡!]+|[!.]+$/g,''),opts=shuf([K[3]].concat(K[4])).map(o=>({m:o[0],g:hint?plain(en?o[2]:o[1]):'',v:o[0]}));

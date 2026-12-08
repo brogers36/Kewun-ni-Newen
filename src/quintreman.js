@@ -48,7 +48,7 @@ function nicolasaTalk(){const en=S.gloss==='en';
     choose(L(NQ,'','¿Aprendes con ella?','Learn it with her?'),[{m:'May',g:en?'Yes, teach me':'Sí, enséñeme',v:1},{m:'Wüla feman',g:en?'Later':'Después',v:0}],v=>{
       if(!v)return say([L(NQ,'','«Aquí voy a estar. Yo no me muevo.»','"I will be here. I am not moving."')]);
       convo([{q:N('«No me voy a ir.»','"I am not going to leave."'),o:['Amutulayan.','Amutuan.','Amutulan.'],a:'Amutulayan.',hint:['Amutuan es «me voy a ir» y amutulan, «no me fui». Para «no me voy a ir» van las dos: amutu-la-a-n, amutulayan.','Amutuan is "I will go" and amutulan, "I did not go". For "I will not go" you need both: amutu-la-a-n, amutulayan.']},
-        {q:N('«Me quedo aquí.»','"I am staying here."'),o:['Mülekayan faw.','Mülekaymi faw.','Amutuan.'],a:'Mülekayan faw.',hint:['Habla de sí misma: la -n es «yo». Mülekaymi es «tú te vas a quedar», y amutuan, «me voy a ir»: justo lo contrario.','She is talking about herself: -n is "I". Mülekaymi is "you will stay", and amutuan, "I will leave": just the opposite.']},
+        {q:N('«Me quedo aquí.»','"I am staying here."'),o:['Mülekayan faw.','Mülekaimi faw.','Amutuan.'],a:'Mülekayan faw.',hint:['Habla de sí misma: la -n es «yo». Mülekaimi es «tú te vas a quedar», y amutuan, «me voy a ir»: justo lo contrario.','She is talking about herself: -n is "I". Mülekaimi is "you will stay", and amutuan, "I will leave": just the opposite.']},
         {q:N('«Esta es nuestra tierra.»','"This is our land."'),o:['Tüfa ta taiñ mapu.','Tüfa ta tami mapu.','Tüfa ta tamün mapu.'],a:'Tüfa ta taiñ mapu.',hint:['Taiñ es «nuestra»; tami es «tu» y tamün, «de ustedes».','Taiñ is "our"; tami is "your" and tamün, "your (plural)".']}],()=>{
         S.flags.nq_l=1;persist();sfx('ok');
         say([L(NQ,'Amutulayan. Mülekayan faw. Tüfa ta taiñ mapu.','No me voy a ir. Me quedo aquí. Esta es nuestra tierra.','I am not leaving. I am staying here. This is our land.'),
@@ -65,9 +65,9 @@ function nqVisit(){if(qsCasco)qsCasco.e.dir=qsCasco.e.x>P.x?'left':qsCasco.e.x<P
 /* ---------- Berta: piñones for the winter (and Nicolasa's message) ---------- */
 function bertaTalk(){const en=S.gloss==='en';
   if(S.flags.nq_m&&!S.flags.nq_b){
-    const q={m:'',es:'Cuéntale a Berta lo que dijo Nicolasa.',en:'Tell Berta what Nicolasa said.'},{o,a}={o:['«Amutulayan» pi Nicolasa.','«Amutulayan» pin Nicolasa.','«Amutulayan» piymi Nicolasa.'],a:'«Amutulayan» pi Nicolasa.'};
+    const q={m:'',es:'Cuéntale a Berta lo que dijo Nicolasa.',en:'Tell Berta what Nicolasa said.'},{o,a}={o:['«Amutulayan» pi Nicolasa.','«Amutulayan» pin Nicolasa.','«Amutulayan» piimi Nicolasa.'],a:'«Amutulayan» pi Nicolasa.'};
     const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (lo que dijo Nicolasa)',v===a,q,o,a);
-      if(v!==a){sfx('bad');return say([N('Lo dijo Nicolasa, no tú ni Berta: pi es «dijo». Pin es «dije» y piymi, «dijiste».','Nicolasa said it, not you or Berta: pi is "said". Pin is "I said" and piymi, "you said".')],ask)}
+      if(v!==a){sfx('bad');return say([N('Lo dijo Nicolasa, no tú ni Berta: pi es «dijo». Pin es «dije» y piimi, «dijiste».','Nicolasa said it, not you or Berta: pi is "said". Pin is "I said" and piimi, "you said".')],ask)}
       S.flags.nq_b=1;persist();sfx('lvl');
       say([L(S.name,'«Amutulayan» pi Nicolasa.','«No me voy a ir», dijo Nicolasa.','"I am not leaving," said Nicolasa.'),
         L(BQ,'May. Iñche ka amutulayan.','«Sí. Yo tampoco me voy a ir.» Berta se arregla el pañuelo y sonríe.','"Yes. I am not leaving either." Berta straightens her headscarf and smiles.'),
@@ -76,7 +76,7 @@ function bertaTalk(){const en=S.gloss==='en';
   if(S.flags.bq_d)return say([L(BQ,'Mari mari, '+addr(true)+'!','«Con esos piñones pasamos el invierno. Los pewen viejos se acuerdan de ti.»','"Those piñones will see us through the winter. The old pewen remember you."')].concat(qsNote()));
   if(S.flags.bq_q){const got=[1,2,3].filter(k=>S.flags['bq_t'+k]).length;
     if(got<3)return say([L(BQ,'','«Te faltan pewen: son tres, viejos y grandes, en el bosque de pewenes. Llevas '+numP(got)+'. Pídeles bien.»','"You are missing some pewen: there are three, old and tall, in the pewen forest. You have '+numP(got)+'. Ask them properly."')]);
-    const q={m:'Tunten ngülliw tuymi?',es:'¿Cuántos piñones juntaste?',en:'How many piñones did you gather?'},{o,a}={o:['Mari ngülliw.','Kechu ngülliw.','Meli ngülliw.','Pura ngülliw.'],a:'Mari ngülliw.'};
+    const q={m:'Tunten ngülliw tuimi?',es:'¿Cuántos piñones juntaste?',en:'How many piñones did you gather?'},{o,a}={o:['Mari ngülliw.','Kechu ngülliw.','Meli ngülliw.','Pura ngülliw.'],a:'Mari ngülliw.'};
     const ask=()=>choose(q,o.slice().sort(()=>Math.random()-.5).map(x=>({m:x,v:x})),v=>{track('Berta (contar piñones)',v===a,q,o,a);
       if(v!==a){sfx('bad');return say([L(BQ,'','«Cuéntalos otra vez: epu, más küla, más kechu.»','"Count them again: epu, plus küla, plus kechu."')],ask)}
       S.flags.bq_d=1;S.gold+=50;S.items.kofke=(S.items.kofke||0)+2;persist();sfx('lvl');

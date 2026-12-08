@@ -27,7 +27,7 @@ function ngWall(){
   say(intro,()=>{if(S.hm){S.flags.ngw_lock=1;ngwLockStairs();persist()}ask(0)});
   function ask(i){
     if(i>=qs.length){S.flags.ngwall=1;S.xp+=12;persist();ngwOpen(true);sfx('lvl');
-      return say([praise(),L('Kura','Feley! Ngoymalaymi tami dungun.','¡Muy bien! No olvidaste tu idioma.','Well done! You did not forget your language.'),
+      return say([praise(),L('Kura','Feley! Ngoymalaimi tami dungun.','¡Muy bien! No olvidaste tu idioma.','Well done! You did not forget your language.'),
         N('Las piedras se agrietan, una tras otra, y la muralla se viene abajo. Más allá, en el centro de la sala, la niebla respira. +12 kimün.','The stones crack, one after another, and the wall comes down. Beyond it, in the middle of the hall, the fog breathes. +12 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     const q=qs[i];ngwCur.q=q;
     choose(q.q,q.o.map(o=>({m:o,v:o})).concat(S.hm?[]:[{m:'Chillka',g:S.gloss==='en'?'Check the book':'Consultar el libro',v:'_book'}]),v=>{
