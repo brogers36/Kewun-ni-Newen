@@ -152,6 +152,9 @@ const ITEMS={
   kulon:{m:'maki',es:'maqui: +8 newen (2 piwke)',en:'maqui berries: +8 newen (2 hearts)',p:5},
   diwen:{m:'diweñ',es:'digüeñes: +12 newen (3 piwke)',en:'diweñ fungi: +12 newen (3 hearts)',p:8},
   kofke:{m:'kofke',es:'pan: +16 newen (4 piwke)',en:'bread: +16 newen (4 hearts)',p:10},
+  kachilla:{m:'kachilla',es:'trigo: +6 newen (1 piwke y medio)',en:'wheat: +6 newen (1½ hearts)',p:4},
+  ponu:{m:'poñü',es:'papas: +10 newen (2 piwke y medio)',en:'potatoes: +10 newen (2½ hearts)',p:6},
+  lafkeniyael:{m:'lafken iyael',es:'mariscos: +14 newen (3 piwke y medio)',en:'shellfish: +14 newen (3½ hearts)',p:9},
   lawen:{m:'lawen',es:'remedio: quita la maldición, +4 newen',en:'medicine: lifts the curse, +4 newen',p:20},
   mate:{m:'mate',es:'mate caliente: recuperas la mitad de tu newen',en:'hot mate: restores half your newen',p:25}};
 const GEAR={
@@ -168,6 +171,9 @@ function useItem(id){
   if(id==='kulon')S.hp=Math.min(mx,S.hp+8);
   if(id==='diwen')S.hp=Math.min(mx,S.hp+12);
   if(id==='kofke')S.hp=Math.min(mx,S.hp+16);
+  if(id==='kachilla')S.hp=Math.min(mx,S.hp+6);
+  if(id==='ponu')S.hp=Math.min(mx,S.hp+10);
+  if(id==='lafkeniyael')S.hp=Math.min(mx,S.hp+14);
   if(id==='lawen'){S.hp=Math.min(mx,S.hp+4);S.curse=0}
   if(id==='mate')S.hp=Math.min(mx,S.hp+Math.ceil(mx/2));
   sfx('heal');

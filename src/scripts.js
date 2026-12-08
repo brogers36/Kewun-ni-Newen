@@ -718,15 +718,15 @@ function pewKidsTalk(){
 function mushayTalk(){
   const en=S.gloss==='en';
   if(S.flags.w_mushd)return say([L('Papay','Kümey mushay! Ka antü doy dewmayan.','¡Qué rico el mushay! Otro día haré más.','The mushay was so good! Another day I will make more.')]);
-  if(S.items.kulon>=2)return choose(L('Papay','Epu maki nieymi! Dewmayan mushay. Eluafen?','¡Tienes dos maki! Haré mushay. ¿Me los das?','You have two maki! I will make mushay. Will you give them to me?'),
+  if((S.items.kachilla||0)>=2)return choose(L('Papay','Pichiñ kachilla nieymi! Elulelafen? Dewmayan mushay.','¡Tienes un poco de kachilla! ¿Me la das? Haré mushay.','You have a little kachilla! Will you give it to me? I will make mushay.'),
     [{m:'May, eluaeyu!',g:en?'Yes, here you are':'Sí, aquí tiene',v:1},{m:'Petu no',g:en?'Not yet':'Todavía no',v:0}],v=>{
       if(!v)return;
-      S.items.kulon-=2;S.flags.w_mushd=1;S.gold+=30;S.hp=maxHP();persist();sfx('lvl');
-      say([N('La papay machaca los maki y prepara mushay, el jugo fermentado dulce del maqui.','The papay crushes the maki and makes mushay, the sweet fermented maqui drink.'),
+      S.items.kachilla-=2;S.flags.w_mushd=1;S.gold+=30;S.hp=maxHP();persist();sfx('lvl');
+      say([N('La papay cuece la kachilla, la muele y prepara mushay, la bebida dulce de trigo.','The papay boils the kachilla, grinds it and makes mushay, the sweet wheat drink.'),
         L('Papay','Pütokonge! Kümey!','¡Toma! ¡Está rico!','Drink! It is good!'),
         N('Te recuperas por completo y te regala küla mari (30) ngülliw.','You fully recover and she gives you küla mari (30) ngülliw.')])},true,true);
-  say([L('Papay','Mari mari, '+addr(true)+'. Mushay dewmayan, welu maki nielan.','Hola. Quiero hacer mushay, pero no tengo maki.','Hello. I want to make mushay, but I have no maki.'),
-    N('El mushay se hace con maki (maqui). «Tráeme epu (2) maki y habrá mushay para las dos.» El ngillakafe los vende.','Mushay is made from maki (maqui). "Bring me epu (2) maki and there will be mushay for us both." The trader sells them.')]);
+  say([L('Papay','Mari mari, '+addr(true)+'. Mushay dewmayan, welu kachilla nielan.','Hola. Quiero hacer mushay, pero no tengo kachilla.','Hello. I want to make mushay, but I have no kachilla.'),
+    N('Hoy el mushay se hace sobre todo con kachilla (trigo); antiguamente también se hacía con maki. «Tráeme epu (2) kachilla y habrá mushay para las dos.» El ngillakafe la vende.','Today mushay is mostly made from kachilla (wheat); long ago it was also made from maki. "Bring me epu (2) kachilla and there will be mushay for us both." The trader sells it.')]);
 }
 
 /* ---------- side quests: marsh, menoko, island, interiors ---------- */
@@ -758,7 +758,7 @@ function diwenfeTalk(){
     N('Crecen en los ñirres del pantano: bolitas anaranjadas en las ramas.','They grow on the marsh ñirre trees: little orange balls on the branches.')]);
   S.flags.l_diwq=1;persist();
   say([L('Diweñfe','Mari mari, '+addr(true)+'! Iñche diweñfe.','¡Hola! Yo soy recolectora de digüeñes.','Hello! I am a diweñ gatherer.'),
-    N('El diweñ es un hongo redondo y dulce que crece en los ñirres. Se come crudo, en ensalada... ¡o en kurantu!','The diweñ is a round, sweet fungus that grows on ñirre trees. People eat it raw, in salads... or in kurantu!'),
+    N('El diweñ es un hongo redondo y dulce que crece en los ñirres. Se come crudo o en ensalada.','The diweñ is a round, sweet fungus that grows on ñirre trees. People eat it raw or in salads.'),
     L('Diweñfe','Kintulelen küla diweñ! Müna kushengen.','¡Búscame tres diweñes! Ya estoy vieja para trepar.','Find me three diweñ! I am too old to climb.'),
     N('Hay tres ñirres con diweñ en este pantano. Interactúa con ellos para sacarlos.','There are three ñirre trees with diweñ in this marsh. Interact with them to pick the fungi.')]);
 }
@@ -788,19 +788,19 @@ function trutfeTalk(){
 function kurantuTalk(){
   const en=S.gloss==='en';
   if(S.flags.w_kur)return say([L('Kurantufe','Ka antü ka dewmayan kurantu. Ka antüpatunge anay!','Otro día haré otro kurantu. ¡Vuelve otro día!','Another day I will make another kurantu. Come back another day!')]);
-  if(S.items.diwen>=2&&S.items.kofke>=1){
-    return choose(L('Kurantufe','Epu diweñ ka kiñe kofke nieymi! Dewmayu kurantu?','¡Tienes dos diweñes y un kofke! ¿Hacemos el kurantu?','You have two diweñ and a kofke! Shall we make the kurantu?'),
+  if((S.items.lafkeniyael||0)>=2&&(S.items.ponu||0)>=1){
+    return choose(L('Kurantufe','Lafken iyael ka poñü nieymi! Dewmayu kurantu?','¡Tienes mariscos y papas! ¿Hacemos el kurantu?','You have shellfish and potatoes! Shall we make the kurantu?'),
       [{m:'May, femayu!',g:en?'Yes! (hand over the food)':'¡Sí! (entregar la comida)',v:1},{m:'Petu no',g:en?'Not yet':'Todavía no',v:0}],v=>{
         if(!v)return;
-        S.items.diwen-=2;S.items.kofke-=1;S.flags.w_kur=1;S.gold+=40;S.hp=maxHP();S.sp=SPMAX;persist();sfx('lvl');
-        say([N('Sobre piedras calientes, entre hojas de pangue, se cocinan mariscos, papas, kofke y tus diweñes: ¡kurantu!','Over hot stones, wrapped in pangue leaves, shellfish, potatoes, kofke and your diweñ steam away: kurantu!'),
+        S.items.lafkeniyael-=2;S.items.ponu-=1;S.flags.w_kur=1;S.gold+=40;S.hp=maxHP();S.sp=SPMAX;persist();sfx('lvl');
+        say([N('Sobre piedras calientes, entre hojas de pangue, se cocinan tus mariscos y tus papas: ¡kurantu!','Over hot stones, wrapped in pangue leaves, your shellfish and potatoes steam away: kurantu!'),
           L('Kurantufe','Kümey kurantu! Inge, inge!','¡Qué rico kurantu! ¡Come, come!','What a good kurantu! Eat, eat!'),
           N('Comes hasta quedar satisfecho: tus piwke y tu newen se recuperan por completo. Te regala meli mari (40) ngülliw por la ayuda.','You eat until you are full: your hearts and newen fully recover. She gives you meli mari (40) ngülliw for the help.')],()=>gainPiwke([N('Y envuelto en un paño, algo rojo que encontró en la arena de la isla...','And wrapped in a cloth, something red she found in the island sand...')]));
       },true,true);
   }
   say([L('Kurantufe','Mari mari, '+addr(true)+'! Kurantu dewmayan, welu...','¡Hola! Voy a hacer un kurantu, pero...','Hello! I am going to make a kurantu, but...'),
-    L('Kurantufe','Epu diweñ ka kiñe kofke duamnien.','Necesito dos diweñes y un kofke.','I need two diweñ and one kofke.'),
-    N('El kurantu se cocina en un hoyo con piedras calientes. Los diweñes crecen en los ñirres del norte (y a veces los venden los ngillakafe). Vuelve con ellos y habrá fiesta.','Kurantu is cooked in a pit over hot stones. Diweñ grow on ñirre trees up north (and traders sometimes sell them). Come back with everything and there will be a feast.')]);
+    L('Kurantufe','Lafken iyael ka poñü duamnien.','Necesito mariscos y papas.','I need shellfish and potatoes.'),
+    N('El kurantu se cocina en un hoyo con piedras calientes: epu (2) lafken iyael (mariscos) y kiñe (1) poñü (papas). El ngillakafe los vende. Vuelve con ellos y habrá fiesta.','Kurantu is cooked in a pit over hot stones: epu (2) lafken iyael (shellfish) and kiñe (1) poñü (potatoes). The trader sells them. Come back with them and there will be a feast.')]);
 }
 function kallfurayTalk(){
   const first=!S.flags.l_kall;S.flags.l_kall=1;if(first)persist();
