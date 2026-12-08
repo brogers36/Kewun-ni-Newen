@@ -1505,7 +1505,7 @@ function chSingerTalk(){
 }
 function chQueenTalk(){
   const en=S.gloss==='en';
-  if(S.flags.chboss)return say([L('Ñidol chumpall','Taiñ lafken montulürkey. Eymi iñchiñ rumel wenüyyeayiñ.','Nuestro mar se salvó. Tú y nosotros seremos amigos para siempre.','Our sea has been saved. You and we will be friends forever.'),
+  if(S.flags.chboss)return say([L('Ñidol chumpall','Taiñ lafken montülngerkey. Eymi iñchiñ rumel wenüyyeayiñ.','Nuestro mar se salvó. Tú y nosotros seremos amigos para siempre.','Our sea has been saved. You and we will be friends forever.'),
     N('Los chumpall nadan en círculos a tu alrededor, contentos. La lafkenkura brilla tibia en tu mano.','The chumpall swim circles around you, happy. The lafkenkura glows warm in your hand.')]);
   const ready=S.flags.ch1&&S.flags.ch2&&S.flags.ch3;
   const ls=[L('Ñidol chumpall','Mari mari, wenüy. Iñche ñidol chumpall ngen.','Hola. Yo guío a los chumpall.','Hello. I lead the chumpall.'),
@@ -1833,10 +1833,10 @@ const TRAWUN={
   {q:N('¿Cómo se dice «ustedes (muchos) comen»?','How do you say "you (many) eat"?'),o:['imu','imün','ingün'],a:'imün',why:N('Ustedes, tres o más: -imün.','You, three or more: -imün.')},
   {q:N('¿Cómo se dice «ellos dos van»?','How do you say "the two of them go"?'),o:['amuingu','amuingün','amuyu'],a:'amuingu',why:N('Ellos dos: -ingu.','The two of them: -ingu.')},
   N('Contar bien a la gente es respeto: en mapudungun nunca da lo mismo si son dos o son muchos.','Counting people right is respect: in Mapudungun it never matters little whether there are two or many.'),
-  N('Hay una forma muy mapuche de nombrar a quien va contigo: iñchiw y su nombre. «Iñchiw ñi chaw» es «mi papá y yo».','There is a very Mapuche way to name who goes with you: iñchiw plus their name. "Iñchiw ñi chaw" is "my father and I".'),
-  L('@','Iñchiw ñi chaw amuyu.','Mi papá y yo vamos.','My father and I go.'),
-  L('Pu che','Iñchiw ñi chaw amuyu!','(Todos repiten.)','(Everyone repeats.)'),
-  {q:L('@','Iñchiw ñi ñuke küdawiyu.','¿Qué significa?','What does it mean?'),o:['Mi mamá y yo trabajamos.','Mi mamá trabaja.','Ellas dos trabajan.'],a:'Mi mamá y yo trabajamos.',why:N('Iñchiw + nombre: esa persona y yo. -iyu: nosotros dos.','Iñchiw + name: that person and I. -iyu: we two.')},
+  N('Hay una forma muy mapuche de nombrar a quien va contigo: la persona y después iñchiw. «Tañi chaw iñchiw» es «mi papá y yo».','There is a very Mapuche way to name who goes with you: the person, then iñchiw. "Tañi chaw iñchiw" is "my father and I".'),
+  L('@','Tañi chaw iñchiw amuyu.','Mi papá y yo vamos.','My father and I go.'),
+  L('Pu che','Tañi chaw iñchiw amuyu!','(Todos repiten.)','(Everyone repeats.)'),
+  {q:L('@','Tañi ñuke iñchiw küdawiyu.','¿Qué significa?','What does it mean?'),o:['Mi mamá y yo trabajamos.','Mi mamá trabaja.','Ellas dos trabajan.'],a:'Mi mamá y yo trabajamos.',why:N('Persona + iñchiw: esa persona y yo. -iyu: nosotros dos.','Person + iñchiw: that person and I. -iyu: we two.')},
   N('Los nombres no cambian para el plural: se pone pu delante. Pu che, la gente. Pu domo, las mujeres. Pu wentru, los hombres.','Nouns do not change for the plural: you put pu in front. Pu che, the people. Pu domo, the women. Pu wentru, the men.'),
   {q:N('¿Cómo se dice «las mujeres»?','How do you say "the women"?'),o:['domoke','pu domo','domongün'],a:'pu domo',why:N('pu va delante del nombre.','pu goes in front of the noun.')},
   L('@','Pu domo ülkantuingün.','Las mujeres cantan.','The women sing.')],
@@ -1990,8 +1990,8 @@ function trawunTalk(id){
   let D=TRAWUN[id],fl='trw_'+id,done=!!S.flags[fl];const who=TRW_T[id],en=S.gloss==='en',D2=TRAWUN2[id],done2=!!S.flags['trw2_'+id];
   const sub=l=>l&&l.who==='@'?Object.assign({},l,{who:who}):l;
   const tf=TRW_F[id],ad=addr(tf),fp=S.fem?'a':'o';
-  say([done?L(who,'Mari mari, '+ad+'! Kimeltuaiñ.','¡Volviste! ¿Qué aprendemos hoy?','You came back! What shall we learn today?')
-     :L(who,'Küme akunkonpayami fachi trawün, '+ad+'.','Bienvenid'+fp+' a este trawün, '+(ad==='peñi'?'hermano':S.fem?'hermana':'hermano')+'. Siéntate junto al kütral: hoy aprendemos juntos.','Welcome to this trawün, '+(S.fem?'sister':'brother')+'. Sit by the kütral: today we learn together.')],()=>
+  say([done?L(who,'Mari mari, '+ad+'! Kimerpuaiñ.','¡Volviste! ¿Qué aprendemos hoy?','You came back! What shall we learn today?')
+     :L(who,'Küme akunkonpayami fachi trawün mew, '+ad+'.','Bienvenid'+fp+' a este trawün, '+(ad==='peñi'?'hermano':S.fem?'hermana':'hermano')+'. Siéntate junto al kütral: hoy aprendemos juntos.','Welcome to this trawün, '+(S.fem?'sister':'brother')+'. Sit by the kütral: today we learn together.')],()=>
     !done?choose(Object.assign({},D.t,{m:'Trawüleaiñ?'}),[{m:'May',g:en?'Take the lesson (about 4 minutes)':'Tomar la lección (unos 4 minutos)',v:1},{m:'Wüla müten',g:en?'Later':'Después',v:0}],v=>{if(v)run(0)},true,true)
     :choose({m:'Trawüleaiñ?',es:'¿Qué lección tomas?',en:'Which lesson do you take?'},[
       {m:'Kiñe ✓',g:G(D.t),v:1},{m:'Epu'+(done2?' ✓':''),g:G(D2.t)+(done2?'':(en?' (new)':' (nueva)')),v:2},{m:'Wüla müten',g:en?'Later':'Después',v:0}],v=>{

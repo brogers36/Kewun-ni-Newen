@@ -28,7 +28,7 @@ addNgMap('y_rupu',Object.assign({},NGY,{floor:'.',name:'Upewtuwün rüpü',g:{es
  ngspots:{'4,4':[4,4],'13,5':[13,5],'20,4':[20,4],'27,4':[27,4]},
  ents:[{id:'ykuku',kind:'npc',look:'kuku',fem:1,x:3,y:5,dir:'right',fixed:1,talk:()=>yKukuTalk()},
    {kind:'enemy',x:15,y:9,party:['ngoyam','ngoyam']},{kind:'enemy',x:22,y:3,party:['ngoyam','ngoyam','ngoyam']}]}));
-addNgMap('y_lof',Object.assign({},NGY,{name:'Upewtuwün lof',g:{es:'La comunidad del olvido',en:'The community of forgetting'},song:'lof',pave:1,
+addNgMap('y_lof',Object.assign({},NGY,{name:'Ti Upewtuwün ñi lof',g:{es:'La comunidad del olvido',en:'The community of forgetting'},song:'lof',pave:1,
  doors:{'3,8':{to:'y_ruka',x:6,y:7,req:'yfull:y_lof',reqMsg:[N('La puerta de la ruka de tu kuku está tapada con niebla gris. Adentro, alguien respira con tu mismo ritmo.','The door of your kuku\'s ruka is stopped up with grey mist. Inside, someone is breathing at your own pace.'),
    N('Primero devuélvele sus palabras a la gente del lof.','First give the people of the lof their words back.')]}},
  edges:{left:{to:'y_rupu',x:28,y:6}},

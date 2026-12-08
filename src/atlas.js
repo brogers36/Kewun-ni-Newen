@@ -88,7 +88,7 @@ function atRegions(){const F=S.flags,pcs=S.pieces||[],en=S.gloss==='en',sr=S.see
       rows:[bx(F.sw1)+' '+enm('ngoyngoyun'),bx(F.sw2)+' '+enm('ngamlef'),bx(F.sw3)+' '+enm('fillantu'),bx(F.yewen_won)+' Yewen']},
     {id:'chumpall',name:'Münche lafken',g:en?'The world beneath the lake':'El mundo bajo el lago',x:209,y:176,seen:!!(sr.chumpall||F.chboss),
       rows:[bx(F.chboss)+' '+enm('llufu1')]},
-    {id:'ngoyun',name:'Upewtuwün lof',g:en?'The community of forgetting':'La comunidad del olvido',x:37,y:68,seen:!!(sr.ngoyun||F.llaw_seen),
+    {id:'ngoyun',name:'Ti Upewtuwün ñi lof',g:en?'The community of forgetting':'La comunidad del olvido',x:37,y:68,seen:!!(sr.ngoyun||F.llaw_seen),
       rows:[bx(F.llaw_won)+' '+(typeof llawName==='function'?llawName():'llawfeñ')]},
     {id:'ngoyman',name:'Ngoyman mapu',g:en?'The land of forgetting':'La tierra del olvido',x:17,y:207,seen:!!(sr.ngoyman||F.won||F.bossF),
       rows:[bx(F.won||F.bossF)+' Fütra Ngoymatulfe',bx(F.epu_won)+' Epunamun',bx(F.sb6)+' '+enm('kalku')]}];
