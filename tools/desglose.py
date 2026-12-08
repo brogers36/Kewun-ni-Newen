@@ -88,7 +88,7 @@ def build():
                 c.fill = unk
     for col, wd in zip('ABCDEFGHIJK', (18, 22, 16, 16, 44, 40, 34, 40, 10, 10, 30)):
         ws.column_dimensions[col].width = wd
-    dv = DataValidation(type='list', formula1='"sí,no"', allow_blank=True)
+    dv = DataValidation(type='list', formula1='"sí,no,oculto"', allow_blank=True)
     ws.add_data_validation(dv); dv.add('J3:J%d' % ws.max_row)
     ws.freeze_panes = 'B3'; ws.auto_filter.ref = 'A2:K%d' % ws.max_row
     wb.save(XL)
@@ -102,7 +102,10 @@ def export():
         if not row or not row[0]:
             continue
         w, seg, res, ren, ses, sen = (str(v or '').strip() for v in row[:6])
-        ok = str(row[9] or '').strip().lower() in ('sí', 'si', 'yes', 'x', '1')
+        st = str(row[9] or '').strip().lower()
+        if st == 'oculto':   # Brandon's plain No: not a game word, left out of the breakdown
+            continue
+        ok = st in ('sí', 'si', 'yes', 'x', '1')
         parts = [p for p in seg.split('-') if p]
         les = [s.strip() for s in ses.split('·')] if ses else []
         len_ = [s.strip() for s in sen.split('·')] if sen else []

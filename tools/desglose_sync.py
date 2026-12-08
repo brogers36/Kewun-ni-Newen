@@ -2,6 +2,9 @@
 to docs/Kewun_desglose.xlsx, then run `python3 tools/desglose.py export`.
 
 Input: a JSON file {"<n>": {"w": word, "s": seg, "g": "root · suf · suf", "ok": "si"|"no"|"", "note": ...}}
+Column M (Resuelto) marks a No that has been dealt with, so the nightly resend does not undo it.
+A plain No (no note, no edits) marks the word "oculto" (left out of the game). A No with a note or edits
+is a correction: the script lists it, and the sync applies it and then approves the word.
 read from the artifact database (collection "rev"). Rows are matched by the word (w).
 English suffix glosses are refilled from the Spanish ones using the labels already in the workbook;
 any Spanish label with no known English is listed so it can be translated by hand.
@@ -22,11 +25,17 @@ def main(path):
         en = [x.strip() for x in str(ws.cell(r, 6).value or '').split('·') if x.strip()]
         if es and len(es) == len(en):
             for a, b in zip(es, en): es2en.setdefault(a, b)
-    changed = si = no = 0; unknown = set(); mism = []
+    changed = si = no = 0; fixes = []; unknown = set(); mism = []
     for n, d in rev.items():
         w = str(d.get('w') or '').strip(); r = rows.get(w)
         if not r: print('not in workbook:', n, w); continue
         ok = {'si': 'sí', 'no': 'no'}.get(d.get('ok') or '', None)
+        if ok == 'no' and ws.cell(r, 13).value:
+            continue        # this No was already handled (column M, Resuelto); the hub resends old answers every night
+        if ok == 'no' and not (d.get('note') or '').strip() and not d.get('s') and not d.get('g'):
+            ok = 'oculto'   # plain No: not a game word, hide it from the breakdown
+        elif ok == 'no':
+            fixes.append(f"{w}: {d.get('note') or ''} (seg now {d.get('s') or ws.cell(r, 2).value})")
         if d.get('s'): ws.cell(r, 2).value = d['s'].strip()
         if d.get('g'):
             parts = [x.strip() for x in d['g'].split('·')]
@@ -46,6 +55,9 @@ def main(path):
     wb.save(XL)
     print(f'applied {changed} reviews: {si} sí, {no} no')
     if unknown: print('Spanish suffix glosses with no English yet (copied as is):', '; '.join(sorted(unknown)))
+    if fixes:
+        print('NO WITH A CORRECTION (apply each in columns B to F, then set Aprobado to sí):')
+        for f in fixes: print('  ' + f)
     if mism: print('approved but parts and glosses differ (will be skipped):', ', '.join(mism))
 
 if __name__ == '__main__':
