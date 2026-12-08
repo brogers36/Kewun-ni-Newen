@@ -178,8 +178,8 @@ const PF={w:520,h:146,top:50};
 const PALIN_OPTS=['Pikun püle!','Willi püle!','Puel püle!','Lafken püle!','Lefnge!','Lefmu!','Küpange!','Amutunge!'];
 function palinTalk(){
   const en=S.gloss==='en';
-  say([L('Palife','Mari mari! Palituaiñ?','¡Hola! ¿Jugamos palin? Nos falta una persona en el equipo.','Hello! Shall we play palin? Our team is one player short.')],()=>
-    choose({m:'Palituaiñ?',es:'¿Juegas palin?',en:'Play palin?'},[{m:'May',g:en?'Play a match':'Jugar un partido',v:1}].concat(S.flags.palin_won?[{m:'Füta palin',g:en?'The tournament between the lofs':'El torneo entre los lof',v:2}]:[]).concat([{m:'Wüla müten',g:en?'Later':'Después',v:0}]),v=>{if(!v)return;if(v===2)return palinTourTalk();
+  say([L('Palife','Mari mari! Palintuaiñ?','¡Hola! ¿Jugamos palin? Nos falta una persona en el equipo.','Hello! Shall we play palin? Our team is one player short.')],()=>
+    choose({m:'Palintukeymi am?',es:'¿Juegas palin?',en:'Play palin?'},[{m:'May',g:en?'Play a match':'Jugar un partido',v:1}].concat(S.flags.palin_won?[{m:'Füta palin',g:en?'The tournament between the lofs':'El torneo entre los lof',v:2}]:[]).concat([{m:'Wüla müten',g:en?'Later':'Después',v:0}]),v=>{if(!v)return;if(v===2)return palinTourTalk();
       say([N('El palin se juega con el wiño (el palo curvo) y la pali (la bola). Tu equipo empuja la pali hacia el puel, el este; el otro equipo, hacia el lafken, el oeste. Si la pali cruza la raya del fondo, es tripal o raya. Tres ganan.','Palin is played with the wiño (the curved stick) and the pali (the ball). Your team drives the pali toward the puel, the east; the other team toward the lafken, the west. When the pali crosses the end line it is a tripal, or raya. Three win.'),
         N('Muévete con las flechas. Cuando alcanzas la pali, la golpeas sola (o con Z o Espacio). De vez en cuando el juego se detiene: grita la jugada a tu equipo en mapudungun. Si aciertas, te ayudan.','Move with the arrows. When you reach the pali you strike it automatically (or press Z or Space). Every so often play stops: shout the call to your team in Mapudungun. Call it right and they help you.')],palinStart)},true,true));
 }
@@ -335,7 +335,7 @@ function trafkintuTalk(){
         if(v===1){if(S.gold<price){sfx('bad');return say([N('No te alcanza: pide '+price+' y tienes '+S.gold+'.','You cannot afford it: she asks '+price+' and you have '+S.gold+'.')],offer)}
           S.gold-=price;S.items[it]=(S.items[it]||0)+1;sfx(fair?'ok':'bad');
           return say([fair?L('Trafkintufe','Kümey!','Buen trato para los dos.','A good deal for both of us.'):L('Trafkintufe','Hehe...','(Se ríe.) Pagaste '+price+'. ¡En la tienda valía '+base+'!','(She laughs.) You paid '+price+'. In the shop it was '+base+'!')],offer)}
-        sfx(fair?'bad':'ok');say([fair?N('Era un buen precio: '+price+' ('+numW(price)+').','That was a good price: '+price+' ('+numW(price)+').'):L('Trafkintufe','Kimimi!','¡No te dejas engañar! Pedía '+price+'.','You cannot be fooled! I was asking '+price+'.')],offer)},false,true)};
+        sfx(fair?'bad':'ok');say([fair?N('Era un buen precio: '+price+' ('+numW(price)+').','That was a good price: '+price+' ('+numW(price)+').'):L('Trafkintufe','Kimürkeymi may!','¡No te dejas engañar! Pedía '+price+'.','You cannot be fooled! I was asking '+price+'.')],offer)},false,true)};
     const end=()=>{const ls=[L('Trafkintufe','Pewkayael!','¡Hasta luego! '+good+'/5 tratos bien decididos.','See you later! '+good+'/5 deals judged right.')];
       if(good>=4&&first){S.flags.traf_done=1;S.items.lawen=(S.items.lawen||0)+2;sfx('lvl');ls.push(N('Te regala dos lawen: «Quien sabe contar en mapudungun no se deja engañar».','She gives you two lawen: "Whoever can count in Mapudungun is never fooled."'))}
       persist();say(ls)};

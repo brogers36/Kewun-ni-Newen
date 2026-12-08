@@ -832,7 +832,7 @@ function endBattle(how){
   if(how==='win'&&o.sflag==='epu_won'){S.flags.epu_won=1;S.gear.waiki=1;persist();sfx('lvl');
     return say([N('El Epunamun baja las dos lanzas a la vez. No se deshace, no huye: te saluda, con las dos caras sonriendo.','The Epunamun lowers both spears at once. He does not break apart, he does not flee: he salutes you, both faces smiling.'),
       L('Epunamun','Tutelu llemay! Newentuleymi. Kimün may nieymi tati.','¡Lo lograste! Tienes fuerza. Y conocimiento, sí que tienes.','You did it! You are strong. And knowledge, you truly have.'),
-      L('Epunamun','Tüfa tañi waiki. Yenge.','Esta es mi lanza. Llévala.','This is my spear. Carry it.'),
+      L('Epunamun','Tüfa tañi waiki. Yefinge.','Esta es mi lanza. Llévala.','This is my spear. Carry it.'),
       Object.assign(L('','Epunamun ñi waiki!','El Epunamun te regala una de sus lanzas: tu fuerza sube +2 para siempre. Dice que la otra la guardará para pelear a tu lado, algún día, al otro lado de la niebla.','The Epunamun gives you one of his spears: your strength rises +2 for good. He says he will keep the other, to fight at your side one day, on the far side of the fog.'),{fx:()=>sfx('lvl')})],
       ()=>gainPiwke([N('Donde golpearon sus lanzas, algo rojo brilla en el suelo...','Where his spears struck, something red glints on the ground...')]));}
   if(how==='win'&&o.sflag==='yewen_won'){S.flags.yewen_won=1;S.flags.stgo_done=1;persist();sfx('lvl');
@@ -892,7 +892,7 @@ function postBoss2(){
     S.hp=Math.min(maxHP(),S.hp+HPQ);AU.name=null;playSong(rsong('ngen'));
     stepBackFromNgen();const e=Object.assign({},MAPS.ngen2.ents[1]);e.fx=e.x;e.fy=e.y;ents.push(e);persist();sfx('lvl');
     say([L('Ngen-mawida','Mari mari, '+nm()+'.','Hola, '+nm()+'.','Hello, '+nm()+'.'),
-      L('Ngen-mawida','Alün umawtun. Tami dungun mew nepen.','Dormí mucho tiempo. Con tus palabras desperté.','I slept a long time. With your words I woke up.'),
+      L('Ngen-mawida','Alün umawtun. Tami piel mew nepen.','Dormí mucho tiempo. Con tus palabras desperté.','I slept a long time. With your words I woke up.'),
       N('Ngen-mawida es el ngen del monte: cuida los árboles, el lawen y los animales que viven entre ellos.','Ngen-mawida is the ngen of the forest: it looks after the trees, the medicine plants, and the animals that live among them.'),
       N('Ngen-mawida te da su newen: ahora los zarzales espinudos se apartan cuando pasas. Además ganas un corazón nuevo.','Ngen-mawida gives you its newen: now the thorny brambles move aside when you pass. You also gain a new heart.'),
       Object.assign(L('','Epu trariwe trokiñ!','Entre las raíces queda otro trokiñ del trariwe antiguo, tejido en verde y amarillo. Tienes 2 de 5.','Among the roots lies another trokiñ of the ancient trariwe, woven in green and yellow. You have 2 of 5.'),{fx:()=>sfx('pick')}),
@@ -929,7 +929,7 @@ function postBoss4(){
       L('Ngen-kürüf','Tami dungun mew nepen.','Con tus palabras desperté.','With your words I woke up.'),
       N('Ngen-kürüf es el ngen del viento: lleva la lluvia, mueve el mar y despeja la niebla.','Ngen-kürüf is the ngen of the wind: it carries the rain, moves the sea and clears away the fog.'),
       N('Ngen-kürüf te da su newen: ahora los remolinos de viento ya no te empujan. Los que viste en la costa lafkenche y en el sur se abren. Además ganas un corazón nuevo.','Ngen-kürüf gives you its newen: now the whirls of wind no longer push you back. The ones you saw on the Lafkenche coast and in the south open up. You also gain a new heart.'),
-      Object.assign(L('','Meli trariwe trokiñ!','Entre la espuma queda otro trariwe trokiñ, tejido en morado y blanco. Tienes 4 de 5.','In the foam lies another trariwe trokiñ, woven in purple and white. You have 4 of 5.'),{fx:()=>sfx('pick')}),
+      Object.assign(L('','Meli trariwe trokiñ nierkeymi dewma!','Entre la espuma queda otro trariwe trokiñ, tejido en morado y blanco. Tienes 4 de 5.','In the foam lies another trariwe trokiñ, woven in purple and white. You have 4 of 5.'),{fx:()=>sfx('pick')}),
       ...epewEcho(4),
       N('Un círculo de luz aparece en el muelle: pisándolo puedes volver a los acantilados, al lof williche o a las otras tierras.','A circle of light appears on the pier: step on it to return to the cliffs, the Williche lof, or the other lands.'),
       N('Fin de la región williche (prototipo). Solo falta Puelmapu, al otro lado de la cordillera.','End of the Williche region (prototype). Only Puelmapu remains, on the other side of the mountains.')]);
@@ -943,10 +943,10 @@ function postBoss5(){
     S.hp=Math.min(maxHP(),S.hp+HPQ);AU.name=null;playSong(rsong('ngen'));
     stepBackFromNgen();const e=Object.assign({},MAPS.ngen5.ents[1]);e.fx=e.x;e.fy=e.y;ents.push(e);persist();sfx('lvl');
     say([L('Ngen-lelfün','Mari mari, '+nm()+'.','Hola, '+nm()+'.','Hello, '+nm()+'.'),
-      L('Ngen-lelfün','Tami dungun mew nepen. Afpun mapu mew akuymi.','Con tus palabras desperté. Llegaste hasta el fin de la tierra.','With your words I woke up. You have come to the end of the land.'),
+      L('Ngen-lelfün','Tami piel mew nepen. Afpun mapu mew akuymi.','Con tus palabras desperté. Llegaste hasta el fin de la tierra.','With your words I woke up. You have come to the end of the land.'),
       N('Ngen-lelfün es el ngen de la pampa abierta: cuida el pasto, los luan, los choyke y a la gente que vive del campo.','Ngen-lelfün is the ngen of the open plain: it looks after the grass, the guanacos, the rheas, and the people who live from the land.'),
       N('Ngen-lelfün te da su newen: ahora los cercos de espino seco se apartan cuando pasas. Además ganas un corazón nuevo.','Ngen-lelfün gives you its newen: now the fences of dry thorn move aside when you pass. You also gain a new heart.'),
-      Object.assign(L('','Kechu trariwe trokiñ!','Entre el pasto dorado queda el último trokiñ, tejido en amarillo y negro. ¡Tienes los 5: el trariwe antiguo está COMPLETO!','In the golden grass lies the last trokiñ, woven in yellow and black. You have all 5: the ancient trariwe is COMPLETE!'),{fx:()=>{sfx('lvl')}}),
+      Object.assign(L('','Kechu trariwe trokiñ nierkeymi dewma!','Entre el pasto dorado queda el último trokiñ, tejido en amarillo y negro. ¡Tienes los 5: el trariwe antiguo está COMPLETO!','In the golden grass lies the last trokiñ, woven in yellow and black. You have all 5: the ancient trariwe is COMPLETE!'),{fx:()=>{sfx('lvl')}}),
       ...epewEcho(5),
       N('Los cinco trokiñ se tejen solos entre tus manos: mar, monte, pewen, viento y pampa, una sola faja. El Walichu era un sirviente de Ti Fütra Ngoymatulfe: el gran olvido te espera al oeste del primer camino, donde todo empezó.','The five trokiñ weave themselves together in your hands: sea, forest, pewen, wind and plain, one single sash. The Walichu was a servant of Ti Fütra Ngoymatulfe: the great forgetting awaits you west of the first road, where everything began.'),
       N('Un círculo de luz aparece en el círculo de piedras: pisándolo puedes volver a la meseta, al lof puelche o a las otras tierras.','A circle of light appears in the stone circle: step on it to return to the meseta, the Puelche lof, or the other lands.'),
@@ -999,7 +999,7 @@ function lanKewun(e){
     say([N('La última palabra sale de ti clara y fuerte. El hechizo se quiebra.','The last word leaves you clear and strong. The spell shatters.'),
       N('Lejos, en '+lanName({lof:lofP},false)+', la gente sale de sus ruka. Las ruka, el kütral y las personas empiezan a brillar.','Far away, in '+lanName({lof:lofP},true)+', people come out of their rukas. The rukas, the kütral and the people begin to glow.'),
       N('«¡Sentimos que estás venciendo a Ti Fütra Ngoymatulfe!», gritan todos.','"We can feel you overcoming Ti Fütra Ngoymatulfe!" they all shout.'),
-      L('Pu che','Werkülewaiñ taiñ newen!','¡Te enviaremos nuestra fuerza!','We will send you our strength!'),
+      L('Pu che','Werkülewaiñ taiñ newen tami llowafiel!','¡Te enviaremos nuestra fuerza para que la recibas!','We will send you our strength so you can receive it!'),
       ...(S.flags.epew_pangi?[L('Pu che','Kisu ta ngünewkelaiñ tüfachi mapu mew!','¡No nos gobernamos solos en esta tierra!','We do not govern ourselves alone on this earth!')]:[]),
       Object.assign(N('El newen del lof te llega en un río de luz: recuperas todos tus piwke, y tus manos sostienen dos wiño a la vez.','The lof\'s newen reaches you in a river of light: all your hearts return, and your hands hold two wiño at once.'),{fx:()=>{B.lanScene=null;S.hp=maxHP();sfx('heal');spark(60,30,'#ffe890',30)}})],
       ()=>{B.lanScene=null;S.hp=maxHP();B.lanBoon=1;battleMenu()})}

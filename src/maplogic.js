@@ -115,7 +115,7 @@ function gainPiwke(pre){
   S.piwke++;const full=S.piwke%4===0;sfx(full?'lvl':'pick');
   if(full)S.hp=Math.min(maxHP(),S.hp+HPQ);
   persist();
-  say(pre.concat([L('','Piwke!',full?'¡Juntaste cuatro pedazos de piwke! Ganas un corazón nuevo.':'Encontraste un pedazo de piwke ('+(S.piwke%4)+'/4). Con cuatro ganas un corazón.',
+  say(pre.concat([L('','Pefimi piwke anay!',full?'¡Juntaste cuatro pedazos de piwke! Ganas un corazón nuevo.':'Encontraste un pedazo de piwke ('+(S.piwke%4)+'/4). Con cuatro ganas un corazón.',
     full?'You gathered four piwke pieces! You gain a new heart.':'You found a piwke piece ('+(S.piwke%4)+'/4). Four make a new heart.')]));
 }
 function interact(){
@@ -161,7 +161,7 @@ function interact(){
     S.flags['dive:'+CUR]=1;persist();
     const pre=[N('Con el newen de Ngen-lafken te sumerges en el remolino...','With the newen of Ngen-lafken you dive into the whirlpool...')];
     if(what==='piwke')return gainPiwke(pre);
-    S.gold+=50;sfx('lvl');return say(pre.concat([L('','Kechu mari ngülliw!','Encontraste un tesoro escondido: kechu mari (50) ngülliw.','You found a hidden treasure: kechu mari (50) ngülliw.')]))}
+    S.gold+=50;sfx('lvl');return say(pre.concat([L('','Pefimi kechu mari ngülliw!','Encontraste un tesoro escondido: kechu mari (50) ngülliw.','You found a hidden treasure: kechu mari (50) ngülliw.')]))}
 }
 function npcStep(e){
   if(!e.path)return;
@@ -282,7 +282,7 @@ function palEnd(){
       praise(),
       N('Los jugadores te golpean el hombro, riéndose. Ganas '+g+' ngülliw.'+(first?' «Palin püle, pu che püle»: el palin junta a la gente.':''),'The players clap you on the shoulder, laughing. You earn '+g+' ngülliw.'+(first?' Palin brings the people together.':''))]);
   }else{
-    say([L('Kona','Küme awkantun! Ka antü wewaiñ.','¡Buen partido! Otro día ganaremos.','Good game! Another day we will win.'),
+    say([L('Kona','Küme tami awkantun! Ka antü wewaiñ.','¡Jugaste bien! Otro día ganaremos.','You played well! Another day we will win.'),
       N('Los jugadores se despiden con el wiño en alto. Puedes pedir la revancha cuando quieras.','The players salute you with their wiños raised. You can ask for a rematch any time.')]);
   }
 }

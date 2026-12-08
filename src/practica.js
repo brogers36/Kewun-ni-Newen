@@ -81,7 +81,7 @@ const FIREW=[
   ['kürüf','viento','wind'],['lelfün','pampa, llano','plain, grassland'],['kultrung','tambor ceremonial','ceremonial drum'],['kuwü','mano','hand'],['kachilla','trigo','wheat'],
   ['rayen','flor','flower'],['lewfü','río','river'],['trarilonko','cinta tejida para la cabeza','woven headband'],['ngülliw','piñones','pewen nuts'],
   ['Tunten tripantu nieymi?','¿Cuántos años tienes?','How old are you?'],['Wüle ka ngürekayan.','Mañana seguiré tejiendo.','Tomorrow I will keep weaving.'],
-  ['Mamüll yelen ruka mew.','Llevo leña a la casa.','I am carrying firewood home.'],['Mawünay.','Va a llover.','It is going to rain.']];
+  ['Mamüll yemekefiñ ruka mew.','Llevo leña a la casa.','I am carrying firewood home.'],['Mawünay.','Va a llover.','It is going to rain.']];
 const FIREW_RX=FIREW.map(w=>[w,new RegExp('(^|[^\\p{L}])'+w[0].toLowerCase().replace(/[.?¿!¡]/g,'').replace(/[-/\\^$*+()[\]{}|]/g,'\\$&')+'([^\\p{L}]|$)','u')]);
 function fwScan(lines){if(!S||!Array.isArray(lines))return;S.fw=S.fw||{};
   for(const l of lines){if(!l||!l.m)continue;const t=String(l.m).toLowerCase().replace(/[.?¿!¡]/g,'');
@@ -110,7 +110,7 @@ function ktDue(){if(!S||!S.flags||S.flags.ktOff)return null;const done=s=>(S.kte
   if(S.flags.won&&!done('final'))return 'final';if(S.flags.ngen&&!done('lafkenche'))return 'lafkenche';if(S.flags.intro&&!done('inicio'))return 'inicio';return null}
 fireSave=function(){
   S.hp=maxHP();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  const ls=[L('','Kütral mew ürkütun.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
+  const ls=[L('','Kütral mew ürkütuymi.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
   S.fireN=(S.fireN||0)+1;const n=S.fireN,due=n>=(S.ktAt||0)?ktDue():null;   /* review and test offers come every 6th rest, not every rest (Brandon) */
   say(ls,()=>{
     if(due)return choose({es:'Junto al fuego: ¿haces la prueba de kimün? Son 38 preguntas, unos 10 minutos. Sirve para ver cuánto aprendes.',en:'By the fire: do you take the kimün test? It is 38 questions, about 10 minutes. It shows how much you are learning.'},
@@ -148,7 +148,7 @@ const KT_ITEMS=[
   ['F2','mc',{m:'Kisu ta ngünewkelaiñ tüfachi mapu mew.',es:'¿Qué significa?',en:'What does it mean?'},[['No nos gobernamos solos en esta tierra.','We do not govern ourselves alone on this earth.'],['No nos gobernamos en esta tierra.','We do not govern ourselves on this earth.'],['Nos gobernamos solos en esta tierra.','We govern ourselves alone on this earth.'],['Esta tierra no es nuestra.','This land is not ours.']]],
   ['F3','mc',{m:'Kiñe chillka elueyu.',es:'¿Qué significa?',en:'What does it mean?'},[['Te doy un libro.','I give you a book.'],['Me das un libro.','You give me a book.'],['Te doy pan.','I give you bread.'],['Leo un libro.','I read a book.']]],
   ['F4','mc',{m:'Mawünay.',es:'¿Qué significa?',en:'What does it mean?'},[['Va a llover.','It is going to rain.'],['Está lloviendo.','It is raining.'],['Llovió.','It rained.'],['Hace frío.','It is cold.']]],
-  ['F5','mc',{m:'Mamüll yelen ruka mew.',es:'¿Qué significa?',en:'What does it mean?'},[['Llevo leña a la casa.','I am carrying firewood home.'],['Hay leña en la casa.','There is firewood in the house.'],['Corto leña en el monte.','I cut wood in the forest.'],['Llevo agua a la casa.','I am carrying water home.']]]];
+  ['F5','mc',{m:'Mamüll yemekefiñ ruka mew.',es:'¿Qué significa?',en:'What does it mean?'},[['Llevo leña a la casa.','I am carrying firewood home.'],['Hay leña en la casa.','There is firewood in the house.'],['Corto leña en el monte.','I cut wood in the forest.'],['Llevo agua a la casa.','I am carrying water home.']]]];
 const KT_A=KT_ITEMS.filter(x=>x[0][0]==='A');
 function ktNorm(s){return String(s||'').normalize('NFC').toLowerCase().replace(/[¡!¿?.,;:«»"“”()]/g,' ').replace(/\s+/g,' ').trim()}
 function ktLoose(s){return s.replace(/ü/g,'u').replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úù]/g,'u')}
@@ -211,7 +211,7 @@ function ktReport(){const en=enL(),T=S.ktests||[];if(!T.length)return '';
   return L1.join('\n')}
 reportText=(function(_rt){return function(){const k=ktReport();return _rt.apply(this,arguments)+(k?'\n\n'+k:'')}})(reportText);
 openKim=function(){const en=enL(),n=missList().length,b=Object.keys(S.beaten||{}).length,kt=(S.ktests||[]).length;
-  choose({m:'Kimeltun',es:'Aprender',en:'Learning'},[
+  choose({m:'Adümkan',es:'Aprendizaje',en:'Learning'},[
     {m:'Wiñochillkatun',g:(en?'Practice: 10 questions':'Repaso: 10 preguntas')+(n?(en?', '+n+' you have missed':', '+n+' que te han costado'):''),v:'p'},
     {m:'Kuyfi lawal ñi pu che',g:en?'The family tree you learned from the old alerce':'El árbol de la familia que te enseñó el viejo lawal',v:'k',dis:!S.flags.kinTree},
     {m:'Kimün test'+(kt?' · '+kt:''),g:en?'Short (10) or full (38): see how much you are learning':'Corta (10) o completa (38): mira cuánto estás aprendiendo',v:'t'},

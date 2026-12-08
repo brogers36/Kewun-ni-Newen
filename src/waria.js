@@ -181,7 +181,7 @@ function feriaTalk(){const en=S.gloss==='en';
     N('pataka es cien y waranka es mil. Se multiplica hacia la izquierda y se suma hacia la derecha: epu waranka kechu pataka = 2 × 1000 + 5 × 100.','pataka is a hundred and waranka is a thousand. You multiply to the left and add to the right: epu waranka kechu pataka = 2 × 1000 + 5 × 100.')],()=>{
     let ok=0;const qs=shuf(FERIA_Q).slice(0,4);
     const ask=i=>{if(i>=qs.length){if(ok>=3){S.flags.feria_ok=1;S.gold+=60;swCheck();persist();sfx('lvl');
-        return say([L('Casera','Kümey! Kimimi!','¡Bien! ¡Sabes!','Good! You know it!'),N('+60 ngülliw. «Ahora falta que se escuche. Sube a la radio de la ruka, la puerta de arriba.»','+60 ngülliw. "Now it needs to be heard. Go up to the ruka\'s radio, the door up there."')])}
+        return say([L('Casera','Kümey! Kimürkeymi may!','¡Bien! ¡Sabes!','Good! You know it!'),N('+60 ngülliw. «Ahora falta que se escuche. Sube a la radio de la ruka, la puerta de arriba.»','+60 ngülliw. "Now it needs to be heard. Go up to the ruka\'s radio, the door up there."')])}
         sfx('bad');return say([N(ok+'/4. La casera se ríe: «Casi. Vuelve cuando quieras y lo intentamos de nuevo».',ok+'/4. The stallholder laughs: "Almost. Come back any time and we will try again."')])}
       const q=qs[i];choose(q.q,shuf(q.o).map(x=>({m:x,v:x})),v=>{const g=v===q.a;track('números grandes',g,q.q,q.o,q.a);if(g){ok++;sfx('ok');ask(i+1)}else{sfx('bad');say([N('Era '+q.a+'.','It was '+q.a+'.')],()=>ask(i+1))}},false,true)};
     ask(0)})}

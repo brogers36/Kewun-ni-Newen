@@ -100,7 +100,7 @@ function palinTourTalk(){const en=S.gloss==='en',k=Math.min(PALT.length-1,+S.fla
     .concat([done?L('Palife','','Tú ya eres campeona o campeón del füta palin. ¿Juegas otra vuelta, por el gusto?','You are already a füta palin champion. Play another round, just for the fun of it?')
       :L('Palife','','Te toca jugar contra el equipo '+PALT[k].lof+' (partido '+(k+1)+' de '+PALT.length+').','Your next match is against the '+PALT[k].lof+' team (match '+(k+1)+' of '+PALT.length+').')]);
   S.flags.palT_seen=1;
-  say(ls,()=>choose({m:'Palituaiñ?',es:'¿Juegas?',en:'Play?'},[{m:'May',g:en?'Play the match':'Jugar el partido',v:1},{m:'Wüla müten',g:en?'Later':'Después',v:0}],v=>{
+  say(ls,()=>choose({m:'Palintukeymi am?',es:'¿Juegas?',en:'Play?'},[{m:'May',g:en?'Play the match':'Jugar el partido',v:1},{m:'Wüla müten',g:en?'Later':'Después',v:0}],v=>{
     if(!v)return;say([N('Los jugadores del lof '+PALT[done?0:k].lof+' entran a la cancha con sus wiño al hombro.','The players of the '+PALT[done?0:k].lof+' lof walk onto the field, sticks on their shoulders.')],()=>palinStart(done?0:k))},true,true));
 }
 function palinTourEnd(k,won,quit,ls){const en=S.gloss==='en';
