@@ -1095,12 +1095,12 @@ function arrieroTalk(){
       L('Wentru','Chaltu may! Kümey ngülliw!','¡Gracias! ¡Qué ricos piñones!','Thank you! What good pewen nuts!'),
       L('Wentru','Allkütunge: pewen mapu mew, epu fütra pewen müley, willi püle rüpü mew.','Escucha: en el bosque hay dos pewenes gemelos, al sur del camino.','Listen: in the forest there are two twin pewen trees, south of the road.'),
       N('«Mis caballos siempre escarban justo entre esos dos árboles. Algo brilla ahí abajo. Busca justo en medio.»','"My horses always paw at the ground right between those two trees. Something shines down there. Search right in the middle."')]);}
-  if(S.flags.pew_ke)return say([L('Wentru','Kawelltuken. Pewkayael!','Yo ando a caballo (siempre, de costumbre). ¡Hasta luego!','I ride on horseback (always, as a habit). See you later!')]);
-  const qs=[{q:L('Wentru','Pu pewenche ___','Los pewenche comen piñones (siempre, de costumbre).'+rh('ngülliwtu'),'The Pewenche eat pewen nuts (always, as a habit).'+rh('ngülliwtu')),o:['ngülliwtuingün','ngülliwtukeingün','ngülliwtukey'],a:'ngülliwtukeingün'},
-    {q:L('Wentru','Iñche ___','Yo hablo mapudungun (siempre, de costumbre).'+rh('mapudungu'),'I speak Mapudungun (always, as a habit).'+rh('mapudungu')),o:['mapudungun','mapudunguken','mapudungukey'],a:'mapudunguken'},
-    {q:L('Wentru','Eymi ___','Tú andas a caballo (siempre, de costumbre).'+rh('kawelltu'),'You ride on horseback (always, as a habit).'+rh('kawelltu')),o:['kawelltuimi','kawelltukeimi','kawelltuken'],a:'kawelltukeimi'}];
-  say([L('Wentru','Mari mari, '+addr(false)+'. Kawelltuken.','Hola. Yo ando a caballo (siempre, de costumbre).','Hello. I ride on horseback (always, as a habit).'),
-    N('-ke- dice lo que alguien hace siempre, por costumbre. El arriero quiere ver si lo entiendes. Tu chillka lo explica en «-ke-».','-ke- says what someone always does, as a habit. The muleteer wants to see if you understand. Your chillka explains it under «-ke-».')],()=>ask(0));
+  if(S.flags.pew_ke)return say([L('Wentru','Kawelltuken. Pewkayael!','Suelo andar a caballo. ¡Hasta luego!','I usually ride on horseback. See you later!')]);
+  const qs=[{q:L('Wentru','Pu pewenche ___','Los pewenche suelen comer piñones.'+rh('ngülliwtu'),'The Pewenche usually eat pewen nuts.'+rh('ngülliwtu')),o:['ngülliwtuingün','ngülliwtukeingün','ngülliwtukey'],a:'ngülliwtukeingün'},
+    {q:L('Wentru','Iñche ___','Yo suelo hablar mapudungun.'+rh('mapudungu'),'I usually speak Mapudungun.'+rh('mapudungu')),o:['mapudungun','mapudunguken','mapudungukey'],a:'mapudunguken'},
+    {q:L('Wentru','Eymi ___','Tú sueles andar a caballo.'+rh('kawelltu'),'You usually ride on horseback.'+rh('kawelltu')),o:['kawelltuimi','kawelltukeimi','kawelltuken'],a:'kawelltukeimi'}];
+  say([L('Wentru','Mari mari, '+addr(false)+'. Kawelltuken.','Hola. Yo suelo andar a caballo.','Hello. I usually ride on horseback.'),
+    N('-ke- dice lo que alguien suele hacer, por costumbre. El arriero quiere ver si lo entiendes. Tu chillka lo explica en «-ke-».','-ke- says what someone usually does, as a habit. The muleteer wants to see if you understand. Your chillka explains it under «-ke-».')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){S.flags.pew_ke=1;S.items.kofke+=2;S.gold+=30;S.xp+=4;persist();sfx('lvl');
       return say([praise(),L('Wentru','Kümey! Mapudungukeimi!','¡Bien! ¡Hablas mapudungun!','Good! You speak Mapudungun!'),N('Te da dos kofke y küla mari (30) ngülliw. +4 kimün.','He gives you two kofke and küla mari (30) ngülliw. +4 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
@@ -1879,16 +1879,16 @@ const TRAWUN={
   {q:L('@','Chew mülimi?','¿Qué respondes?','What do you answer?'),o:['Ruka mew mülen.','Wüle amuan.','Kümelen.'],a:'Ruka mew mülen.',why:N('Te preguntan dónde: respondes con un lugar y mew.','They ask where: you answer with a place and mew.')},
   {q:N('¿Qué significa «chumül»?','What does "chumül" mean?'),o:['¿Dónde?','¿Cuándo?','¿Quién?'],a:'¿Cuándo?',why:N('Chumül: cuándo. Chew: dónde. Iney: quién.','Chumül: when. Chew: where. Iney: who.')}],
   sum:[L('','chem · iney · chew · chumül · tunten · chumngechi','qué · quién · dónde · cuándo · cuánto · cómo','what · who · where · when · how much · how'),L('','Chumngechi pingekey …?','¿Cómo se dice …?','How do you say …?')]},
- e_lof:{t:N('Lo de siempre: -ke-','What you always do: -ke-'),steps:[
-  N('Con -ke- el verbo dice lo que se hace siempre, como costumbre.','With -ke- the verb says what you always do, as a habit.'),
-  L('@','Amun. Amuken.','Voy. Suelo ir (siempre voy).','I go. I usually go (I always go).'),
+ e_lof:{t:N('Lo que se suele hacer: -ke-','What you usually do: -ke-'),steps:[
+  N('Con -ke- el verbo dice lo que se suele hacer, como costumbre.','With -ke- the verb says what you usually do, as a habit.'),
+  L('@','Amun. Amuken.','Voy. Suelo ir.','I go. I usually go.'),
   L('@','Liwen mew küdawken. Pun mew umawtuken.','En la mañana suelo trabajar. De noche suelo dormir.','In the morning I usually work. At night I usually sleep.'),
   L('Pu che','Liwen mew küdawken! Pun mew umawtuken!','(Todos repiten.)','(Everyone repeats.)'),
   {q:N('¿Cómo se dice «suelo comer»?','How do you say "I usually eat"?'),o:['in','iken','ian'],a:'iken',why:N('i- + -ke- + -n: iken.','i- + -ke- + -n: iken.')},
   L('@','Eymi amukeimi. Fey amukey.','Tú sueles ir. Él o ella suele ir.','You usually go. He or she usually goes.'),
   {q:N('¿Cómo se dice «tú sueles ir»?','How do you say "you usually go"?'),o:['amukeimi','amukey','amuken'],a:'amukeimi',why:N('-ke- y después -imi: amukeimi.','-ke- and then -imi: amukeimi.')},
   N('¿Recuerdas «Chumngechi pingekey»? Ahí también está -ke-: «cómo se suele decir». La lengua vive en lo que se repite todos los días.','Remember "Chumngechi pingekey"? -ke- is there too: "how is it usually said". A language lives in what is repeated every day.'),
-  {q:L('@','Pun mew umawtuken.','¿Qué significa?','What does it mean?'),o:['De noche suelo dormir.','Anoche dormí.','Esta noche dormiré.'],a:'De noche suelo dormir.',why:N('-ke- es costumbre: lo que hago siempre.','-ke- is habit: what I always do.')},
+  {q:L('@','Pun mew umawtuken.','¿Qué significa?','What does it mean?'),o:['De noche suelo dormir.','Anoche dormí.','Esta noche dormiré.'],a:'De noche suelo dormir.',why:N('-ke- es costumbre: lo que suelo hacer.','-ke- is habit: what I usually do.')},
   N('Si hablas mapudungun un poco cada día, «mapudunguken» deja de ser un sueño y se vuelve costumbre.','If you speak Mapudungun a little every day, "mapudunguken" stops being a dream and becomes a habit.'),
   N('Si a -ke- le sumas -fu-, hablas de lo que se hacía antes, de lo que fue costumbre.','If you add -fu- to -ke-, you talk about what used to be done, what was the custom.'),
   L('@','Kuyfi, kom che mapudungukefuy.','Antes, toda la gente solía hablar mapudungun.','Long ago, everyone used to speak Mapudungun.'),

@@ -203,8 +203,8 @@ const BOOK={
     L('','ngüreka- → ngürekafe','tejer → tejedor(a)','to weave → weaver'),
     L('','trutrukatun → trutrukatufe','tocar la trutruka → trutruquero',"to play the trutruka → trutruka player"),
     L('','lawentun → lawentuchefe','dar remedios → persona que sana con lawen','to heal with remedies → healer')]},
-  ke:{m:'-ke-',es:'Lo que se hace siempre',en:'What is always done',lines:[
-    N('-ke- va antes de la terminación de persona y dice lo que se hace siempre, por costumbre. Ejemplo con pe- ("ver"):','-ke- goes before the person ending and says what is always done, as a habit. Example with pe- ("see"):'),
+  ke:{m:'-ke-',es:'Lo que se suele hacer',en:'What is usually done',lines:[
+    N('-ke- va antes de la terminación de persona y dice lo que se suele hacer, por costumbre. Ejemplo con pe- ("ver"):','-ke- goes before the person ending and says what is usually done, as a habit. Example with pe- ("see"):'),
     L('','peken · pekeimi · pekey','yo suelo ver · tú sueles ver · él/ella suele ver','I usually see · you usually see · he/she usually sees'),
     L('','pekeingu · pekeingün','ellos dos suelen ver · ellos suelen ver','they two usually see · they usually see')]},
   seasons:{m:'Pewü, walüng...',es:'Las estaciones',en:'The seasons',lines:[
@@ -213,7 +213,7 @@ const BOOK={
   fu:{m:'Kuyfi · -fu-',es:'Lo que pasaba antes',en:'What used to happen',lines:[
     N('En los relatos, -fu- marca algo que pasaba o que había antes, y que ya no es así.','In stories, -fu- marks something that happened or existed before, and is no longer so.'),
     L('','mülefuy · pefun · konfuy','había, estaba · vi, había visto · entró, había entrado','there was · I saw, had seen · he/she went in, had gone in'),
-    N('Con -ke- se dice lo que pasaba siempre: pekefun, «yo veía».','With -ke- you say what always happened: pekefun, «I used to see».')]},
+    N('Con -ke- se dice lo que se solía hacer: pekefun, «yo solía ver».','With -ke- you say what used to be done: pekefun, «I used to see».')]},
   neg:{m:'-la-',es:'Negación',en:'Negation',lines:[
     N('-la- va antes de la terminación de persona y niega el verbo.','-la- goes before the person ending and negates the verb.'),
     L('','pelan · pelaimi · pelay','no veo · no ves · no ve','I do not see · you do not see · he/she does not see'),
