@@ -792,4 +792,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 
 ## Dec 8 · Lof names
 - ✓ The five lofs are named "Pu X ñi lof" (Pu lafkenche / nagche / pewenche / williche / puelche ñi lof) (Brandon, Dec 8): map names, exit labels, the warp list and the land-review list. English prose such as "the Nagche lof" is unchanged.
-- (Dec 8) Fütra Kalku: glosa nueva «Trabajo para que la gente se olvide de su lengua y de sus raíces. Tú también... serás olvidado/a.» (Brandon). ⚠ El mapudungun sigue siendo «Ngoyman ñi duam mew küdawken. Eymi... ngoymangeaymi.», que no menciona la lengua ni las raíces: ¿lo amplías?
+- ✓ (Dec 8) Fütra Kalku: «Küdawmeken pu che ñi ngoymayafiel ñi kewün ka ñi pu folil engün. Ka eymi... ngoymangeaymi.» = «Trabajo para que la gente se olvide de su lengua y sus raíces. Tú también... serás olvidado/a.» (Brandon, Coding hub 11-74).
