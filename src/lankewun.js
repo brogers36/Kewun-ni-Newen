@@ -13,6 +13,9 @@
    tower only rises when the master copy asks for it (LK_LIVE false).
    ============================================================ */
 const LK_LIVE=false;
+/* Dec 9 (Brandon): the tower cannot be reached until the quest is done in all five lof. One flag per lof part (lkq_<region>). */
+const LK_LOFS=[['lkq_laf','lafkenche'],['lkq_nag','nagche'],['lkq_pew','pewenche'],['lkq_wil','williche'],['lkq_puel','puelmapu']];
+const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
 ET.lk1={name:'Ütriruwün',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:63,lk:1};
 ET.lk2={name:'Kelluchekenon',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:79,lk:2};
 ET.lk3={name:'Kidutu maneluwkenon',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:53,lk:3};
@@ -80,10 +83,10 @@ MAPS.lk_wapi={region:'ngoyman',name:'Lan Kewün ñi wapi',g:{es:'La isla de la t
 MAPS.ngoyman.ents.push({id:'lkboat',kind:'npc',look:'kona',x:3,y:9,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkBoat(false),bub:['Wampo','Lan Kewün...']});
 function lkBoat(back){const en=S.gloss==='en';
   if(back)return choose({es:'¿Vuelves a la costa de Ngoyman mapu?',en:'Go back to the coast of Ngoyman mapu?'},[{m:en?'Go back':'Volver',v:1},{m:en?'Stay':'Quedarme',v:0}],v=>{if(v){sfx('door');loadMap('ngoyman',4,9)}},true);
-  const n=[1,2,3].filter(k=>S.flags['lkv'+k]).length;
+  const n=lkLofsDone();
   if(S.flags.lk_won)return say([N('El bote espera junto a la orilla. En la isla ya no hay torre: solo piedras, y el viento.','The boat waits by the shore. There is no tower on the island any more: only stones, and the wind.')],()=>lkGo());
-  if(n<3)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
-    N('«Todavía no. Allá arriba no alcanzan las raíces de siempre. Busca en los lof las palabras que la gente todavía guarda ('+n+'/3).»','"Not yet. Up there your usual roots will not be enough. Look in the lof for the words people still keep ('+n+'/3)."')]);
+  if(n<5)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
+    N('«Todavía no. El bote no cruza hasta que los cinco lof hayan hecho su parte ('+n+'/5).»','"Not yet. The boat will not cross until all five lof have done their part ('+n+'/5)."')]);
   lkGo();
   function lkGo(){choose({es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},[{m:en?'Cross':'Cruzar',v:1},{m:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',9,10)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
@@ -99,12 +102,12 @@ function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('sw
   say([N('La tierra tiembla bajo el lof. Lejos, sobre el mar, entre Ngoyman mapu y la costa, algo enorme se levanta entre la niebla.','The ground shakes under the lof. Far away over the sea, between Ngoyman mapu and the coast, something enormous rises through the fog.'),
     L('Kuku','Fey ta Lan Kewün.','Esa es Lan Kewün.','That is Lan Kewün.'),
     N('«No la levantó ningún wekufü de afuera. La levantamos nosotros: la envidia entre los que hablamos, el no ayudarnos, el no confiar en uno mismo.»','"No wekufü from outside raised it. We raised it ourselves: envy among those of us who speak, not helping each other, not trusting ourselves."'),
-    N('«Las raíces de siempre no alcanzan allá arriba. En los lof hay gente que todavía guarda tres palabras. Búscalas. Después, un bote te espera en Ngoyman mapu.»','"Your usual roots will not reach up there. In the lof there are people who still keep three words. Find them. Then a boat waits for you in Ngoyman mapu."')],()=>{if(typeof qboxSync==='function')qboxSync()})}
+    N('«Las raíces de siempre no alcanzan allá arriba. Recorre los cinco lof: en cada uno hay gente que te necesita, y gente que todavía guarda palabras. Cuando los cinco hayan hecho su parte, un bote te espera en Ngoyman mapu.»','"Your usual roots will not reach up there. Go through all five lof: in each there are people who need you, and people who still keep words. When all five have done their part, a boat waits for you in Ngoyman mapu."')],()=>{if(typeof qboxSync==='function')qboxSync()})}
 
 /* Küdaw */
 (function(){const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=S.flags;
-  if(F.lk_risen&&!F.lk_won){const n=[1,2,3].filter(k=>F['lkv'+k]).length,es=n<3?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Aprende en los lof las tres palabras que la derriban ('+n+'/3).':'Ya tienes las tres palabras. Toma el bote en Ngoyman mapu y cruza a la torre.',
-      en=n<3?'A tower rose on the island between Ngoyman mapu and the coast. Learn in the lof the three words that bring it down ('+n+'/3).':'You have all three words. Take the boat in Ngoyman mapu and cross to the tower.';
+  if(F.lk_risen&&!F.lk_won){const n=lkLofsDone(),es=n<5?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Recorre los cinco lof: cada uno tiene su parte en derribarla ('+n+'/5).':'Los cinco lof hicieron su parte. Toma el bote en Ngoyman mapu y cruza a la torre.',
+      en=n<5?'A tower rose on the island between Ngoyman mapu and the coast. Go through all five lof: each has its part in bringing it down ('+n+'/5).':'All five lof have done their part. Take the boat in Ngoyman mapu and cross to the tower.';
     QL.unshift({t:'Lan Kewün',done:false,es,en});ls.unshift(L('','▶ Lan Kewün',es,en))}
   return ls}})();
 
