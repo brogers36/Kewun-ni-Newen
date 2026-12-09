@@ -111,7 +111,7 @@ function battleMenu(){
   const row=document.createElement('div');row.className='bchips';const t0=performance.now();
   const fire=c=>{if(c.dis||!active||active.kind!=='menu')return;menu.style.display='none';active=null;if(c.v!=='kil')sfx('ok');go(c.v)};
   for(const c of chips){const bt=document.createElement('button');bt.className='hc'+(c.on?' on':'');bt.textContent=c.m;bt.title=c.t+' ('+c.key.toUpperCase()+')';if(c.dis)bt.disabled=true;
-    bt.onclick=e=>{e.stopPropagation();if(performance.now()-t0>250)fire(c)};row.appendChild(bt)}
+    bt.onclick=e=>{e.stopPropagation();if(performance.now()-t0>100)fire(c)};row.appendChild(bt)}
   menu.querySelector('.p').appendChild(row);
   if(active)active.bkeys=k=>{const c=chips.find(x=>x.key===k);if(c){fire(c);return true}return false};
   const f0=opts.find(o=>!o.dis);battleMenu.sel=f0&&String(f0.v).indexOf('r:')===0?f0.v.slice(2):null;

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='cb020c2-202612082301'</script>
+<script>window.KEWUN_BUILD='87f7b23-202612082309'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='cb020c2-202612082301';
+window.KEWUN_BUILD='87f7b23-202612082309';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -139,7 +139,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #dlg .m .dwk{text-decoration:underline dotted #ffe48a99;text-underline-offset:.2em;cursor:pointer}
 @keyframes lglow{0%,100%{box-shadow:0 0 0 0 #ffcf6a00}50%{box-shadow:0 0 .5em .2em #ffcf6acc}}
 #lbtn.pulse,#pL.pulse{animation:lglow 1.2s ease-in-out infinite;border-color:#ffcf6a}
-#menu .p .rq{position:absolute;right:.9em;top:calc(3px*var(--s) + 6px);font-weight:bold;padding:.1em .6em}
+#menu .p .rq{position:absolute;right:.9em;top:calc(3px*var(--s) + 6px);font-weight:bold;font-size:1.05em;padding:.2em .7em;background:#e8d49a;color:#1a1430;border-color:#fff2c0;box-shadow:0 0 0 2px #1a1430,0 0 8px #e8d49a88}#menu .p .rq.on{background:#ffcf6a}
 #hubp{display:none;top:3%;bottom:auto;z-index:21;max-height:90%;overflow:hidden;flex-direction:column;padding:calc(3px*var(--s) + 10px) .9em}
 #hubp .hh{display:flex;align-items:center;gap:.5em;margin-bottom:.35em}
 #hubp .hh b{color:#ffe48a;font-size:1.2em}
@@ -1060,7 +1060,9 @@ function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div
   pn.innerHTML=h.join('');pn.style.display='flex';pn.style.zIndex=30;pn.style.pointerEvents='auto';sfx('move');
   const prev=active,close=()=>{pn.style.display='none';active=prev};
   active={kind:'desg',a:close,b:close};pn.onclick=e=>{e.stopPropagation();close()}}
-dlg.addEventListener('click',()=>{if(active&&active.kind==='desg'){active.a();return}if(active&&active.kind==='say'&&performance.now()-SAYT>180)active.a()});
+let DLGDOWN=0;   // Dec 8: lines advance on pointerdown (no wait for the finger to lift); the click that follows is then ignored
+dlg.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('button,.dwk'))return;if(active&&active.kind==='say'&&performance.now()-SAYT>90){DLGDOWN=performance.now();active.a()}});
+dlg.addEventListener('click',e=>{if(performance.now()-DLGDOWN<700){DLGDOWN=0;return}if(active&&active.kind==='desg'){active.a();return}if(e.target.closest('button,.dwk'))return;if(active&&active.kind==='say'&&performance.now()-SAYT>90)active.a()});
 document.addEventListener('click',e=>{if(active&&active.kind==='desg'&&!(e.target.closest&&e.target.closest('#dlg,#desgp')))active.a()},true);   // a click anywhere else closes the word breakdown too
 /* answer options written in Spanish (meaning quizzes): shown in English when the gloss is English; the value stays the same */
 const OPT_EN={"El más chico puede hacer una gran diferencia, y nos necesitamos unos a otros.": "The smallest can make a big difference, and we need one another.", "El más fuerte no necesita a nadie.": "The strongest needs no one.", "Es mejor no ayudar a los demás.": "It is better not to help others.", "Tengo sueño.": "I am sleepy.", "¡No me comas!": "Don't eat me!", "¡Despierta!": "Wake up!", "¡Corre al monte!": "Run to the forest!", "el dewü": "the mouse (dewü)", "el wentru": "the man (wentru)", "el pangi": "the puma (pangi)", "Te lo agradezco, ratoncito.": "Thank you, little mouse.", "Ven, ratoncito.": "Come here, little mouse.", "Corre, ratoncito.": "Run, little mouse.", "Estoy en la casa.": "I am at home.", "Voy a la casa.": "I am going home.", "Mi casa es grande.": "My house is big.", "el pie": "the foot", "la mano": "the hand", "la oreja": "the ear", "ayer": "yesterday", "mañana": "tomorrow", "ahora": "now", "antiguo": "long ago", "Ayer fui.": "I went yesterday.", "Mañana iré.": "I will go tomorrow.", "Ahora voy.": "I am going now.", "el puma": "the puma", "el ñandú": "the rhea", "el cóndor": "the condor", "Estoy triste.": "I am sad.", "Estoy feliz.": "I am happy.", "Estoy cansado.": "I am tired.", "Yo canto.": "I sing.", "Tú cantas.": "You sing.", "Él o ella canta.": "He or she sings.", "Mi mamá y yo trabajamos.": "My mom and I work.", "Mi mamá trabaja.": "My mom works.", "Ellas dos trabajan.": "The two of them work.", "¿Cuántos años tienes?": "How old are you?", "¿Dónde vives?": "Where do you live?", "¿Cómo te llamas?": "What is your name?", "¿Dónde?": "Where?", "¿Cuándo?": "When?", "¿Quién?": "Who?", "De noche suelo dormir.": "I usually sleep at night.", "Anoche dormí.": "I slept last night.", "Esta noche dormiré.": "I will sleep tonight.", "Solía hablar mapudungun.": "He or she used to speak Mapudungun.", "Habla mapudungun ahora.": "He or she speaks Mapudungun now.", "Hablará mapudungun.": "He or she will speak Mapudungun.", "Nuestro lof.": "Our lof.", "Tu lof.": "Your lof.", "Su lof.": "His or her lof.", "Está durmiendo.": "He or she is sleeping.", "Va a dormir.": "He or she is going to sleep.", "Duerme siempre.": "He or she always sleeps.", "Ayer vi un ñandú.": "I saw a rhea yesterday.", "Mañana veré un ñandú.": "I will see a rhea tomorrow.", "Hoy veo dos ñandúes.": "Today I see two rheas."};
@@ -1077,7 +1079,7 @@ function choose(prompt,opts,cb,cancel,one,onSel){
   const btns=opts.map((o,k)=>{const b=document.createElement('button');b.className='opt';
     const mp=o.m&&!_isEsp(o.m);const om=(typeof ptOn==='function'&&ptOn()&&o.m&&PT[o.m]!==undefined)?PT[o.m]:optTxt(o.m||'');   /* Portuguese: options written in Spanish show their translation */
     b.innerHTML='<span class="om">'+esc(om)+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(typeof __pt==='function'?__pt(o.g):o.g)+'</span>':'');
-    if(o.dis)b.disabled=true;b.onclick=()=>{if(!o.dis&&performance.now()-t0>250)pick(k)};
+    if(o.dis)b.disabled=true;b.onclick=()=>{if(!o.dis&&performance.now()-t0>100)pick(k)};
     b.onmouseenter=()=>{if(!o.dis&&idx!==k){idx=k;hl()}};le.appendChild(b);return b});
   if(ng){const hide=[...pe.querySelectorAll('.g')].filter(()=>prompt&&prompt.m);hide.forEach(d=>d.classList.add('hid'));
     if(hide.length||le.querySelector('.og.hid')){const rv=document.createElement('button');rv.className='rv';rv.textContent='?';
@@ -6601,7 +6603,7 @@ function battleMenu(){
   const row=document.createElement('div');row.className='bchips';const t0=performance.now();
   const fire=c=>{if(c.dis||!active||active.kind!=='menu')return;menu.style.display='none';active=null;if(c.v!=='kil')sfx('ok');go(c.v)};
   for(const c of chips){const bt=document.createElement('button');bt.className='hc'+(c.on?' on':'');bt.textContent=c.m;bt.title=c.t+' ('+c.key.toUpperCase()+')';if(c.dis)bt.disabled=true;
-    bt.onclick=e=>{e.stopPropagation();if(performance.now()-t0>250)fire(c)};row.appendChild(bt)}
+    bt.onclick=e=>{e.stopPropagation();if(performance.now()-t0>100)fire(c)};row.appendChild(bt)}
   menu.querySelector('.p').appendChild(row);
   if(active)active.bkeys=k=>{const c=chips.find(x=>x.key===k);if(c){fire(c);return true}return false};
   const f0=opts.find(o=>!o.dis);battleMenu.sel=f0&&String(f0.v).indexOf('r:')===0?f0.v.slice(2):null;
@@ -11920,7 +11922,7 @@ function openFeedback(back){const en=enL();let p=$('fbp');if(!p){p=document.crea
 
 /* hold A (Z, Enter, Space) or hold a finger on the dialogue box to run through the lines quickly */
 addEventListener('keydown',e=>{if(!e.repeat||!active||active.kind!=='say')return;if(!['z','Z','Enter',' ','x','X'].includes(e.key))return;
-  if(performance.now()-SAYT>130){e.preventDefault();active.a()}});
+  if(performance.now()-SAYT>90){e.preventDefault();active.a()}});
 (function(){let iv=null,to=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
   dlg.addEventListener('pointerdown',()=>{stop();to=setTimeout(()=>{iv=setInterval(()=>{if(active&&active.kind==='say'&&dlg.style.display!=='none')active.a();else stop()},170)},500)});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>dlg.addEventListener(ev,stop))})();

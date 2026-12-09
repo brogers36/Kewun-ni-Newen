@@ -148,7 +148,7 @@ function openFeedback(back){const en=enL();let p=$('fbp');if(!p){p=document.crea
 
 /* hold A (Z, Enter, Space) or hold a finger on the dialogue box to run through the lines quickly */
 addEventListener('keydown',e=>{if(!e.repeat||!active||active.kind!=='say')return;if(!['z','Z','Enter',' ','x','X'].includes(e.key))return;
-  if(performance.now()-SAYT>130){e.preventDefault();active.a()}});
+  if(performance.now()-SAYT>90){e.preventDefault();active.a()}});
 (function(){let iv=null,to=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
   dlg.addEventListener('pointerdown',()=>{stop();to=setTimeout(()=>{iv=setInterval(()=>{if(active&&active.kind==='say'&&dlg.style.display!=='none')active.a();else stop()},170)},500)});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>dlg.addEventListener(ev,stop))})();
