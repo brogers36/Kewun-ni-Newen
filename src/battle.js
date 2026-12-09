@@ -71,16 +71,29 @@ function battleMenu(){
   if(B&&B.lanPending){const le=B.lanPending;B.lanPending=null;if(!le.dead)return lanKewun(le)}
   if(B&&B.llawPending){const le=B.llawPending;B.llawPending=null;if(!le.dead&&le.hp>0)return llawKewun(le)}
   const en=S.gloss==='en';B.cursor=null;
-  choose({es:'¿Qué haces? (Hay '+aliveE().length+')',en:'What do you do? ('+aliveE().length+' left)'},[
-    ...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
-    {m:'Dungun',g:en?'Speak (build a command)':'Hablar (armar una orden)',v:'d'},
-    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'Special ability':'Habilidad especial',v:'s',dis:(S.sp||0)<2},
-    {m:'Chemkün',g:en?'Items':'Cosas',v:'i'}].concat(S.gear.trutruka?[{m:'Trutruka',g:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',dis:!!B.trut}]:[]).concat([
-    {m:'Lef',g:en?'Run away':'Huir',v:'r'}]).concat(B.last?[{m:'Ka kiñe rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),v=>{
+  if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],battleMenu)}
+  /* Dec 8: the roots are the first menu (no «Dungun» step); -kil- is a switch on the same screen */
+  const sky=B.sky||0,kil=!!B.kilOn,rm=r=>kil?ROOTS[r].m.replace(/-$/,'kil-'):ROOTS[r].m;
+  const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:rm(r),g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));
+  const opts=[...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
+    ...(B.last?[{m:'Ka kiñe rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),
+    ...ropts];
+  /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */
+  const chips=[...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
+    {m:'Newen '+(S.sp||0)+'/'+SPMAX,t:en?'Special ability':'Habilidad especial',v:'s',key:'s',dis:(S.sp||0)<2},
+    {m:'Chemkün',t:en?'Items':'Cosas',v:'i',key:'i'},
+    ...(S.gear.trutruka?[{m:'Trutruka',t:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',key:'t',dis:!!B.trut}]:[]),
+    {m:'Lef',t:en?'Run away':'Huir',v:'r',key:'f'}];
+  battleMenu.help=0;
+  const go=v=>{
+    if(v&&String(v).indexOf('r:')===0){const r=v.slice(2);
+      if(battleMenu.help){battleMenu.help=0;return say(rootHelpLines(r),battleMenu)}   // "?" armed: show the root instead of using it
+      if(ROOTS[r].imp&&(B.sky||0)>0){sfx('bad');return say([N('El cielo descansa: todavía no puedes pedirle nada. ☁ '+B.sky+(B.sky===1?' turno más.':' turnos más.'),'The sky is resting: you cannot call on it yet. ☁ '+B.sky+(B.sky===1?' more turn.':' more turns.'))],battleMenu)}
+      if(B.lanBoon)B.lanBoon=0;const k=B.kilOn?1:0;B.kilOn=0;return pickTarget(r,k)}
+    if(v==='kil'){B.kilOn=!B.kilOn;sfx('move');return battleMenu()}
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
-    if(v==='d')pickRoot();
-    else if(v==='again')pickTarget(B.last.r,B.last.k);
+    if(v==='again')pickTarget(B.last.r,B.last.k);
     else if(v==='s')pickSpecial();
     else if(v==='t'){B.trut=1;sfx('trut');
       const ls=[L('','Trutruka!','¡El sonido largo de la trutruka retumba por todas partes!','The long blast of the trutruka booms all around!')];
@@ -93,14 +106,24 @@ function battleMenu(){
     else if(v==='r'){if(B.o.boss||B.o.mini){sfx('bad');return say([N('¡No puedes huir de esta pelea!','You cannot run from this fight!')],battleMenu)}
       if(Math.random()<.65)return say([L('','Lef!','Huyes corriendo.','You run away.')],()=>endBattle('flee'));
       sfx('bad');say([N('¡No pudiste escapar!','You could not get away!')],enemyPhase)}
-  },false);
+  };
+  choose({es:'Elige una raíz para hablarles. (Hay '+aliveE().length+')',en:'Choose a root to speak to them. ('+aliveE().length+' left)'},opts,go,false,false,(i,o)=>{battleMenu.sel=o&&String(o.v).indexOf('r:')===0?o.v.slice(2):null});
+  const row=document.createElement('div');row.className='bchips';const t0=performance.now();
+  const fire=c=>{if(c.dis||!active||active.kind!=='menu')return;menu.style.display='none';active=null;if(c.v!=='kil')sfx('ok');go(c.v)};
+  for(const c of chips){const bt=document.createElement('button');bt.className='hc'+(c.on?' on':'');bt.textContent=c.m;bt.title=c.t+' ('+c.key.toUpperCase()+')';if(c.dis)bt.disabled=true;
+    bt.onclick=e=>{e.stopPropagation();if(performance.now()-t0>250)fire(c)};row.appendChild(bt)}
+  menu.querySelector('.p').appendChild(row);
+  if(active)active.bkeys=k=>{const c=chips.find(x=>x.key===k);if(c){fire(c);return true}return false};
+  const f0=opts.find(o=>!o.dis);battleMenu.sel=f0&&String(f0.v).indexOf('r:')===0?f0.v.slice(2):null;
+  if(typeof rootHelpBtn==='function'&&ropts.length)rootHelpBtn(()=>battleMenu.sel,battleMenu,on=>{battleMenu.help=on?1:0});
 }
+addEventListener('keydown',e=>{if(e.repeat||!active||!active.bkeys||e.ctrlKey||e.metaKey||e.altKey)return;if(active.bkeys(e.key.toLowerCase()))e.preventDefault()},true);
 /* the kuku's guided first fight (o.tut): she steps in at each new idea */
 function tutStep(){
   const T=B.tut||(B.tut={});const k=(es,en,m)=>L('Kuku',m||'',es,en);
   if(!T.a){T.a=1;return say([
     k('"Mira: un laftrache, un wekufü chico. A los wekufü no se les pega con los puños: se les habla, en mapudungun."','"Look: a laftrache, a small wekufü. You do not hit wekufü with your fists: you speak to them, in Mapudungun."','Adkintunge!'),
-    k('"En cada turno eliges qué hacer. Elige «Dungun», hablar, y arma una orden con tus palabras."','"Each turn you choose what to do. Choose «Dungun», speak, and build a command with your words."')],battleMenu),true}
+    k('"En cada turno eliges qué hacer. Elige una raíz de tu chillka y arma una orden con tus palabras."','"Each turn you choose what to do. Choose a root from your chillka and build a command with your words."')],battleMenu),true}
   if(B.turn>=1&&!T.b&&aliveE().length===1){T.b=1;const ne=mkEnemy('laftrache');B.en.push(ne);relabel();sfx('enc');return say([
     k('"¡Mira, viene otro! Ahora son epu, dos."','"Look, another one is coming! Now there are epu, two."','Ka kiñe laftrache!'),
     k('"Puedes hablarle a uno solo, y le pega más fuerte. O elegir «Kom» y hablarles a los dos juntos: más suave, pero a los dos. Para dos, la terminación es -mu."','"You can speak to just one, and it hits harder. Or choose «Kom» and speak to both together: softer, but to both. For two, the ending is -mu."')],battleMenu),true}
@@ -110,21 +133,7 @@ function tutStep(){
   if(!T.d&&(S.sp||0)>=2){T.d=1;return say([
     k('"Cada orden bien dicha carga tu newen: la barrita verde. Con dos, ya puedes usar «Newen»: el golpe de wiño pega el triple."','"Every command said correctly charges your newen: the little green bar. With two you can already use «Newen»: the wiño strike hits three times as hard."','Newentuleimi!')],battleMenu),true}
   return false}
-function pickRoot(){
-  const en=S.gloss==='en';
-  if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],pickRoot)}
-  const sky=B.sky||0,opts=S.roots.map(r=>({m:ROOTS[r].m,g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:r}));opts.push({m:en?'Back':'Volver',v:'x'});
-  pickRoot.help=0;
-  choose({m:'___',es:'Elige la raíz del verbo.',en:'Choose the verb root.'},opts,r=>{
-    if(pickRoot.help&&r&&r!=='x'){pickRoot.help=0;return say(rootHelpLines(r),pickRoot)}   // "?" armed: show the root instead of using it
-    if(!r||r==='x')return battleMenu();
-    if(ROOTS[r].imp&&(B.sky||0)>0){sfx('bad');return say([N('El cielo descansa: todavía no puedes pedirle nada. ☁ '+B.sky+(B.sky===1?' turno más.':' turnos más.'),'The sky is resting: you cannot call on it yet. ☁ '+B.sky+(B.sky===1?' more turn.':' more turns.'))],pickRoot)}   // weather words share one cooldown, so no chaining cold, fire, lightning, thunder
-    if(S.runes.includes('kil'))choose({m:ROOTS[r].m+'___',es:'¿Agregas -kil- (prohibición)?',en:'Add -kil- (prohibition)?'},
-      [{m:'∅',g:en?'no -kil-':'sin -kil-',v:0},{m:'-kil-',g:en?"don't...!":'¡no...!',v:1}],k=>{if(k===null)return pickRoot();pickTarget(r,k)},true);
-    else pickTarget(r,0);
-  },true,false,i=>{pickRoot.sel=opts[i]&&opts[i].v});
-  if(typeof rootHelpBtn==='function'){pickRoot.sel=opts[0].v;rootHelpBtn(()=>pickRoot.sel,pickRoot,on=>{pickRoot.help=on?1:0})}
-}
+function pickRoot(){battleMenu()}   // Dec 8: the root list is now the battle menu itself
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
   if(ROOTS[r].imp)return resolve(r,k,'all',endFor(al.length));   // wütrengepe: said about the weather, to no one, so no target and no ending to choose
@@ -329,7 +338,7 @@ function resolve(r,kil,tg,ei){
   B.cursor=null;
   const imp=ROOTS[r].imp,form=imp?(ROOTS[r].pf?ROOTS[r].pf(kil):r+'nge'+(kil?'kil':'')+'pe'+(ROOTS[r].kom?' kom':'')):r+(kil?'kil':'')+ENDS[ei];
   const vg=VG[r],gl={es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
-  const lines=[L(S.name,form+'!',gl.es,gl.en)];
+  const lines=[L(S.name,form+'!',gl.es,gl.en)];lines[0].auto=1;
   if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
     sfx('bad');
@@ -473,7 +482,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
   if(selfT){S.hp=Math.max(1,S.hp-selfT);fx.push('(−'+selfT+')');fxe.push('(−'+selfT+')')}   // weather hits your side too, but never knocks you out
-  const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));
+  const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));eff.auto=1;
   eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);if(r==='wütre'&&!kil)freezeFx(targets);if(r==='lüpüm'&&!kil)burnFx(targets);if(r==='nag'&&!kil)boltFx(targets);if(r==='tralkantu'&&!kil)thunFx(targets);if(selfT)setTimeout(()=>{pop(60,30,'-'+selfT,'#ff6050');B.red=Math.max(B.red||0,6)},500);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
@@ -675,7 +684,7 @@ function enemyPhase(){
   if(S.gear.lafkenkura&&S.hp>0&&S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+2)}
   B.blocked=null;B.rush=null;if(B.sky>0)B.sky--;B.turn++;
   const lines=[];
-  if(fx.length){const l=N(fx.join(' '),fxe.join(' '));l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
+  if(fx.length){const l=N(fx.join(' '),fxe.join(' '));l.auto=1;l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
   const bossE=aliveE().find(x=>ET[x.t].boss),bn=bossE?ET[bossE.t].name:'';
   if(B.tele&&bossE)lines.push(L(bn,'Küpaley '+bn+'!','¡'+bn+' viene!',bn+' is coming!'));
   if(bossE&&bossE.hidden&&!B.hideHint&&B.turn>=1&&S.roots.includes('tripa')){B.hideHint=1;lines.push(N('Pista: escondido en la niebla, nada lo alcanza. Quizás si le dices que salga...','Hint: hidden in the fog, nothing reaches it. Maybe if you tell it to come out...'))}

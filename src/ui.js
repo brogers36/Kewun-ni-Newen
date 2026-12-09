@@ -49,6 +49,8 @@ function say(lines,cb){
     dlg.classList.toggle('hasds',dw.length>0);dlg.classList.toggle('hasrv',hid);   // Dec 7: keep the ÷ and ? buttons off the words
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
     if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=(S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50);
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}
+    else if(l.auto){const me=act,k=i,txt=G(l)||l.m||'',ms=Math.min(5000,900+txt.length*32);   // Dec 8: routine battle lines (your command, its effect, the enemies' hits) go by on their own; a tap still skips
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
   const act=active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
