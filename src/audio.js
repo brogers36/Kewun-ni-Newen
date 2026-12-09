@@ -375,6 +375,14 @@ const SONGS={
   {w:'sawtooth',v:.055,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | G5 B5 D6 G6 B6 G6 D6 B5 | A5 C6 F6 A6 C7 A6 F6 C6 | C6 E6 G6 C7 B6 G6 E6 C6 | D#6 F#6 B6 D#7 C7 B6 F#6 D#6 | G6 - F#6 G6 B6 - A6 B6 | D7 - C7 B6 A6 - G6 F6 | E6 F6 G6 B6 C7 D7 E7 G7 | D#7 - - - - - - -'},
   {w:'triangle',v:.4,t:'E3 - - - C3 - - - | D3 - - - B2 - - - | A2 - - - C3 - - - | D3 - - - B2 - - -'},
   {d:1,v:.6,t:'k k h k s k h k | k k h k s k s s | k k h k s k h k | k s s k s s k s'}]}),
+  /* Lan Kewün (Dec 9): its own theme. D phrygian, slow and heavy; a high line keeps unwinding downward like a thread coming loose */
+  lanKewun:mkSong({bpm:132,loop:1,ch:[
+  {w:'sawtooth',v:.08,dist:1,t:'D2 . D2 D2 D#2 . D2 . | D2 . D2 D2 C2 . A#1 . | G1 . G1 G1 A1 . A#1 . | A1 . A1 A1 C#2 . A1 . | D2 . D2 D2 D#2 . D2 . | D2 . D2 D2 C2 . A#1 . | A#1 . A#1 A#1 C2 . D2 . | A1 A1 A1 A1 A1 A1 A1 A1'},
+  {w:'square',v:.05,t:'D5 - - - F5 - E5 D5 | D#5 - - - - - D5 C5 | A#4 - - - D5 - C5 A#4 | A4 - - - - - - - | D5 - F5 - A5 - G5 F5 | E5 - D5 - C#5 - - - | D5 - D#5 - D5 - C5 - | D5 - - - - - - -'},
+  {w:'sawtooth',v:.045,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | A5 G#5 G5 F#5 F5 E5 D#5 D5 | C#5 C5 B4 A#4 A4 G#4 G4 F#4 | F5 E5 D#5 D5 C#5 C5 B4 A#4 | A4 - - - - - - -'},
+  {w:'triangle',v:.18,t:'D4 - - - - - - - | D#4 - - - - - - - | D4 - - - - - - - | C#4 - - - - - - - | D4 - - - F4 - - - | E4 - - - C#4 - - - | D4 - - - D#4 - - - | D4 - - - - - - -'},
+  {w:'triangle',v:.42,t:'D3 - - - D3 - - - | D3 - - - A#2 - - - | G2 - - - A#2 - - - | A2 - - - A2 - - -'},
+  {d:1,v:.55,t:'k . h . s . h . | k k h . s . h h | k . h . s . h . | k . s k s s k s'}]}),
   winS:mkSong({bpm:190,loop:0,ch:[
   {w:'sawtooth',v:.09,dist:1,t:'E4 - E4 - G4 A4 B4 - | E5 - B4 C5 E5 - - - | . . . .'},
   {w:'sawtooth',v:.07,dist:1,t:'B3 - B3 - D4 E4 F#4 - | G4 - F#4 G4 B4 - - - | . . . .'},
@@ -482,7 +490,7 @@ function playAmb(kind){
    the kultrun beats that gallop under everything, kaskawilla on the beat, and the trutruka calls at the top of each loop.
    The tune itself is the same; the drum kit steps back. ---------- */
 // only the boss songs: the ordinary battle songs went back to their original versions (Brandon, Nov 2026)
-const KULTRUN_SONGS=['ngoyHeart','boss','nagBoss','pewBoss','wilBoss','puelBoss','deepBoss','ngoyBoss','ngoyFinal','yewenBoss','stgoBoss1','stgoBoss2','stgoBoss3'];
+const KULTRUN_SONGS=['ngoyHeart','boss','nagBoss','pewBoss','wilBoss','puelBoss','deepBoss','ngoyBoss','ngoyFinal','lanKewun','yewenBoss','stgoBoss1','stgoBoss2','stgoBoss3'];
 (function kultrunize(){
   // every beat of the old 4/4 tunes (two steps) becomes one kultrun beat of six fast subdivisions: the tune lands long-short (4+2),
   // the kultrun strikes long-short under it, and new layers fill the six: a galloping distorted guitar, a running arpeggio, a shaker, kaskawilla

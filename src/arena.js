@@ -55,7 +55,7 @@ function arenaFight(a){
   o.av=('av' in a)?a.av:null;
   S.hp=maxHP();S.sp=SPMAX;
   say([N('El círculo rojo se cierra sobre ti. Cuando se abre de nuevo, '+arenaName(a)+' ya está esperando.','The red circle closes over you. When it opens again, '+arenaName(a)+' is already waiting.')],()=>{
-    startBattle([a.t],o);if(a.setup)a.setup()});
+    startBattle(a.party||[a.t],o);if(a.setup)a.setup()});
 }
 /* back from the Weichawe: no story, no reward beyond the fight itself */
 function arenaEnd(how){

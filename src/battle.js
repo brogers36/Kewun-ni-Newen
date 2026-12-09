@@ -77,6 +77,7 @@ function battleMenu(){
   const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:rm(r),g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));
   const opts=[...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
     ...(B.last?[{m:'Ka kiñe rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),
+    ...(typeof lkOpts==='function'?lkOpts():[]),   // Lan Kewün's virtue phrases, only in that fight
     ...ropts];
   /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */
   const chips=[...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
@@ -86,6 +87,7 @@ function battleMenu(){
     {m:'Lef',t:en?'Run away':'Huir',v:'r',key:'f'}];
   battleMenu.help=0;
   const go=v=>{
+    if(v&&String(v).indexOf('lkv:')===0)return lkVirtue(+String(v).slice(4));
     if(v&&String(v).indexOf('r:')===0){const r=v.slice(2);
       if(battleMenu.help){battleMenu.help=0;return say(rootHelpLines(r),battleMenu)}   // "?" armed: show the root instead of using it
       if(ROOTS[r].imp&&(B.sky||0)>0){sfx('bad');return say([N('El cielo descansa: todavía no puedes pedirle nada. ☁ '+B.sky+(B.sky===1?' turno más.':' turnos más.'),'The sky is resting: you cannot call on it yet. ☁ '+B.sky+(B.sky===1?' more turn.':' more turns.'))],battleMenu)}

@@ -61,8 +61,12 @@ const MCHK=[
 {const yw=['intro','pentu','lafcave','lafdone','naglof','nagcave','nagdone','pewlof','pewcave','pewdone','willof','wilcave','wildone','puellof','puelcave','pueldone','ngoylands','finalwon','sbosses','kalkudone','epuwon','chq','chdone','stgocall','stgofive','swall','yewenwon'];
  MCHK.push({m:'Afeluwuchi choñchoñ · prueba',es:'Lof nagche con el repaso atrasado (5 palabras pendientes, último repaso hace 4 días): el choñchoñ aparece en unos segundos',en:'Nagche lof with an overdue review (5 pending words, last review 4 days ago): the choñchoñ shows up in a few seconds',lvl:9,at:['n_lof',17,9],set:['intro','pentu','lafcave','lafdone'],kch:1});
  MCHK.push({m:'Upewtuwün mapu · secreto',es:'Todos los secretos hechos: tu sombra se va por una grieta en el camino del mar',en:'Every secret done: your shadow walks off through a crack on the sea road',lvl:32,at:['rupu',2,6],set:yw},
+   {m:'Lan Kewün · inicio de la misión',es:'Después del final: al llegar al lof, la torre se alza sobre el mar (borrador; las tres misiones de los lof todavía no existen)',en:'After the ending: arriving in the lof, the tower rises over the sea (draft; the three lof quests do not exist yet)',lvl:32,at:['lof',8,6],set:yw.concat(['lkon'])},
+   {m:'Lan Kewün · jefe secreto',es:'En la isla de la torre, con las tres palabras aprendidas (Yafülchean, Kelluafiñ kom, Maneluwan)',en:'On the island of the tower, with the three words learned (Yafülchean, Kelluafiñ kom, Maneluwan)',lvl:33,at:['lk_wapi',9,9],set:yw.concat(['lkall'])},
    {m:'Upewtuwün mapu · jefe secreto (tu sombra)',es:'Camino y lof restaurados: tu sombra espera en la ruka de tu kuku',en:'Road and lof restored: your shadow waits in your kuku\'s ruka',lvl:32,at:['y_ruka',6,7],set:yw.concat(['ngoyrest'])})}
 const MSET={
+  lkon:s=>{s.flags.lk_on=1},
+  lkall:s=>{Object.assign(s.flags,{lk_on:1,lk_risen:1,lkv1:1,lkv2:1,lkv3:1})},
   yewenwon:s=>{Object.assign(s.flags,{yewen_won:1,stgo_done:1,stgo_seen:1})},
   ngoyrest:s=>{Object.assign(s.flags,{llaw_seen:1,'yfull:y_rupu':1,'yfull:y_lof':1,'ng_in:y_rupu':1,'ng_in:y_lof':1});for(const k of ['4,4','13,5','20,4','27,4'])s.flags['yw:y_rupu:'+k]=1;for(const k of ['yteach','ycook','yweave','ylonko','ymom'])s.flags['yw:y_lof:'+k]=1},
   intro:s=>{s.flags.intro=1;s.roots.push('küpa')},
