@@ -117,7 +117,7 @@ function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
    REPORT SOMETHING (Dec 7, beta feedback): from the menu, a note for the team with where the player is,
    copied or sent by e-mail. Notes are also kept on this device (kw_fb).
    ============================================================ */
-const FB_EMAIL='';   // the beta inbox, when Brandon gives one
+const FB_EMAIL='mapupeyumfe@gmail.com';   // the beta inbox (Brandon, Dec 8)
 function fbInfo(){const P=questPending(),en=enL();
   return ['Kewün Newen · '+(window.KEWUN_BUILD||'')+(window.KEWUN_MASTER?' · MAESTRO':''),
     (en?'Place: ':'Lugar: ')+CUR+' ('+P_x()+','+P_y()+') · '+(M&&M.name?M.name:''),
@@ -131,19 +131,19 @@ function openFeedback(back){const en=enL();let p=$('fbp');if(!p){p=document.crea
   p.innerHTML='<div class="hh"><b>'+esc(en?'Report something':'Informar algo')+'</b><button class="opt hx">'+esc(en?'Close':'Cerrar')+'</button></div>'
     +'<div class="fq">'+esc(en?'What happened? (stuck, a bug, a word that looks wrong, an idea)':'¿Qué pasó? (te quedaste atascado, un error, una palabra que se ve mal, una idea)')+'</div>'
     +'<textarea rows="4" maxlength="1500"></textarea><pre class="fi">'+esc(info)+'</pre>'
-    +'<div class="fb"><button class="opt fc">'+esc(en?'Copy':'Copiar')+'</button><button class="opt fm">'+esc(en?'E-mail':'Correo')+'</button></div><div class="fs"></div>';
+    +'<div class="fq">'+esc(en?'Or write to mapupeyumfe@gmail.com':'O escribe a mapupeyumfe@gmail.com')+'</div><div class="fb"><button class="opt fc">'+esc(en?'Copy':'Copiar')+'</button><button class="opt fm">'+esc(en?'E-mail':'Correo')+'</button></div><div class="fs"></div>';
   p.style.display='flex';const ta=p.querySelector('textarea'),st=p.querySelector('.fs');
   ta.addEventListener('keydown',e=>e.stopPropagation());ta.addEventListener('keyup',e=>e.stopPropagation());setTimeout(()=>ta.focus(),50);
   const body=()=>ta.value.trim()+'\n\n'+info;
   const keep=()=>{try{const a=JSON.parse(localStorage.getItem('kw_fb')||'[]');a.push(body());localStorage.setItem('kw_fb',JSON.stringify(a.slice(-30)))}catch(_){}};
   const close=()=>{p.style.display='none';active=null;ta.blur();back&&back()};
   p.querySelector('.hx').onclick=e=>{e.stopPropagation();close()};
-  p.querySelector('.fc').onclick=e=>{e.stopPropagation();keep();const ok=()=>{st.textContent=en?'Copied. Paste it in a message to the team.':'Copiado. Pégalo en un mensaje al equipo.'};
+  p.querySelector('.fc').onclick=e=>{e.stopPropagation();keep();const ok=()=>{st.textContent=en?'Copied. Paste it in an e-mail to mapupeyumfe@gmail.com.':'Copiado. Pégalo en un correo a mapupeyumfe@gmail.com.'};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body()).then(ok,()=>{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){st.textContent=en?'Select the text and copy it.':'Selecciona el texto y cópialo.'}});
     else{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){}}};
   p.querySelector('.fm').onclick=e=>{e.stopPropagation();keep();const u='mailto:'+FB_EMAIL+'?subject='+encodeURIComponent('Kewün Newen beta')+'&body='+encodeURIComponent(body());
     let w=null;try{w=window.open(u,'_blank')}catch(_){}if(!w)try{location.href=u}catch(_){}
-    st.textContent=en?'If no e-mail opened, use Copy.':'Si no se abrió el correo, usa Copiar.'};
+    st.textContent=en?'If no e-mail opened, use Copy and send it to mapupeyumfe@gmail.com.':'Si no se abrió el correo, usa Copiar y envíalo a mapupeyumfe@gmail.com.'};
   active={kind:'fb',a(){},b(){close()}}}
 
 /* hold A (Z, Enter, Space) or hold a finger on the dialogue box to run through the lines quickly */
