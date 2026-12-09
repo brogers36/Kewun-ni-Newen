@@ -112,7 +112,7 @@ function battleMenu(){
   const fire=c=>{if(c.dis||!active||active.kind!=='menu')return;menu.style.display='none';active=null;if(c.v!=='kil')sfx('ok');go(c.v)};
   for(const c of chips){const bt=document.createElement('button');bt.className='hc'+(c.on?' on':'');bt.textContent=c.m;bt.title=c.t+' ('+c.key.toUpperCase()+')';if(c.dis)bt.disabled=true;
     bt.addEventListener('pointerdown',()=>{bt._pd=performance.now()});bt.onclick=e=>{e.stopPropagation();if(active&&active.ok&&active.ok(bt._pd||0))fire(c)};row.appendChild(bt)}
-  menu.querySelector('.p').appendChild(row);
+  menu.insertBefore(row,menu.querySelector('.list'));   // between the prompt and the roots, so it is never scrolled or squeezed out of view
   if(active)active.bkeys=k=>{const c=chips.find(x=>x.key===k);if(c){fire(c);return true}return false};
   const f0=opts.find(o=>!o.dis);battleMenu.sel=f0&&String(f0.v).indexOf('r:')===0?f0.v.slice(2):null;
   if(typeof rootHelpBtn==='function'&&ropts.length)rootHelpBtn(()=>battleMenu.sel,battleMenu,on=>{battleMenu.help=on?1:0});

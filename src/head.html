@@ -54,7 +54,8 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #dlg .g{color:#dce6ff;font-style:italic;line-height:1.35;font-size:1.14em}
 #dlg .more{position:absolute;right:.6em;bottom:.3em;color:#e8d49a;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:0}}
-#menu,#dlg{z-index:20}#menu{display:none;max-height:50%;overflow:hidden;flex-direction:column}#menu::before,#menu::after{z-index:3}#menu .p{flex:0 1 auto;overflow-y:auto;min-height:1.6em}#menu .list{flex:1 1 auto;min-height:3.4em;overflow-y:auto;padding:2px 2px 4px}
+#menu,#dlg{z-index:20}#menu{display:none;max-height:50%;overflow:hidden;flex-direction:column}#menu::before,#menu::after{z-index:3}#menu .p{flex:0 1 auto;overflow-y:auto;min-height:1.6em}#menu .bchips{flex:0 0 auto;margin:0 0 .45em}#menu .bchips .rq{position:static;margin-left:auto;font-weight:bold;font-size:1.05em;padding:.2em .8em;background:#e8d49a;color:#1a1430;border-color:#fff2c0;box-shadow:0 0 0 2px #1a1430,0 0 8px #e8d49a88}#menu .bchips .rq.on{background:#ffcf6a}#menu .bchips .hc{padding:.3em .7em}
+#menu.arm .list{opacity:.4;pointer-events:none}#menu .list{transition:opacity .18s}#menu .list{flex:1 1 auto;min-height:3.4em;overflow-y:auto;padding:2px 2px 4px}
 #menu .p{margin-bottom:.45em;position:relative}
 .hid{display:none!important}
 .ds{position:absolute;right:calc(10px + 1.9em);top:4px;z-index:4;width:1.9em;height:1.9em;touch-action:manipulation;border-radius:50%;border:2px solid #a0e0b8;background:#1a2a3a;color:#c8f0d8;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
@@ -147,7 +148,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #hubp .hh .hx{margin-left:auto;flex:0 0 auto;padding:.25em .8em}
 #hubp .hrow,.lchips{display:flex;flex-wrap:wrap;align-items:center;gap:.3em;font-size:.85em;color:#c8d2f0;margin-bottom:.4em}
 #hubp .hs{margin-left:.6em}
-.bchips{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.45em}.bchips .hc.on{border-color:#e8d49a;background:#6a4a2a;color:#fff2c0}.bchips .hc:disabled{opacity:.45;cursor:default}
+.bchips{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.45em}.bchips .hc.on{border-color:#e8d49a;background:#6a4a2a;color:#fff2c0}.bchips .hc:disabled{opacity:.6;cursor:default}
 .hc{font:inherit;font-size:.92em;padding:.15em .55em;border-radius:4px;border:2px solid #4a3d5c;background:#2a2238;color:#f4ecd8;cursor:pointer}
 .hc.on{background:#e8d49a;color:#2a2238;border-color:#e8d49a;font-weight:bold}
 #hubp .hn{font-size:.82em;color:#ffd9a0;margin-bottom:.4em}

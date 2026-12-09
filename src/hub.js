@@ -106,5 +106,5 @@ function rootHelpBtn(get,back,arm){const pe=menu.querySelector('.p');if(!pe)retu
   const en=enL(),q=document.createElement('button');q.className='hc rq';q.textContent='?';q.title=en?'What does this root mean? (H)':'¿Qué significa esta raíz? (H)';
   const show=r=>{if(!r||!ROOTS[r])return;menu.style.display='none';active=null;sfx('ok');say(rootHelpLines(r),back)};
   q.onclick=e=>{e.stopPropagation();const on=!q.classList.contains('on');q.classList.toggle('on',on);arm(on);q.textContent=on?(en?'? tap a root':'? toca una raíz'):'?';sfx('move')};
-  pe.appendChild(q);if(active)active.help=()=>show(get())}
+  const row=menu.querySelector('.bchips');(row||pe).appendChild(q);if(active)active.help=()=>show(get())}
 addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H'||e.key==='?')&&!e.repeat&&active&&active.help){e.preventDefault();active.help()}});

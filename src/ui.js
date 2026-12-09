@@ -98,24 +98,27 @@ function choose(prompt,opts,cb,cancel,one,onSel){
     if(prompt.m){const d=document.createElement('div');d.className='m';d.textContent=GR(prompt.m);pe.appendChild(d)}
     const g=G(prompt);if(g){const d=document.createElement('div');d.className='g';d.textContent=g;pe.appendChild(d)}}
   const ng=!!(S&&S.nogloss);
+  menu.querySelectorAll('.bchips').forEach(x=>x.remove());
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
-  /* Dec 8: right after tapping through dialogue, an option needs a moment's pause before it can be chosen:
-     the first press must come 450 ms after the menu opens, and while the player keeps mashing (presses under 300 ms apart) nothing is picked */
-  let last=t0,gap=t0-SAYADV<700?450:120;const ok=n=>{if(n-last>=gap)return true;last=n;gap=300;return false};
+  /* Dec 8: a menu that opens right after the player tapped through dialogue ("fresh") fades in, and its options cannot be touched until it is fully shown
+     (the finger must come down on the option after that). With A or the keys, the first press only shows the cursor; the next one, after a short pause, chooses. */
+  const fresh=t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;
+  const ok=n=>n>ready;
+  if(fresh){menu.classList.add('arm');setTimeout(()=>menu.classList.remove('arm'),ready-t0)}else menu.classList.remove('arm');
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
   const btns=opts.map((o,k)=>{const b=document.createElement('button');b.className='opt';
     const mp=o.m&&!_isEsp(o.m);const om=(typeof ptOn==='function'&&ptOn()&&o.m&&PT[o.m]!==undefined)?PT[o.m]:optTxt(o.m||'');   /* Portuguese: options written in Spanish show their translation */
     b.innerHTML='<span class="om">'+esc(om)+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(typeof __pt==='function'?__pt(o.g):o.g)+'</span>':'');
     if(o.dis)b.disabled=true;b.addEventListener('pointerdown',()=>{b._pd=performance.now()});   // Dec 8: a tap counts only if the finger came down on this button after the menu was on screen,
     b.onclick=()=>{if(!o.dis&&ok(b._pd||0))pick(k)};             // so tapping through dialogue never lands on an option you have not seen
-    b.onmouseenter=()=>{if(!o.dis&&idx!==k){idx=k;hl()}};le.appendChild(b);return b});
+    b.onmouseenter=()=>{if(!o.dis&&performance.now()>ready&&(idx!==k||!cur)){idx=k;cur=true;hl()}};le.appendChild(b);return b});
   if(ng){const hide=[...pe.querySelectorAll('.g')].filter(()=>prompt&&prompt.m);hide.forEach(d=>d.classList.add('hid'));
     if(hide.length||le.querySelector('.og.hid')){const rv=document.createElement('button');rv.className='rv';rv.textContent='?';
       rv.onclick=e=>{e.stopPropagation();menu.querySelectorAll('.hid').forEach(d=>d.classList.remove('hid'));rv.remove();S.peek=(S.peek||0)+1};pe.appendChild(rv)}}
-  const hl=()=>{btns.forEach((b,k)=>b.classList.toggle('sel',k===idx));if(onSel)onSel(idx,opts[idx])};
-  active={kind:'menu',ok,a(){if(!ok(performance.now()))return;if(!opts[idx].dis)pick(idx)},
+  const hl=()=>{btns.forEach((b,k)=>b.classList.toggle('sel',cur&&k===idx));if(onSel)onSel(idx,opts[idx])};
+  active={kind:'menu',ok,a(){const n=performance.now(),quick=n-lastA<300;lastA=n;if(!ok(n)||quick)return;if(!cur){cur=true;sfx('move');hl();return}if(!opts[idx].dis)pick(idx)},
     b(){if(cancel){menu.style.display='none';active=null;sfx('move');cb(null)}},
-    mv(d){let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
+    mv(d){if(!cur){cur=true;hl();return}let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
   menu.style.display='flex';le.scrollTop=0;pe.scrollTop=0;hl();
 }
 function showBanner(m,g){if(S&&S.nogloss&&m)g='';banner.querySelector('b').textContent=GR(m);banner.querySelector('span').textContent=g;banner.style.display='block';clearTimeout(showBanner.t);showBanner.t=setTimeout(()=>banner.style.display='none',2200)}
