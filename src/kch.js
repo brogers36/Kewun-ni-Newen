@@ -24,7 +24,9 @@ function kchStep(){
     say([L('Afeluwuchi choñchoñ','Tutelu llemay! Kümey tami pin. Pewayu!','¡Bien hecho! Contestaste bien. ¡Hasta la próxima!','Well done! You answered well. See you next time!')],
       ()=>{if(KCH){KCH.fade=KCH_FADE;sfx('lvl')}});return}
   if(KCH&&KCH.bye)return;   // waiting to say goodbye
-  if(!kchDue()){KCH=null;return}
+  if(!kchDue()){   // Dec 9: no longer due (words answered well elsewhere, a review from the book...): it fades away instead of vanishing
+    if(KCH&&KCH.map===CUR&&mode==='map'&&kchOutdoor()){if(!active){KCH.fade=KCH_FADE;KCH.bye=1;sfx('lvl')}}else if(KCH&&(KCH.map!==CUR||!kchOutdoor()))KCH=null;
+    return}
   if(mode!=='map'||!kchOutdoor())return;
   if(!KCH||KCH.map!==CUR)kchSpawn();
   if(active)return;
