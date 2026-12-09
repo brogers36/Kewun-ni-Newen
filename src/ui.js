@@ -52,10 +52,10 @@ function say(lines,cb){
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}
     else if(l.auto){const me=act,k=i,txt=G(l)||l.m||'',ms=Math.min(5000,900+txt.length*32);   // Dec 8: routine battle lines (your command, its effect, the enemies' hits) go by on their own; a tap still skips
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
-  const act=active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
+  const act=active={kind:'say',a(){SAYADV=performance.now();i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
-let SAYT=0;
+let SAYT=0,SAYADV=0;   // SAYADV: when the player last moved a dialogue on (tap, A, Z or Enter)
 /* word breakdown: approved rows of docs/Kewun_desglose.xlsx (src/desglose.js); the master build also shows unreviewed ones with ⚠ */
 function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],seen=new Set();
   let prev='';
@@ -99,17 +99,21 @@ function choose(prompt,opts,cb,cancel,one,onSel){
     const g=G(prompt);if(g){const d=document.createElement('div');d.className='g';d.textContent=g;pe.appendChild(d)}}
   const ng=!!(S&&S.nogloss);
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
+  /* Dec 8: right after tapping through dialogue, an option needs a moment's pause before it can be chosen:
+     the first press must come 450 ms after the menu opens, and while the player keeps mashing (presses under 300 ms apart) nothing is picked */
+  let last=t0,gap=t0-SAYADV<700?450:120;const ok=n=>{if(n-last>=gap)return true;last=n;gap=300;return false};
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
   const btns=opts.map((o,k)=>{const b=document.createElement('button');b.className='opt';
     const mp=o.m&&!_isEsp(o.m);const om=(typeof ptOn==='function'&&ptOn()&&o.m&&PT[o.m]!==undefined)?PT[o.m]:optTxt(o.m||'');   /* Portuguese: options written in Spanish show their translation */
     b.innerHTML='<span class="om">'+esc(om)+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(typeof __pt==='function'?__pt(o.g):o.g)+'</span>':'');
-    if(o.dis)b.disabled=true;b.onclick=()=>{if(!o.dis&&performance.now()-t0>100)pick(k)};
+    if(o.dis)b.disabled=true;b.addEventListener('pointerdown',()=>{b._pd=performance.now()});   // Dec 8: a tap counts only if the finger came down on this button after the menu was on screen,
+    b.onclick=()=>{if(!o.dis&&ok(b._pd||0))pick(k)};             // so tapping through dialogue never lands on an option you have not seen
     b.onmouseenter=()=>{if(!o.dis&&idx!==k){idx=k;hl()}};le.appendChild(b);return b});
   if(ng){const hide=[...pe.querySelectorAll('.g')].filter(()=>prompt&&prompt.m);hide.forEach(d=>d.classList.add('hid'));
     if(hide.length||le.querySelector('.og.hid')){const rv=document.createElement('button');rv.className='rv';rv.textContent='?';
       rv.onclick=e=>{e.stopPropagation();menu.querySelectorAll('.hid').forEach(d=>d.classList.remove('hid'));rv.remove();S.peek=(S.peek||0)+1};pe.appendChild(rv)}}
   const hl=()=>{btns.forEach((b,k)=>b.classList.toggle('sel',k===idx));if(onSel)onSel(idx,opts[idx])};
-  active={kind:'menu',a(){if(!opts[idx].dis)pick(idx)},
+  active={kind:'menu',ok,a(){if(!ok(performance.now()))return;if(!opts[idx].dis)pick(idx)},
     b(){if(cancel){menu.style.display='none';active=null;sfx('move');cb(null)}},
     mv(d){let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
   menu.style.display='flex';le.scrollTop=0;pe.scrollTop=0;hl();
