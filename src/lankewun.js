@@ -300,3 +300,24 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
     if(ph<5){c.fillStyle='rgba(205,220,245,'+(.45-ph*.08).toFixed(2)+')';c.fillRect(x-ph,y,ph*2+1,1)}}}
 (function(){const _wb=wxBattle;wxBattle=function(c,w){if(B&&B.lkStorm)return lkStormDraw(c,false);return _wb.apply(this,arguments)}})();
 (function(){const _rb=renderBattle;renderBattle=function(){_rb.apply(this,arguments);if(B&&B.lkStorm)lkStormDraw(lx,true)}})();
+
+/* Dec 9 (Brandon): when a tier is beaten it crumbles, and whatever stood above it falls and slams down onto the tier
+   below (or onto the ground). Each tier keeps a live height e.lkY; its resting place is its own spot lowered by the height
+   of every beaten tier under it. */
+const LK_H={lk1:Math.round(330*LK_SC),lk2:Math.round(395*LK_SC)};
+function lkCollapseStep(){if(!B||!lkBattle())return;
+  for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk)continue;
+    if(e.lkY==null){e.lkY=LK_Y[e.t];e.lkV=0}
+    if(e.dead&&e.lkGone==null){e.lkGone=frame;B.shake=Math.max(B.shake||0,10);sfx('shatter');   // the tier breaks apart
+      const cy=e.lkY+(LK_H[e.t]||60)/2;for(let k=0;k<5;k++)spark(LK_CX+(k-2)*12,cy+(k%2?8:-8),['#8a8478','#5e5a52','#b0a898'][k%3],10)}}
+  const lower=t=>B.en.filter(x=>x.t<t&&ET[x.t]&&ET[x.t].lk&&x.lkGone!=null&&frame>=x.lkGone+14);   // the fall starts once the tier below has crumbled
+  let landed=0;const live=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead),raw=e=>LK_Y[e.t]+lower(e.t).reduce((s,x)=>s+(LK_H[x.t]||0),0);
+  /* the stack that has fallen stands on the ground, not sunk below the screen: lift it all by the same amount */
+  const bot=live.filter(e=>lower(e.t).length&&e._cvs).map(e=>raw(e)+e._cvs.height),lift=bot.length?Math.max(0,Math.max(...bot)-(LH-12)):0;
+  for(const e of live){const tgt=raw(e)-lift;
+    if(e.lkY<tgt-.5){e.lkV=(e.lkV||0)+.45;e.lkY=Math.min(tgt,e.lkY+e.lkV);
+      if(e.lkY>=tgt){if(e.lkV>2.5)landed=Math.max(landed,e.lkV);e.lkV=0}}}
+  if(landed){B.shake=Math.max(B.shake||0,16);sfx('boom');B.flash=Math.max(B.flash||0,3);
+    const lo=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead).sort((a,b)=>b.lkY-a.lkY)[0];
+    if(lo&&typeof battleDust==='function'){const cv=lo._cvs,by=lo.lkY+(cv?cv.height:60)-2;battleDust(LK_CX-20,by,14,-1);battleDust(LK_CX+20,by,14,1)}}}
+(function(){const _rb=renderBattle;renderBattle=function(){lkCollapseStep();return _rb.apply(this,arguments)}})();
