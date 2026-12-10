@@ -60,6 +60,21 @@ def brass(notes, dur, g=1.):
 def bassnote(note, dur, g=1.):
     n = int(dur * SR); return lp(saw(hz(note), n), .09) * env(n, .003, dur * .9) * g
 
+
+# Dec 10 (Brandon): heavier, more metal: distorted power-chord guitars (double-tracked, panned), palm-muted chugs,
+# double-kick, and a ringing open chord on the title.
+def hp(x, c): return x - lp(x, c)
+def guitar(root, dur, mute=False, g=1.):
+    n = int(dur * SR); f = hz(root); o = 0
+    for k, mul in enumerate((1, 1.4983, 2)):           # root, fifth, octave
+        o = o + saw(f * mul, n, .004) * (1, .8, .6)[k]
+    e = env(n, .002, .055 if mute else dur * .9)
+    x = np.tanh(o * e * (9 if not mute else 6)) * (e ** .3)
+    x = lp(x, .10 if mute else .16); x = hp(x, .01)
+    return x * g
+def chug(root, t, dur, mute, g):
+    add(guitar(root, dur, mute, g), t, -.6); add(guitar(root, dur, mute, g * .95), t + .012, .6)
+
 PROG = [('D2', ['D4', 'F4', 'A4']), ('A#1', ['A#3', 'D4', 'F4']), ('C2', ['C4', 'E4', 'G4']), ('A1', ['A3', 'C#4', 'E4'])]
 ARP = [0, 12, 7, 3, 12, 7, 0, 7]
 def bar_t(b): return b * BAR
@@ -69,6 +84,7 @@ for b in range(4):
     add(kick(.7), bar_t(b)); add(kick(.45), bar_t(b) + BEAT * .55)
     if b >= 2: add(kick(.6), bar_t(b) + 2 * BEAT); add(kick(.4), bar_t(b) + 2.55 * BEAT)
 add(riser(BAR * 1.0, .35), bar_t(3))
+for b in (2, 3): chug(m('D2'), bar_t(b), BAR, False, .16 + .08 * (b - 2))
 add(boom(1., 1.4), bar_t(4))
 # groove sections
 for b in range(4, 26):
@@ -83,9 +99,14 @@ for b in range(4, 26):
         if sec == 'boss':
             for q in range(16): add(hat(.14, .015), t0 + q * BEAT / 4, -.3)
         for q in range(8): add(bassnote(rn + (12 if q % 2 else 0), BEAT / 2, .55), t0 + q * BEAT / 2)
+        if sec == 'exp':
+            for q in range(8): chug(rn + 12, t0 + q * BEAT / 2, BEAT / 2, q % 4 != 0, .22 if q % 4 == 0 else .17)
+        else:
+            for q in range(16): chug(rn + 12, t0 + q * BEAT / 4, BEAT / 4, q not in (0, 6, 8, 14), .24 if q in (0, 6, 8, 14) else .16)
+            for q in range(16): add(kick(.55), t0 + q * BEAT / 4)
         for q in range(16 if sec == 'boss' else 8):
             st = BEAT / (4 if sec == 'boss' else 2); nt = m(ch[0]) + ARP[q % 8] + (12 if sec == 'boss' else 0)
-            add(pluck(hz(nt), st * .95, .16), t0 + q * st, .45 if q % 2 else -.45)
+            add(pluck(hz(nt), st * .95, .11), t0 + q * st, .45 if q % 2 else -.45)
         add(pad([m(x) for x in ch], BAR, .22, .03), t0)
         if sec == 'boss':
             for q in (0, 2): add(brass([m(x) + 12 for x in ch] + [m(ch[0])], BEAT * 1.6, .32), t0 + q * BEAT)
@@ -98,6 +119,8 @@ for b in range(4, 26):
         if k >= 1:
             for q in range(8): add(tom(130, .5), t0 + q * BEAT / 2 + BEAT / 4, .3)
         add(brass([m(x) for x in ch] + [m(ch[0]) - 12], BAR * .98, .36), t0)
+        for q in range(16): add(kick(.5 if q % 2 else .7), t0 + q * BEAT / 4)
+        for q in range(8): chug(rn + 12, t0 + q * BEAT / 2, BEAT / 2, q % 2 == 1, .2 if q % 2 == 0 else .15)
         add(bassnote(rn, BAR, .6), t0)
         if k == 3:
             for q in range(16): add(snare(.3 + .6 * q / 16), t0 + q * BEAT / 4, .05)
@@ -110,6 +133,7 @@ add(pad([m('D2'), m('D#2')], 2 * BAR, .35, .015), bar_t(26))
 # title: one big chord and a last boom, long fade
 add(boom(1.3, 2.4), bar_t(28)); add(kick(1.), bar_t(28))
 add(brass([m('D3'), m('A3'), m('D4'), m('F4'), m('A4')], BAR * 2.2, .5), bar_t(28))
+chug(m('D2'), bar_t(28), BAR * 3, False, .32)
 add(pad([m('D2'), m('A2'), m('D3'), m('F3')], BAR * 4, .4, .02), bar_t(28))
 for b in (29, 30):
     for q in range(4): add(kick(.5 * (31 - b) / 2), bar_t(b) + q * BEAT)
