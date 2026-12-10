@@ -13,25 +13,35 @@ function finCover(c,im,dark){if(!im||!im.complete||!im.naturalWidth){R(c,0,0,LW,
 
 /* --- normal ending: two celebration shots before the fireside, and the shadow on the horizon --- */
 const FIN_CEL=[
-  {im:()=>FIN.cel_laf,ppl:[['fisher','right',.16,0],['fisherw','left',.27,9],['childf','right',.43,4],['elder','left',.56,0],['kona','right',.70,6],['cook','left',.82,2]],
+  {im:()=>FIN.cel_laf,ppl:[['fisher','right',.12,0],['fisherw','left',.26,9],['childf','right',.42,4],['elder','left',.57,0],['kona','right',.72,6],['cook','left',.87,2]],
    words:['mari mari','chaltu may','challwa','lafken','kümey','newen','küpange','mapudungun']},
-  {im:()=>FIN.cel_a,ppl:[['lonko2','right',.14,0],['weaver','left',.26,5],['elder2','right',.40,0],['childf','left',.50,8],['kona','right',.64,3],['walker','left',.78,6],['cook','right',.88,1]],
-   words:['nütram','pewen','kimün','che','mapu','ülkantun','chaltu may','mari mari']}];
+  {im:()=>FIN.cel_nag,ppl:[['walker','right',.12,2],['cook','left',.27,7],['childf','right',.42,0],['elder2','left',.56,5],['kona','right',.71,3],['weaver','left',.86,8]],
+   words:['kachilla','kelluwün','mapu','chaltu may','kümey','küdaw','che','nütram']},
+  {im:()=>FIN.cel_a,ppl:[['lonko2','right',.12,0],['weaver','left',.26,5],['elder2','right',.42,0],['childf','left',.55,8],['kona','right',.70,3],['walker','left',.86,6]],
+   words:['nütram','pewen','kimün','epew','mapu','ülkantun','chaltu may','mari mari']},
+  {im:()=>FIN.cel_wil,ppl:[['elder','right',.14,1],['cook','left',.30,6],['weaver','right',.46,3],['childf','left',.60,9],['fisher','right',.75,4],['kona','left',.88,0]],
+   words:['mawün','ko','mate','nütram','kümey','che','mapudungun','chaltu may']},
+  {im:()=>FIN.cel_puel,ppl:[['lonko','right',.14,3],['kona','left',.30,0],['walker','right',.46,7],['childf','left',.60,2],['elder2','right',.75,5],['cook','left',.88,8]],
+   words:['kürüf','kawellu','puel','mapu','newen','chaltu may','mari mari','kimün']}];
+
 (function(){const _ecl=endCutLines;endCutLines=function(){const LS=_ecl(),n=nm(),last=LS[LS.length-1];
   const k=last.findIndex(x=>x&&x.es==='AFPUY · FIN');
   if(k>=0)last.splice(k,1,N('Pero lejos, sobre los cerros, algo te mira desde la noche. El gran olvido todavía no termina.','But far away, over the hills, something watches you from the night. The great forgetting is not over yet.'),
-    N('¿AFPUY?','THE END?'));
+    L('','Rüf afpulayafuy am?...','¿Y si de verdad no terminó?...','What if it really is not over?...'));
   LS.splice(LS.length-1,0,
     [N('En la costa lafkenche hay fiesta. Los botes vuelven llenos, los fogones humean y en cada mesa se conversa en mapudungun, fuerte y sin vergüenza.','On the Lafkenche coast there is a celebration. The boats come back full, the fires smoke, and at every table people talk in Mapudungun, loud and unashamed.'),
      N('Los niños corren entre las redes gritando palabras que antes nadie les enseñaba.','The children run between the nets shouting words nobody used to teach them.')],
-    [N('Y en cada lof pasa lo mismo: entre los pewen y los cerros, la gente se junta a comer, a tejer y a escuchar a los mayores. Los nütram vuelven a durar hasta la noche.','And the same happens in every lof: among the pewen and the hills, people gather to eat, to weave and to listen to the elders. The nütram last until nightfall again.'),
-     L('Lonko','Chaltu may, '+n+'!','¡Gracias, '+n+'!','Thank you, '+n+'!')]);
+    [N('En los campos nagche la cosecha se termina entre todos, y las mesas se llenan de pan y de conversa.','In the Nagche fields everyone finishes the harvest together, and the tables fill with bread and talk.')],
+    [N('Bajo los pewen, los mayores cuentan epew a los niños mientras se tuestan los piñones. Los nütram vuelven a durar hasta la noche.','Under the pewen, the elders tell epew to the children while the piñones roast. The nütram last until nightfall again.'),
+     L('Lonko','Chaltu may, '+n+'!','¡Gracias, '+n+'!','Thank you, '+n+'!')],
+    [N('En el sur williche llueve, como siempre; pero bajo el techo nadie se calla: hay mate, comida caliente y nütram para rato.','In the Williche south it rains, as always; but under the roof nobody is silent: there is mate, hot food and nütram for a long while.')],
+    [N('Y al otro lado de la cordillera, en la pampa del Puelmapu, el viento lleva la lengua de un fogón a otro.','And on the other side of the mountains, on the Puelmapu pampa, the wind carries the language from one fire to the next.')]);
   return LS}})();
 function finCelDraw(k){const t=++ECUT.t,c=lx,sc=FIN_CEL[k];caXfade(c,'ec'+k);finCover(c,sc.im());
-  const gy=LH-30;
-  for(const [lk,d,fx,ph] of sc.ppl){const hop=((frame+ph*13)%90)<14?Math.round(Math.sin(((frame+ph*13)%90)/14*Math.PI)*5):0,
-    s=ctCharSprite(lk,d,Math.floor((frame+ph*5)/14)%2),x=Math.round(LW*fx-s.width/2);
-    ell(c,x+s.width/2,gy,s.width*.4,2,'rgba(0,0,0,.3)');c.drawImage(s,x,gy-s.height-hop)}
+  const gy=LH-26;
+  for(const [lk,d,fx,ph] of sc.ppl){const hop=((frame+ph*13)%90)<14?Math.round(Math.sin(((frame+ph*13)%90)/14*Math.PI)*7):0,
+    s=cutChar(lk,d,Math.floor((frame+ph*5)/14)%2),x=Math.round(LW*fx-s.width/2);   /* double size, as in the fireside shot */
+    ell(c,x+s.width/2,gy,s.width*.4,3,'rgba(0,0,0,.3)');c.drawImage(s,x,gy-s.height-hop)}
   caWords(sc.words,frame,150,10,'255,240,190',11);
   cutFx(c,false);caXfadeDraw(c);caLetterbox(c,t)}
 let FIN_SIL=null;   // the ghost's shape in dark violet, laid under it so it reads against the dusk sky
@@ -44,7 +54,7 @@ function finGhost(c){const im=FIN.ghost.im;if(!ECUT||!im.complete||!im.naturalWi
   for(const ex of [44,51]){ell(c,gx+ex*Z,gy+22*Z,2.4,1.5,'rgba(255,40,40,'+e+')');ell(c,gx+ex*Z,gy+22*Z,4.5,2.8,'rgba(255,40,40,'+(e*.35)+')')}
   c.restore()}
 (function(){const _rec=renderEndCut;renderEndCut=function(){if(!ECUT)return;const n=ECUT.L.length,i=ECUT.i;
-  if(i===n-3||i===n-2)return finCelDraw(i-(n-3));
+  if(i>=n-6&&i<=n-2)return finCelDraw(i-(n-6));
   if(i===n-1){ECUT.i=3;const cw=cutWater;cutWater=function(c,pk){const r=cw.apply(this,arguments);if(pk==='cut_dusk')finGhost(c);return r};
     try{return _rec.apply(this,arguments)}finally{cutWater=cw;ECUT.i=i}}
   return _rec.apply(this,arguments)}})();
@@ -52,6 +62,15 @@ function finGhost(c){const im=FIN.ghost.im;if(!ECUT||!im.complete||!im.naturalWi
 (function(){const _eec=endEndCut;endEndCut=function(){
   if(typeof S!=='undefined'&&S&&S.flags&&!S.flags.lk_won){$('ui').classList.remove('cutm');ECUT=null;$('skip').style.display='none';try{if(CREDV)CREDV.pause()}catch(e){}CREDV=null;return endEndCut2()}
   return _eec.apply(this,arguments)}})();
+
+/* Dec 10 (Brandon): the fireside title looks like the title screen: the woven logo, and the question in its gold */
+function finTitle(al){const lg=document.querySelector('#title .logo'),X=ctx;X.save();X.globalAlpha=al;
+  if(lg&&lg.width){const w=Math.min(160,LW*.44),h=w*lg.height/lg.width;X.imageSmoothingEnabled=false;X.drawImage(lg,Math.round((LW/2-w/2)*2),24,Math.round(w*2),Math.round(h*2))}
+  else txt('Kewün Newen',LW/2,34,'#ffe9b0',22,'center');
+  const s=(lg&&lg.width)?'Rüf afpulayafuy am?...':'Rüf afpulayafuy am?...',y=(lg&&lg.width)?24+Math.round(Math.min(160,LW*.44)*lg.height/lg.width*2)+24:104;
+  X.font='bold 16px ui-monospace,Menlo,Consolas,monospace';X.textAlign='center';
+  X.fillStyle='#000';for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])X.fillText(s,LW+dx,y+dy);
+  X.fillStyle='#7a3a1a';X.fillText(s,LW,y+3);X.fillStyle='#ffe9b0';X.fillText(s,LW,y);X.textAlign='left';X.restore()}
 
 /* --- true ending --- */
 let TCUT=null;
