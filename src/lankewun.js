@@ -151,7 +151,7 @@ function lkPartDone(f){return [N('Tu parte en este lof está hecha. ('+(lkLofsDo
 MAPS.lof.ents.push({id:'lknawel',kind:'npc',look:'fisher',x:27,y:7,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkNawel(),bub:['...']},
   {id:'lkayelen',kind:'npc',look:'fisherw',fem:1,x:13,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkAyelen(),bub:['Challwa...']});
 function lkNawel(){const F=S.flags;
-  if(F.lkq_laf)return say([L('Nawel','Ayelen engu challwakeyu.','Ayelen y yo pescamos juntos.','Ayelen and I fish together.')]);
+  if(F.lkq_laf)return say([L('Nawel','Ayelen iñchiw challwakeyu.','Ayelen y yo pescamos juntos.','Ayelen and I fish together.')]);
   const drill=()=>say([N('«Antes de que vayas a la torre, muéstrame lo que sabes. We chillkatufe, el de abajo, cae con las primeras palabras: raíces y frases de todos los días.»','"Before you go to the tower, show me what you know. We chillkatufe, the one at the bottom, falls to first words: roots and everyday phrases."')],
     ()=>lkDrill(1,'lkq_laf',[L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!'),
       N('Con eso, We chillkatufe no te va a durar mucho.','With that, We chillkatufe will not last long against you.')]));
@@ -169,7 +169,7 @@ function lkAyelen(){const F=S.flags;
   if(F.lkl_a)return say([N('«Dile a Nawel lo que te conté. Que no tenga vergüenza.»','"Tell Nawel what I told you. He has nothing to be ashamed of."')]);
   if(!F.lkl_n)return say([L('Ayelen','Mari mari.','Hola.','Hello.'),N('Ayelen remienda una red sola. Mira de reojo hacia donde trabaja Nawel.','Ayelen mends a net alone. She glances toward where Nawel works.')]);
   lkSet('lkl_a');
-  say([L('Ayelen','Nawel engu challwakeyu.','Nawel y yo pescábamos juntos.','Nawel and I used to fish together.'),
+  say([L('Ayelen','Nawel iñchiw challwakeyu.','Nawel y yo pescábamos juntos.','Nawel and I used to fish together.'),
     N('«No quiero ganarle a nadie. Sé dónde están los peces grandes porque mi chaw me lo enseñó. Si Nawel quiere, le muestro. Díselo tú: a mí no me escucha.»','"I don\'t want to beat anyone. I know where the big fish are because my chaw taught me. If Nawel wants, I will show him. Tell him for me: he won\'t listen to me."')])}
 
 /* Nagche: an elder harvesting alone, then an intermediate drill */
