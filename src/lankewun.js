@@ -60,8 +60,11 @@ function lkAsk(qs,tag,done){let i=0;const nx=()=>{if(i>=qs.length)return done(tr
 /* the three level options in the battle menu */
 function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en';
   return [4,1,2,3].map(k=>{const tg=lkTier(k),sh=k===3&&lkShield();if(!tg)return null;
+    if(k===4&&tg.lkSh>0){const lv=4-tg.lkSh,G4=[null,['primera capa de la barrera: principiante','first layer of the barrier: beginner'],['segunda capa de la barrera: intermedio','second layer of the barrier: intermediate'],['tercera capa de la barrera: avanzado','third layer of the barrier: advanced']][lv];
+      return {m:(en?'Barrier':'Barrera')+' '+lv+'/3',g:(en?G4[1]:G4[0])+(S.hm?(en?' (four answers in a row)':' (cuatro respuestas seguidas)'):(en?' (two answers in a row)':' (dos respuestas seguidas)')),v:'lkv:4'}}
     return {m:ET['lk'+k].name,g:(en?LKL[k].en:LKL[k].es)+(sh?(en?' · out of reach while the tiers below stand':' · fuera de alcance mientras estén los de abajo'):''),v:'lkv:'+k,dis:sh}}).filter(Boolean)}
 function lkVirtue(k){const e=lkTier(k);if(!e)return battleMenu();B.lanBoon=0;
+  if(k===4&&e.lkSh>0)return lkBarrier(e);
   B.lkSeen=B.lkSeen||new Set();const qs=k===4?[1,2,3].map(l=>lkPick(l,1,B.lkSeen)[0]).filter(Boolean).sort(()=>Math.random()-.5):lkPick(k,k===2?1:2,B.lkSeen);   // Dec 9 (Brandon): beginner made harder, two questions per attack like advancedif(!qs.length)return battleMenu();
   lkAsk(qs,'Lan Kewün ('+['','principiante','intermedio','avanzado','Langümkewünfe'][k]+')',ok=>{let ls;
     if(ok){const d=Math.max(1,Math.round(e.max*(k===4?.2:k===3?.3:.24)));e.pend=d;e.hp-=d;S.sp=Math.min(SPMAX,(S.sp||0)+1);
@@ -72,11 +75,21 @@ function lkVirtue(k){const e=lkTier(k);if(!e)return battleMenu();B.lanBoon=0;
     say(ls,()=>{for(const x of B.en)if(x.hp<=0&&!x.dead){x.dead=true;x.fadeT=20}
       if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})})}
 
+/* Dec 10 (Brandon): Langümkewünfe's barrier. Three layers, one per level (beginner, intermediate, advanced), each broken by
+   2 right answers in a row (4 in weichafe mode); while any layer holds she takes no damage at all. */
+function lkBarrier(e){const lv=4-e.lkSh,n=S.hm?4:2;B.lkSeen=B.lkSeen||new Set();const qs=lkPick(lv,n,B.lkSeen);
+  lkAsk(qs,'Lan Kewün (barrera, '+['','principiante','intermedio','avanzado'][lv]+')',ok=>{let ls;
+    if(ok){e.lkSh--;sfx('lvl');B.flash=14;B.shake=8;S.sp=Math.min(SPMAX,(S.sp||0)+1);
+      ls=e.lkSh?[e.lkSh===2?N('¡CRAC! La primera capa de la barrera se quiebra. Quedan dos.','CRACK! The first layer of the barrier shatters. Two left.'):N('¡CRAC! La segunda capa de la barrera se quiebra. Queda una.','CRACK! The second layer of the barrier shatters. One left.')]
+        :[N('¡La barrera estalla! Ahora tus palabras pueden alcanzar a Langümkewünfe.','The barrier bursts! Now your words can reach Langümkewünfe.')]}
+    else ls=[N('La barrera resiste y brilla con más fuerza.','The barrier holds and glows brighter.')];
+    say(ls,enemyPhase)})}
 /* the tower's defences: ordinary commands are beginner language (see LK_ROOTMUL); nothing reaches the top while it is held up */
 (function(){const _er=eRed;eRed=function(e,d){
-  if(e&&ET[e.t]&&ET[e.t].lk){if(e.t==='lk3'&&lkShield()){B.lkBlk=1;return 0}d=Math.max(1,Math.round(d*LK_ROOTMUL[e.t]))}
+  if(e&&ET[e.t]&&ET[e.t].lk){if(e.t==='lk3'&&lkShield()){B.lkBlk=1;return 0}if(e.t==='lk4'&&e.lkSh>0){B.lkBlk4=1;return 0}d=Math.max(1,Math.round(d*LK_ROOTMUL[e.t]))}
   return _er(e,d)}})();
 (function(){const _ep=enemyPhase;enemyPhase=function(){
+  if(lkBattle()&&B.lkBlk4){B.lkBlk4=0;B.lkBlk4N=(B.lkBlk4N||0)+1;if(B.lkBlk4N<=2)return say([N('El golpe rebota en la barrera. Primero tienes que romper sus capas.','The blow bounces off the barrier. First you have to break its layers.')],()=>_ep.apply(this,arguments))}
   if(lkBattle()&&B.lkBlk){B.lkBlk=0;B.lkBlkN=(B.lkBlkN||0)+1;if(B.lkBlkN<=2)return say([N('Füta chillkatufe no siente nada: mientras estén los dos de abajo, nadie llega hasta arriba.','Füta chillkatufe feels nothing: while the two below still stand, nobody reaches the top.')],()=>_ep.apply(this,arguments))}
   return _ep.apply(this,arguments)}})();
 (function(){const _bm=battleMenu;battleMenu=function(){
@@ -362,9 +375,10 @@ function lkFinStep(){lkDieStep();const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
   else if(q.st==='rise'&&q.t===70){sfx('shatter');B.flash=Math.max(B.flash||0,10)}
   else if(q.st==='rise'&&q.t>=80){q.wait=1;say([N('La figura coronada sale flotando del polvo. Su lámpara arde hasta romperse.','The crowned figure floats out of the dust. Her lantern burns until it shatters.')],()=>{q.st='trans';q.t=0;q.wait=0;B.flash=16;B.shake=10;sfx('cast')})}
   else if(q.st==='trans'&&q.t%10===0&&q.t<60)sfx(q.t%20?'cast':'zap');
-  else if(q.st==='trans'&&q.t>=62){B.lkFin=null;const e=mkEnemy('lk4');e.lkY=LK_Y.lk4;B.en.push(e);relabel();B.flash=12;B.shake=14;sfx('boom');
+  else if(q.st==='trans'&&q.t>=62){B.lkFin=null;const e=mkEnemy('lk4');e.lkY=LK_Y.lk4;e.lkSh=3;B.en.push(e);relabel();B.flash=12;B.shake=14;sfx('boom');
     say([L('','Wefi Langümkewünfe!','¡Apareció Langümkewünfe!','Langümkewünfe appeared!'),
-      N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.')],battleMenu)}}
+      N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.'),
+      N('Pero una barrera de tres capas la protege, y nada la toca mientras resista. Cada capa cae ante un nivel: la primera ante lo de principiante, la segunda ante lo intermedio, la tercera ante lo avanzado.','But a barrier of three layers protects her, and nothing touches her while it holds. Each layer falls to one level: the first to beginner language, the second to intermediate, the third to advanced.')],battleMenu)}}
 (function(){const _v=victory;victory=function(){
   if(typeof B!=='undefined'&&B&&lkBattle()&&!B.lkFin&&!B.en.some(e=>e.t==='lk4')){B.lkFin={st:'dust',t:0,wait:0};active=null;if(typeof menu!=='undefined')menu.style.display='none';sfx('boom');B.shake=16;return}
   /* Dec 9 (9): Langümkewünfe breaks apart in Brandon's drawn frames before the win */

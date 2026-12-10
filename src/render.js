@@ -837,10 +837,9 @@ function renderBattle(){
     if(e.zap>0){if(e.zap<52)drawZap(c,e,cx,y+ly,cvs);e.zap--}
     if(e.scorch>0||e.flare>0){drawHot(c,e,cx,y+ly,cvs);if(e.scorch>0)e.scorch--;if(e.flare>0)e.flare--}
     if(e.icy>0||(e.icy===0&&e.stun>0&&e.wasIcy)){if(e.icy>0){e.icy--;e.wasIcy=1}drawIcy(c,{icy:Math.max(e.icy,e.stun>0?18:0),doused:e.doused},cx,y+ly,cvs)}else{e.wasIcy=0;e.doused=0}   // frozen: the ice stays while it is stunned
-    /* Dec 10 (Brandon): Langümkewünfe stands inside the barrier: three shells while she is strong, fewer as her strength falls
-       (they come back if she recovers), one unsteady shell through the last test, and it shatters when the last test is passed */
+    /* Dec 10 (Brandon): Langümkewünfe stands inside the barrier until the player breaks its three layers, one per level */
     if(e.t==='lk4'&&y>-500){const W0=e.lkW||(e.lkW={seals:[],_wb:0,_sn:null}),dn=e.dead||e.hp<=0;
-      const n=dn?(B.lkLast?0:1):e.stag?1:Math.max(1,Math.min(3,Math.ceil(e.hp/e.max*3)));
+      const n=dn?0:Math.max(0,Math.min(3,e.lkSh||0));   /* layers left: broken one level at a time (lankewun.js lkBarrier) */
       if(W0._sn!=null&&n<W0._sn){B.flash=Math.max(B.flash||0,8);if(!n)W0._wb=1}W0._sn=n;W0.seals.length=n;
       if(n||W0._wb)wardArt(c,W0,cx,y+ly,cvs,sz,frame)}
     if(e.dead)return;
