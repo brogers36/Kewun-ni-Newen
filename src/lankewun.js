@@ -91,8 +91,35 @@ function lkBarrier(e){const lv=4-e.lkSh,n=S.hm?4:2;B.lkSeen=B.lkSeen||new Set();
 (function(){const _ep=enemyPhase;enemyPhase=function(){
   if(lkBattle()&&B.lkBlk4){B.lkBlk4=0;B.lkBlk4N=(B.lkBlk4N||0)+1;if(B.lkBlk4N<=2)return say([N('El golpe rebota en la barrera. Primero tienes que romper sus capas.','The blow bounces off the barrier. First you have to break its layers.')],()=>_ep.apply(this,arguments))}
   if(lkBattle()&&B.lkBlk){B.lkBlk=0;B.lkBlkN=(B.lkBlkN||0)+1;if(B.lkBlkN<=2)return say([N('Füta chillkatufe no siente nada: mientras estén los dos de abajo, nadie llega hasta arriba.','Füta chillkatufe feels nothing: while the two below still stand, nobody reaches the top.')],()=>_ep.apply(this,arguments))}
+  if(lkBattle()&&B.lkSpT!==B.turn){const e4=B.en.find(x=>x.t==='lk4'&&!x.dead&&x.hp>0&&!x.stag);
+    if(e4&&Math.random()<(S.hm?.7:.55)){B.lkSpT=B.turn;const args=arguments;return lkCurse(e4,()=>_ep.apply(this,args))}}
   return _ep.apply(this,arguments)}})();
+/* Dec 10 (Brandon): Langümkewünfe fights with what she took from you. On most turns, before her blow, she either steals your
+   newen or casts one of your own weather commands back at you (the same words the game teaches you): cold numbs your hands,
+   fire burns, the lightning finds you (worse in the rain), the thunder makes you lose your next turn. Never kills by itself. */
+const LK_CURSES=['steal','wutre','lupum','nag','tralkantu'];
+function lkCurse(e,next){const en=S.gloss==='en';let k;do{k=LK_CURSES[rnd(LK_CURSES.length)]}while(k===B.lkLastCurse);B.lkLastCurse=k;
+  const mh=maxHP(),hurt=f=>{let d=Math.max(1,Math.round(mh*f*(S.hm?1.25:1)));d=Math.min(d,Math.max(0,S.hp-1));S.hp-=d;return d};
+  const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?140:116)+8,b:LH-30,fire:false,snow:false}];
+  const hitFx=d=>()=>{pop(60,30,'-'+d,'#ff6050');B.shake=Math.max(B.shake||0,6)};
+  if(k==='steal'){const n=Math.min(S.sp||0,S.hm?3:2);
+    if(!n){const d=hurt(.08);const l0=N('Langümkewünfe estira la mano hacia ti buscando tu newen... no encuentra nada y te arranca fuerzas.','Langümkewünfe reaches for your newen... finds none, and tears at your strength instead.');l0.fx=hitFx(d);return say([l0],next)}
+    S.sp-=n;let h=0;if(!(e.lkSh>0)){h=Math.round(e.max*.03*n);e.hp=Math.min(e.max,e.hp+h)}
+    const l=N(h?'Langümkewünfe estira la mano: tu newen se le va a ella, y con él recupera fuerzas.':'Langümkewünfe estira la mano: tu newen se le va a ella.',h?'Langümkewünfe reaches out: your newen flows to her, and with it she recovers her strength.':'Langümkewünfe reaches out: your newen flows to her.');
+    l.fx=()=>{sfx('swirl');pop(60,44,'-'+n+' newen','#8cf08c');if(h){const p=epos(e);pop(p.x,p.y-10,'+'+h,'#80ff90')}};return say([l],next)}
+  if(k==='wutre'){const d=hurt(.09);S.chill=Math.max(S.chill||0,2);
+    const a=L('Langümkewünfe','Wütrengepe!','¡Que haga frío!','Let it be cold!');a.fx=()=>{freezeFx([]);B.frz.sp=spot()};
+    const b=N('Tus propias palabras se vuelven contra ti: el frío te muerde y se te entumen las manos (fuerza −2).','Your own words turn against you: the cold bites and your hands go numb (strength −2).');b.fx=hitFx(d);return say([a,b],next)}
+  if(k==='lupum'){const d=hurt(.12);
+    const a=L('Langümkewünfe','Lüpümngepe kom!','¡Que todo arda!','Let it all burn!');a.fx=()=>{burnFx([]);B.brn.sp=spot()};
+    const b=N('Las llamas que tú llamabas ahora suben a tu alrededor.','The flames you used to call now rise around you.');b.fx=hitFx(d);return say([a,b],next)}
+  if(k==='nag'){const wet=B.wx==='mawun',d=hurt(wet?.15:.11);
+    const a=L('Langümkewünfe','Nagpe llüfke!','¡Que baje el relámpago!','Let the lightning come down!');a.fx=()=>{boltFx([]);B.blt.sp=spot()};
+    const b=N(wet?'Con la lluvia, el relámpago corre por el suelo y te encuentra.':'El relámpago te busca y te encuentra.',wet?'In the rain, the lightning runs along the ground and finds you.':'The lightning seeks you out and finds you.');b.fx=hitFx(d);return say([a,b],next)}
+  const a=L('Langümkewünfe','Tralkantupe!','¡Que truene!','Let it thunder!');a.fx=()=>{B.flash=12;B.shake=12;sfx('zap')};B.lkHeroStun=1;
+  return say([a,N('El trueno te revienta en los oídos. Te quedas aturdida, aturdido: pierdes tu próximo turno.','The thunder bursts in your ears. You are stunned: you lose your next turn.')],next)}
 (function(){const _bm=battleMenu;battleMenu=function(){
+  if(lkBattle()&&B.lkHeroStun){B.lkHeroStun=0;return say([N('Todavía te zumban los oídos por el trueno. No alcanzas a hacer nada.','Your ears are still ringing from the thunder. You cannot do anything.')],enemyPhase)}
   if(lkBattle()&&!B.lkIntro){B.lkIntro=1;
     return say([N('La torre respira. Abajo, We chillkatufe; en medio, Kiñeke kimün; arriba, Füta chillkatufe. Cada uno cae ante su propio nivel de mapudungun.','The tower breathes. Below, We chillkatufe; in the middle, Kiñeke kimün; on top, Füta chillkatufe. Each one falls to its own level of Mapudungun.'),
       N('Elige su nombre en el menú para responderle con lo que aprendiste: palabras y frases al de abajo, gramática al del medio, conversación al de arriba. Tus órdenes de siempre solo le hacen daño de verdad a We chillkatufe.','Choose its name in the menu to answer it with what you have learned: words and phrases for the one below, grammar for the one in the middle, conversation for the one on top. Your usual commands only really hurt We chillkatufe.')],_bm)}
