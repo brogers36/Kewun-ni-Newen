@@ -30,6 +30,8 @@ const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25,lk4:.15};
    the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
 const LK_SC=222/482,LK_CX=54,LK_Y={lk3:-2,lk2:48,lk1:150,lk4:49},LK_CXT={lk4:81};   // Dec 9 (4): tiers re-cut from the collapse sheet (rows 19-134 / 128-354 / 348-502 of a 512 px frame)
 setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkBattle();if(document.body.classList.contains('lkb')!==on)document.body.classList.toggle('lkb',on)},150);
+const lkPhase4=()=>!!(typeof B!=='undefined'&&B&&B.en&&(B.lkFin||B.en.some(e=>e.t==='lk4'&&!e.dead)));
+setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkPhase4();if(document.body.classList.contains('lkb4')!==on)document.body.classList.toggle('lkb4',on)},150);
 const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[e.t].lk));
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
 const lkShield=()=>!!(lkTier(1)||lkTier(2));

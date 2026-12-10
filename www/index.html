@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='a0d03db-202612092047'</script>
+<script>window.KEWUN_BUILD='c37f9de-202612092051'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='a0d03db-202612092047';
+window.KEWUN_BUILD='c37f9de-202612092051';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -173,7 +173,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (hover:none),(pointer:coarse){#pad{display:none}.help .kb{display:none}}
 #menu{touch-action:pan-y}
 /* Lan Kewün: the menus and lines take the right half, so the tower on the left stays in view */
-body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb #menu .list{grid-template-columns:1fr}
+body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{left:58%}body.lkb #menu .list{grid-template-columns:1fr}
 #ui.cutm #dlg{background:transparent!important;border:0!important;box-shadow:none!important;left:6%;right:6%;bottom:1.2%;min-height:0;padding:.2em .4em}#ui.cutm #dlg::before,#ui.cutm #dlg::after{display:none}#ui.cutm #dlg .g{color:#e8e4f4;text-shadow:0 1px 0 #000}#ui.cutm #dlg .who{top:-1.4em}
 </style>
 </head>
@@ -9060,7 +9060,7 @@ function renderBattle(){
   });
   if(!B.ngenA){
     const lkS=typeof lkBattle==='function'&&lkBattle(),hsc=lkS?1.15:2,hb=0;   // feet stay planted (no idle bob); smaller against Lan Kewün's tower
-    let hx=lkS?116:LW-52,hfr=0;const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
+    let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?140:116):LW-52,hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
@@ -11854,6 +11854,8 @@ const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25,lk4:.15};
    the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
 const LK_SC=222/482,LK_CX=54,LK_Y={lk3:-2,lk2:48,lk1:150,lk4:49},LK_CXT={lk4:81};   // Dec 9 (4): tiers re-cut from the collapse sheet (rows 19-134 / 128-354 / 348-502 of a 512 px frame)
 setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkBattle();if(document.body.classList.contains('lkb')!==on)document.body.classList.toggle('lkb',on)},150);
+const lkPhase4=()=>!!(typeof B!=='undefined'&&B&&B.en&&(B.lkFin||B.en.some(e=>e.t==='lk4'&&!e.dead)));
+setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkPhase4();if(document.body.classList.contains('lkb4')!==on)document.body.classList.toggle('lkb4',on)},150);
 const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[e.t].lk));
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
 const lkShield=()=>!!(lkTier(1)||lkTier(2));
