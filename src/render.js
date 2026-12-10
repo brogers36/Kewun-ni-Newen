@@ -837,15 +837,17 @@ function renderBattle(){
     if(e.zap>0){if(e.zap<52)drawZap(c,e,cx,y+ly,cvs);e.zap--}
     if(e.scorch>0||e.flare>0){drawHot(c,e,cx,y+ly,cvs);if(e.scorch>0)e.scorch--;if(e.flare>0)e.flare--}
     if(e.icy>0||(e.icy===0&&e.stun>0&&e.wasIcy)){if(e.icy>0){e.icy--;e.wasIcy=1}drawIcy(c,{icy:Math.max(e.icy,e.stun>0?18:0),doused:e.doused},cx,y+ly,cvs)}else{e.wasIcy=0;e.doused=0}   // frozen: the ice stays while it is stunned
+    /* Dec 10 (Brandon): Langümkewünfe stands inside the barrier: three shells while she is strong, fewer as her strength falls
+       (they come back if she recovers), one unsteady shell through the last test, and it shatters when the last test is passed */
+    if(e.t==='lk4'&&y>-500){const W0=e.lkW||(e.lkW={seals:[],_wb:0,_sn:null}),dn=e.dead||e.hp<=0;
+      const n=dn?(B.lkLast?0:1):e.stag?1:Math.max(1,Math.min(3,Math.ceil(e.hp/e.max*3)));
+      if(W0._sn!=null&&n<W0._sn){B.flash=Math.max(B.flash||0,8);if(!n)W0._wb=1}W0._sn=n;W0.seals.length=n;
+      if(n||W0._wb)wardArt(c,W0,cx,y+ly,cvs,sz,frame)}
     if(e.dead)return;
     if(e.seals){const cyS=y+cvs.height/2;
       if(e._sn!=null&&e.seals.length<e._sn){for(let q=0;q<3;q++)spark(cx+(q-1)*sz*.3,cyS,['#ff8a9a','#d8a0ff','#ffd0f0'][e._sn%3],14);B.flash=Math.max(B.flash||0,6);if(!e.seals.length)e._wb=1}
       e._sn=e.seals.length;
       if(e.seals.length||e._wb){if(!wardArt(c,e,cx,y+ly,cvs,sz,frame)&&e.seals.length)drawWard(c,cx,cyS,sz,e.seals.length,frame,e.t)}}
-    /* Dec 10 (Brandon): Lan Kewün's top tier sits inside the same barrier while the tiers below hold it up: one shell per standing tier; it shatters when both have fallen */
-    if(e.t==='lk3'&&typeof lkTier==='function'&&y>-500){const W0=e.lkW||(e.lkW={seals:[],_wb:0,_sn:null}),n=[1,2].filter(k=>lkTier(k)).length;
-      if(W0._sn!=null&&n<W0._sn){B.flash=Math.max(B.flash||0,8);if(!n)W0._wb=1}W0._sn=n;W0.seals.length=n;
-      if(n||W0._wb)wardArt(c,W0,cx,y+ly,cvs,sz,frame,{w:cvs.width*1.15,h:cvs.height*1.25,bot:y+ly+cvs.height+4})}
     if(e.sl>0)OV.push(()=>txt('z'+(frame%40<20?'Z':''),cx+sz/2-3,y+6,'#e0f0ff',16));
     const bw=Math.max(32,Math.min(76,sz*.8)),bx=Math.round(cx-bw/2),by=/^llufu/.test(e.t)?Math.max(bse+4,Math.max(4,bse-cvs.height+4)+cvs.height-1):bse+4;   // a boss taller than the stage keeps its bar below its feet
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);

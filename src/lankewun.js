@@ -382,6 +382,6 @@ function lkLastTest(){const e=B.en.find(x=>x.t==='lk4'),hm=!!S.hm,n=hm?4:2,pct=h
   e.dead=false;e.fadeT=0;e.hp=1;e.stag=1;active=null;
   say([N('Langümkewünfe se tambalea, a punto de deshacerse... pero todavía no cae. Te queda una última prueba: '+n+' preguntas seguidas. Si fallas una, recupera fuerzas.','Langümkewünfe staggers, about to come apart... but she has not fallen yet. One last test remains: '+n+' questions in a row. Miss one and she gets her strength back.')],
     ()=>lkAsk(qs,'Lan Kewün (última prueba)',ok=>{e.stag=0;
-      if(ok){B.lkLast=1;e.hp=0;e.dead=true;e.fadeT=20;sfx('lvl');B.flash=14;return say([N('Respondes la última pregunta sin dudar.','You answer the last question without hesitating.')],victory)}
+      if(ok){B.lkLast=1;e.hp=0;sfx('lvl');B.flash=14;return say([N('Respondes la última pregunta sin dudar.','You answer the last question without hesitating.')],()=>{e.dead=true;e.fadeT=20;victory()})}   /* Dec 10: she stays on screen through this line so her barrier can shatter */
       const h=Math.round(e.max*pct);e.hp=h;sfx('bad');B.flash=8;
       say([N('Langümkewünfe se endereza y recupera fuerzas (+'+h+').','Langümkewünfe straightens up and recovers her strength (+'+h+').')],enemyPhase)}))}

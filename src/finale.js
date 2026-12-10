@@ -81,6 +81,22 @@ function startTrueEnd(){S.flags.lk_true=1;persist();TCUT={st:'rift',t:0,m:CUR,x:
 (function(){const _rc=renderCut;renderCut=function(){if(TCUT)return renderTrue();return _rc.apply(this,arguments)}})();
 function finStrip(c,S0,i,x,y,sc){const im=S0.im;if(!im.complete||!im.naturalWidth)return;const w=S0.w*(sc||1),h=S0.h*(sc||1);c.drawImage(im,i*S0.w,0,S0.w,S0.h,Math.round(x-w/2),Math.round(y),Math.round(w),Math.round(h))}
 function finRain(c,n,a){c.fillStyle='rgba(190,205,240,'+a+')';for(let k=0;k<n;k++){const x=((k*53+frame*6)%(LW+40))-20,y=((k*97+frame*9)%(LH+20))-10;for(let j=0;j<5;j++)c.fillRect(x-j,y+j*2,1,2)}}
+/* Dec 10 (Brandon): music for looking through the rift. riftEerie: a low drone rubbing against its tritone, a slow heartbeat,
+   a music box and a thin high voice, all far apart. riftDread: from the moment Ngoymatulfe turns and looks at the player,
+   a driving distorted pedal on D, tritone stabs and a falling lament. */
+if(typeof SONGS!=='undefined'&&typeof mkSong==='function'){
+SONGS.riftEerie=mkSong({bpm:60,loop:1,ch:[
+  {w:'sine',v:.36,t:'D2 - - - - - - - | D2 - - - - - - - | D#2 - - - - - - - | D2 - - - - - - -'},
+  {w:'triangle',v:.18,t:'A2 - - - - - - - | G#2 - - - - - - - | A2 - - - - - - - | G#2 - - - - - - -'},
+  {w:'sine',v:.12,t:'. . . . F5 - - E5 | - - - . . . . . | . . G#5 - - - A5 - | - - - - . . . .'},
+  {w:'square',v:.028,t:'D6 . . . . . A5 . | . . . . G#5 . . . | D6 . . F6 . . E6 . | . . . . . . . .'},
+  {d:1,v:.4,t:'k . k . . . . . | . . . . . . . . | k . k . . . . . | . . . . . . . .'}]});
+SONGS.riftDread=mkSong({bpm:112,loop:1,ch:[
+  {w:'sawtooth',v:.08,dist:1,t:'D2 D2 . D2 D2 . D#2 . | D2 D2 . D2 D2 . C2 . | A#1 A#1 . A#1 A#1 . A1 . | G#1 - - - A1 - - -'},
+  {w:'square',v:.045,t:'D4 - - - - - - - | D4 - - - - - - - | D4 - - - - - - - | D#4 - - - D4 - - -'},
+  {w:'square',v:.04,t:'A4 - - - - - - - | G#4 - - - - - - - | F4 - - - - - - - | G#4 - - - A4 - - -'},
+  {w:'triangle',v:.2,t:'D5 - - - F5 - E5 - | D#5 - - - - - - - | D5 - C5 - A#4 - A4 - | G#4 - - - A4 - - -'},
+  {d:1,v:.55,t:'k . . k s . . . | k . . k s . k k | k . . k s . . . | k k s k s s k s'}]})}
 function renderTrue(){const q=TCUT,t=++q.t,c=lx;
   if(q.st==='rift'||q.st==='walk'){
     finCover(c,typeof LK_MAPIMG!=='undefined'?LK_MAPIMG:null,.62);
@@ -93,7 +109,7 @@ function renderTrue(){const q=TCUT,t=++q.t,c=lx;
     const hs=ctCharSprite(heroLook(),'up',q.st==='walk'&&q.wy<26?Math.floor(frame/8)%2:0),hy=LH-34-q.wy;
     ell(c,cx,hy,hs.width*.7,3,'rgba(0,0,0,.35)');c.drawImage(hs,Math.round(cx-hs.width),Math.round(hy-hs.height*2),hs.width*2,hs.height*2);
     if(q.st==='rift'&&t===40&&!q.s1){q.s1=1;say([N('Langümkewünfe ya no está. Pero el aire sobre la isla cruje... y se rasga.','Langümkewünfe is gone. But the air over the island cracks... and tears open.')],()=>{q.st='walk'})}
-    if(q.st==='walk'&&q.wy>=26&&!q.s2){q.s2=1;say([N('Te acercas y miras adentro.','You step closer and look inside.')],()=>{q.st='beyond';q.t=0;q.fl=18;sfx('cast')})}}
+    if(q.st==='walk'&&q.wy>=26&&!q.s2){q.s2=1;say([N('Te acercas y miras adentro.','You step closer and look inside.')],()=>{q.st='beyond';q.t=0;q.fl=18;sfx('cast');if(typeof playSong==='function')playSong('riftEerie')})}}
   else if(q.st==='beyond'||q.st==='turn'){
     finCover(c,FIN.cyber,.15);finRain(c,70,.35);
     const fx=LW*.44,fy=16+Math.sin(frame/30)*3,i=q.st==='beyond'?(Math.floor(frame/24)%2):(t<20?2:t<40?3:4);
@@ -101,7 +117,7 @@ function renderTrue(){const q=TCUT,t=++q.t,c=lx;
     finStrip(c,FIN.ngw,i,fx,fy);
     if(q.st==='beyond'&&t===24&&!q.s3){q.s3=1;say([N('Al otro lado hay una ciudad que no conoces... y sin embargo la reconoces: es Santiago, pero de otro tiempo.','On the other side is a city you do not know... and yet you recognize it: it is Santiago, but from another time.'),
       N('Sobre las torres flota Fütra Ngoymatulfe, herido, juntando los pedazos de su sombra.','Above the towers floats Fütra Ngoymatulfe, wounded, gathering the pieces of its shadow.')],()=>{q.st='turn';q.t=0})}
-    if(q.st==='turn'){if(t===40){sfx('enc');q.fl=6}if(t>=95){q.st='eyes';q.t=0}}}
+    if(q.st==='turn'){if(t===40){sfx('enc');q.fl=6;if(typeof playSong==='function')playSong('riftDread')}if(t>=95){q.st='eyes';q.t=0}}}
   else if(q.st==='eyes'){
     R(c,0,0,LW,LH,'#05030a');const S0=FIN.ngclose,z=1+Math.min(t,60)/300;
     if(t<70&&S0.im.complete&&S0.im.naturalWidth){const w=S0.w*z,h=S0.h*z;c.drawImage(S0.im,Math.round(LW/2-w/2),Math.round(LH/2-h/2),Math.round(w),Math.round(h))}
