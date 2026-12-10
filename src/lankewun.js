@@ -12,7 +12,7 @@
    Füta chillkatufe cannot be reached at all until the two below have fallen.
    The tower only rises when the master copy asks for it (LK_LIVE false) until Brandon opens it.
    ============================================================ */
-const LK_LIVE=false;
+const LK_LIVE=true;   // Dec 9 (Brandon): switched on for the beta players
 /* Dec 9 (Brandon): the tower cannot be reached until the quest is done in all five lof. One flag per lof part (lkq_<region>). */
 const LK_LOFS=[['lkq_laf','lafkenche'],['lkq_nag','nagche'],['lkq_pew','pewenche'],['lkq_wil','williche'],['lkq_puel','puelmapu']];
 const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
@@ -103,9 +103,9 @@ function lkBoat(back){const en=S.gloss==='en';
   const n=lkLofsDone();
   if(S.flags.lk_won)return say([L('Wampofe','Ñami Lan Kewün. Kura müten müley faw.','Desapareció Lan Kewün. Allá solo quedan piedras.','Lan Kewün is gone. Only stones remain over there.')],()=>lkGo());
   if(n<5)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
-    L('Wampofe','Petu no. Kom kechu lof mew küdawaimi ('+n+'/5).','Todavía no. Tienes que trabajar en los cinco lof ('+n+'/5).','Not yet. You must work in all five lof ('+n+'/5).')]);
+    L('Wampofe','Petu no. Müley mi kelluntukuael kom lof mew ('+n+'/5).','Todavía no. Tienes que ayudar en todos los lof ('+n+'/5).','Not yet. You have to help in every lof ('+n+'/5).')]);
   lkGo();
-  function lkGo(){choose({m:'Amuaimi Lan Kewün mew?',es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},
+  function lkGo(){choose({m:'Amupelayaimi kewün wapi mew?',es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},
     [{m:'Amuan',g:en?'I will go':'Iré',v:1},{m:'Fewla no',g:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',21,20)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
   say([N('Langümkewünfe se deshace en polvo y en notas que se apagan.','Langümkewünfe comes apart into dust and fading notes.'),N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
@@ -158,10 +158,10 @@ function lkNawel(){const F=S.flags;
   if(F.lkl_r)return drill();
   if(F.lkl_a){lkSet('lkl_r');
     return say([N('Le cuentas a Nawel lo que dijo Ayelen. Se queda callado mucho rato, mirando el mar.','You tell Nawel what Ayelen said. He stays quiet for a long time, looking at the sea.'),
-      L('Nawel','Feley. Ayelen engu challwaayu.','Está bien. Ayelen y yo pescaremos juntos.','All right. Ayelen and I will fish together.'),
+      L('Nawel','Feley. Ayelen iñchiw challwayayu.','Está bien. Ayelen y yo pescaremos juntos.','All right. Ayelen and I will fish together.'),
       N('Esa tarde, los dos sacan los botes juntos. Ayelen vuelve a la orilla y te llama.','That evening the two of them take the boats out together. Ayelen comes back to the shore and calls you over.')],drill)}
   lkSet('lkl_n');
-  say([L('Nawel','Mari mari. Ayelen ñi challwa doy fütrake.','Hola. Los pescados de Ayelen son más grandes.','Hello. Ayelen\'s fish are bigger.'),
+  say([L('Nawel','Mari mari. Ayelen ñi challwa doy fütrangey.','Hola. Los pescados de Ayelen son más grandes.','Hello. Ayelen\'s fish are bigger.'),
     N('«Desde que ella pesca más que yo, no le hablo. Y ella tampoco me habla. Antes en esta caleta todos conversábamos en mapudungun; ahora cada uno pesca callado.»','"Since she catches more than I do, I don\'t speak to her. And she doesn\'t speak to me either. This cove used to talk in Mapudungun all day; now everyone fishes in silence."')])}
 function lkAyelen(){const F=S.flags;
   if(F.lkl_r&&!F.lkq_laf)return lkNawel();
@@ -235,11 +235,11 @@ function lkKona(){const F=S.flags;
     N('«Desde que cayó la nieve, nadie sube a verla. Todos dicen que otro irá. Anda tú: está en la última ruka, arriba a la derecha.»','"Since the snow fell, nobody goes up to see her. Everyone says someone else will go. You go: she is in the last ruka, up on the right."')])}
 function lkKukuP(){const F=S.flags;
   if(!F.lkp_ask)return say([L('Kuku','Mari mari.','Hola.','Hello.')]);
-  if(F.lkp_seen)return say([L('Kuku','Ngoymangelan.','No me olvidaron.','I was not forgotten.')]);
+  if(F.lkp_seen)return say([L('Kuku','Ngoymalaenew.','No me olvidaron.','I was not forgotten.')]);
   lkSet('lkp_seen');
   say([L('Kuku','Mari mari, '+addr(1)+'!','¡Hola!','Hello!'),
     N('La kuku te hace pasar y te sirve mate. Hace días que no habla con nadie; te cuenta cómo era el lof cuando ella era niña, todo en mapudungun.','The kuku invites you in and serves you mate. She has not spoken to anyone in days; she tells you what the lof was like when she was a girl, all in Mapudungun.'),
-    L('Kuku','Ngoymangelan. Chaltu may.','No me olvidaron. Gracias.','I was not forgotten. Thank you.'),
+    L('Kuku','Ngoymalaenew. Chaltu may.','No me olvidaron. Gracias.','I was not forgotten. Thank you.'),
     N('Vuelve a contarle al kona.','Go back and tell the kona.')])}
 
 /* Puelmapu: singing together again -> Ülkantun, once per fight, heals you */
