@@ -110,7 +110,7 @@ function lkBoat(back){const en=S.gloss==='en';
 function lkAfter(){S.flags.lk_won=1;persist();
   say([N('Langümkewünfe se deshace en polvo y en notas que se apagan.','Langümkewünfe comes apart into dust and fading notes.'),N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
     N('Donde estaba Lan Kewün queda una isla tranquila. Lo que aprendiste, desde las primeras palabras hasta la conversación, se queda contigo.','Where Lan Kewün stood, a quiet island remains. What you have learned, from the first words to conversation, stays with you.'),
-    N('Desde ahora, Lan Kewün también espera en el Weichawe.','From now on, Lan Kewün also waits in the Weichawe.')])}
+    N('Desde ahora, Lan Kewün también espera en el Weichawe.','From now on, Lan Kewün also waits in the Weichawe.')],()=>{if(typeof startTrueEnd==='function'&&!S.flags.lk_true)startTrueEnd()})}   /* Dec 10: the first win opens the true ending */
 
 /* the tower rises: the next time you reach a lof after the ending */
 (function(){const _um=updateMap;updateMap=function(){_um.apply(this,arguments);
