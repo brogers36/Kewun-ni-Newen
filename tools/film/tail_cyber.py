@@ -17,6 +17,20 @@ bg = np.array(bg).astype(float) * .72; bg[..., 2] *= 1.08; bg[..., 0] *= .95
 N = np.array(Image.open(BASE + 'ngw.png').convert('RGB')).astype(float)
 fig = Image.fromarray(key(N[:, 2081:2548]), "RGBA"); fig = fig.crop(fig.getbbox())   # Dec 10: his still-wounded sheet, frame 5 (red eyes, hand on the wound)
 fh = 430; fig = fig.resize((round(fig.width * fh / fig.height), fh), Image.LANCZOS)
+def hood_x(im):   # x of the hood (rows 10-25% of the figure), so frames with an outstretched arm stay put
+    al = np.array(im)[..., 3] > 128; ys, xs = np.where(al); y0, y1 = ys.min(), ys.max(); h = y1 - y0
+    sel = (ys > y0 + h * .10) & (ys < y0 + h * .25); return xs[sel].mean()
+FIGX = hood_x(fig)
+# Dec 10 (Brandon): before the fade he raises his free arm and points at the player (his 3-frame sheet, still wounded)
+PJ = np.array(Image.open(BASE + 'ngpoint.jpg').convert('RGB')).astype(float); PW = PJ.shape[1] // 3
+POINT = []
+for k in range(3):
+    im = Image.fromarray(key(PJ[:, k * PW:(k + 1) * PW]), 'RGBA'); a_ = np.array(im); a_[..., 3] = np.where(a_[..., 3] < 60, 0, a_[..., 3]); im = Image.fromarray(a_, 'RGBA')
+    al = a_[..., 3] > 128; ys, xs = np.where(al); im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    im = im.resize((round(im.width * fh / im.height), fh), Image.LANCZOS); POINT.append((im, hood_x(im)))
+def fig_at(t):   # 120.6 lift the arm, 121.0 rising, 121.4 pointing straight at the player until the fade
+    if t < 120.6: return fig, FIGX
+    return POINT[0 if t < 121.0 else 1 if t < 121.4 else 2]
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 20)   # title-screen lettering
 WORDS = ['lafken', 'mapu', 'kewün', 'newen', 'chaltu may', 'küme', 'mari mari', 'kimün', 'nütram', 'pewen', 'ruka', 'lof']
 # Dec 10 (Brandon): the ring of stolen words, after his Gemini sheet (a lavender ribbon of mist with crimson wisps and glowing plates),
@@ -105,7 +119,8 @@ def frame(i, f):
     if wa > 0:
         base = np.array(out.convert('RGB')).astype(float); base = add_light(base, ring_img(t, True), rx0, ry0, wa)
         out = ring_words(Image.fromarray(base.astype(np.uint8)).convert('RGBA'), t, wa, cx, cyr, True)
-    out.alpha_composite(fig, (round(cx - fig.width / 2), round(cy)))
+    fg, fx_ = fig_at(t); out.alpha_composite(fg, (round(cx - fx_), round(cy)))
+    if 121.4 <= t < 121.9: out = Image.alpha_composite(out, Image.new('RGBA', (W, H), (200, 20, 40, int(60 * (1 - (t - 121.4) / .5)))))   # a red pulse as he points
     if wa > 0:
         base = np.array(out.convert('RGB')).astype(float); base = add_light(base, ring_img(t, False), rx0, ry0, wa)
         out = ring_words(Image.fromarray(base.astype(np.uint8)).convert('RGBA'), t, wa, cx, cyr, False)
