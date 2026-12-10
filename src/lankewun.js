@@ -1,27 +1,29 @@
 /* ============================================================
-   LAN KEWÜN (Dec 9, Brandon; names preliminary): a secret boss after the ending.
-   A tower rises on an island between Ngoyman mapu and the coast. It is built from
-   what kills a language from the inside, one tier each:
-     lk1 Ütriruwün            envy among the speakers themselves   (the beast at the base)
-     lk2 Kelluchekenon        not helping one another              (the tangled people)
-     lk3 Kidutu maneluwkenon  no trust in oneself                  (the crowned figure on top)
-   Each tier falls fastest to its "virtue" phrase, said in the future (Brandon's forms):
-     Yafülchean! (I will give people strength)   Kelluafiñ kom! (I will help them all)   Maneluwan! (I will trust myself)
-   The crowned figure cannot be hurt while the tiers below it stand. All other roots
-   hit the tower at three quarters strength, with the usual -mün / -mu / -nge.
-   The three lof quests that teach the phrases are still to be written; until then the
-   tower only rises when the master copy asks for it (LK_LIVE false).
+   LAN KEWÜN (Dec 9, Brandon): a secret boss after the ending.
+   A tower rises on an island between Ngoyman mapu and the coast. Its three tiers are three levels of learning
+   the language, each one an opponent named after the level of Mapudungun it is weak to (Brandon's names):
+     lk1 We chillkatufe      beginner      (the beast at the base)     weak to roots and first phrases
+     lk2 Kiñeke kimün        intermediate  (the tangled people)        weak to grammar: endings, -la-, ñi / tami...
+     lk3 Füta chillkatufe    advanced      (the crowned figure on top) weak to conversation: answering as in a nütramkan
+   In the battle menu each tier has its own option: one question of that level from what the game has already taught
+   (beginner: root meanings and the greeting tablets; intermediate: the speaking stones and the ngen's questions;
+   advanced: two nütramkan turns in a row). A right answer hits that tier hard; a wrong one shows the answer and the tier
+   recovers. Ordinary commands are beginner language: full strength on We chillkatufe, weak on Kiñeke kimün, and
+   Füta chillkatufe cannot be reached at all until the two below have fallen.
+   The tower only rises when the master copy asks for it (LK_LIVE false) until Brandon opens it.
    ============================================================ */
 const LK_LIVE=false;
 /* Dec 9 (Brandon): the tower cannot be reached until the quest is done in all five lof. One flag per lof part (lkq_<region>). */
 const LK_LOFS=[['lkq_laf','lafkenche'],['lkq_nag','nagche'],['lkq_pew','pewenche'],['lkq_wil','williche'],['lkq_puel','puelmapu']];
 const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
-ET.lk1={name:'Ütriruwün',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:74,lk:1};
-ET.lk2={name:'Kelluchekenon',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:93,lk:2};
-ET.lk3={name:'Kidutu maneluwkenon',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:63,lk:3};
-const LKV={1:{m:'Yafülchean!',es:'¡Les daré fuerzas a los demás!',en:'I will give the others strength!',t:'lk1'},
-  2:{m:'Kelluafiñ kom!',es:'¡Los ayudaré a todos!',en:'I will help them all!',t:'lk2'},
-  3:{m:'Maneluwan!',es:'¡Tendré confianza en mí!',en:'I will trust myself!',t:'lk3'}};
+ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:74,lk:1};
+ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:93,lk:2};
+ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:63,lk:3};
+const LKL={1:{es:'principiante: raíces y primeras frases',en:'beginner: roots and first phrases'},
+  2:{es:'intermedio: terminaciones, -la-, ñi / tami...',en:'intermediate: endings, -la-, ñi / tami...'},
+  3:{es:'avanzado: conversar (dos respuestas seguidas)',en:'advanced: conversation (two answers in a row)'}};
+/* how much ordinary commands hurt each tier */
+const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25};
 /* where the tiers stand: one tower, one centre, each tier at its own height (art cut at y 20 / 285 / 680 of the 1024 px image,
    scaled 222/990 so the tower fills the whole height of the battle screen). The menus move to the right half in this fight (body.lkb),
    the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
@@ -31,34 +33,53 @@ const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
 const lkShield=()=>!!(lkTier(1)||lkTier(2));
 
-/* the virtue phrases in the battle menu (only the ones learned, only in this fight) */
-function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en',R=B.lkRest||{};
-  return [1,2,3].filter(k=>S.flags['lkv'+k]).map(k=>{const v=LKV[k],tg=lkTier(k),rest=R[k]||0;
-    return {m:v.m,g:(en?v.en:v.es)+' · '+ET[v.t].name+(rest?'  ⏳'+rest:''),v:'lkv:'+k,dis:!tg||rest>0}})}
-function lkVirtue(k){const v=LKV[k],e=lkTier(k);if(!e)return battleMenu();
-  B.lkRest=B.lkRest||{};B.lkRest[k]=3;B.lanBoon=0;
-  const head=L(S.name,v.m,v.es,v.en);head.fx=()=>{sfx('cast');B.flash=12};
-  let eff;
-  if(k===3&&lkShield()){eff=N('Tus palabras suben por la torre, pero la figura coronada sigue fuera de tu alcance: la sostienen los pisos de abajo.','Your words climb the tower, but the crowned figure is still out of reach: the tiers below hold it up.')}
-  else{const d=Math.max(1,Math.round(e.max*.28));e.pend=d;e.hp-=d;
-    eff=N([0,'La envidia se resquebraja: ','La gente enredada se suelta un poco: ','La figura coronada vacila: '][k]+ET[e.t].name+' retrocede (−'+d+').',
-      [0,'The envy cracks: ','The tangled people loosen a little: ','The crowned figure wavers: '][k]+ET[e.t].name+' falls back (−'+d+').');
-    eff.fx=()=>{const p=epos(e);pop(p.x,p.y-10,'−'+d,'#ffe080');e.hit=18;B.shake=12;sfx('hit')}}
-  say([head,eff],()=>{for(const x of B.en)if(x.hp<=0&&!x.dead){x.dead=true;x.fadeT=20}
-    if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})}
+/* the question pools, one per level, built from what the game teaches */
+function lkPool(k){const en=S.gloss==='en',P=[],sh=o=>{const a=o.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  if(k===1){const rs=S.roots.filter(r=>ROOTS[r]&&!ROOTS[r].imp);
+    for(const r of rs){const oth=sh(rs.filter(x=>x!==r)).slice(0,2);if(oth.length<2)continue;
+      P.push({q:{m:ROOTS[r].m,es:'¿Qué quiere decir esta raíz?',en:'What does this root mean?'},o:sh([r].concat(oth).map(x=>G(ROOTS[x]))),a:G(ROOTS[r]),t:'raíces'})}
+    if(typeof TABLETS!=='undefined')for(const t in TABLETS)for(const q of TABLETS[t].qs)P.push({q:q.q,o:sh(q.o),a:q.a,t:'frases'})}
+  if(k===2){if(typeof STONES!=='undefined')for(const t in STONES)for(const q of STONES[t].qs.concat(STONES[t].hq?[STONES[t].hq]:[]))P.push({q:q.q,o:sh(q.o),a:q.a,t:'gramática'});
+    for(const Q of NGENQ){const op=Q.o.map(o=>Array.isArray(o)?(en?o[1]:o[0]):o);P.push({q:{m:'«'+Q.m+'»',es:Q.es,en:Q.en},o:sh(op),a:op[Q.a],t:'gramática'})}}
+  if(k===3&&typeof NUTK!=='undefined'){const f=s=>s.replace('@',S.name);
+    for(const t in NUTK)for(const q of NUTK[t].set.concat(typeof NUTK2!=='undefined'&&NUTK2[t]?NUTK2[t]:[]))P.push({q:Object.assign({},q.q,{m:f(q.q.m)}),o:sh(q.o.map(f)),a:f(q.a),t:'nütramkan'})}
+  return P}
+/* n questions of level k, not repeating within a fight (or within one drill) until the pool runs out */
+function lkPick(k,n,seen){const P=lkPool(k);let fresh=P.filter(p=>!seen.has(k+'|'+(p.q.m||'')+'|'+(p.q.es||'')));
+  if(fresh.length<n){for(const x of [...seen])if(x.indexOf(k+'|')===0)seen.delete(x);fresh=P}
+  const out=[];while(out.length<n&&fresh.length){const p=fresh.splice(rnd(fresh.length),1)[0];seen.add(k+'|'+(p.q.m||'')+'|'+(p.q.es||''));out.push(p)}return out}
+/* ask a list of questions in a row: done(true) if all right; a miss shows the answer and stops */
+function lkAsk(qs,tag,done){let i=0;const nx=()=>{if(i>=qs.length)return done(true);const q=qs[i],n=qs.length;window.__lkA=q.a;
+    choose(Object.assign({},q.q,n>1?{es:'('+(i+1)+'/'+n+') '+(q.q.es||''),en:'('+(i+1)+'/'+n+') '+(q.q.en||'')}:{}),q.o.map(o=>({m:o,v:o})),v=>{
+      track(tag,v===q.a,q.q,q.o,q.a);if(v===q.a){sfx('ok');i++;return nx()}
+      sfx('bad');say([N('La respuesta era: '+q.a+'.','The answer was: '+q.a+'.')],()=>done(false))},false,true)};nx()}
 
-/* the tower's defences: three quarters from ordinary roots, nothing at all on the crown while it is held up */
+/* the three level options in the battle menu */
+function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en';
+  return [1,2,3].map(k=>{const tg=lkTier(k),sh=k===3&&lkShield();if(!tg)return null;
+    return {m:ET['lk'+k].name,g:(en?LKL[k].en:LKL[k].es)+(sh?(en?' · out of reach while the tiers below stand':' · fuera de alcance mientras estén los de abajo'):''),v:'lkv:'+k,dis:sh}}).filter(Boolean)}
+function lkVirtue(k){const e=lkTier(k);if(!e)return battleMenu();B.lanBoon=0;
+  B.lkSeen=B.lkSeen||new Set();const qs=lkPick(k,k===3?2:1,B.lkSeen);if(!qs.length)return battleMenu();
+  lkAsk(qs,'Lan Kewün ('+['','principiante','intermedio','avanzado'][k]+')',ok=>{let ls;
+    if(ok){const d=Math.max(1,Math.round(e.max*(k===3?.3:.24)));e.pend=d;e.hp-=d;S.sp=Math.min(SPMAX,(S.sp||0)+1);
+      ls=[Object.assign(N('Tus palabras dan justo en lo que '+ET[e.t].name+' no sabe sostener. Retrocede (−'+d+').','Your words strike exactly what '+ET[e.t].name+' cannot hold up against. It falls back (−'+d+').'),
+        {fx:()=>{const p=epos(e);sfx('cast');B.flash=12;setTimeout(()=>{pop(p.x,p.y-10,'−'+d,'#ffe080');e.hit=18;B.shake=12;sfx('hit')},200)}})]}
+    else{const h=Math.max(1,Math.round(e.max*.08));e.hp=Math.min(e.max,e.hp+h);
+      ls=[N(ET[e.t].name+' se ríe y se endereza (+'+h+').',ET[e.t].name+' laughs and straightens up (+'+h+').')]}
+    say(ls,()=>{for(const x of B.en)if(x.hp<=0&&!x.dead){x.dead=true;x.fadeT=20}
+      if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})})}
+
+/* the tower's defences: ordinary commands are beginner language (see LK_ROOTMUL); nothing reaches the top while it is held up */
 (function(){const _er=eRed;eRed=function(e,d){
-  if(e&&ET[e.t]&&ET[e.t].lk){if(e.t==='lk3'&&lkShield()){B.lkBlk=1;return 0}d=Math.max(1,Math.round(d*.75))}
+  if(e&&ET[e.t]&&ET[e.t].lk){if(e.t==='lk3'&&lkShield()){B.lkBlk=1;return 0}d=Math.max(1,Math.round(d*LK_ROOTMUL[e.t]))}
   return _er(e,d)}})();
 (function(){const _ep=enemyPhase;enemyPhase=function(){
-  if(lkBattle()){if(B.lkRest)for(const k in B.lkRest)if(B.lkRest[k]>0)B.lkRest[k]--;
-    if(B.lkBlk){B.lkBlk=0;B.lkBlkN=(B.lkBlkN||0)+1;if(B.lkBlkN<=2)return say([N('La figura coronada no siente nada: mientras la sostengan los pisos de abajo, ninguna palabra la alcanza.','The crowned figure feels nothing: while the tiers below hold it up, no word can reach it.')],()=>_ep.apply(this,arguments))}}
+  if(lkBattle()&&B.lkBlk){B.lkBlk=0;B.lkBlkN=(B.lkBlkN||0)+1;if(B.lkBlkN<=2)return say([N('Füta chillkatufe no siente nada: mientras estén los dos de abajo, nadie llega hasta arriba.','Füta chillkatufe feels nothing: while the two below still stand, nobody reaches the top.')],()=>_ep.apply(this,arguments))}
   return _ep.apply(this,arguments)}})();
 (function(){const _bm=battleMenu;battleMenu=function(){
-  if(lkBattle()&&!B.lkIntro){B.lkIntro=1;const n=[1,2,3].filter(k=>S.flags['lkv'+k]).length;
-    return say([N('La torre respira. Abajo, Ütriruwün, la envidia entre los mismos hablantes; en medio, Kelluchekenon, la gente que ya no se ayuda; arriba, Kidutu maneluwkenon, que no confía en sí.','The tower breathes. Below, Ütriruwün, envy among the speakers themselves; in the middle, Kelluchekenon, people who no longer help each other; on top, Kidutu maneluwkenon, who does not trust itself.'),
-      N(n?'Las palabras que aprendiste en los lof son lo que más daño le hace a cada piso. Después de decir una, descansa unos turnos.':'Cualquier raíz la hiere un poco; háblales a los tres juntos con -mün.',n?'The words you learned in the lof hurt each tier the most. After you say one, it rests for a few turns.':'Any root hurts it a little; speak to all three together with -mün.')],_bm)}
+  if(lkBattle()&&!B.lkIntro){B.lkIntro=1;
+    return say([N('La torre respira. Abajo, We chillkatufe; en medio, Kiñeke kimün; arriba, Füta chillkatufe. Cada uno cae ante su propio nivel de mapudungun.','The tower breathes. Below, We chillkatufe; in the middle, Kiñeke kimün; on top, Füta chillkatufe. Each one falls to its own level of Mapudungun.'),
+      N('Elige su nombre en el menú para responderle con lo que aprendiste: palabras y frases al de abajo, gramática al del medio, conversación al de arriba. Tus órdenes de siempre solo le hacen daño de verdad a We chillkatufe.','Choose its name in the menu to answer it with what you have learned: words and phrases for the one below, grammar for the one in the middle, conversation for the one on top. Your usual commands only really hurt We chillkatufe.')],_bm)}
   return _bm.apply(this,arguments)}})();
 
 /* the island */
@@ -85,7 +106,7 @@ function lkBoat(back){const en=S.gloss==='en';
     [{m:'Amuan',g:en?'I will go':'Iré',v:1},{m:'Fewla no',g:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',21,20)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
   say([N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
-    N('Donde estaba Lan Kewün queda una isla tranquila. Las tres palabras se quedan contigo: Yafülchean. Kelluafiñ kom. Maneluwan.','Where Lan Kewün stood, a quiet island remains. The three words stay with you: Yafülchean. Kelluafiñ kom. Maneluwan.'),
+    N('Donde estaba Lan Kewün queda una isla tranquila. Lo que aprendiste, desde las primeras palabras hasta la conversación, se queda contigo.','Where Lan Kewün stood, a quiet island remains. What you have learned, from the first words to conversation, stays with you.'),
     N('Desde ahora, Lan Kewün también espera en el Weichawe.','From now on, Lan Kewün also waits in the Weichawe.')])}
 
 /* the tower rises: the next time you reach a lof after the ending */
@@ -95,8 +116,8 @@ function lkAfter(){S.flags.lk_won=1;persist();
 function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('swirl'),400);
   say([N('La tierra tiembla bajo el lof. Lejos, sobre el mar, entre Ngoyman mapu y la costa, algo enorme se levanta entre la niebla.','The ground shakes under the lof. Far away over the sea, between Ngoyman mapu and the coast, something enormous rises through the fog.'),
     L('Kuku','Fey ta Lan Kewün.','Esa es Lan Kewün.','That is Lan Kewün.'),
-    N('«No la levantó ningún wekufü de afuera. La levantamos nosotros: la envidia entre los que hablamos, el no ayudarnos, el no confiar en uno mismo.»','"No wekufü from outside raised it. We raised it ourselves: envy among those of us who speak, not helping each other, not trusting ourselves."'),
-    N('«Las raíces de siempre no alcanzan allá arriba. Recorre los cinco lof: en cada uno hay gente que te necesita, y gente que todavía guarda palabras. Cuando los cinco hayan hecho su parte, un bote te espera en Ngoyman mapu.»','"Your usual roots will not reach up there. Go through all five lof: in each there are people who need you, and people who still keep words. When all five have done their part, a boat waits for you in Ngoyman mapu."')],()=>{if(typeof qboxSync==='function')qboxSync()})}
+    N('«Tiene tres pisos, como el camino de quien aprende la lengua: abajo, We chillkatufe; en medio, Kiñeke kimün; arriba, Füta chillkatufe. Cada uno cae ante su propio nivel de mapudungun.»','"It has three tiers, like the road of anyone learning the language: below, We chillkatufe; in the middle, Kiñeke kimün; on top, Füta chillkatufe. Each one falls to its own level of Mapudungun."'),
+    N('«Tus órdenes de siempre no alcanzan allá arriba: vas a necesitar todo lo que aprendiste. Recorre los cinco lof: en cada uno hay gente que te necesita, y gente que te hará practicar. Cuando los cinco hayan hecho su parte, un bote te espera en Ngoyman mapu.»','"Your usual commands will not reach up there: you will need everything you have learned. Go through all five lof: in each there are people who need you, and people who will make you practise. When all five have done their part, a boat waits for you in Ngoyman mapu."')],()=>{if(typeof qboxSync==='function')qboxSync()})}
 
 /* Küdaw */
 (function(){const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=S.flags;
@@ -111,29 +132,36 @@ ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:
 (function(){const _an=arenaName;arenaName=function(a){return a&&a.nm?a.nm:_an.apply(this,arguments)}})();
 
 /* ============================================================
-   THE FIVE LOF (Dec 9, Brandon chose option 1): three lof teach the virtue phrases, two give help for the fight.
+   THE FIVE LOF (Dec 9, Brandon chose option 1; reworked the same day when the tiers became levels of learning): three lof
+   make you practise one level each (Lafkenche beginner, Nagche intermediate, Williche advanced), two give help for the fight.
    Each part sets lkq_<region>; the boat crosses when all five are done. Everything appears only once the tower has risen.
    All new Mapudungun here is mine (⚠ in docs/review.md) except the three phrases, which are Brandon's.
    ============================================================ */
-const lkLearn=(k,lines,after)=>{sfx('lvl');S.flags['lkv'+k]=1;persist();say(lines,()=>{if(typeof qboxSync==='function')qboxSync();if(after)after()})};
+/* a practice drill of level k (3 questions); pass sets the lof's flag and plays the closing lines, a miss lets you try again later */
+function lkDrill(k,flag,post){lkAsk(lkPick(k,3,new Set()),'Lan Kewün (práctica)',ok=>{
+  if(!ok)return say([N('«Todavía no. Repasa y vuelve a hablarme cuando quieras.»','"Not yet. Review, and come back to talk to me whenever you like."')]);
+  lkSet(flag);sfx('lvl');say(post.concat(lkPartDone()))})}
 const lkSet=f=>{S.flags[f]=1;persist();if(typeof qboxSync==='function')qboxSync()};
 function lkPartDone(f){return [N('Tu parte en este lof está hecha. ('+(lkLofsDone())+'/5)','Your part in this lof is done. ('+(lkLofsDone())+'/5)')]}
 
-/* Lafkenche: envy between two fishers -> Yafülchean! */
+/* Lafkenche: envy between two fishers, then a beginner drill */
 MAPS.lof.ents.push({id:'lknawel',kind:'npc',look:'fisher',x:27,y:7,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkNawel(),bub:['...']},
   {id:'lkayelen',kind:'npc',look:'fisherw',fem:1,x:13,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkAyelen(),bub:['Challwa...']});
 function lkNawel(){const F=S.flags;
   if(F.lkq_laf)return say([L('Nawel','Ayelen engu challwakeyu.','Ayelen y yo pescamos juntos.','Ayelen and I fish together.')]);
-  if(F.lkl_a){lkSet('lkq_laf');
-    return lkLearn(1,[N('Le cuentas a Nawel lo que dijo Ayelen. Se queda callado mucho rato, mirando el mar.','You tell Nawel what Ayelen said. He stays quiet for a long time, looking at the sea.'),
+  const drill=()=>say([N('«Antes de que vayas a la torre, muéstrame lo que sabes. We chillkatufe, el de abajo, cae con las primeras palabras: raíces y frases de todos los días.»','"Before you go to the tower, show me what you know. We chillkatufe, the one at the bottom, falls to first words: roots and everyday phrases."')],
+    ()=>lkDrill(1,'lkq_laf',[L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!'),
+      N('Con eso, We chillkatufe no te va a durar mucho.','With that, We chillkatufe will not last long against you.')]));
+  if(F.lkl_r)return drill();
+  if(F.lkl_a){lkSet('lkl_r');
+    return say([N('Le cuentas a Nawel lo que dijo Ayelen. Se queda callado mucho rato, mirando el mar.','You tell Nawel what Ayelen said. He stays quiet for a long time, looking at the sea.'),
       L('Nawel','Feley. Ayelen engu challwaayu.','Está bien. Ayelen y yo pescaremos juntos.','All right. Ayelen and I will fish together.'),
-      N('Esa tarde, los dos sacan los botes juntos. Desde la orilla, Ayelen te grita una palabra para que la guardes:','That evening the two of them take the boats out together. From the shore, Ayelen calls out a word for you to keep:'),
-      L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!'),
-      N('Contra la envidia: la fuerza que se le da a otro. Ya puedes decir «Yafülchean!» frente a Lan Kewün.','Against envy: the strength you give to someone else. Now you can say "Yafülchean!" before Lan Kewün.')].concat(lkPartDone()))}
+      N('Esa tarde, los dos sacan los botes juntos. Ayelen vuelve a la orilla y te llama.','That evening the two of them take the boats out together. Ayelen comes back to the shore and calls you over.')],drill)}
   lkSet('lkl_n');
   say([L('Nawel','Mari mari. Ayelen ñi challwa doy fütrake.','Hola. Los pescados de Ayelen son más grandes.','Hello. Ayelen\'s fish are bigger.'),
     N('«Desde que ella pesca más que yo, no le hablo. Y ella tampoco me habla. Antes en esta caleta todos conversábamos en mapudungun; ahora cada uno pesca callado.»','"Since she catches more than I do, I don\'t speak to her. And she doesn\'t speak to me either. This cove used to talk in Mapudungun all day; now everyone fishes in silence."')])}
 function lkAyelen(){const F=S.flags;
+  if(F.lkl_r&&!F.lkq_laf)return lkNawel();
   if(F.lkq_laf)return say([L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!')]);
   if(F.lkl_a)return say([N('«Dile a Nawel lo que te conté. Que no tenga vergüenza.»','"Tell Nawel what I told you. He has nothing to be ashamed of."')]);
   if(!F.lkl_n)return say([L('Ayelen','Mari mari.','Hola.','Hello.'),N('Ayelen remienda una red sola. Mira de reojo hacia donde trabaja Nawel.','Ayelen mends a net alone. She glances toward where Nawel works.')]);
@@ -141,7 +169,7 @@ function lkAyelen(){const F=S.flags;
   say([L('Ayelen','Nawel engu challwakeyu.','Nawel y yo pescábamos juntos.','Nawel and I used to fish together.'),
     N('«No quiero ganarle a nadie. Sé dónde están los peces grandes porque mi chaw me lo enseñó. Si Nawel quiere, le muestro. Díselo tú: a mí no me escucha.»','"I don\'t want to beat anyone. I know where the big fish are because my chaw taught me. If Nawel wants, I will show him. Tell him for me: he won\'t listen to me."')])}
 
-/* Nagche: an elder harvesting alone -> Kelluafiñ kom! */
+/* Nagche: an elder harvesting alone, then an intermediate drill */
 MAPS.n_lof.ents.push({id:'lkpapay',kind:'npc',look:'elder',fem:1,x:26,y:6,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkPapay(),bub:['Kachilla...']},
   {id:'lkh1',kind:'npc',look:'walker',x:12,y:3,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkHelper(1),bub:['...']},
   {id:'lkh2',kind:'npc',look:'childf',fem:1,x:12,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkHelper(2),bub:['...']},
@@ -154,12 +182,13 @@ function lkPapay(){const F=S.flags;
       N('«La kachilla ya está lista, pero mis hijos se fueron a la ciudad y los vecinos dicen que están ocupados. Si no la corto pronto, se pierde. Antes la cosecha era de todos: nos ayudábamos un día en cada casa.»','"The kachilla is ready, but my children went to the city and the neighbours say they are busy. If I don\'t cut it soon, it will be lost. The harvest used to belong to everyone: we helped one day at each house."'),
       N('Tres jóvenes del lof andan cerca. Quizás si les hablas...','Three young people of the lof are nearby. Maybe if you speak to them...')])}
   if(lkHN()<3)return say([N('«¿Vendrá alguien? ('+lkHN()+'/3)»','"Will anyone come? ('+lkHN()+'/3)"')]);
-  lkSet('lkq_nag');
-  lkLearn(2,[N('Llegan los tres jóvenes con sus hoces. En una tarde, la kachilla está cortada y atada, y la papay cocina para todos.','The three young people arrive with their sickles. In one afternoon the kachilla is cut and tied, and the papay cooks for everyone.'),
-    L('Papay','Chaltu may. Kom kelluwiñ.','Gracias. Todos nos ayudamos.','Thank you. We all helped each other.'),
-    N('La papay te enseña lo que se dice al llegar a ayudar:','The papay teaches you what people say when they come to help:'),
-    L('Papay','Kelluafiñ kom!','¡Los ayudaré a todos!','I will help them all!'),
-    N('Contra el no ayudarse: la ayuda que no espera que se la pidan. Ya puedes decir «Kelluafiñ kom!» frente a Lan Kewün.','Against not helping: help that doesn\'t wait to be asked. Now you can say "Kelluafiñ kom!" before Lan Kewün.')].concat(lkPartDone()))}
+  const drill=()=>say([N('«Mientras comemos, te pregunto. Kiñeke kimün, el del medio, sabe algo, pero se enreda en las terminaciones, en -la-, en ñi y tami. A ver si tú no.»','"While we eat, I will ask you. Kiñeke kimün, the one in the middle, knows a little, but gets tangled in the endings, in -la-, in ñi and tami. Let us see if you do not."')],
+    ()=>lkDrill(2,'lkq_nag',[L('Papay','Kelluafiñ kom!','¡Los ayudaré a todos!','I will help them all!'),
+      N('«Así se dice al llegar a ayudar. Y así, bien dicho, se le gana a Kiñeke kimün.»','"That is what people say when they come to help. And said like that, correctly, is how you beat Kiñeke kimün."')]));
+  if(F.lkn_done)return drill();
+  lkSet('lkn_done');
+  say([N('Llegan los tres jóvenes con sus hoces. En una tarde, la kachilla está cortada y atada, y la papay cocina para todos.','The three young people arrive with their sickles. In one afternoon the kachilla is cut and tied, and the papay cooks for everyone.'),
+    L('Papay','Chaltu may. Kom kelluwiñ.','Gracias. Todos nos ayudamos.','Thank you. We all helped each other.')],drill)}
 function lkHelper(k){const F=S.flags,en=S.gloss==='en';
   if(F['lkh'+k])return say([L('Weche','Kelluafiyu.','La ayudaremos.','We will help her.')]);
   if(!F.lkn_ask)return say([L('Weche','Küdawkülen.','Estoy ocupado.','I am busy.')]);
@@ -167,12 +196,15 @@ function lkHelper(k){const F=S.flags,en=S.gloss==='en';
     [{m:'Papay kelluafiyu?',g:en?'Shall we help the papay?':'¿Ayudamos a la papay?',v:1},{m:'Feley',g:en?'All right':'Está bien',v:0}],v=>{
       if(!v)return;lkSet('lkh'+k);say([L('Weche','May, kelluafiyu.','Sí, la ayudaremos.','Yes, we will help her.'),N('('+lkHN()+'/3)','('+lkHN()+'/3)')])},true))}
 
-/* Williche: a young woman ashamed to speak -> Maneluwan! */
+/* Williche: a young woman ashamed to speak, then an advanced (conversation) drill */
 MAPS.w_lof.ents.push({id:'lkweche',kind:'npc',look:'childf',fem:1,x:21,y:6,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkWeche(),bub:['...']});
 const LKW_Q=[{q:{es:'¿Qué le dices primero?',en:'What do you tell her first?'},o:[{m:'Kümey tami dungun',es:'Tu manera de hablar es buena',en:'The way you speak is good'},{m:'Wingkadungunge',es:'Habla castellano',en:'Speak Spanish'}]},
   {q:{es:'Ella duda. ¿Y ahora?',en:'She hesitates. And now?'},o:[{m:'Kimimi',es:'Tú sabes',en:'You know it'},{m:'Kimlaimi',es:'No sabes',en:'You do not know it'}]},
   {q:{es:'Te mira. ¿Qué le pides?',en:'She looks at you. What do you ask of her?'},o:[{m:'Dungunge!',es:'¡Habla!',en:'Speak!'},{m:'Petu no',es:'Todavía no',en:'Not yet'}]}];
+function lkWDrill(){say([N('«Ahora tú», te dice. «Füta chillkatufe, el de arriba, solo cae conversando: hay que entender lo que te dicen y contestar bien. Conversa conmigo.»','"Now you," she tells you. "Füta chillkatufe, the one on top, only falls to conversation: you have to understand what they say and answer well. Talk with me."')],
+  ()=>lkDrill(3,'lkq_wil',[N('«Kümey! Así se le habla a Füta chillkatufe.»','"Kümey! That is how you speak to Füta chillkatufe."')]))}
 function lkWeche(){const F=S.flags,en=S.gloss==='en';
+  if(F.lkw_spoke&&!F.lkq_wil)return lkWDrill();
   if(F.lkq_wil)return say([L('Weche domo','Maneluwan. Mapudunguan.','Tendré confianza en mí. Hablaré mapudungun.','I will trust myself. I will speak Mapudungun.')]);
   const intro=F.lkw_seen?[]:[N('Una joven escucha a los mayores conversar en mapudungun. Entiende todo, pero cuando le preguntan algo, contesta en castellano.','A young woman listens to the elders talking in Mapudungun. She understands everything, but when they ask her something she answers in Spanish.'),
     N('«Mi chuchu me habló siempre en mapudungun. Lo entiendo todo. Pero cuando hablo me equivoco, y se ríen. Mejor no hablo.»','"My chuchu always spoke to me in Mapudungun. I understand all of it. But when I speak I make mistakes, and people laugh. Better not to speak."')];
@@ -180,11 +212,10 @@ function lkWeche(){const F=S.flags,en=S.gloss==='en';
   let k=0;const ask=()=>{const Q=LKW_Q[k],o=Q.o.map((x,i)=>({m:x.m,g:en?x.en:x.es,v:i===0?1:2})).sort(()=>Math.random()-.5);
     choose(Q.q,o,v=>{if(v!==1)return say([N('Ella baja la vista. Eso no la ayuda. Inténtalo de nuevo cuando quieras.','She looks down. That does not help her. Try again whenever you like.')]);
       if(++k<LKW_Q.length)return ask();
-      lkSet('lkq_wil');
-      lkLearn(3,[N('La joven respira hondo. Le tiembla la voz, pero habla:','The young woman takes a deep breath. Her voice shakes, but she speaks:'),
+      lkSet('lkw_spoke');
+      say([N('La joven respira hondo. Le tiembla la voz, pero habla:','The young woman takes a deep breath. Her voice shakes, but she speaks:'),
         L('Weche domo','Maneluwan. Mapudunguan.','Tendré confianza en mí. Hablaré mapudungun.','I will trust myself. I will speak Mapudungun.'),
-        N('Los mayores se dan vuelta y le contestan en mapudungun, sin reírse. Ella sonríe.','The elders turn and answer her in Mapudungun, without laughing. She smiles.'),
-        N('Contra la falta de confianza: decirlo igual. Ya puedes decir «Maneluwan!» frente a Lan Kewün.','Against lack of confidence: saying it anyway. Now you can say "Maneluwan!" before Lan Kewün.')].concat(lkPartDone()))},true)};
+        N('Los mayores se dan vuelta y le contestan en mapudungun, sin reírse. Ella sonríe.','The elders turn and answer her in Mapudungun, without laughing. She smiles.')],lkWDrill)},true)};
   say(intro.length?intro:[N('«¿Otra vez? Bueno...»','"Again? All right..."')],ask)}
 
 /* Pewenche: a kuku forgotten up the mountain -> the tower hits you a quarter softer */

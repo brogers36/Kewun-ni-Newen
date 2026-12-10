@@ -66,7 +66,7 @@ const MCHK=[
    {m:'Upewtuwün mapu · jefe secreto (tu sombra)',es:'Camino y lof restaurados: tu sombra espera en la ruka de tu kuku',en:'Road and lof restored: your shadow waits in your kuku\'s ruka',lvl:32,at:['y_ruka',6,7],set:yw.concat(['ngoyrest'])})}
 const MSET={
   lkon:s=>{s.flags.lk_on=1},
-  lkall:s=>{Object.assign(s.flags,{lk_on:1,lk_risen:1,lkv1:1,lkv2:1,lkv3:1,lkq_laf:1,lkq_nag:1,lkq_pew:1,lkq_wil:1,lkq_puel:1})},
+  lkall:s=>{Object.assign(s.flags,{lk_on:1,lk_risen:1,lkq_laf:1,lkq_nag:1,lkq_pew:1,lkq_wil:1,lkq_puel:1})},
   yewenwon:s=>{Object.assign(s.flags,{yewen_won:1,stgo_done:1,stgo_seen:1})},
   ngoyrest:s=>{Object.assign(s.flags,{llaw_seen:1,'yfull:y_rupu':1,'yfull:y_lof':1,'ng_in:y_rupu':1,'ng_in:y_lof':1});for(const k of ['4,4','13,5','20,4','27,4'])s.flags['yw:y_rupu:'+k]=1;for(const k of ['yteach','ycook','yweave','ylonko','ymom'])s.flags['yw:y_lof:'+k]=1},
   intro:s=>{s.flags.intro=1;s.roots.push('küpa')},
