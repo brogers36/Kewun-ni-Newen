@@ -19,15 +19,16 @@ const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
 ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:70,lk:1};
 ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:104,lk:2};
 ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:53,lk:3};
-const LKL={1:{es:'principiante: raíces y primeras frases (dos respuestas seguidas)',en:'beginner: roots and first phrases (two answers in a row)'},
+ET.lk4={name:'Langümkewünfe',hp:460,atk:24,xp:300,gold:[300,300],boss:true,bs:169,lk:4,fly:0};
+const LKL={4:{es:'todo lo aprendido: una pregunta de cada nivel, mezcladas (tres seguidas)',en:'everything you have learned: one question of each level, mixed (three in a row)'},1:{es:'principiante: raíces y primeras frases (dos respuestas seguidas)',en:'beginner: roots and first phrases (two answers in a row)'},
   2:{es:'intermedio: terminaciones, -la-, ñi / tami...',en:'intermediate: endings, -la-, ñi / tami...'},
   3:{es:'avanzado: conversar (dos respuestas seguidas)',en:'advanced: conversation (two answers in a row)'}};
 /* how much ordinary commands hurt each tier */
-const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25};
+const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25,lk4:.15};
 /* where the tiers stand: one tower, one centre, each tier at its own height (art cut at y 20 / 285 / 680 of the 1024 px image,
    scaled 222/990 so the tower fills the whole height of the battle screen). The menus move to the right half in this fight (body.lkb),
    the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
-const LK_SC=222/482,LK_CX=54,LK_Y={lk3:-2,lk2:48,lk1:150};   // Dec 9 (4): tiers re-cut from the collapse sheet (rows 19-134 / 128-354 / 348-502 of a 512 px frame)
+const LK_SC=222/482,LK_CX=54,LK_Y={lk3:-2,lk2:48,lk1:150,lk4:49},LK_CXT={lk4:81};   // Dec 9 (4): tiers re-cut from the collapse sheet (rows 19-134 / 128-354 / 348-502 of a 512 px frame)
 setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkBattle();if(document.body.classList.contains('lkb')!==on)document.body.classList.toggle('lkb',on)},150);
 const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[e.t].lk));
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
@@ -56,12 +57,12 @@ function lkAsk(qs,tag,done){let i=0;const nx=()=>{if(i>=qs.length)return done(tr
 
 /* the three level options in the battle menu */
 function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en';
-  return [1,2,3].map(k=>{const tg=lkTier(k),sh=k===3&&lkShield();if(!tg)return null;
+  return [4,1,2,3].map(k=>{const tg=lkTier(k),sh=k===3&&lkShield();if(!tg)return null;
     return {m:ET['lk'+k].name,g:(en?LKL[k].en:LKL[k].es)+(sh?(en?' · out of reach while the tiers below stand':' · fuera de alcance mientras estén los de abajo'):''),v:'lkv:'+k,dis:sh}}).filter(Boolean)}
 function lkVirtue(k){const e=lkTier(k);if(!e)return battleMenu();B.lanBoon=0;
-  B.lkSeen=B.lkSeen||new Set();const qs=lkPick(k,k===2?1:2,B.lkSeen);   // Dec 9 (Brandon): beginner made harder, two questions per attack like advancedif(!qs.length)return battleMenu();
-  lkAsk(qs,'Lan Kewün ('+['','principiante','intermedio','avanzado'][k]+')',ok=>{let ls;
-    if(ok){const d=Math.max(1,Math.round(e.max*(k===3?.3:.24)));e.pend=d;e.hp-=d;S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  B.lkSeen=B.lkSeen||new Set();const qs=k===4?[1,2,3].map(l=>lkPick(l,1,B.lkSeen)[0]).filter(Boolean).sort(()=>Math.random()-.5):lkPick(k,k===2?1:2,B.lkSeen);   // Dec 9 (Brandon): beginner made harder, two questions per attack like advancedif(!qs.length)return battleMenu();
+  lkAsk(qs,'Lan Kewün ('+['','principiante','intermedio','avanzado','Langümkewünfe'][k]+')',ok=>{let ls;
+    if(ok){const d=Math.max(1,Math.round(e.max*(k===4?.2:k===3?.3:.24)));e.pend=d;e.hp-=d;S.sp=Math.min(SPMAX,(S.sp||0)+1);
       ls=[Object.assign(N('Tus palabras dan justo en lo que '+ET[e.t].name+' no sabe sostener. Retrocede (−'+d+').','Your words strike exactly what '+ET[e.t].name+' cannot hold up against. It falls back (−'+d+').'),
         {fx:()=>{const p=epos(e);sfx('cast');B.flash=12;setTimeout(()=>{pop(p.x,p.y-10,'−'+d,'#ffe080');e.hit=18;B.shake=12;sfx('hit')},200)}})]}
     else{const h=Math.max(1,Math.round(e.max*.08));e.hp=Math.min(e.max,e.hp+h);
@@ -105,7 +106,7 @@ function lkBoat(back){const en=S.gloss==='en';
   function lkGo(){choose({m:'Amuaimi Lan Kewün mew?',es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},
     [{m:'Amuan',g:en?'I will go':'Iré',v:1},{m:'Fewla no',g:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',21,20)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
-  say([N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
+  say([N('Langümkewünfe se deshace en polvo y en notas que se apagan.','Langümkewünfe comes apart into dust and fading notes.'),N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
     N('Donde estaba Lan Kewün queda una isla tranquila. Lo que aprendiste, desde las primeras palabras hasta la conversación, se queda contigo.','Where Lan Kewün stood, a quiet island remains. What you have learned, from the first words to conversation, stays with you.'),
     N('Desde ahora, Lan Kewün también espera en el Weichawe.','From now on, Lan Kewün also waits in the Weichawe.')])}
 
@@ -294,7 +295,7 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
       c.save();c.lineJoin='round';line(b.pts,5,'rgba(150,180,255,'+(a*.35).toFixed(2)+')');line(b.pts,2,'rgba(220,235,255,'+a.toFixed(2)+')');line(b.pts,1,'rgba(255,255,255,'+a.toFixed(2)+')');
       if(b.br.length)line(b.br,1,'rgba(220,235,255,'+(a*.8).toFixed(2)+')');c.restore()}
     return}
-  lkSeqDraw(c);
+  lkSeqDraw(c);lkFinDraw(c);
   /* rain in front of the tower and the hero, slanting with the wind */
   for(let k=0;k<90;k++){const sp=5+(k%3),x=((k*37+Math.floor(frame*sp*.45))%(LW+40)+LW+40)%(LW+40)-20,y=Math.floor((k*53+frame*sp)%(LH+20))-10;
     c.fillStyle=k%3?'rgba(185,205,235,.42)':'rgba(215,228,250,.58)';c.save();c.translate(x,y);c.rotate(.28);c.fillRect(0,0,1,k%3?5:7);c.restore()}
@@ -312,6 +313,7 @@ function lkSeqDraw(c){const q=B&&B.lkSeq;if(!q||typeof LK_SEQ==='undefined')retu
   const W=118,FH=236,i=Math.min(LK_SEQN-1,Math.floor(q.t/LK_SEQF)),x=LK_CX-W/2,y=Math.round(1-19*LK_SC);c.save();c.scale(-1,1);c.drawImage(im,i*W,0,W,FH,-Math.round(x)-W,y,W,FH);c.restore()}   // mirrored, like every wekufü in battle (they face the hero)
 function lkCollapseStep(){if(!B||!lkBattle())return;
   for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk)continue;
+    if(e.t==='lk4'){if(!e.dead)e.lkY=LK_Y.lk4+Math.round(Math.sin(frame/22)*2);continue}   // Langümkewünfe floats, she does not stand on the stack
     if(e.lkY==null){e.lkY=LK_Y[e.t];e.lkV=0}
     if(e.dead&&e.lkGone==null){e.lkGone=frame;B.shake=Math.max(B.shake||0,10);sfx('shatter');
       const up=t=>B.en.some(x=>x.t===t&&!x.dead);   /* Brandon's drawn collapse when the whole tower is still there to fall */
@@ -325,7 +327,7 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
     B.lkSeq=null;for(const e of B.en)if(e.lkGone!=null)e.lkGone=frame-99;   // the fall is already drawn: place the tiers where the sheet leaves them
     for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk||e.dead)continue;e.lkY=LK_Y[e.t]+B.en.filter(x=>x.t<e.t&&x.dead).reduce((s,x)=>s+(LK_H[x.t]||0),0);e.lkV=0}
     return}
-  let landed=0;const live=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead),raw=e=>LK_Y[e.t]+lower(e.t).reduce((s,x)=>s+(LK_H[x.t]||0),0);
+  let landed=0;const live=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead&&e.t!=='lk4'),raw=e=>LK_Y[e.t]+lower(e.t).reduce((s,x)=>s+(LK_H[x.t]||0),0);
   /* the stack that has fallen stands on the ground, not sunk below the screen: lift it all by the same amount */
   const bot=live.filter(e=>lower(e.t).length&&e._cvs).map(e=>raw(e)+e._cvs.height),lift=bot.length?Math.max(0,Math.max(...bot)-(LH-4)):0;
   for(const e of live){const tgt=raw(e)-lift;
@@ -335,3 +337,23 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
     const lo=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead).sort((a,b)=>b.lkY-a.lkY)[0];
     if(lo&&typeof battleDust==='function'){const cv=lo._cvs,by=lo.lkY+(cv?cv.height:60)-2;battleDust(LK_CX-20,by,14,-1);battleDust(LK_CX+20,by,14,1)}}}
 (function(){const _rb=renderBattle;renderBattle=function(){lkCollapseStep();return _rb.apply(this,arguments)}})();
+
+/* Dec 9 (7, Brandon): when the last tier falls the fight is not over. A dust cloud swallows everything, the crowned figure
+   floats out of it, her lantern bursts, and she becomes Langümkewünfe (Brandon's name), who falls only to everything the
+   player has learned: each answer to her is three questions in a row, one of each level, mixed. */
+const LK_FCX=80,LK_FTOP=Math.round(LH-6-270*.65);
+function lkFinDraw(c){const q=B&&B.lkFin;if(!q||typeof LK_FIN==='undefined')return;const S0=LK_FIN[q.st];if(!S0||!S0.im.complete||!S0.im.naturalWidth)return;
+  let i;if(q.st==='dust')i=q.wait?2+Math.floor(frame/10)%4:Math.min(5,Math.floor(q.t/8));else i=Math.min(S0.n-1,Math.floor(q.t/10));
+  c.save();c.scale(-1,1);c.drawImage(S0.im,i*LK_FW,0,LK_FW,LK_FH,-(LK_FCX+LK_FW/2),LK_FTOP,LK_FW,LK_FH);c.restore()}
+function lkFinStep(){const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
+  if(q.st==='dust'&&q.t>=48){q.wait=1;say([N('El polvo lo cubre todo. Ya no se ve la torre... pero algo se mueve adentro.','Dust covers everything. The tower is gone... but something is moving inside.')],()=>{q.st='rise';q.t=0;q.wait=0;sfx('swirl')})}
+  else if(q.st==='rise'&&q.t===70){sfx('shatter');B.flash=Math.max(B.flash||0,10)}
+  else if(q.st==='rise'&&q.t>=80){q.wait=1;say([N('La figura coronada sale flotando del polvo. Su lámpara arde hasta romperse.','The crowned figure floats out of the dust. Her lantern burns until it shatters.')],()=>{q.st='trans';q.t=0;q.wait=0;B.flash=16;B.shake=10;sfx('cast')})}
+  else if(q.st==='trans'&&q.t%10===0&&q.t<70)sfx(q.t%20?'cast':'zap');
+  else if(q.st==='trans'&&q.t>=72){B.lkFin=null;const e=mkEnemy('lk4');e.lkY=LK_Y.lk4;B.en.push(e);relabel();B.flash=12;B.shake=14;sfx('boom');
+    say([L('','Wefi Langümkewünfe!','¡Apareció Langümkewünfe!','Langümkewünfe appeared!'),
+      N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.')],battleMenu)}}
+(function(){const _v=victory;victory=function(){
+  if(typeof B!=='undefined'&&B&&lkBattle()&&!B.lkFin&&!B.en.some(e=>e.t==='lk4')){B.lkFin={st:'dust',t:0,wait:0};active=null;if(typeof menu!=='undefined')menu.style.display='none';sfx('boom');B.shake=16;return}
+  return _v.apply(this,arguments)}})();
+(function(){const _rb=renderBattle;renderBattle=function(){lkFinStep();return _rb.apply(this,arguments)}})();
