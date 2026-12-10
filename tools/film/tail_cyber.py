@@ -19,36 +19,70 @@ fig = Image.fromarray(key(N[:, 2081:2548]), "RGBA"); fig = fig.crop(fig.getbbox(
 fh = 430; fig = fig.resize((round(fig.width * fh / fig.height), fh), Image.LANCZOS)
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 20)   # title-screen lettering
 WORDS = ['lafken', 'mapu', 'kewün', 'newen', 'chaltu may', 'küme', 'mari mari', 'kimün', 'nütram', 'pewen', 'ruka', 'lof']
-# Dec 10 (Brandon): the ring of stolen words is his Gemini sheet (2x2 panels on black, 12 blank plates); the real words are written on the plates
-# in the title-screen lettering and step from plate to plate so the ring seems to turn. Back half behind the figure, front half in front.
-RS = np.array(Image.open(BASE + 'ring.png').convert('RGB')).astype(float)
-RX0, RY0, RX1, RY1 = 100, 160, 1262, 646          # ring box inside each 1360x765 panel
-RCX, RCY = 679 - RX0, 390 - RY0                    # ellipse centre in that box
-PLATES = [(681, 201, 85), (908, 222, 90), (1079, 278, 85), (1191, 376, 90), (1113, 492, 120), (921, 556, 130), (679, 581, 124),
-          (437, 556, 130), (244, 492, 120), (167, 376, 90), (280, 278, 85), (465, 222, 90)]   # clockwise from the top
-RW = 700; RSX = RW / (RX1 - RX0); RSY = RSX * .8
-RING = []
-for k in range(4):
-    py, px = (k // 2) * 765, (k % 2) * 1360
-    cut = RS[py + RY0:py + RY1, px + RX0:px + RX1]
-    RING.append(np.array(Image.fromarray(cut.astype(np.uint8)).resize((round(cut.shape[1] * RSX), round(cut.shape[0] * RSY)), Image.LANCZOS)).astype(float))
+# Dec 10 (Brandon): the ring of stolen words, after his Gemini sheet (a lavender ribbon of mist with crimson wisps and glowing plates),
+# redrawn here in pixels so that it can really spin: ribbon, wisps and the 12 plates turn around Ngoymatulfe once every 12 s,
+# each plate carrying its word (title-screen lettering). Back half behind the figure and dimmer, front half in front.
+import cv2
 MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
-def add_light(base, img, x0, y0, al, rows):
-    h, w = img.shape[:2]; a, b = rows
-    ys, ye = max(0, y0 + a), min(H, y0 + b); xs, xe = max(0, x0), min(W, x0 + w)
-    if ye <= ys or xe <= xs: return base
+PX = 3; RA, RB = 118, 36; LW_, LH_ = 270, 110; OMEGA = 2 * math.pi / 12
+LAV, CORE, EDGE, CRIM = np.array([196, 186, 236.]), np.array([238, 234, 252.]), np.array([120, 104, 170.]), np.array([150, 40, 70.])
+def ring_low(t, back):
+    im = np.zeros((LH_, LW_, 3)); cx, cy = LW_ / 2, LH_ / 2
+    def put(x, y, col, a):
+        x, y = int(round(x)), int(round(y))
+        if 0 <= x < LW_ and 0 <= y < LH_: im[y, x] = np.maximum(im[y, x], col * a)
+    for q in range(1800):                                   # the ribbon: three strands, a light band running round it
+        th = q / 1800 * 2 * math.pi; s_, c_ = math.sin(th), math.cos(th)
+        if (s_ < 0) != back: continue
+        dep = .5 + .5 * s_; flow = .72 + .28 * math.sin(7 * th - 5 * t * OMEGA * 3)
+        tw = 1 + .35 * math.sin(3 * th + t * 2)
+        for o2 in range(-12, 13):
+            off = o2 * .5 * tw; r_ = abs(o2) / 12
+            col = CORE if r_ < .25 else (LAV if r_ < .7 else EDGE); a = 1 - .55 * r_
+            put(cx + (RA + off * c_) * c_, cy + (RB + off * .8) * s_, col, a * flow * (.55 + .45 * dep))
+    for j in range(30):                                    # wisps trailing off the ribbon, turning with it
+        ph = j * 2 * math.pi / 30 + t * OMEGA * 1.15 + .3 * math.sin(j * 1.7); out = (5 + 3 * ((j * 7) % 3)) * (1 if j % 2 else -.8); col = CRIM if j % 3 == 0 else LAV * .8
+        for q in range(26):
+            th = ph + q * .011; s_ = math.sin(th)
+            if (s_ < 0) != back: continue
+            wob = 2.2 * math.sin(q * .6 + t * 4 + j)
+            put(cx + (RA + out + wob) * math.cos(th), cy + (RB + out * .5 + wob * .5) * s_, col, 1.3 * (1 - q / 26) * (.6 + .4 * (.5 + .5 * s_)))
+    return im
+def plates(t):
+    out = []
+    for k in range(12):
+        th = k * 2 * math.pi / 12 + t * OMEGA; s_ = math.sin(th); dep = .5 + .5 * s_
+        out.append((th, dep, s_ < 0, WORDS[k % len(WORDS)]))
+    return out
+def plate_low(im, th, dep):
+    cx, cy = LW_ / 2, LH_ / 2; x, y = cx + RA * math.cos(th), cy + RB * math.sin(th)
+    w = int(round(20 + 9 * dep)); h = int(round(w * .5)); x0, y0 = int(round(x - w / 2)), int(round(y - h / 2)); a = .6 + .4 * dep
+    for yy in range(h):
+        for xx in range(w):
+            X, Y = x0 + xx, y0 + yy
+            if not (0 <= X < LW_ and 0 <= Y < LH_): continue
+            if (xx in (0, w - 1) and yy in (0, h - 1)): continue           # rounded corners
+            border = xx in (0, w - 1) or yy in (0, h - 1)
+            col = np.array([128, 114, 182.]) if border else (np.array([246, 244, 255.]) if yy == 1 else (np.array([176, 166, 220.]) if yy == h - 2 or xx in (1, w - 2) else np.array([212, 206, 240.])))
+            im[Y, X] = col * a * .82
+def ring_img(t, back):
+    im = ring_low(t, back)
+    for th, dep, isback, wd in sorted(plates(t), key=lambda p: p[1]):
+        if isback == back: plate_low(im, th, dep)
+    big = cv2.resize(im.astype(np.float32), (LW_ * PX, LH_ * PX), interpolation=cv2.INTER_NEAREST)
+    glow = cv2.GaussianBlur(big, (0, 0), 8) * .7 + cv2.GaussianBlur(big, (0, 0), 22) * .45
+    return np.clip(big + glow * np.array([.85, .7, 1.]), 0, 255) * (.6 if back else 1.)
+def add_light(base, img, x0, y0, al):
+    h, w = img.shape[:2]; ys, ye = max(0, y0), min(H, y0 + h); xs, xe = max(0, x0), min(W, x0 + w)
     base[ys:ye, xs:xe] = np.clip(base[ys:ye, xs:xe] + img[ys - y0:ye - y0, xs - x0:xe - x0] * al, 0, 255); return base
 def ring_words(out, t, wa, cx, cyr, back):
-    d = ImageDraw.Draw(out); step = t / 1.4; sh = int(step); fr = step - sh
-    for k, (px, py, pw) in enumerate(PLATES):
-        if (py < 390) != back: continue
-        x = cx + (px - RX0 - RCX) * RSX; y = cyr + (py - RY0 - RCY) * RSY
-        size = max(10, min(16, int(pw * RSX * .9 / 6)))
-        f = ImageFont.truetype(MONO, size); dep = .55 if back else 1.
-        for wd, a in ((WORDS[(k - sh) % len(WORDS)], 1 - max(0, (fr - .8) / .2)), (WORDS[(k - sh - 1) % len(WORDS)], max(0, (fr - .8) / .2))):
-            if a <= 0: continue
-            while f.getlength(wd) > pw * RSX * .92 and size > 8: size -= 1; f = ImageFont.truetype(MONO, size)
-            d.text((x, y), wd, font=f, fill=(58, 26, 92, int(255 * wa * a * dep)), anchor='mm')
+    d = ImageDraw.Draw(out)
+    for th, dep, isback, wd in plates(t):
+        if isback != back: continue
+        x = cx + (RA * math.cos(th)) * PX; y = cyr + (RB * math.sin(th)) * PX
+        pw = (20 + 9 * dep) * PX; size = int(10 + 5 * dep); f = ImageFont.truetype(MONO, size)
+        while f.getlength(wd) > pw * .86 and size > 8: size -= 1; f = ImageFont.truetype(MONO, size)
+        d.text((x, y), wd, font=f, fill=(58, 26, 92, int(255 * wa * (.6 + .4 * dep))), anchor='mm')
     return out
 
 def rain(i):
@@ -67,13 +101,13 @@ def frame(i, f):
     for r, a in ((300, 30), (220, 45), (150, 60)): gd.ellipse([cx - r * .8, cy + 200 - r, cx + r * .8, cy + 200 + r], fill=(140, 50, 200, a))
     out = Image.alpha_composite(out, glow.filter(ImageFilter.GaussianBlur(30)))
     wa = max(0., min(1., (t - 117.3) / 1.2))   # the ring of stolen words appears a little after the figure
-    cyr = cy + 205; R = RING[(i // 4) % 4]; rx0, ry0 = round(cx - RCX * RSX), round(cyr - RCY * RSY); split = round(RCY * RSY)
+    cyr = cy + 205; rx0, ry0 = round(cx - LW_ * PX / 2), round(cyr - LH_ * PX / 2)
     if wa > 0:
-        base = np.array(out.convert('RGB')).astype(float); base = add_light(base, R, rx0, ry0, wa * .8, (0, split))
+        base = np.array(out.convert('RGB')).astype(float); base = add_light(base, ring_img(t, True), rx0, ry0, wa)
         out = ring_words(Image.fromarray(base.astype(np.uint8)).convert('RGBA'), t, wa, cx, cyr, True)
     out.alpha_composite(fig, (round(cx - fig.width / 2), round(cy)))
     if wa > 0:
-        base = np.array(out.convert('RGB')).astype(float); base = add_light(base, R, rx0, ry0, wa, (split, R.shape[0]))
+        base = np.array(out.convert('RGB')).astype(float); base = add_light(base, ring_img(t, False), rx0, ry0, wa)
         out = ring_words(Image.fromarray(base.astype(np.uint8)).convert('RGBA'), t, wa, cx, cyr, False)
     a = np.array(out.convert('RGB')).astype(float) * f
     return np.clip(a, 0, 255).astype(np.uint8)
