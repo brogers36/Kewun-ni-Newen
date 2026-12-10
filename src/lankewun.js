@@ -62,37 +62,14 @@ function lkVirtue(k){const v=LKV[k],e=lkTier(k);if(!e)return battleMenu();
   return _bm.apply(this,arguments)}})();
 
 /* the island */
-MAPROWS.lk_wapi=['~~~~~~~~~~~~~~~~~~~~',
-  '~~~~~~~....~~~~~~~~~',
-  '~~~~..........~~~~~~',
-  '~~~............~~~~~',
-  '~~~............~~~~~',
-  '~~~............~~~~~',
-  '~~~...#....#...~~~~~',
-  '~~~.............~~~~',
-  '~~~~............~~~~',
-  '~~~~~..........~~~~~',
-  '~~~~~~........~~~~~~',
-  '~~~~~~~~....~~~~~~~~',
-  '~~~~~~~~~~~~~~~~~~~~'];
-MAPS.lk_wapi={region:'ngoyman',name:'Lan Kewün ñi wapi',g:{es:'La isla de la torre',en:'The island of the tower'},floor:'.',bg:'fjord',song:'ngoy',pal:'niebla',fog:1,edges:{},
-  rows:MAPROWS.lk_wapi,w:20,h:13,solid:new Set(['3,2','4,2','5,2','6,2','3,3','4,3','5,3','6,3','3,4','4,4','5,4','6,4','5,5','13,2','14,2','15,2','13,3','14,3','15,3','13,4','14,4','15,4','12,5','13,5','14,5','15,5','4,5']),deco:(c,cx,cy)=>lkPeaks(c,cx,cy),
-  ents:[{id:'lkboss',kind:'enemy',x:9,y:7,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',bg:'mount',fog:1,
+MAPROWS.lk_wapi=["~~~~~~~~~~~~~~~~~~~~", "~~~~~~~.....~~~~~~~~", "~~...............~~~", "~~................~~", "~~................~~", "~~................~~", "~~................~~", "~~.................~", "~~................~~", "~~~...............~~", "~~~~.............~~~", "~~~~~....~~~~....~~~", "~~~~~~~~~~~~~~~~~~~~"];
+MAPS.lk_wapi={region:'ngoyman',name:'Lan Kewün ñi wapi',g:{es:'La isla de la torre',en:'The island of the tower'},floor:'.',bg:'fjord',song:'ngoy',edges:{},
+  rows:MAPROWS.lk_wapi,w:20,h:13,solid:new Set(["7,1", "8,1", "9,1", "10,1", "11,1", "2,2", "3,2", "4,2", "5,2", "6,2", "7,2", "8,2", "9,2", "10,2", "11,2", "12,2", "13,2", "14,2", "15,2", "16,2", "2,3", "3,3", "4,3", "5,3", "6,3", "7,3", "8,3", "9,3", "10,3", "11,3", "12,3", "13,3", "14,3", "15,3", "16,3", "17,3", "2,4", "3,4", "4,4", "5,4", "6,4", "7,4", "8,4", "9,4", "10,4", "11,4", "12,4", "13,4", "14,4", "15,4", "16,4", "17,4", "2,5", "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "10,5", "11,5", "12,5", "13,5", "14,5", "15,5", "16,5", "17,5", "2,6", "3,6", "17,6", "2,7", "3,7", "17,7", "18,7", "2,8", "3,8", "4,8", "5,8", "12,8", "13,8", "16,8", "17,8", "3,9", "4,9", "5,9", "8,9", "12,9", "13,9", "14,9", "15,9", "16,9", "17,9", "4,10", "5,10", "6,10", "7,10", "8,10", "13,10", "14,10", "15,10", "16,10", "5,11", "6,11", "7,11", "8,11", "13,11", "14,11", "15,11", "16,11"]),deco:(c,cx,cy)=>{if(LK_MAPIMG.complete&&LK_MAPIMG.naturalWidth)c.drawImage(LK_MAPIMG,-cx,VY-cy)},
+  ents:[{id:'lkboss',kind:'enemy',x:9,y:5,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',bg:'lkspire',fog:0,
       pre:[N('La torre sube hasta perderse en las nubes. Está hecha de raíces, de gente gris enredada y de hilos que se deshacen. Nadie la construyó desde afuera.','The tower climbs until it is lost in the clouds. It is made of roots, of grey tangled people and of unravelling threads. Nobody built it from outside.'),
         L('','Wefi Lan Kewün!','¡Apareció Lan Kewün!','Lan Kewün appeared!')],
       post:()=>lkAfter()},
-    {id:'lkback',kind:'npc',look:'kona',x:11,y:10,dir:'up',fixed:1,talk:()=>lkBoat(true),bub:['Wampo']}]};
-/* grey peaks on both sides of the island, so the tower has something to tower over */
-let LKPK=null;
-function lkPeaks(c,cx,cy){if(!LKPK){const [cv,g]=mk(20*T,6*T);
-    const peak=(x0,w,h,base,tone)=>{const top=base-h,mx=x0+w/2;g.fillStyle=tone[0];g.beginPath();g.moveTo(x0,base);g.lineTo(mx-w*.08,top+h*.06);g.lineTo(mx,top);g.lineTo(mx+w*.12,top+h*.1);g.lineTo(x0+w,base);g.closePath();g.fill();
-      g.fillStyle=tone[1];g.beginPath();g.moveTo(mx,top);g.lineTo(mx+w*.12,top+h*.1);g.lineTo(x0+w,base);g.lineTo(mx+w*.05,base);g.closePath();g.fill();   // shaded side
-      g.fillStyle='#d8dde4';g.beginPath();g.moveTo(mx,top);g.lineTo(mx-w*.1,top+h*.2);g.lineTo(mx-w*.02,top+h*.16);g.lineTo(mx+w*.06,top+h*.22);g.lineTo(mx+w*.12,top+h*.1);g.closePath();g.fill();   // snow
-      for(let k=0;k<5;k++){g.fillStyle='rgba(20,22,30,.35)';g.fillRect(Math.round(mx-w*.25+k*w*.12),Math.round(top+h*(.35+.1*(k%3))),2,Math.round(h*.25))}};
-    const A=['#5c6270','#3c414c'],Bt=['#4c515c','#30343d'];
-    peak(2*T,4*T,4.6*T,6*T,Bt);peak(3.4*T,3.6*T,5.6*T,6*T,A);peak(12.6*T,3.8*T,5.4*T,6*T,A);peak(14*T,3.6*T,4.4*T,6*T,Bt);
-    LKPK=cv}
-  c.drawImage(LKPK,-cx,VY-cy)}
+    {id:'lkback',kind:'npc',look:'kona',x:12,y:10,dir:'left',fixed:1,talk:()=>lkBoat(true),bub:['Wampo']}]};
 /* the boat from Ngoyman mapu, once the tower has risen */
 MAPS.ngoyman.ents.push({id:'lkboat',kind:'npc',look:'kona',x:3,y:9,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkBoat(false),bub:['Wampo','Lan Kewün...']});
 function lkBoat(back){const en=S.gloss==='en';
@@ -102,7 +79,7 @@ function lkBoat(back){const en=S.gloss==='en';
   if(n<5)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
     N('«Todavía no. El bote no cruza hasta que los cinco lof hayan hecho su parte ('+n+'/5).»','"Not yet. The boat will not cross until all five lof have done their part ('+n+'/5)."')]);
   lkGo();
-  function lkGo(){choose({es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},[{m:en?'Cross':'Cruzar',v:1},{m:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',9,10)}},true)}}
+  function lkGo(){choose({es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},[{m:en?'Cross':'Cruzar',v:1},{m:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',10,10)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
   say([N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
     N('Donde estaba Lan Kewün queda una isla tranquila. Las tres palabras se quedan contigo: Yafülchean. Kelluafiñ kom. Maneluwan.','Where Lan Kewün stood, a quiet island remains. The three words stay with you: Yafülchean. Kelluafiñ kom. Maneluwan.'),
@@ -126,5 +103,5 @@ function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('sw
   return ls}})();
 
 /* the Weichawe: fight it again once beaten */
-ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:'mount',fog:1,o:{song:'lanKewun'}});
+ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:'lkspire',fog:0,o:{song:'lanKewun'}});
 (function(){const _an=arenaName;arenaName=function(a){return a&&a.nm?a.nm:_an.apply(this,arguments)}})();
