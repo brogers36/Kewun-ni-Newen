@@ -837,3 +837,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ (Dec 9, Brandon) Lan Kewün: la torre del mapa de la isla ahora usa el dibujo de la hoja de derrumbe; el montón de piedras del primer derrumbe se queda al pie de la torre el resto de la pelea.
 - ✓ (Dec 9) Lan Kewün: el piso de abajo y la torre del mapa vienen ahora del dibujo de la torre entera (sin grietas) que mandó Brandon.
 - ✓ (Dec 9, Brandon) Las opciones del jugador «Ka kiñe rupa» pasan a «Ka rupa» (botón de repetir el verbo en batalla y «¿Otra vez?» del minijuego). Las líneas de los personajes (Kuku, Kimche, Kuyfi lawal) quedan igual.
+- ✓ (Dec 9, Brandon) También las líneas de la Kuku (pelea de práctica), el Kimche y el Kuyfi lawal: «Ka kiñe rupa» → «Ka rupa» («Ka rupa, wüla.»).

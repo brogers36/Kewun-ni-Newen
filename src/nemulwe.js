@@ -29,12 +29,12 @@ function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{};
   let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;
   if(!fresh)set=shuf(NEMW[lof].filter(w=>(n[w[0]]||0)<3)).slice(0,5);if(!set.length)set=shuf(NEMW[lof]).slice(0,5);
   const teach=fresh?[L('Kimche','Allkütunge.','Escucha. Te digo cinco palabras; después te pregunto.','Listen. I will say five words; then I will ask you.')].concat(set.map(w=>L('Kimche',w[0].replace(/^./,c=>c.toUpperCase())+'.',w[1].replace(/^./,c=>c.toUpperCase())+'.',w[2].replace(/^./,c=>c.toUpperCase())+'.')))
-    :[L('Kimche','Ka kiñe rupa.','Ya conoces las diez. Vamos a repasar algunas.','You already know all ten. Let us go over some again.')];
+    :[L('Kimche','Ka rupa.','Ya conoces las diez. Vamos a repasar algunas.','You already know all ten. Let us go over some again.')];
   const olds=fresh?shuf(Object.values(NEMW).flat().filter(w=>n[w[0]]>0&&!set.includes(w))).slice(0,2):[],qset=set.concat(olds);
   say(teach,()=>{let ok=0,newly=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
     (function ask(i){
       if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
-        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos maki.':''),
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' Estas palabras volverán a aparecer junto al kütral.':'')+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos maki.':''),
           ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two maki.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
           const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
           if(fresh&&left)return choose({m:'Kimche',es:'¿Otras '+Math.min(5,left)+'? Te quedan '+left+' palabras de este lof.',en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
@@ -52,7 +52,7 @@ function nemReview(back){const n=(S&&S.nem)||{},its=reviewItems();
     its.push({kind:'nem',w,q:{m:w[0],es:'¿Qué significa?',en:'What does it mean?'},o:[w[gi]].concat(others.map(x=>x[gi])),a:w[gi]})}
   if(!its.length)return say([L('Kimche','','Todavía no hay nada que repasar. Aprende unas palabras primero, o vuelve después de caminar un poco.','There is nothing to review yet. Learn some words first, or come back after walking a while.')],back);
   let ok=0;(function ask(i){
-    if(i>=its.length){S.xp+=ok;persist();return say([L('Kimche',ok>=its.length-1?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de '+its.length+'. +'+ok+' kimün.',ok+' of '+its.length+'. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
+    if(i>=its.length){S.xp+=ok;persist();return say([L('Kimche',ok>=its.length-1?'Kümey!':'Ka rupa, wüla.',ok+' de '+its.length+'. +'+ok+' kimün.',ok+' of '+its.length+'. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
     const it=its[i];choose(it.q,shuf(it.o).map(o=>({m:o,v:o})),v=>{const good=v===it.a;
       if(it.kind==='miss')track(it.t||'repaso',good,it.q,it.o,it.a);else if(it.kind==='nem'){track('nemülwe: palabras',good);if(good)S.nem[it.w[0]]=(S.nem[it.w[0]]||0)+1}
       else{track('palabras del camino',good);if(good){S.fwOk=S.fwOk||{};S.fwOk[it.w[0]]=(S.fwOk[it.w[0]]||0)+1}}

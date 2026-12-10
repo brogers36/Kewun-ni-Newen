@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='12f8df2-202612091955'</script>
+<script>window.KEWUN_BUILD='dc8a245-202612092000'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='12f8df2-202612091955';
+window.KEWUN_BUILD='dc8a245-202612092000';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -6858,7 +6858,7 @@ function resolve(r,kil,tg,ei){
     if(coll)lines.push(N(__pt('Los wekufü se miran confundidos. Les hablas a todos y son ')+__pt(numP(n))+__pt(': para ')+(n===2?__pt('dos'):__pt('tres o más'))+__pt(' se usa -')+__pt(ENDS[need])+'.',
       'The wekufü look at each other, confused. You are speaking to all of them and there are '+numP(n)+': for '+(n===2?'two':'three or more')+' you use -'+ENDS[need]+'.'));
     else lines.push(N(__pt(B.en[tg].label)+__pt(' no entiende. Le hablas a uno solo: se usa -nge.'),B.en[tg].label+' does not understand. You are speaking to just one: you use -nge.'));
-    if(B.o.tut){lines.push(L('Kuku','Ka kiñe rupa!',__pt('"¡Otra vez! Cuenta a quién le hablas y elige la terminación."'),'"Once more! Count who you are speaking to and choose the ending."'));return say(lines,battleMenu)}
+    if(B.o.tut){lines.push(L('Kuku','Ka rupa!',__pt('"¡Otra vez! Cuenta a quién le hablas y elige la terminación."'),'"Once more! Count who you are speaking to and choose the ending."'));return say(lines,battleMenu)}
     return say(lines,enemyPhase);
   }
   const pr=praise();B.last={r,k:kil};if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
@@ -11291,7 +11291,7 @@ function kinQuiz(first){const en=enL(),male=!S.fem;
   say([L('Kuyfi lawal','Fewla eymi.',__pt('Ahora tú. Te muestro una rama: dime su nombre.'),'Now you. I point to a branch: tell me its name.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){kinHide();const gift=first&&!S.flags.kinTree;S.flags.kinTree=1;S.xp+=ok+(gift?4:0);if(gift)S.items.kulon=(S.items.kulon||0)+2;persist();
-      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',__pt(ok)+__pt(' de 5. ')+(ok>=4?__pt('Tu familia vive en ti.'):__pt('Vuelve cuando quieras: mis ramas no se mueven de aquí.'))+(gift?__pt(' El lawal deja caer dos maki (maqui) de sus ramas.'):''),
+      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka rupa, wüla.',__pt(ok)+__pt(' de 5. ')+(ok>=4?__pt('Tu familia vive en ti.'):__pt('Vuelve cuando quieras: mis ramas no se mueven de aquí.'))+(gift?__pt(' El lawal deja caer dos maki (maqui) de sus ramas.'):''),
         ok+' of 5. '+(ok>=4?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two maki (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     if(qs[i].poss)return askPoss(i,qs[i]);
     const [k,m]=qs[i],others=shuf(Object.keys(KIN_NODES).filter(x=>x!==k&&x!=='müna2'&&'fm'.includes(KIN_NODES[x][2]))).slice(0,2);kinPanel([k]);
@@ -11323,7 +11323,7 @@ function kinInlaw(){const en=enL();kinHide();
   const ls=[L('Kuyfi lawal','Kurewün mew ka müley pu che.',__pt('Cuando alguien se casa, llega más familia. Estas palabras casi siempre van y vuelven: las dos personas se dicen lo mismo.'),'When someone marries, more family arrives. These words almost always go both ways: both people call each other the same.')]
     .concat(KIN_INLAW.map(t=>N('«'+__pt(t[0])+'»: '+__pt(t[1])+'.','"'+t[0]+'": '+t[2]+'.')));
   say(ls,()=>{const qs=shuf(KIN_INLAW).slice(0,3);let ok=0;(function ask(i){
-    if(i>=qs.length)return say([L('Kuyfi lawal',ok>=2?'Kümey!':'Ka kiñe rupa, wüla.',__pt(ok)+__pt(' de 3.'),ok+' of 3.')]);
+    if(i>=qs.length)return say([L('Kuyfi lawal',ok>=2?'Kümey!':'Ka rupa, wüla.',__pt(ok)+__pt(' de 3.'),ok+' of 3.')]);
     const t=qs[i],mean=x=>x[1].split(' (')[0].split(/ \/ | o /),tm=mean(t),others=shuf(KIN_INLAW.filter(x=>x!==t&&!mean(x).some(w=>tm.includes(w)))).slice(0,2);
     choose({m:'___',es:__pt(t[1].replace(/^./,c=>c.toUpperCase()))+'.',en:t[2].replace(/^./,c=>c.toUpperCase())+'.'},shuf([t].concat(others)).map(o=>({m:o[0],v:o[0]})),v=>{
       const good=v===t[0];track('familia política (lawal)',good);if(good){ok++;sfx('ok');return say([L('Kuyfi lawal','Feley.',__pt('Así es.'),'That is right.')],()=>ask(i+1))}
@@ -11373,12 +11373,12 @@ function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{};
   let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;
   if(!fresh)set=shuf(NEMW[lof].filter(w=>(n[w[0]]||0)<3)).slice(0,5);if(!set.length)set=shuf(NEMW[lof]).slice(0,5);
   const teach=fresh?[L('Kimche','Allkütunge.',__pt('Escucha. Te digo cinco palabras; después te pregunto.'),'Listen. I will say five words; then I will ask you.')].concat(set.map(w=>L('Kimche',w[0].replace(/^./,c=>c.toUpperCase())+'.',__pt(w[1].replace(/^./,c=>c.toUpperCase()))+'.',w[2].replace(/^./,c=>c.toUpperCase())+'.')))
-    :[L('Kimche','Ka kiñe rupa.',__pt('Ya conoces las diez. Vamos a repasar algunas.'),'You already know all ten. Let us go over some again.')];
+    :[L('Kimche','Ka rupa.',__pt('Ya conoces las diez. Vamos a repasar algunas.'),'You already know all ten. Let us go over some again.')];
   const olds=fresh?shuf(Object.values(NEMW).flat().filter(w=>n[w[0]]>0&&!set.includes(w))).slice(0,2):[],qset=set.concat(olds);
   say(teach,()=>{let ok=0,newly=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
     (function ask(i){
       if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.kulon=(S.items.kulon||0)+2}persist();
-        return say([L('Kimche',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',__pt(ok)+__pt(' de ')+__pt(qset.length)+'. +'+(__pt(ok)+(gift?5:0))+__pt(' kimün.')+(newly?__pt(' Estas palabras volverán a aparecer junto al kütral.'):'')+(gift?__pt(' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos maki.'):''),
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka rupa, wüla.',__pt(ok)+__pt(' de ')+__pt(qset.length)+'. +'+(__pt(ok)+(gift?5:0))+__pt(' kimün.')+(newly?__pt(' Estas palabras volverán a aparecer junto al kütral.'):'')+(gift?__pt(' ¡Ya sabes las diez palabras de este lof! La kimche te regala dos maki.'):''),
           ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(newly?' These words will come back by the kütral.':'')+(gift?' You know all ten words of this lof! The kimche gives you two maki.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
           const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
           if(fresh&&left)return choose({m:'Kimche',es:__pt('¿Otras ')+__pt(Math.min(5,left))+__pt('? Te quedan ')+__pt(left)+__pt(' palabras de este lof.'),en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
@@ -11396,7 +11396,7 @@ function nemReview(back){const n=(S&&S.nem)||{},its=reviewItems();
     its.push({kind:'nem',w,q:{m:w[0],es:__pt('¿Qué significa?'),en:'What does it mean?'},o:[w[gi]].concat(others.map(x=>x[gi])),a:w[gi]})}
   if(!its.length)return say([L('Kimche','',__pt('Todavía no hay nada que repasar. Aprende unas palabras primero, o vuelve después de caminar un poco.'),'There is nothing to review yet. Learn some words first, or come back after walking a while.')],back);
   let ok=0;(function ask(i){
-    if(i>=its.length){S.xp+=ok;persist();return say([L('Kimche',ok>=its.length-1?'Kümey!':'Ka kiñe rupa, wüla.',__pt(ok)+__pt(' de ')+__pt(its.length)+'. +'+__pt(ok)+__pt(' kimün.'),ok+' of '+its.length+'. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
+    if(i>=its.length){S.xp+=ok;persist();return say([L('Kimche',ok>=its.length-1?'Kümey!':'Ka rupa, wüla.',__pt(ok)+__pt(' de ')+__pt(its.length)+'. +'+__pt(ok)+__pt(' kimün.'),ok+' of '+its.length+'. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();back&&back()})}
     const it=its[i];choose(it.q,shuf(it.o).map(o=>({m:o,v:o})),v=>{const good=v===it.a;
       if(it.kind==='miss')track(it.t||'repaso',good,it.q,it.o,it.a);else if(it.kind==='nem'){track('nemülwe: palabras',good);if(good)S.nem[it.w[0]]=(S.nem[it.w[0]]||0)+1}
       else{track('palabras del camino',good);if(good){S.fwOk=S.fwOk||{};S.fwOk[it.w[0]]=(S.fwOk[it.w[0]]||0)+1}}

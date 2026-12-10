@@ -288,7 +288,7 @@ function kinQuiz(first){const en=enL(),male=!S.fem;
   say([L('Kuyfi lawal','Fewla eymi.','Ahora tú. Te muestro una rama: dime su nombre.','Now you. I point to a branch: tell me its name.')],()=>ask(0));
   function ask(i){
     if(i>=qs.length){kinHide();const gift=first&&!S.flags.kinTree;S.flags.kinTree=1;S.xp+=ok+(gift?4:0);if(gift)S.items.kulon=(S.items.kulon||0)+2;persist();
-      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 5. '+(ok>=4?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos maki (maqui) de sus ramas.':''),
+      return say([L('Kuyfi lawal',ok>=4?'Kümey!':'Ka rupa, wüla.',ok+' de 5. '+(ok>=4?'Tu familia vive en ti.':'Vuelve cuando quieras: mis ramas no se mueven de aquí.')+(gift?' El lawal deja caer dos maki (maqui) de sus ramas.':''),
         ok+' of 5. '+(ok>=4?'Your family lives in you.':'Come back whenever you like: my branches are not going anywhere.')+(gift?' The lawal drops two maki (maqui) from its branches.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     if(qs[i].poss)return askPoss(i,qs[i]);
     const [k,m]=qs[i],others=shuf(Object.keys(KIN_NODES).filter(x=>x!==k&&x!=='müna2'&&'fm'.includes(KIN_NODES[x][2]))).slice(0,2);kinPanel([k]);
@@ -320,7 +320,7 @@ function kinInlaw(){const en=enL();kinHide();
   const ls=[L('Kuyfi lawal','Kurewün mew ka müley pu che.','Cuando alguien se casa, llega más familia. Estas palabras casi siempre van y vuelven: las dos personas se dicen lo mismo.','When someone marries, more family arrives. These words almost always go both ways: both people call each other the same.')]
     .concat(KIN_INLAW.map(t=>N('«'+t[0]+'»: '+t[1]+'.','"'+t[0]+'": '+t[2]+'.')));
   say(ls,()=>{const qs=shuf(KIN_INLAW).slice(0,3);let ok=0;(function ask(i){
-    if(i>=qs.length)return say([L('Kuyfi lawal',ok>=2?'Kümey!':'Ka kiñe rupa, wüla.',ok+' de 3.',ok+' of 3.')]);
+    if(i>=qs.length)return say([L('Kuyfi lawal',ok>=2?'Kümey!':'Ka rupa, wüla.',ok+' de 3.',ok+' of 3.')]);
     const t=qs[i],mean=x=>x[1].split(' (')[0].split(/ \/ | o /),tm=mean(t),others=shuf(KIN_INLAW.filter(x=>x!==t&&!mean(x).some(w=>tm.includes(w)))).slice(0,2);
     choose({m:'___',es:t[1].replace(/^./,c=>c.toUpperCase())+'.',en:t[2].replace(/^./,c=>c.toUpperCase())+'.'},shuf([t].concat(others)).map(o=>({m:o[0],v:o[0]})),v=>{
       const good=v===t[0];track('familia política (lawal)',good);if(good){ok++;sfx('ok');return say([L('Kuyfi lawal','Feley.','Así es.','That is right.')],()=>ask(i+1))}
