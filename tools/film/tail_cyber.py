@@ -15,9 +15,9 @@ def key(a):
 bg = Image.open(BASE + 'cyber.png').convert('RGB').resize((W, H), Image.LANCZOS)
 bg = np.array(bg).astype(float) * .72; bg[..., 2] *= 1.08; bg[..., 0] *= .95
 N = np.array(Image.open(BASE + 'ngw.png').convert('RGB')).astype(float)
-fig = Image.fromarray(key(N[:, 2028:2530]), 'RGBA'); fig = fig.crop(fig.getbbox())
+fig = Image.fromarray(key(N[:, 2081:2548]), "RGBA"); fig = fig.crop(fig.getbbox())   # Dec 10: his still-wounded sheet, frame 5 (red eyes, hand on the wound)
 fh = 430; fig = fig.resize((round(fig.width * fh / fig.height), fh), Image.LANCZOS)
-font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', 22)
+font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 20)   # title-screen lettering
 WORDS = ['lafken', 'mapu', 'kewün', 'newen', 'chaltu may', 'küme', 'mari mari', 'kimün', 'nütram', 'pewen']
 def rain(i):
     im = Image.new('L', (W, H), 0); d = ImageDraw.Draw(im)

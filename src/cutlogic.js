@@ -43,7 +43,7 @@ function credVideo(){if(CREDV)return CREDV;
   const v=document.createElement('video');v.id='credv';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.controls=false;v.disablePictureInPicture=true;
   v.poster='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
-  for(const u of ['ending.mp4?v=13','../www/ending.mp4?v=13']){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
+  for(const u of ['ending.mp4?v=14','../www/ending.mp4?v=14']){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
   try{v.load()}catch(e){}return CREDV=v}
 function credUnlock(){const v=credVideo();if(v._unl||v._go)return;v._unl=1;v.muted=true;
   try{const p=v.play();if(p&&p.then)p.then(()=>{if(!v._go){v.pause();try{v.currentTime=0}catch(e){}}v.muted=false}).catch(()=>{v._unl=0;v.muted=false});else{v.pause();v.muted=false}}catch(e){v._unl=0}}
