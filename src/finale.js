@@ -116,4 +116,4 @@ function renderTrue(){const q=TCUT,t=++q.t,c=lx;
   caLetterbox(c,t+30)}
 function endTrue(){const q=TCUT;TCUT=null;$('ui').classList.remove('cutm');dlg.style.display='none';active=null;
   playCredits(()=>{mode='map';AU.name=null;loadMap(q.m,q.x,q.y,true);showBanner(M.name,G(M.g));
-    setTimeout(()=>{if(!active)say([N('Chaltu may por jugar Kewün Newen.','Chaltu may for playing Kewün Newen.')])},400)})}
+    setTimeout(()=>{if(!active)say([N('Chaltu may por jugar Kewün Newen.','Chaltu may for playing Kewün Newen.'),L('','Küpalelu dewma epulechi troy "Kuifi Mapu" pingey...','¡Ya se viene el segundo capítulo: "Kuifi Mapu"!','The second chapter is coming: "Kuifi Mapu"!')])},400)})}
