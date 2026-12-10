@@ -19,7 +19,7 @@ const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
 ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:70,lk:1};
 ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:104,lk:2};
 ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:53,lk:3};
-ET.lk4={name:'Langümkewünfe',hp:460,atk:24,xp:300,gold:[300,300],boss:true,bs:169,lk:4,fly:0};
+ET.lk4={name:'Langümkewünfe',hp:460,atk:24,xp:300,gold:[300,300],boss:true,bs:171,lk:4,fly:0};
 const LKL={4:{es:'todo lo aprendido: una pregunta de cada nivel, mezcladas (tres seguidas)',en:'everything you have learned: one question of each level, mixed (three in a row)'},1:{es:'principiante: raíces y primeras frases (dos respuestas seguidas)',en:'beginner: roots and first phrases (two answers in a row)'},
   2:{es:'intermedio: terminaciones, -la-, ñi / tami...',en:'intermediate: endings, -la-, ñi / tami...'},
   3:{es:'avanzado: conversar (dos respuestas seguidas)',en:'advanced: conversation (two answers in a row)'}};
@@ -297,7 +297,7 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
       c.save();c.lineJoin='round';line(b.pts,5,'rgba(150,180,255,'+(a*.35).toFixed(2)+')');line(b.pts,2,'rgba(220,235,255,'+a.toFixed(2)+')');line(b.pts,1,'rgba(255,255,255,'+a.toFixed(2)+')');
       if(b.br.length)line(b.br,1,'rgba(220,235,255,'+(a*.8).toFixed(2)+')');c.restore()}
     return}
-  lkSeqDraw(c);lkFinDraw(c);
+  lkSeqDraw(c);lkFinDraw(c);lkDieDraw(c);
   /* rain in front of the tower and the hero, slanting with the wind */
   for(let k=0;k<90;k++){const sp=5+(k%3),x=((k*37+Math.floor(frame*sp*.45))%(LW+40)+LW+40)%(LW+40)-20,y=Math.floor((k*53+frame*sp)%(LH+20))-10;
     c.fillStyle=k%3?'rgba(185,205,235,.42)':'rgba(215,228,250,.58)';c.save();c.translate(x,y);c.rotate(.28);c.fillRect(0,0,1,k%3?5:7);c.restore()}
@@ -343,13 +343,21 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
 /* Dec 9 (7, Brandon): when the last tier falls the fight is not over. A dust cloud swallows everything, the crowned figure
    floats out of it, her lantern bursts, and she becomes Langümkewünfe (Brandon's name), who falls only to everything the
    player has learned: each answer to her is three questions in a row, one of each level, mixed. */
-const LK_FCX=64,LK_FTOP=Math.round(LH-6-270*.65);LK_Y.lk4=LK_FTOP+10;LK_CXT.lk4=LK_FCX+83-83;   // where the idle sprite sits inside the 166x187 frame
+const LK_FCX=64,LK_FTOP=Math.round(LH-6-270*.65);LK_Y.lk4=LK_FTOP+1;LK_CXT.lk4=LK_FCX-83+82;   // where the idle sprite sits inside the 166x187 frame
 /* her idle loop goes in once all three frames have loaded (the battle draws 0,1,0,2) */
 (function(){if(typeof GEMI==='undefined'||typeof LK_IDLE==='undefined')return;const ims=LK_IDLE.map(u=>{const i=new Image();i.src=u;return i});let n=0;ims.forEach(i=>i.onload=()=>{if(++n===ims.length){GEMI.idl=GEMI.idl||{};GEMI.idl.lk4=ims}})})();
 function lkFinDraw(c){const q=B&&B.lkFin;if(!q||typeof LK_FIN==='undefined')return;const S0=LK_FIN[q.st];if(!S0||!S0.im.complete||!S0.im.naturalWidth)return;
   let i;if(q.st==='dust')i=q.wait?4+Math.floor(frame/10)%4:Math.min(7,Math.floor(q.t/8));else i=Math.min(S0.n-1,Math.floor(q.t/10));
   c.save();c.scale(-1,1);c.drawImage(S0.im,i*LK_FW,0,LK_FW,LK_FH,-(LK_FCX+LK_FW/2),LK_FTOP,LK_FW,LK_FH);c.restore()}
-function lkFinStep(){const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
+function lkDieDraw(c){const q=B&&B.lkDie;if(!q||q.done||typeof LK_FIN==='undefined')return;const S0=LK_FIN.defeat;if(!S0||!S0.im.complete||!S0.im.naturalWidth)return;
+  const i=Math.min(5,Math.floor(q.t/11)),a=q.t>66?Math.max(0,1-(q.t-66)/24):1;   /* frames 1-6 of the sheet, then the last one fades (7-8 were only haze) */
+  c.save();c.globalAlpha=a;c.drawImage(S0.im,i*LK_FW,0,LK_FW,LK_FH,LK_FCX-83,LK_FTOP,LK_FW,LK_FH);c.restore()}
+function lkDieStep(){const q=B&&B.lkDie;if(!q||q.done)return;q.t++;const t=q.t;
+  if(t===1){B.flash=14;B.shake=12;sfx('hit')}
+  if(t===12)sfx('zap');if(t===23){sfx('shatter');B.shake=10}if(t===45){sfx('shatter');B.flash=8}
+  if(t===56){sfx('boom');B.shake=16}
+  if(t>=92){q.done=1;victory()}}
+function lkFinStep(){lkDieStep();const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
   if(q.st==='dust'&&q.t>=64){q.wait=1;say([N('El polvo lo cubre todo. Ya no se ve la torre... pero algo se mueve adentro.','Dust covers everything. The tower is gone... but something is moving inside.')],()=>{q.st='rise';q.t=0;q.wait=0;sfx('swirl')})}
   else if(q.st==='rise'&&q.t===70){sfx('shatter');B.flash=Math.max(B.flash||0,10)}
   else if(q.st==='rise'&&q.t>=80){q.wait=1;say([N('La figura coronada sale flotando del polvo. Su lámpara arde hasta romperse.','The crowned figure floats out of the dust. Her lantern burns until it shatters.')],()=>{q.st='trans';q.t=0;q.wait=0;B.flash=16;B.shake=10;sfx('cast')})}
@@ -359,6 +367,8 @@ function lkFinStep(){const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
       N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.')],battleMenu)}}
 (function(){const _v=victory;victory=function(){
   if(typeof B!=='undefined'&&B&&lkBattle()&&!B.lkFin&&!B.en.some(e=>e.t==='lk4')){B.lkFin={st:'dust',t:0,wait:0};active=null;if(typeof menu!=='undefined')menu.style.display='none';sfx('boom');B.shake=16;return}
+  /* Dec 9 (9): Langümkewünfe breaks apart in Brandon's drawn frames before the win */
+  if(typeof B!=='undefined'&&B&&lkBattle()&&B.en.some(e=>e.t==='lk4')&&!(B.lkDie&&B.lkDie.done)){if(!B.lkDie){B.lkDie={t:0};active=null;if(typeof menu!=='undefined')menu.style.display='none'}return}
   /* the real win: no ngen question and no ngen waking for the tower (the generic boss ending would pick the first tier) */
   if(typeof B!=='undefined'&&B&&lkBattle()){B.qok=1;if(!B.ngenA)B.ngenA={done:1}}
   return _v.apply(this,arguments)}})();
