@@ -5,7 +5,7 @@ const K1={q:L('Konew','Wenu mew müley; pun mew ngelay. Chem am tatey?','Está a
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'lafken',es:'mar',en:'sea'},{m:'kütral',es:'fuego',en:'fire'}]};
 const K2={reward:'piwke',q:L('Konew','Pun mew wenu mew müley; antü mew ngelay. Chem am tatey?','De noche está arriba; de día no está. ¿Qué será?','At night it is up above; by day it is not there. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'mawida',es:'monte',en:'forest'},{m:'ko',es:'agua',en:'water'}]};
-const K13={reward:'piwke',q:L('Konew','Antü mew iñche engu trekakey, welu newen nielay, dungulay. Chem am tatey?','Camina conmigo bajo el sol, pero no tiene fuerza y no habla. ¿Qué será?','It walks with me under the sun, but it has no strength and does not speak. What could it be?'),
+const K13={reward:'piwke',q:L('Konew','Antü mew iñchiw trekakeyu, welu newen nielay, dungulay. Chem am tatey?','Camina conmigo bajo el sol, pero no tiene fuerza y no habla. ¿Qué será?','It walks with me under the sun, but it has no strength and does not speak. What could it be?'),
   opts:[{m:'llawfeñ',es:'sombra',en:'shadow',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'trewa',es:'perro',en:'dog'},{m:'pichiche',es:'niño',en:'child'}]};
 const K14={q:L('Konew','Rumel tranapukey, rumel dungukey, welu chumkawnorume amulay. Chem am tatey?','Siempre cae, siempre habla, pero nunca se va. ¿Qué será?','It always falls, it always speaks, but it never leaves. What could it be?'),
   opts:[{m:'trayen',es:'cascada',en:'waterfall',ok:1},{m:'mawün',es:'lluvia',en:'rain'},{m:'lewfü',es:'río',en:'river'},{m:'kürüf',es:'viento',en:'wind'}]};
