@@ -89,10 +89,18 @@ def challenge(i):
         img[y:y + 135, x:x + 240] = th.astype(np.uint8)
     if i >= fb(2): img = dim(img, max(.25, 1 - (i - fb(2)) / fb(1)))
     b = i / fb(1)
-    if b < 2: img = title_text(img, ['VÉNCELOS A TODOS'], C.ease((i - fb(1)) / 6), 360, 84, GOLD, 0)
+    # Dec 10 (Brandon): his Mapudungun first, the Spanish under it
+    if b < 2:
+        a = C.ease((i - fb(1)) / 6)
+        img = title_text(img, ['Wewfilmi kom...'], a, 335, 84, GOLD, 0)
+        img = title_text(img, ['Véncelos a todos...'], a, 420, 40, BLUE, 0)
     else:
-        a = C.ease((i - fb(2)) / 6); img = title_text(img, ['VÉNCELOS A TODOS...'], a * max(0, 1 - (i - fb(3)) / 6), 330, 76, GOLD, 4 * a)
-        img = title_text(img, ['...Y ALGO DESPERTARÁ.'], C.ease((i - fb(3)) / 6), 380, 64, RED, 6 if i > fb(3) else 0)
+        a = C.ease((i - fb(2)) / 6); o = max(0, 1 - (i - fb(3)) / 6)
+        img = title_text(img, ['Wewfilmi kom...'], a * o, 335, 80, GOLD, 4 * a)
+        img = title_text(img, ['Véncelos a todos...'], a * o, 415, 38, BLUE, 0)
+        a2 = C.ease((i - fb(3)) / 6)
+        img = title_text(img, ['...nepeay feychi alü umawtukepelu...'], a2, 335, 54, RED, 6 if i > fb(3) else 0)
+        img = title_text(img, ['...y algo despertará.'], a2, 415, 36, BLUE, 0)
     return img
 SC.append((fb(4), challenge))
 # the flashes: bars 26-28, three thunder-lit glimpses of the illustration (crops first, the whole at last), never more than 8 frames
