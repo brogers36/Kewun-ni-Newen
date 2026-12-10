@@ -272,3 +272,31 @@ function lkSinger(k){const F=S.flags,en=S.gloss==='en';
 (function(){const _bm=battleMenu;battleMenu=function(){
   if(lkBattle()&&!B.lkDef){B.lkDef=1;if(S.flags.lkdef)for(const e of B.en)if(ET[e.t].lk)e.am=(e.am||1)*.75}
   return _bm.apply(this,arguments)}})();
+
+/* Dec 9 (Brandon): a storm over the tower. Dark sky, slanting rain in front of everything, lightning bolts
+   behind the tower with a white flash, and the thunder a moment later (sfx 'boom', the same rumble as wütrengepe). */
+(function(){const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
+  if(lkBattle()){B.wx='mawun';B.lkStorm={next:frame+70,bolt:null};if(typeof playAmb==='function'){playAmb('wind|mawun');ambVol(.8)}}
+  return r}})();
+function lkBolt(){const x0=20+rnd(LW-40),pts=[[x0,-4]];let x=x0,y=-4;
+  while(y<70+rnd(40)){y+=6+rnd(10);x+=rnd(19)-9;pts.push([x,y])}
+  const br=[];if(Math.random()<.7){const k=2+rnd(Math.max(1,pts.length-3));let bx=pts[k][0],by=pts[k][1];br.push([bx,by]);for(let i=0;i<4;i++){by+=5+rnd(7);bx+=(Math.random()<.5?-1:1)*(3+rnd(7));br.push([bx,by])}}
+  return{pts,br,t:0}}
+function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
+  if(!front){
+    c.fillStyle='rgba(14,18,34,.32)';c.fillRect(0,0,LW,LH);   // storm-dark sky
+    if(frame>=S0.next){S0.bolt=lkBolt();B.flash=Math.max(B.flash||0,11);S0.f2=frame+5+rnd(4);
+      const big=Math.random()<.45;setTimeout(()=>{if(B&&B.lkStorm){sfx('boom');if(big)B.shake=Math.max(B.shake||0,10)}},250+rnd(650));
+      S0.next=frame+150+rnd(200)}
+    if(S0.f2&&frame>=S0.f2){B.flash=Math.max(B.flash||0,7);S0.f2=0}   // the second flicker
+    const b=S0.bolt;if(b&&b.t<14){b.t++;const a=b.t<4?1:Math.max(0,1-(b.t-4)/10),line=(P,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
+      c.save();c.lineJoin='round';line(b.pts,5,'rgba(150,180,255,'+(a*.35).toFixed(2)+')');line(b.pts,2,'rgba(220,235,255,'+a.toFixed(2)+')');line(b.pts,1,'rgba(255,255,255,'+a.toFixed(2)+')');
+      if(b.br.length)line(b.br,1,'rgba(220,235,255,'+(a*.8).toFixed(2)+')');c.restore()}
+    return}
+  /* rain in front of the tower and the hero, slanting with the wind */
+  for(let k=0;k<90;k++){const sp=5+(k%3),x=((k*37+Math.floor(frame*sp*.45))%(LW+40)+LW+40)%(LW+40)-20,y=Math.floor((k*53+frame*sp)%(LH+20))-10;
+    c.fillStyle=k%3?'rgba(185,205,235,.42)':'rgba(215,228,250,.58)';c.save();c.translate(x,y);c.rotate(.28);c.fillRect(0,0,1,k%3?5:7);c.restore()}
+  for(let k=0;k<14;k++){const ph=(frame+k*11)%18,x=(k*61+Math.floor((frame+k*11)/18)*43)%LW,y=LH-26+((k*13)%22);   // splashes at the foot
+    if(ph<5){c.fillStyle='rgba(205,220,245,'+(.45-ph*.08).toFixed(2)+')';c.fillRect(x-ph,y,ph*2+1,1)}}}
+(function(){const _wb=wxBattle;wxBattle=function(c,w){if(B&&B.lkStorm)return lkStormDraw(c,false);return _wb.apply(this,arguments)}})();
+(function(){const _rb=renderBattle;renderBattle=function(){_rb.apply(this,arguments);if(B&&B.lkStorm)lkStormDraw(lx,true)}})();
