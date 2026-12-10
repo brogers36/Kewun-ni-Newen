@@ -19,7 +19,7 @@ const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
 ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:74,lk:1};
 ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:93,lk:2};
 ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:63,lk:3};
-const LKL={1:{es:'principiante: raíces y primeras frases',en:'beginner: roots and first phrases'},
+const LKL={1:{es:'principiante: raíces y primeras frases (dos respuestas seguidas)',en:'beginner: roots and first phrases (two answers in a row)'},
   2:{es:'intermedio: terminaciones, -la-, ñi / tami...',en:'intermediate: endings, -la-, ñi / tami...'},
   3:{es:'avanzado: conversar (dos respuestas seguidas)',en:'advanced: conversation (two answers in a row)'}};
 /* how much ordinary commands hurt each tier */
@@ -59,7 +59,7 @@ function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en';
   return [1,2,3].map(k=>{const tg=lkTier(k),sh=k===3&&lkShield();if(!tg)return null;
     return {m:ET['lk'+k].name,g:(en?LKL[k].en:LKL[k].es)+(sh?(en?' · out of reach while the tiers below stand':' · fuera de alcance mientras estén los de abajo'):''),v:'lkv:'+k,dis:sh}}).filter(Boolean)}
 function lkVirtue(k){const e=lkTier(k);if(!e)return battleMenu();B.lanBoon=0;
-  B.lkSeen=B.lkSeen||new Set();const qs=lkPick(k,k===3?2:1,B.lkSeen);if(!qs.length)return battleMenu();
+  B.lkSeen=B.lkSeen||new Set();const qs=lkPick(k,k===2?1:2,B.lkSeen);   // Dec 9 (Brandon): beginner made harder, two questions per attack like advancedif(!qs.length)return battleMenu();
   lkAsk(qs,'Lan Kewün ('+['','principiante','intermedio','avanzado'][k]+')',ok=>{let ls;
     if(ok){const d=Math.max(1,Math.round(e.max*(k===3?.3:.24)));e.pend=d;e.hp-=d;S.sp=Math.min(SPMAX,(S.sp||0)+1);
       ls=[Object.assign(N('Tus palabras dan justo en lo que '+ET[e.t].name+' no sabe sostener. Retrocede (−'+d+').','Your words strike exactly what '+ET[e.t].name+' cannot hold up against. It falls back (−'+d+').'),
