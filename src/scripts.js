@@ -626,7 +626,7 @@ function awarTalk(){
       if(!S.flags.awar){S.flags.awar=1;S.gold+=10;sfx('pick');ls.push(L('','Mari ngülliw!','Los niños te regalan mari (10) ngülliw por jugar.','The children give you mari (10) ngülliw for playing.'))}
       if(pts>=5&&!S.flags.awar2){S.flags.awar2=1;S.gold+=30;sfx('lvl');ls.push(L('Pichiche','Awarkudefe-ngeimi!','¡Eres awarkudefe, campeón del awarkuden! Küla mari (30) ngülliw de premio.','You are an awarkudefe, an awarkuden champion! Küla mari (30) ngülliw as a prize.'))}
       persist();
-      say(ls,()=>choose({es:'¿Otra vez?',en:'Again?'},[{m:'Ka kiñe rupa',g:en?'Once more':'Otra vez',v:1},{m:'Pewkayael',g:en?'See you later':'Hasta luego',v:0}],v=>{if(v)game()},true,true));
+      say(ls,()=>choose({es:'¿Otra vez?',en:'Again?'},[{m:'Ka rupa',g:en?'Once more':'Otra vez',v:1},{m:'Pewkayael',g:en?'See you later':'Hasta luego',v:0}],v=>{if(v)game()},true,true));
     }
   }
 }

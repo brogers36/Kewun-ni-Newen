@@ -76,7 +76,7 @@ function battleMenu(){
   const sky=B.sky||0,kil=!!B.kilOn,rm=r=>kil?ROOTS[r].m.replace(/-$/,'kil-'):ROOTS[r].m;
   const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:rm(r),g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));
   const opts=[...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
-    ...(B.last?[{m:'Ka kiñe rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),
+    ...(B.last?[{m:'Ka rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),
     ...(typeof lkOpts==='function'?lkOpts():[]),   // Lan Kewün's virtue phrases, only in that fight
     ...ropts];
   /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */

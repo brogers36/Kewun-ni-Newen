@@ -836,3 +836,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ (Dec 9) Lan Kewün: animación de derrumbe dibujada por Brandon (Gemini). Los tres pisos se recortaron de nuevo de esa hoja; si cae el de abajo o el del medio con la torre entera, se juega la secuencia dibujada (5 cuadros); los derrumbes siguientes usan la caída por código.
 - ✓ (Dec 9, Brandon) Lan Kewün: la torre del mapa de la isla ahora usa el dibujo de la hoja de derrumbe; el montón de piedras del primer derrumbe se queda al pie de la torre el resto de la pelea.
 - ✓ (Dec 9) Lan Kewün: el piso de abajo y la torre del mapa vienen ahora del dibujo de la torre entera (sin grietas) que mandó Brandon.
+- ✓ (Dec 9, Brandon) Las opciones del jugador «Ka kiñe rupa» pasan a «Ka rupa» (botón de repetir el verbo en batalla y «¿Otra vez?» del minijuego). Las líneas de los personajes (Kuku, Kimche, Kuyfi lawal) quedan igual.
