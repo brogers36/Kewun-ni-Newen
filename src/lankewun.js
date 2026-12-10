@@ -16,9 +16,9 @@ const LK_LIVE=false;
 /* Dec 9 (Brandon): the tower cannot be reached until the quest is done in all five lof. One flag per lof part (lkq_<region>). */
 const LK_LOFS=[['lkq_laf','lafkenche'],['lkq_nag','nagche'],['lkq_pew','pewenche'],['lkq_wil','williche'],['lkq_puel','puelmapu']];
 const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
-ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:74,lk:1};
-ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:93,lk:2};
-ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:63,lk:3};
+ET.lk1={name:'We chillkatufe',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:71,lk:1};
+ET.lk2={name:'Kiñeke kimün',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:104,lk:2};
+ET.lk3={name:'Füta chillkatufe',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:53,lk:3};
 const LKL={1:{es:'principiante: raíces y primeras frases (dos respuestas seguidas)',en:'beginner: roots and first phrases (two answers in a row)'},
   2:{es:'intermedio: terminaciones, -la-, ñi / tami...',en:'intermediate: endings, -la-, ñi / tami...'},
   3:{es:'avanzado: conversar (dos respuestas seguidas)',en:'advanced: conversation (two answers in a row)'}};
@@ -27,7 +27,7 @@ const LK_ROOTMUL={lk1:1,lk2:.35,lk3:.25};
 /* where the tiers stand: one tower, one centre, each tier at its own height (art cut at y 20 / 285 / 680 of the 1024 px image,
    scaled 222/990 so the tower fills the whole height of the battle screen). The menus move to the right half in this fight (body.lkb),
    the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
-const LK_SC=222/990,LK_CX=54,LK_Y={lk3:-2,lk2:Math.round(1+265*LK_SC)-3,lk1:Math.round(1+660*LK_SC)-3};
+const LK_SC=222/482,LK_CX=54,LK_Y={lk3:-2,lk2:48,lk1:150};   // Dec 9 (4): tiers re-cut from the collapse sheet (rows 19-134 / 128-354 / 348-502 of a 512 px frame)
 setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkBattle();if(document.body.classList.contains('lkb')!==on)document.body.classList.toggle('lkb',on)},150);
 const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[e.t].lk));
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
@@ -293,6 +293,7 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
       c.save();c.lineJoin='round';line(b.pts,5,'rgba(150,180,255,'+(a*.35).toFixed(2)+')');line(b.pts,2,'rgba(220,235,255,'+a.toFixed(2)+')');line(b.pts,1,'rgba(255,255,255,'+a.toFixed(2)+')');
       if(b.br.length)line(b.br,1,'rgba(220,235,255,'+(a*.8).toFixed(2)+')');c.restore()}
     return}
+  lkSeqDraw(c);
   /* rain in front of the tower and the hero, slanting with the wind */
   for(let k=0;k<90;k++){const sp=5+(k%3),x=((k*37+Math.floor(frame*sp*.45))%(LW+40)+LW+40)%(LW+40)-20,y=Math.floor((k*53+frame*sp)%(LH+20))-10;
     c.fillStyle=k%3?'rgba(185,205,235,.42)':'rgba(215,228,250,.58)';c.save();c.translate(x,y);c.rotate(.28);c.fillRect(0,0,1,k%3?5:7);c.restore()}
@@ -304,16 +305,27 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
 /* Dec 9 (Brandon): when a tier is beaten it crumbles, and whatever stood above it falls and slams down onto the tier
    below (or onto the ground). Each tier keeps a live height e.lkY; its resting place is its own spot lowered by the height
    of every beaten tier under it. */
-const LK_H={lk1:Math.round(330*LK_SC),lk2:Math.round(395*LK_SC)};
+const LK_H={lk1:Math.round(125*LK_SC),lk2:Math.round(204*LK_SC)};   // how far the tiers above drop, measured on Brandon's sheet (frame 6 against frame 1)
+const LK_SEQN=5,LK_SEQF=9;   // five frames of the sheet, nine game frames each
+function lkSeqDraw(c){const q=B&&B.lkSeq;if(!q||typeof LK_SEQ==='undefined')return;const im=LK_SEQ[q.row];if(!im.complete||!im.naturalWidth)return;
+  const W=118,FH=236,i=Math.min(LK_SEQN-1,Math.floor(q.t/LK_SEQF)),x=LK_CX-W/2,y=Math.round(1-19*LK_SC);c.save();c.scale(-1,1);c.drawImage(im,i*W,0,W,FH,-Math.round(x)-W,y,W,FH);c.restore()}   // mirrored, like every wekufü in battle (they face the hero)
 function lkCollapseStep(){if(!B||!lkBattle())return;
   for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk)continue;
     if(e.lkY==null){e.lkY=LK_Y[e.t];e.lkV=0}
-    if(e.dead&&e.lkGone==null){e.lkGone=frame;B.shake=Math.max(B.shake||0,10);sfx('shatter');   // the tier breaks apart
+    if(e.dead&&e.lkGone==null){e.lkGone=frame;B.shake=Math.max(B.shake||0,10);sfx('shatter');
+      const up=t=>B.en.some(x=>x.t===t&&!x.dead);   /* Brandon's drawn collapse when the whole tower is still there to fall */
+      if(typeof LK_SEQ!=='undefined'&&((e.t==='lk1'&&up('lk2')&&up('lk3'))||(e.t==='lk2'&&up('lk1')&&up('lk3')))){B.lkSeq={row:e.t==='lk1'?0:1,t:0};continue}   // the tier breaks apart
       const cy=e.lkY+(LK_H[e.t]||60)/2;for(let k=0;k<5;k++)spark(LK_CX+(k-2)*12,cy+(k%2?8:-8),['#8a8478','#5e5a52','#b0a898'][k%3],10)}}
   const lower=t=>B.en.filter(x=>x.t<t&&ET[x.t]&&ET[x.t].lk&&x.lkGone!=null&&frame>=x.lkGone+14);   // the fall starts once the tier below has crumbled
+  if(B.lkSeq){const q=B.lkSeq;q.t++;
+    if(q.t===18){B.shake=Math.max(B.shake||0,18);sfx('boom');B.flash=Math.max(B.flash||0,3)}   // frame 4 of the sheet: the slam
+    if(q.t<LK_SEQN*LK_SEQF)return;
+    B.lkSeq=null;for(const e of B.en)if(e.lkGone!=null)e.lkGone=frame-99;   // the fall is already drawn: place the tiers where the sheet leaves them
+    for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk||e.dead)continue;e.lkY=LK_Y[e.t]+B.en.filter(x=>x.t<e.t&&x.dead).reduce((s,x)=>s+(LK_H[x.t]||0),0);e.lkV=0}
+    return}
   let landed=0;const live=B.en.filter(e=>ET[e.t]&&ET[e.t].lk&&!e.dead),raw=e=>LK_Y[e.t]+lower(e.t).reduce((s,x)=>s+(LK_H[x.t]||0),0);
   /* the stack that has fallen stands on the ground, not sunk below the screen: lift it all by the same amount */
-  const bot=live.filter(e=>lower(e.t).length&&e._cvs).map(e=>raw(e)+e._cvs.height),lift=bot.length?Math.max(0,Math.max(...bot)-(LH-12)):0;
+  const bot=live.filter(e=>lower(e.t).length&&e._cvs).map(e=>raw(e)+e._cvs.height),lift=bot.length?Math.max(0,Math.max(...bot)-(LH-4)):0;
   for(const e of live){const tgt=raw(e)-lift;
     if(e.lkY<tgt-.5){e.lkV=(e.lkV||0)+.45;e.lkY=Math.min(tgt,e.lkY+e.lkV);
       if(e.lkY>=tgt){if(e.lkV>2.5)landed=Math.max(landed,e.lkV);e.lkV=0}}}

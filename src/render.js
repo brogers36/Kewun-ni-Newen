@@ -780,7 +780,7 @@ function renderBattle(){
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
     if(Tt.fly&&!Tt.boss&&y<2)y=2+Math.round(Math.sin(frame/9+i)*2);   // flyers hover high but never leave the top of the screen
     if(e.t==='ngamlef'&&!e.dead){y-=14+Math.round(Math.sin(frame/30)*2);if(!e.dying)ell(c,cx,bse+3,Math.round(cvs.width*.3),3,'rgba(0,0,0,.28)')}   // it hangs from its barbed strand, legs clear of the floor
-    if(typeof LK_Y!=='undefined'&&LK_Y[e.t]!==undefined){cx=LK_CX;y=e.lkY!=null?Math.round(e.lkY):LK_Y[e.t];bse=y+cvs.height}   // Lan Kewün: the three tiers stack into one tower
+    if(typeof LK_Y!=='undefined'&&LK_Y[e.t]!==undefined){cx=LK_CX;y=B.lkSeq?-999:e.lkY!=null?Math.round(e.lkY):LK_Y[e.t];bse=y+cvs.height}   // Lan Kewün: the three tiers stack into one tower
     if(B.intro>0)y+=Math.round(B.intro*1.5);
     e.px=cx;e.py=y+cvs.height/3;
     if(gnd&&!e.dead){const fy=y+cvs.height-3;ell(c,cx,fy,Math.round(cvs.width*.34),3,'rgba(0,0,0,.32)');ell(c,cx,fy,Math.round(cvs.width*.22),2,'rgba(0,0,0,.22)')}
