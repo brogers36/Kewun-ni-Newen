@@ -55,7 +55,7 @@ function lkPick(k,n,seen){const P=lkPool(k);let fresh=P.filter(p=>!seen.has(k+'|
 function lkAsk(qs,tag,done){let i=0;const nx=()=>{if(i>=qs.length)return done(true);const q=qs[i],n=qs.length;window.__lkA=q.a;
     choose(Object.assign({},q.q,n>1?{es:'('+(i+1)+'/'+n+') '+(q.q.es||''),en:'('+(i+1)+'/'+n+') '+(q.q.en||'')}:{}),q.o.map(o=>({m:o,v:o})),v=>{
       track(tag,v===q.a,q.q,q.o,q.a);if(v===q.a){sfx('ok');i++;return nx()}
-      sfx('bad');say([N('La respuesta era: '+q.a+'.','The answer was: '+q.a+'.')],()=>done(false))},false,true)};nx()}
+      sfx('bad');const qa=String(q.a).replace(/[.!?]$/,'');say([N('La respuesta era: '+qa+'.','The answer was: '+qa+'.')],()=>done(false))},false,true)};nx()}
 
 /* the three level options in the battle menu */
 function lkOpts(){if(!lkBattle())return[];const en=S.gloss==='en';
@@ -368,8 +368,20 @@ function lkFinStep(){lkDieStep();const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
 (function(){const _v=victory;victory=function(){
   if(typeof B!=='undefined'&&B&&lkBattle()&&!B.lkFin&&!B.en.some(e=>e.t==='lk4')){B.lkFin={st:'dust',t:0,wait:0};active=null;if(typeof menu!=='undefined')menu.style.display='none';sfx('boom');B.shake=16;return}
   /* Dec 9 (9): Langümkewünfe breaks apart in Brandon's drawn frames before the win */
+  /* Dec 9 (10, Brandon): before she falls, a last test: 2 questions (4 in weichafe), mixed levels. One miss and she recharges 30% (50%). */
+  if(typeof B!=='undefined'&&B&&lkBattle()&&B.en.some(e=>e.t==='lk4')&&!B.lkLast&&!B.lkDie){return lkLastTest()}
   if(typeof B!=='undefined'&&B&&lkBattle()&&B.en.some(e=>e.t==='lk4')&&!(B.lkDie&&B.lkDie.done)){if(!B.lkDie){B.lkDie={t:0};active=null;if(typeof menu!=='undefined')menu.style.display='none'}return}
   /* the real win: no ngen question and no ngen waking for the tower (the generic boss ending would pick the first tier) */
   if(typeof B!=='undefined'&&B&&lkBattle()){B.qok=1;if(!B.ngenA)B.ngenA={done:1}}
   return _v.apply(this,arguments)}})();
 (function(){const _rb=renderBattle;renderBattle=function(){lkFinStep();return _rb.apply(this,arguments)}})();
+
+function lkLastTest(){const e=B.en.find(x=>x.t==='lk4'),hm=!!S.hm,n=hm?4:2,pct=hm?.5:.3;B.lkSeen=B.lkSeen||new Set();
+  const lv=hm?[1,2,3,1+rnd(3)]:[1,2,3].sort(()=>Math.random()-.5).slice(0,2);
+  const qs=lv.map(l=>lkPick(l,1,B.lkSeen)[0]).filter(Boolean).sort(()=>Math.random()-.5);
+  e.dead=false;e.fadeT=0;e.hp=1;e.stag=1;active=null;
+  say([N('Langümkewünfe se tambalea, a punto de deshacerse... pero todavía no cae. Te queda una última prueba: '+n+' preguntas seguidas. Si fallas una, recupera fuerzas.','Langümkewünfe staggers, about to come apart... but she has not fallen yet. One last test remains: '+n+' questions in a row. Miss one and she gets her strength back.')],
+    ()=>lkAsk(qs,'Lan Kewün (última prueba)',ok=>{e.stag=0;
+      if(ok){B.lkLast=1;e.hp=0;e.dead=true;e.fadeT=20;sfx('lvl');B.flash=14;return say([N('Respondes la última pregunta sin dudar.','You answer the last question without hesitating.')],victory)}
+      const h=Math.round(e.max*pct);e.hp=h;sfx('bad');B.flash=8;
+      say([N('Langümkewünfe se endereza y recupera fuerzas (+'+h+').','Langümkewünfe straightens up and recovers her strength (+'+h+').')],enemyPhase)}))}
