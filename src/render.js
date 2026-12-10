@@ -839,9 +839,9 @@ function renderBattle(){
     if(e.icy>0||(e.icy===0&&e.stun>0&&e.wasIcy)){if(e.icy>0){e.icy--;e.wasIcy=1}drawIcy(c,{icy:Math.max(e.icy,e.stun>0?18:0),doused:e.doused},cx,y+ly,cvs)}else{e.wasIcy=0;e.doused=0}   // frozen: the ice stays while it is stunned
     if(e.dead)return;
     if(e.seals){const cyS=y+cvs.height/2;
-      if(e._sn!=null&&e.seals.length<e._sn){for(let q=0;q<3;q++)spark(cx+(q-1)*sz*.3,cyS,['#fff0a0','#b8e4ff','#ffc0e0'][e._sn%3],14);B.flash=Math.max(B.flash||0,6)}
+      if(e._sn!=null&&e.seals.length<e._sn){for(let q=0;q<3;q++)spark(cx+(q-1)*sz*.3,cyS,['#ff8a9a','#d8a0ff','#ffd0f0'][e._sn%3],14);B.flash=Math.max(B.flash||0,6);if(!e.seals.length)e._wb=1}
       e._sn=e.seals.length;
-      if(e.seals.length)drawWard(c,cx,cyS,sz,e.seals.length,frame,e.t);}
+      if(e.seals.length||e._wb){if(!wardArt(c,e,cx,y+ly,cvs,sz,frame)&&e.seals.length)drawWard(c,cx,cyS,sz,e.seals.length,frame,e.t)}}
     if(e.sl>0)OV.push(()=>txt('z'+(frame%40<20?'Z':''),cx+sz/2-3,y+6,'#e0f0ff',16));
     const bw=Math.max(32,Math.min(76,sz*.8)),bx=Math.round(cx-bw/2),by=/^llufu/.test(e.t)?Math.max(bse+4,Math.max(4,bse-cvs.height+4)+cvs.height-1):bse+4;   // a boss taller than the stage keeps its bar below its feet
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);
@@ -1077,6 +1077,21 @@ function loopBody(ts){
   for(const f of OV)f();
 }
 
+
+/* Dec 10: Brandon's Gemini barrier (wardart.js), one design for every sealed boss, laid on with additive light and sized to the boss:
+   three shells flicker between two frames, then two shells, one unsteady shell, and when the last seal breaks it cracks and shatters (34 frames).
+   Falls back to the drawn ward below while the images load. */
+function wardArt(c,e,cx,top,cvs,sz,frame){
+  const A=typeof WARD_ART!=='undefined'&&WARD_ART;if(!A||!A[0].im.complete||!A[0].im.naturalWidth)return false;
+  const n=e.seals.length,bot=top+cvs.height+3,k=Math.max(sz*1.3/WARD_DW,cvs.height*1.12/WARD_DH);
+  let f,al=.9+.1*Math.sin(frame/9);
+  if(!n){const t=e._wb++;if(t>=34){e._wb=0;return true}f=t<5?4:t<13?5:t<22?6:7;al=t<22?1:1-(t-22)/12}
+  else if(n>=3)f=(frame>>3)&1;else if(n===2)f=2;else{f=3;al=.72+.28*Math.abs(Math.sin(frame*.37))}
+  const F=A[f];if(!F.im.complete)return false;
+  const kk=k*[1,1,1.08,1.42,1.36,1,1,1][f];   /* the lone inner shell is drawn small on the sheet: grow it so it still covers the boss */
+  const w=F.w*kk,h=F.h*kk,x=cx-F.ax*kk,yy=f<5?bot-F.ay*kk:bot-WARD_DH*k/2-F.ay*kk;
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=Math.max(0,al);c.imageSmoothingEnabled=true;
+  c.drawImage(F.im,Math.round(x),Math.round(yy),Math.round(w),Math.round(h));c.restore();return true}
 
 /* ---------- boss light barrier: a layered ward of stolen light, one shell per seal ---------- */
 const WARD_COL=[[255,226,120],[150,214,255],[255,160,214],[190,255,200]];
