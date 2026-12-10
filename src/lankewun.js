@@ -357,5 +357,7 @@ function lkFinStep(){const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
       N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.')],battleMenu)}}
 (function(){const _v=victory;victory=function(){
   if(typeof B!=='undefined'&&B&&lkBattle()&&!B.lkFin&&!B.en.some(e=>e.t==='lk4')){B.lkFin={st:'dust',t:0,wait:0};active=null;if(typeof menu!=='undefined')menu.style.display='none';sfx('boom');B.shake=16;return}
+  /* the real win: no ngen question and no ngen waking for the tower (the generic boss ending would pick the first tier) */
+  if(typeof B!=='undefined'&&B&&lkBattle()){B.qok=1;if(!B.ngenA)B.ngenA={done:1}}
   return _v.apply(this,arguments)}})();
 (function(){const _rb=renderBattle;renderBattle=function(){lkFinStep();return _rb.apply(this,arguments)}})();
