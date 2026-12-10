@@ -62,24 +62,27 @@ function lkVirtue(k){const v=LKV[k],e=lkTier(k);if(!e)return battleMenu();
   return _bm.apply(this,arguments)}})();
 
 /* the island */
-MAPROWS.lk_wapi=["~~~~~~~~~~~~~~~~~~~~", "~~~~~~~.....~~~~~~~~", "~~...............~~~", "~~................~~", "~~................~~", "~~................~~", "~~................~~", "~~.................~", "~~................~~", "~~~...............~~", "~~~~.............~~~", "~~~~~....~~~~....~~~", "~~~~~~~~~~~~~~~~~~~~"];
+MAPROWS.lk_wapi=["~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~..........~~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~..........~~~~~~~~~~~~~~~~", "~~~~..............................~~~~~~", "~~~~..............................~~~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~..................................~~", "~~~~..................................~~", "~~~~................................~~~~", "~~~~................................~~~~", "~~~~~~..............................~~~~", "~~~~~~..............................~~~~", "~~~~~~~~..........................~~~~~~", "~~~~~~~~..........................~~~~~~", "~~~~~~~~~~........~~~~~~~~........~~~~~~", "~~~~~~~~~~........~~~~~~~~........~~~~~~", "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~", "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"];
 MAPS.lk_wapi={region:'ngoyman',name:'Lan Kewün ñi wapi',g:{es:'La isla de la torre',en:'The island of the tower'},floor:'.',bg:'fjord',song:'ngoy',edges:{},
-  rows:MAPROWS.lk_wapi,w:20,h:13,solid:new Set(["7,1", "8,1", "9,1", "10,1", "11,1", "2,2", "3,2", "4,2", "5,2", "6,2", "7,2", "8,2", "9,2", "10,2", "11,2", "12,2", "13,2", "14,2", "15,2", "16,2", "2,3", "3,3", "4,3", "5,3", "6,3", "7,3", "8,3", "9,3", "10,3", "11,3", "12,3", "13,3", "14,3", "15,3", "16,3", "17,3", "2,4", "3,4", "4,4", "5,4", "6,4", "7,4", "8,4", "9,4", "10,4", "11,4", "12,4", "13,4", "14,4", "15,4", "16,4", "17,4", "2,5", "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "10,5", "11,5", "12,5", "13,5", "14,5", "15,5", "16,5", "17,5", "2,6", "3,6", "17,6", "2,7", "3,7", "17,7", "18,7", "2,8", "3,8", "4,8", "5,8", "12,8", "13,8", "16,8", "17,8", "3,9", "4,9", "5,9", "8,9", "12,9", "13,9", "14,9", "15,9", "16,9", "17,9", "4,10", "5,10", "6,10", "7,10", "8,10", "13,10", "14,10", "15,10", "16,10", "5,11", "6,11", "7,11", "8,11", "13,11", "14,11", "15,11", "16,11"]),deco:(c,cx,cy)=>{if(LK_MAPIMG.complete&&LK_MAPIMG.naturalWidth)c.drawImage(LK_MAPIMG,-cx,VY-cy)},
-  ents:[{id:'lkboss',kind:'enemy',x:9,y:5,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',bg:'lkspire',fog:0,
+  rows:MAPROWS.lk_wapi,w:40,h:26,camY:-90,solid:new Set(["14,2", "15,2", "16,2", "17,2", "18,2", "19,2", "20,2", "21,2", "22,2", "23,2", "14,3", "15,3", "16,3", "17,3", "18,3", "19,3", "20,3", "21,3", "22,3", "23,3", "4,4", "5,4", "6,4", "7,4", "8,4", "9,4", "10,4", "11,4", "12,4", "13,4", "14,4", "15,4", "16,4", "17,4", "18,4", "19,4", "20,4", "21,4", "22,4", "23,4", "24,4", "25,4", "26,4", "27,4", "28,4", "29,4", "30,4", "31,4", "32,4", "33,4", "4,5", "5,5", "6,5", "7,5", "8,5", "9,5", "10,5", "11,5", "12,5", "13,5", "14,5", "15,5", "16,5", "17,5", "18,5", "19,5", "20,5", "21,5", "22,5", "23,5", "24,5", "25,5", "26,5", "27,5", "28,5", "29,5", "30,5", "31,5", "32,5", "33,5", "4,6", "5,6", "6,6", "7,6", "8,6", "9,6", "10,6", "11,6", "12,6", "13,6", "14,6", "15,6", "16,6", "17,6", "18,6", "19,6", "20,6", "21,6", "22,6", "23,6", "24,6", "25,6", "26,6", "27,6", "28,6", "29,6", "30,6", "31,6", "32,6", "33,6", "34,6", "35,6", "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7", "11,7", "12,7", "13,7", "14,7", "15,7", "16,7", "17,7", "18,7", "19,7", "20,7", "21,7", "22,7", "23,7", "24,7", "25,7", "26,7", "27,7", "28,7", "29,7", "30,7", "31,7", "32,7", "33,7", "34,7", "35,7", "4,8", "5,8", "6,8", "7,8", "8,8", "9,8", "10,8", "11,8", "12,8", "13,8", "14,8", "15,8", "16,8", "17,8", "18,8", "19,8", "20,8", "21,8", "22,8", "23,8", "24,8", "25,8", "26,8", "27,8", "28,8", "29,8", "30,8", "31,8", "32,8", "33,8", "34,8", "35,8", "4,9", "5,9", "6,9", "7,9", "8,9", "9,9", "10,9", "11,9", "12,9", "13,9", "14,9", "15,9", "16,9", "17,9", "18,9", "19,9", "20,9", "21,9", "22,9", "23,9", "24,9", "25,9", "26,9", "27,9", "28,9", "29,9", "30,9", "31,9", "32,9", "33,9", "34,9", "35,9", "4,10", "5,10", "6,10", "7,10", "8,10", "9,10", "10,10", "11,10", "12,10", "13,10", "14,10", "15,10", "16,10", "17,10", "18,10", "19,10", "20,10", "21,10", "22,10", "23,10", "24,10", "25,10", "26,10", "27,10", "28,10", "29,10", "30,10", "31,10", "32,10", "33,10", "34,10", "35,10", "4,11", "5,11", "6,11", "7,11", "8,11", "9,11", "10,11", "11,11", "12,11", "13,11", "14,11", "15,11", "16,11", "17,11", "18,11", "20,11", "21,11", "22,11", "23,11", "24,11", "25,11", "26,11", "27,11", "28,11", "29,11", "30,11", "31,11", "32,11", "33,11", "34,11", "35,11", "4,12", "5,12", "6,12", "7,12", "34,12", "35,12", "4,13", "5,13", "6,13", "7,13", "34,13", "35,13", "4,14", "5,14", "6,14", "7,14", "34,14", "35,14", "36,14", "37,14", "4,15", "5,15", "6,15", "7,15", "34,15", "35,15", "36,15", "37,15", "4,16", "5,16", "6,16", "7,16", "8,16", "9,16", "10,16", "11,16", "24,16", "25,16", "26,16", "27,16", "32,16", "33,16", "34,16", "35,16", "4,17", "5,17", "6,17", "7,17", "8,17", "9,17", "10,17", "11,17", "24,17", "25,17", "26,17", "27,17", "32,17", "33,17", "34,17", "35,17", "6,18", "7,18", "8,18", "9,18", "10,18", "11,18", "16,18", "17,18", "24,18", "25,18", "26,18", "27,18", "28,18", "29,18", "30,18", "31,18", "32,18", "33,18", "34,18", "35,18", "6,19", "7,19", "8,19", "9,19", "10,19", "11,19", "16,19", "17,19", "24,19", "25,19", "26,19", "27,19", "28,19", "29,19", "30,19", "31,19", "32,19", "33,19", "34,19", "35,19", "8,20", "9,20", "10,20", "11,20", "12,20", "13,20", "14,20", "15,20", "16,20", "17,20", "26,20", "27,20", "28,20", "29,20", "30,20", "31,20", "32,20", "33,20", "8,21", "9,21", "10,21", "11,21", "12,21", "13,21", "14,21", "15,21", "16,21", "17,21", "26,21", "27,21", "28,21", "29,21", "30,21", "31,21", "32,21", "33,21", "10,22", "11,22", "12,22", "13,22", "14,22", "15,22", "16,22", "17,22", "26,22", "27,22", "28,22", "29,22", "30,22", "31,22", "32,22", "33,22", "10,23", "11,23", "12,23", "13,23", "14,23", "15,23", "16,23", "17,23", "26,23", "27,23", "28,23", "29,23", "30,23", "31,23", "32,23", "33,23"]),deco:(c,cx,cy)=>{if(LK_MAPIMG.complete&&LK_MAPIMG.naturalWidth)c.drawImage(LK_MAPIMG,-cx,VY-cy)},
+  ents:[{id:'lkboss',kind:'enemy',x:19,y:11,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',bg:'lkspire',fog:0,
       pre:[N('La torre sube hasta perderse en las nubes. Está hecha de raíces, de gente gris enredada y de hilos que se deshacen. Nadie la construyó desde afuera.','The tower climbs until it is lost in the clouds. It is made of roots, of grey tangled people and of unravelling threads. Nobody built it from outside.'),
         L('','Wefi Lan Kewün!','¡Apareció Lan Kewün!','Lan Kewün appeared!')],
       post:()=>lkAfter()},
-    {id:'lkback',kind:'npc',look:'kona',x:12,y:10,dir:'left',fixed:1,talk:()=>lkBoat(true),bub:['Wampo']}]};
+    {id:'lkback',kind:'npc',look:'kona',x:24,y:20,dir:'left',fixed:1,talk:()=>lkBoat(true),bub:['Wampo']}]};
 /* the boat from Ngoyman mapu, once the tower has risen */
 MAPS.ngoyman.ents.push({id:'lkboat',kind:'npc',look:'kona',x:3,y:9,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkBoat(false),bub:['Wampo','Lan Kewün...']});
 function lkBoat(back){const en=S.gloss==='en';
-  if(back)return choose({es:'¿Vuelves a la costa de Ngoyman mapu?',en:'Go back to the coast of Ngoyman mapu?'},[{m:en?'Go back':'Volver',v:1},{m:en?'Stay':'Quedarme',v:0}],v=>{if(v){sfx('door');loadMap('ngoyman',4,9)}},true);
+  /* Dec 9 (Brandon): the boat's prompts in Mapudungun, with the gloss below (⚠ my Mapudungun, for review) */
+  if(back)return choose({m:'Wiñotuaimi?',es:'¿Vuelves a la costa de Ngoyman mapu?',en:'Go back to the coast of Ngoyman mapu?'},
+    [{m:'Wiñotuan',g:en?'I will go back':'Volveré',v:1},{m:'Faw mülean',g:en?'I will stay here':'Me quedaré aquí',v:0}],v=>{if(v){sfx('door');loadMap('ngoyman',4,9)}},true);
   const n=lkLofsDone();
-  if(S.flags.lk_won)return say([N('El bote espera junto a la orilla. En la isla ya no hay torre: solo piedras, y el viento.','The boat waits by the shore. There is no tower on the island any more: only stones, and the wind.')],()=>lkGo());
+  if(S.flags.lk_won)return say([L('Wampofe','Ñami Lan Kewün. Kura müten müley faw.','Desapareció Lan Kewün. Allá solo quedan piedras.','Lan Kewün is gone. Only stones remain over there.')],()=>lkGo());
   if(n<5)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
-    N('«Todavía no. El bote no cruza hasta que los cinco lof hayan hecho su parte ('+n+'/5).»','"Not yet. The boat will not cross until all five lof have done their part ('+n+'/5)."')]);
+    L('Wampofe','Petu no. Kom kechu lof mew küdawaimi ('+n+'/5).','Todavía no. Tienes que trabajar en los cinco lof ('+n+'/5).','Not yet. You must work in all five lof ('+n+'/5).')]);
   lkGo();
-  function lkGo(){choose({es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},[{m:en?'Cross':'Cruzar',v:1},{m:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',10,10)}},true)}}
+  function lkGo(){choose({m:'Amuaimi Lan Kewün mew?',es:'¿Cruzas a la isla de la torre?',en:'Cross to the island of the tower?'},
+    [{m:'Amuan',g:en?'I will go':'Iré',v:1},{m:'Fewla no',g:en?'Not now':'Ahora no',v:0}],v=>{if(v){sfx('door');loadMap('lk_wapi',21,20)}},true)}}
 function lkAfter(){S.flags.lk_won=1;persist();
   say([N('La torre se dobla sobre sí misma. Las raíces se aflojan, la gente gris levanta la cara, y los hilos dejan de deshacerse.','The tower folds in on itself. The roots loosen, the grey people lift their faces, and the threads stop unravelling.'),
     N('Donde estaba Lan Kewün queda una isla tranquila. Las tres palabras se quedan contigo: Yafülchean. Kelluafiñ kom. Maneluwan.','Where Lan Kewün stood, a quiet island remains. The three words stay with you: Yafülchean. Kelluafiñ kom. Maneluwan.'),
@@ -97,11 +100,144 @@ function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('sw
 
 /* Küdaw */
 (function(){const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=S.flags;
-  if(F.lk_risen&&!F.lk_won){const n=lkLofsDone(),es=n<5?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Recorre los cinco lof: cada uno tiene su parte en derribarla ('+n+'/5).':'Los cinco lof hicieron su parte. Toma el bote en Ngoyman mapu y cruza a la torre.',
-      en=n<5?'A tower rose on the island between Ngoyman mapu and the coast. Go through all five lof: each has its part in bringing it down ('+n+'/5).':'All five lof have done their part. Take the boat in Ngoyman mapu and cross to the tower.';
+  if(F.lk_risen&&!F.lk_won){const n=lkLofsDone(),NM={lafkenche:'Lafkenche',nagche:'Nagche',pewenche:'Pewenche',williche:'Williche',puelmapu:'Puelmapu'},left=LK_LOFS.filter(([f])=>!F[f]).map(([,r])=>NM[r]).join(', '),
+      es=n<5?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Recorre los cinco lof: cada uno tiene su parte en derribarla ('+n+'/5; faltan: '+left+').':'Los cinco lof hicieron su parte. Toma el bote en Ngoyman mapu y cruza a la torre.',
+      en=n<5?'A tower rose on the island between Ngoyman mapu and the coast. Go through all five lof: each has its part in bringing it down ('+n+'/5; still to go: '+left+').':'All five lof have done their part. Take the boat in Ngoyman mapu and cross to the tower.';
     QL.unshift({t:'Lan Kewün',done:false,es,en});ls.unshift(L('','▶ Lan Kewün',es,en))}
   return ls}})();
 
 /* the Weichawe: fight it again once beaten */
 ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:'lkspire',fog:0,o:{song:'lanKewun'}});
 (function(){const _an=arenaName;arenaName=function(a){return a&&a.nm?a.nm:_an.apply(this,arguments)}})();
+
+/* ============================================================
+   THE FIVE LOF (Dec 9, Brandon chose option 1): three lof teach the virtue phrases, two give help for the fight.
+   Each part sets lkq_<region>; the boat crosses when all five are done. Everything appears only once the tower has risen.
+   All new Mapudungun here is mine (⚠ in docs/review.md) except the three phrases, which are Brandon's.
+   ============================================================ */
+const lkLearn=(k,lines,after)=>{sfx('lvl');S.flags['lkv'+k]=1;persist();say(lines,()=>{if(typeof qboxSync==='function')qboxSync();if(after)after()})};
+const lkSet=f=>{S.flags[f]=1;persist();if(typeof qboxSync==='function')qboxSync()};
+function lkPartDone(f){return [N('Tu parte en este lof está hecha. ('+(lkLofsDone())+'/5)','Your part in this lof is done. ('+(lkLofsDone())+'/5)')]}
+
+/* Lafkenche: envy between two fishers -> Yafülchean! */
+MAPS.lof.ents.push({id:'lknawel',kind:'npc',look:'fisher',x:27,y:7,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkNawel(),bub:['...']},
+  {id:'lkayelen',kind:'npc',look:'fisherw',fem:1,x:13,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkAyelen(),bub:['Challwa...']});
+function lkNawel(){const F=S.flags;
+  if(F.lkq_laf)return say([L('Nawel','Ayelen engu challwakeyu.','Ayelen y yo pescamos juntos.','Ayelen and I fish together.')]);
+  if(F.lkl_a){lkSet('lkq_laf');
+    return lkLearn(1,[N('Le cuentas a Nawel lo que dijo Ayelen. Se queda callado mucho rato, mirando el mar.','You tell Nawel what Ayelen said. He stays quiet for a long time, looking at the sea.'),
+      L('Nawel','Feley. Ayelen engu challwaayu.','Está bien. Ayelen y yo pescaremos juntos.','All right. Ayelen and I will fish together.'),
+      N('Esa tarde, los dos sacan los botes juntos. Desde la orilla, Ayelen te grita una palabra para que la guardes:','That evening the two of them take the boats out together. From the shore, Ayelen calls out a word for you to keep:'),
+      L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!'),
+      N('Contra la envidia: la fuerza que se le da a otro. Ya puedes decir «Yafülchean!» frente a Lan Kewün.','Against envy: the strength you give to someone else. Now you can say "Yafülchean!" before Lan Kewün.')].concat(lkPartDone()))}
+  lkSet('lkl_n');
+  say([L('Nawel','Mari mari. Ayelen ñi challwa doy fütrake.','Hola. Los pescados de Ayelen son más grandes.','Hello. Ayelen\'s fish are bigger.'),
+    N('«Desde que ella pesca más que yo, no le hablo. Y ella tampoco me habla. Antes en esta caleta todos conversábamos en mapudungun; ahora cada uno pesca callado.»','"Since she catches more than I do, I don\'t speak to her. And she doesn\'t speak to me either. This cove used to talk in Mapudungun all day; now everyone fishes in silence."')])}
+function lkAyelen(){const F=S.flags;
+  if(F.lkq_laf)return say([L('Ayelen','Yafülchean!','¡Les daré fuerzas a los demás!','I will give the others strength!')]);
+  if(F.lkl_a)return say([N('«Dile a Nawel lo que te conté. Que no tenga vergüenza.»','"Tell Nawel what I told you. He has nothing to be ashamed of."')]);
+  if(!F.lkl_n)return say([L('Ayelen','Mari mari.','Hola.','Hello.'),N('Ayelen remienda una red sola. Mira de reojo hacia donde trabaja Nawel.','Ayelen mends a net alone. She glances toward where Nawel works.')]);
+  lkSet('lkl_a');
+  say([L('Ayelen','Nawel engu challwakeyu.','Nawel y yo pescábamos juntos.','Nawel and I used to fish together.'),
+    N('«No quiero ganarle a nadie. Sé dónde están los peces grandes porque mi chaw me lo enseñó. Si Nawel quiere, le muestro. Díselo tú: a mí no me escucha.»','"I don\'t want to beat anyone. I know where the big fish are because my chaw taught me. If Nawel wants, I will show him. Tell him for me: he won\'t listen to me."')])}
+
+/* Nagche: an elder harvesting alone -> Kelluafiñ kom! */
+MAPS.n_lof.ents.push({id:'lkpapay',kind:'npc',look:'elder',fem:1,x:26,y:6,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkPapay(),bub:['Kachilla...']},
+  {id:'lkh1',kind:'npc',look:'walker',x:12,y:3,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkHelper(1),bub:['...']},
+  {id:'lkh2',kind:'npc',look:'childf',fem:1,x:12,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkHelper(2),bub:['...']},
+  {id:'lkh3',kind:'npc',look:'walker',x:30,y:7,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkHelper(3),bub:['...']});
+const lkHN=()=>[1,2,3].filter(k=>S.flags['lkh'+k]).length;
+function lkPapay(){const F=S.flags;
+  if(F.lkq_nag)return say([L('Papay','Kom kelluwiñ.','Todos nos ayudamos.','We all helped each other.')]);
+  if(!F.lkn_ask){lkSet('lkn_ask');
+    return say([L('Papay','Kisu küdawün.','Trabajo sola.','I work alone.'),
+      N('«La kachilla ya está lista, pero mis hijos se fueron a la ciudad y los vecinos dicen que están ocupados. Si no la corto pronto, se pierde. Antes la cosecha era de todos: nos ayudábamos un día en cada casa.»','"The kachilla is ready, but my children went to the city and the neighbours say they are busy. If I don\'t cut it soon, it will be lost. The harvest used to belong to everyone: we helped one day at each house."'),
+      N('Tres jóvenes del lof andan cerca. Quizás si les hablas...','Three young people of the lof are nearby. Maybe if you speak to them...')])}
+  if(lkHN()<3)return say([N('«¿Vendrá alguien? ('+lkHN()+'/3)»','"Will anyone come? ('+lkHN()+'/3)"')]);
+  lkSet('lkq_nag');
+  lkLearn(2,[N('Llegan los tres jóvenes con sus hoces. En una tarde, la kachilla está cortada y atada, y la papay cocina para todos.','The three young people arrive with their sickles. In one afternoon the kachilla is cut and tied, and the papay cooks for everyone.'),
+    L('Papay','Chaltu may. Kom kelluwiñ.','Gracias. Todos nos ayudamos.','Thank you. We all helped each other.'),
+    N('La papay te enseña lo que se dice al llegar a ayudar:','The papay teaches you what people say when they come to help:'),
+    L('Papay','Kelluafiñ kom!','¡Los ayudaré a todos!','I will help them all!'),
+    N('Contra el no ayudarse: la ayuda que no espera que se la pidan. Ya puedes decir «Kelluafiñ kom!» frente a Lan Kewün.','Against not helping: help that doesn\'t wait to be asked. Now you can say "Kelluafiñ kom!" before Lan Kewün.')].concat(lkPartDone()))}
+function lkHelper(k){const F=S.flags,en=S.gloss==='en';
+  if(F['lkh'+k])return say([L('Weche','Kelluafiyu.','La ayudaremos.','We will help her.')]);
+  if(!F.lkn_ask)return say([L('Weche','Küdawkülen.','Estoy ocupado.','I am busy.')]);
+  say([L('Weche','Küdawkülen.','Estoy ocupado.','I am busy.')],()=>choose({es:'¿Qué le dices?',en:'What do you tell them?'},
+    [{m:'Papay kelluafiyu?',g:en?'Shall we help the papay?':'¿Ayudamos a la papay?',v:1},{m:'Feley',g:en?'All right':'Está bien',v:0}],v=>{
+      if(!v)return;lkSet('lkh'+k);say([L('Weche','May, kelluafiyu.','Sí, la ayudaremos.','Yes, we will help her.'),N('('+lkHN()+'/3)','('+lkHN()+'/3)')])},true))}
+
+/* Williche: a young woman ashamed to speak -> Maneluwan! */
+MAPS.w_lof.ents.push({id:'lkweche',kind:'npc',look:'childf',fem:1,x:21,y:6,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkWeche(),bub:['...']});
+const LKW_Q=[{q:{es:'¿Qué le dices primero?',en:'What do you tell her first?'},o:[{m:'Kümey tami dungun',es:'Tu manera de hablar es buena',en:'The way you speak is good'},{m:'Wingkadungunge',es:'Habla castellano',en:'Speak Spanish'}]},
+  {q:{es:'Ella duda. ¿Y ahora?',en:'She hesitates. And now?'},o:[{m:'Kimimi',es:'Tú sabes',en:'You know it'},{m:'Kimlaimi',es:'No sabes',en:'You do not know it'}]},
+  {q:{es:'Te mira. ¿Qué le pides?',en:'She looks at you. What do you ask of her?'},o:[{m:'Dungunge!',es:'¡Habla!',en:'Speak!'},{m:'Petu no',es:'Todavía no',en:'Not yet'}]}];
+function lkWeche(){const F=S.flags,en=S.gloss==='en';
+  if(F.lkq_wil)return say([L('Weche domo','Maneluwan. Mapudunguan.','Tendré confianza en mí. Hablaré mapudungun.','I will trust myself. I will speak Mapudungun.')]);
+  const intro=F.lkw_seen?[]:[N('Una joven escucha a los mayores conversar en mapudungun. Entiende todo, pero cuando le preguntan algo, contesta en castellano.','A young woman listens to the elders talking in Mapudungun. She understands everything, but when they ask her something she answers in Spanish.'),
+    N('«Mi chuchu me habló siempre en mapudungun. Lo entiendo todo. Pero cuando hablo me equivoco, y se ríen. Mejor no hablo.»','"My chuchu always spoke to me in Mapudungun. I understand all of it. But when I speak I make mistakes, and people laugh. Better not to speak."')];
+  lkSet('lkw_seen');
+  let k=0;const ask=()=>{const Q=LKW_Q[k],o=Q.o.map((x,i)=>({m:x.m,g:en?x.en:x.es,v:i===0?1:2})).sort(()=>Math.random()-.5);
+    choose(Q.q,o,v=>{if(v!==1)return say([N('Ella baja la vista. Eso no la ayuda. Inténtalo de nuevo cuando quieras.','She looks down. That does not help her. Try again whenever you like.')]);
+      if(++k<LKW_Q.length)return ask();
+      lkSet('lkq_wil');
+      lkLearn(3,[N('La joven respira hondo. Le tiembla la voz, pero habla:','The young woman takes a deep breath. Her voice shakes, but she speaks:'),
+        L('Weche domo','Maneluwan. Mapudunguan.','Tendré confianza en mí. Hablaré mapudungun.','I will trust myself. I will speak Mapudungun.'),
+        N('Los mayores se dan vuelta y le contestan en mapudungun, sin reírse. Ella sonríe.','The elders turn and answer her in Mapudungun, without laughing. She smiles.'),
+        N('Contra la falta de confianza: decirlo igual. Ya puedes decir «Maneluwan!» frente a Lan Kewün.','Against lack of confidence: saying it anyway. Now you can say "Maneluwan!" before Lan Kewün.')].concat(lkPartDone()))},true)};
+  say(intro.length?intro:[N('«¿Otra vez? Bueno...»','"Again? All right..."')],ask)}
+
+/* Pewenche: a kuku forgotten up the mountain -> the tower hits you a quarter softer */
+MAPS.p_lof.ents.push({id:'lkkona',kind:'npc',look:'kona',x:13,y:5,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkKona(),bub:['...']},
+  {id:'lkkuku',kind:'npc',look:'kuku',fem:1,x:31,y:2,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkKukuP(),bub:['...']});
+function lkKona(){const F=S.flags;
+  if(F.lkq_pew)return say([N('«Ese poncho aguanta cualquier golpe. Lo tejimos entre todos.»','"That poncho takes any blow. We wove it together."')]);
+  if(F.lkp_seen){lkSet('lkq_pew');lkSet('lkdef');sfx('lvl');
+    return say([N('Le cuentas al kona que la kuku está bien y que pregunta por todos.','You tell the kona that the kuku is well and asks after everyone.'),
+      L('Kona','Chaltu may.','Gracias.','Thank you.'),
+      N('El kona te pasa un poncho grueso, tejido en el lof: «Para la torre. Allá arriba no te va a alcanzar el frío de nadie.» Los golpes de Lan Kewün te harán menos daño.','The kona hands you a thick poncho woven in the lof: "For the tower. Up there nobody\'s cold will reach you." Lan Kewün\'s blows will hurt you less.')].concat(lkPartDone()))}
+  lkSet('lkp_ask');
+  say([L('Kona','Kiñe kuku kisu müley, wenu.','Una kuku vive sola, allá arriba.','A kuku lives alone, up there.'),
+    N('«Desde que cayó la nieve, nadie sube a verla. Todos dicen que otro irá. Anda tú: está en la última ruka, arriba a la derecha.»','"Since the snow fell, nobody goes up to see her. Everyone says someone else will go. You go: she is in the last ruka, up on the right."')])}
+function lkKukuP(){const F=S.flags;
+  if(!F.lkp_ask)return say([L('Kuku','Mari mari.','Hola.','Hello.')]);
+  if(F.lkp_seen)return say([L('Kuku','Ngoymangelan.','No me olvidaron.','I was not forgotten.')]);
+  lkSet('lkp_seen');
+  say([L('Kuku','Mari mari, '+addr(1)+'!','¡Hola!','Hello!'),
+    N('La kuku te hace pasar y te sirve mate. Hace días que no habla con nadie; te cuenta cómo era el lof cuando ella era niña, todo en mapudungun.','The kuku invites you in and serves you mate. She has not spoken to anyone in days; she tells you what the lof was like when she was a girl, all in Mapudungun.'),
+    L('Kuku','Ngoymangelan. Chaltu may.','No me olvidaron. Gracias.','I was not forgotten. Thank you.'),
+    N('Vuelve a contarle al kona.','Go back and tell the kona.')])}
+
+/* Puelmapu: singing together again -> Ülkantun, once per fight, heals you */
+MAPS.e_lof.ents.push({id:'lkulfe',kind:'npc',look:'elder2',fem:1,x:8,y:7,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkUlfe(),bub:['Ül...']},
+  {id:'lks1',kind:'npc',look:'walker',x:13,y:8,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkSinger(1),bub:['...']},
+  {id:'lks2',kind:'npc',look:'childf',fem:1,x:25,y:8,dir:'down',fixed:1,req:'lk_risen',talk:()=>lkSinger(2),bub:['...']},
+  {id:'lks3',kind:'npc',look:'gatherer',fem:1,x:29,y:9,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkSinger(3),bub:['...']});
+const lkSN=()=>[1,2,3].filter(k=>S.flags['lks'+k]).length;
+function lkUlfe(){const F=S.flags;
+  if(F.lkq_puel)return say([L('Ülkantufe','Kiñewün ülkantuiñ.','Cantamos juntos.','We sang together.')]);
+  if(!F.lke_ask){lkSet('lke_ask');
+    return say([L('Ülkantufe','Kisu ülkantun.','Canto sola.','I sing alone.'),
+      N('«En este lof se cantaba entre todos. Ahora cada uno escucha la radio en su casa. Tres de los nuestros todavía saben los cantos, aunque digan que no. Tráemelos.»','"In this lof everyone used to sing together. Now each one listens to the radio at home. Three of ours still know the songs, even if they say they don\'t. Bring them to me."')])}
+  if(lkSN()<3)return say([N('«¿Vienen? ('+lkSN()+'/3)»','"Are they coming? ('+lkSN()+'/3)"')]);
+  lkSet('lkq_puel');lkSet('lksong');sfx('lvl');
+  say([N('Los cuatro se sientan en ronda. La ülkantufe empieza; los otros la siguen, primero bajito, después con todo el pecho. Te enseñan el canto.','The four sit in a circle. The ülkantufe begins; the others follow, softly at first, then with their whole chest. They teach you the song.'),
+    L('Ülkantufe','Kiñewün ülkantuiñ.','Cantamos juntos.','We sang together.'),
+    N('Frente a Lan Kewün podrás cantarlo una vez por pelea («Ülkantun»): te devuelve las fuerzas.','Before Lan Kewün you can sing it once per fight ("Ülkantun"): it gives you your strength back.')].concat(lkPartDone()))}
+function lkSinger(k){const F=S.flags,en=S.gloss==='en';
+  if(F['lks'+k])return say([L('Ülkantufe','Kiñewün ülkantuaiñ!','¡Cantaremos juntos!','We will sing together!')]);
+  if(!F.lke_ask)return say([L('Che','Ül kimlan.','No sé cantos.','I don\'t know any songs.')]);
+  say([L('Che','Ül kimlan.','No sé cantos.','I don\'t know any songs.')],()=>choose({es:'¿Qué le dices?',en:'What do you tell them?'},
+    [{m:'Kiñewün ülkantuaiñ',g:en?'We will sing together':'Cantaremos juntos',v:1},{m:'Feley',g:en?'All right':'Está bien',v:0}],v=>{
+      if(!v)return;lkSet('lks'+k);say([L('Che','May! Kimün ta ül.','¡Sí! Sí sé los cantos.','Yes! I do know the songs.'),N('('+lkSN()+'/3)','('+lkSN()+'/3)')])},true))}
+
+/* the two helps in the fight: the poncho (Pewenche) and the song (Puelmapu) */
+(function(){const _lo=lkOpts;lkOpts=function(){const r=_lo();if(!lkBattle()||!S.flags.lksong)return r;const en=S.gloss==='en';
+  return r.concat([{m:'Ülkantun',g:en?'Sing the song of the Puelmapu lof: your strength comes back (once per fight)':'Cantar el canto del lof de Puelmapu: recuperas tus fuerzas (una vez por pelea)',v:'lkv:9',dis:!!B.lkSang}])}})();
+(function(){const _lv=lkVirtue;lkVirtue=function(k){if(k!==9)return _lv(k);B.lkSang=1;B.lanBoon=0;
+  S.hp=maxHP();S.sp=Math.max(S.sp||0,Math.min(SPMAX,(S.sp||0)+2));sfx('lvl');
+  say([L(S.name,'Kiñewün ülkantuiñ...','Cantamos juntos...','We sang together...'),
+    N('Cantas el canto que te enseñó el lof de Puelmapu. No estás sola ni solo: tus fuerzas vuelven.','You sing the song the Puelmapu lof taught you. You are not alone: your strength comes back.')],()=>enemyPhase())}})();
+(function(){const _bm=battleMenu;battleMenu=function(){
+  if(lkBattle()&&!B.lkDef){B.lkDef=1;if(S.flags.lkdef)for(const e of B.en)if(ET[e.t].lk)e.am=(e.am||1)*.75}
+  return _bm.apply(this,arguments)}})();

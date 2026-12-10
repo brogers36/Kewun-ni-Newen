@@ -127,7 +127,7 @@ function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof KCH_REV!=='u
 function renderMap(){
   const c=lx;R(c,0,0,LW,LH,'#000');
   const mw=M.w*T,mh=M.h*T;
-  let cx=Math.round(P.fx*T+8-LW/2),cy=Math.round(P.fy*T+8-VH/2);
+  let cx=Math.round(P.fx*T+8-LW/2),cy=Math.round(P.fy*T+8-VH/2)+(M.camY||0);   // M.camY: a map can look further up or down (Lan Kewün's island looks up at the tower)
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   CAM.x=cx;CAM.y=cy;
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
