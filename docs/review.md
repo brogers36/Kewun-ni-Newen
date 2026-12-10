@@ -864,3 +864,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ (Dec 10, Brandon) Langümkewünfe: no pierde salud hasta romper su barrera de tres capas; cada capa es un nivel (principiante, intermedio, avanzado) con 2 preguntas seguidas (4 en modo weichafe). Los golpes rebotan mientras resista.
 - ✓ (Dec 10, Brandon) Película de créditos: el anillo de palabras alrededor de Ngoymatulfe es ahora su lámina de Gemini; las palabras (en letra de la pantalla de título) van pasando de placa en placa. Agregué «ruka» y «lof» para llenar las 12 placas.
 - ✓ (Dec 10, Brandon) Película de créditos: el anillo de palabras ahora gira de verdad (redibujado en píxeles según su lámina: cinta, hilachas y 12 placas con sus palabras, una vuelta cada 12 s); y las tomas de jefes ya no muestran barreras.
+- ✓ (Dec 10, Brandon) Película de créditos: los héroes más cerca de los jefes (sin pegarse); la película también se puede ver ahora en los artefactos.
