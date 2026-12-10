@@ -172,6 +172,8 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (hover:hover) and (pointer:fine){#pad{opacity:.55}.help .tc{display:none}}
 @media (hover:none),(pointer:coarse){#pad{display:none}.help .kb{display:none}}
 #menu{touch-action:pan-y}
+/* Lan Kewün: the menus and lines take the right half, so the tower on the left stays in view */
+body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb #menu .list{grid-template-columns:1fr}
 #ui.cutm #dlg{background:transparent!important;border:0!important;box-shadow:none!important;left:6%;right:6%;bottom:1.2%;min-height:0;padding:.2em .4em}#ui.cutm #dlg::before,#ui.cutm #dlg::after{display:none}#ui.cutm #dlg .g{color:#e8e4f4;text-shadow:0 1px 0 #000}#ui.cutm #dlg .who{top:-1.4em}
 </style>
 </head>

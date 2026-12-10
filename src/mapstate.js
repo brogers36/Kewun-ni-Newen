@@ -6,7 +6,7 @@ let FLYHELD=[],CUR='rupu',M=null,grid=null,ents=[],LAYERS=[],GT=null,PROPS=[],RU
 const P={x:1,y:6,fx:1,fy:6,ox:1,oy:6,t:0,moving:false,dir:'down',spd:.125};
 const WALK=new Set(['.',',','"','=','_','P','m','g','p','S','q','k','A','b','@','j']);
 function inB(x,y){return x>=0&&y>=0&&x<M.w&&y<M.h}
-function walk(x,y){return inB(x,y)&&WALK.has(grid[y][x])}
+function walk(x,y){return inB(x,y)&&WALK.has(grid[y][x])&&!(M&&M.solid&&M.solid.has(x+','+y))}   // M.solid: painted scenery (Lan Kewün's peaks) that blocks without a tile
 function entAt(x,y,skip){return ents.find(e=>e!==skip&&e.x===x&&e.y===y)}
 const C3=h=>hexRGB(h);
 const PL={G0:C3('#18481c'),G1:C3('#307c34'),G2:C3('#48a048'),G3:C3('#80c868'),GY:C3('#58b058'),GL:C3('#90d890'),GM:C3('#70b870'),

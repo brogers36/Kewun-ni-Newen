@@ -147,6 +147,7 @@ function renderMap(){
     if(X>-T&&X<LW&&Y>VY-T&&Y<VY+VH)c.drawImage(sbtCanvas(Math.floor(frame/14)%2),X,Y)}
   if(M.marks)for(const k of M.marks){const [tx,ty]=k.split(',');const X=tx*T-cx,Y=ty*T-cy+VY;
     if(X>-T&&X<LW&&Y>VY-T&&Y<VY+VH)c.drawImage(sbtCanvas(Math.floor(frame/14)%2),X,Y)}
+  if(M.deco)M.deco(c,cx,cy);   // per-map painted scenery (Lan Kewün's island peaks)
   if(M.arena){R(c,T-cx,VY+T-cy,(M.w-2)*T,(M.h-2)*T,'rgba(46,0,8,.3)');if(arenaOpen())drawArenaRing(c,M.arena.x*T-cx+8*(M.arena.w||1),M.arena.y*T-cy+VY+9)}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=grid[y][x];if(!DYN.has(ch))continue;
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
@@ -844,31 +845,32 @@ function renderBattle(){
     if(e.sl>0)OV.push(()=>txt('z'+(frame%40<20?'Z':''),cx+sz/2-3,y+6,'#e0f0ff',16));
     const bw=Math.max(32,Math.min(76,sz*.8)),bx=Math.round(cx-bw/2),by=/^llufu/.test(e.t)?Math.max(bse+4,Math.max(4,bse-cvs.height+4)+cvs.height-1):bse+4;   // a boss taller than the stage keeps its bar below its feet
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);
-    const bw2=col?28:bw,bx2=col?Math.round(cx+sz/2+6):bx,by2=col?bse-10:by;
+    const lkc=/^lk[123]$/.test(e.t);   // Lan Kewün: each tier's bar and name sit at the top of that tier, so the base's stay on screen
+    const bw2=col?28:bw,bx2=col?Math.round(cx+sz/2+6):bx,by2=lkc?y+(e.t==='lk3'?20:4):col?bse-10:by;
     if(!window.FILM&&!inDef){R(c,bx2-1,by2-1,bw2+2,5,'#181018');R(c,bx2,by2,bw2,3,'#4a1a1f');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),3,'#f07028');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),1,'#ffb070');}
     if(!window.FILM&&!inDef){if(col)OV.push(()=>txt(e.label,bx2,by2-3,'#ffffff',e.label.length>11?9:12,'left'));else OV.push(()=>txt(e.label,cx,by2+13,'#ffffff',13,'center'))}
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
   if(!B.ngenA){
-    const hsc=2,hb=0;   // feet stay planted (no idle bob)
-    let hx=LW-52,hfr=0;
+    const lkS=typeof lkBattle==='function'&&lkBattle(),hsc=lkS?1.15:2,hb=0;   // feet stay planted (no idle bob); smaller against Lan Kewün's tower
+    let hx=lkS?102:LW-52,hfr=0;const hg=lkS?206:138;   // against the tower the hero stands small, in front of it, left of the menu
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
-    if(B.red===10){B.hurtT=26;battleDust(hx+22,138,7,1)}
+    if(B.red===10){B.hurtT=26;battleDust(hx+22,hg,7,1)}
     if(B.hurtT>0){B.hurtT--;const k=(26-B.hurtT)/26;hx+=Math.round((k<.2?k/.2:1-(k-.2)/.8)*7)}   // knocked back a step, then recovers; feet stay on the ground
     {
       const hcv=ctCharSpriteBig(heroLook(),'left',hfr);
       const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;
-      ell(c,hx+hw/2,138,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,138,hw*.3,2,'rgba(0,0,14,.25)');
+      ell(c,hx+hw/2,hg,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,hg,hw*.3,2,'rgba(0,0,14,.25)');
       c.save();
-      c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(138+hb-hh),hw,hh);
+      c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(hg+hb-hh),hw,hh);
       c.restore();
-      if(typeof sandFeet==='function')sandFeet(c,hx+hw/2,138,hw);
+      if(typeof sandFeet==='function')sandFeet(c,hx+hw/2,hg,hw);
       if(B.heroA>10){c.save();c.globalCompositeOperation='lighter';
         c.strokeStyle='rgba(255,250,210,'+((B.heroA-10)/6*.8).toFixed(2)+')';c.lineWidth=2;
-        c.beginPath();c.arc(hx-4,132+hb,10,Math.PI-0.9,Math.PI+1.2);c.stroke();c.restore()}
+        c.beginPath();c.arc(hx-4,hg-6+hb,10,Math.PI-0.9,Math.PI+1.2);c.stroke();c.restore()}
     }
   }
   if(!(PBGI[B.area.replace('fog:','')]&&paintedBG(B.area.replace('fog:','')))){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}

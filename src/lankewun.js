@@ -16,14 +16,17 @@ const LK_LIVE=false;
 /* Dec 9 (Brandon): the tower cannot be reached until the quest is done in all five lof. One flag per lof part (lkq_<region>). */
 const LK_LOFS=[['lkq_laf','lafkenche'],['lkq_nag','nagche'],['lkq_pew','pewenche'],['lkq_wil','williche'],['lkq_puel','puelmapu']];
 const lkLofsDone=()=>LK_LOFS.filter(([f])=>S.flags[f]).length;
-ET.lk1={name:'Ütriruwün',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:63,lk:1};
-ET.lk2={name:'Kelluchekenon',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:79,lk:2};
-ET.lk3={name:'Kidutu maneluwkenon',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:53,lk:3};
+ET.lk1={name:'Ütriruwün',hp:300,atk:18,xp:0,gold:[0,0],boss:true,bs:74,lk:1};
+ET.lk2={name:'Kelluchekenon',hp:320,atk:19,xp:0,gold:[0,0],boss:true,bs:93,lk:2};
+ET.lk3={name:'Kidutu maneluwkenon',hp:380,atk:22,xp:700,gold:[600,600],boss:true,bs:63,lk:3};
 const LKV={1:{m:'Yafülchean!',es:'¡Les daré fuerzas a los demás!',en:'I will give the others strength!',t:'lk1'},
   2:{m:'Kelluafiñ kom!',es:'¡Los ayudaré a todos!',en:'I will help them all!',t:'lk2'},
   3:{m:'Maneluwan!',es:'¡Tendré confianza en mí!',en:'I will trust myself!',t:'lk3'}};
-/* where the tiers stand: one tower, one centre, each tier at its own height (art cut at y 20 / 285 / 680 of the 1024 px image, scaled 184/971) */
-const LK_CX=66,LK_Y={lk3:-1,lk2:Math.round(2+265*184/971)-3,lk1:Math.round(2+660*184/971)-3};
+/* where the tiers stand: one tower, one centre, each tier at its own height (art cut at y 20 / 285 / 680 of the 1024 px image,
+   scaled 222/990 so the tower fills the whole height of the battle screen). The menus move to the right half in this fight (body.lkb),
+   the hero is drawn smaller, and the backdrop is grey mountains, so the tower towers. */
+const LK_SC=222/990,LK_CX=54,LK_Y={lk3:-2,lk2:Math.round(1+265*LK_SC)-3,lk1:Math.round(1+660*LK_SC)-3};
+setInterval(()=>{const on=typeof mode!=='undefined'&&mode==='battle'&&lkBattle();if(document.body.classList.contains('lkb')!==on)document.body.classList.toggle('lkb',on)},150);
 const lkBattle=()=>!!(typeof B!=='undefined'&&B&&B.en&&B.en.some(e=>ET[e.t]&&ET[e.t].lk));
 const lkTier=k=>B.en.find(e=>e.t==='lk'+k&&!e.dead&&e.hp>0);
 const lkShield=()=>!!(lkTier(1)||lkTier(2));
@@ -60,11 +63,11 @@ function lkVirtue(k){const v=LKV[k],e=lkTier(k);if(!e)return battleMenu();
 
 /* the island */
 MAPROWS.lk_wapi=['~~~~~~~~~~~~~~~~~~~~',
-  '~~~~~~#....#~~~~~~~~',
-  '~~~~~#......#~~~~~~~',
-  '~~~~#........#~~~~~~',
+  '~~~~~~~....~~~~~~~~~',
   '~~~~..........~~~~~~',
-  '~~~...........~~~~~~',
+  '~~~............~~~~~',
+  '~~~............~~~~~',
+  '~~~............~~~~~',
   '~~~...#....#...~~~~~',
   '~~~.............~~~~',
   '~~~~............~~~~',
@@ -73,12 +76,23 @@ MAPROWS.lk_wapi=['~~~~~~~~~~~~~~~~~~~~',
   '~~~~~~~~....~~~~~~~~',
   '~~~~~~~~~~~~~~~~~~~~'];
 MAPS.lk_wapi={region:'ngoyman',name:'Lan Kewün ñi wapi',g:{es:'La isla de la torre',en:'The island of the tower'},floor:'.',bg:'fjord',song:'ngoy',pal:'niebla',fog:1,edges:{},
-  rows:MAPROWS.lk_wapi,w:20,h:13,
-  ents:[{id:'lkboss',kind:'enemy',x:9,y:6,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',
+  rows:MAPROWS.lk_wapi,w:20,h:13,solid:new Set(['3,2','4,2','5,2','6,2','3,3','4,3','5,3','6,3','3,4','4,4','5,4','6,4','5,5','13,2','14,2','15,2','13,3','14,3','15,3','13,4','14,4','15,4','12,5','13,5','14,5','15,5','4,5']),deco:(c,cx,cy)=>lkPeaks(c,cx,cy),
+  ents:[{id:'lkboss',kind:'enemy',x:9,y:7,party:['lk1','lk2','lk3'],fixed:1,boss:1,flag:'lk_won',song:'lanKewun',bg:'mount',fog:1,
       pre:[N('La torre sube hasta perderse en las nubes. Está hecha de raíces, de gente gris enredada y de hilos que se deshacen. Nadie la construyó desde afuera.','The tower climbs until it is lost in the clouds. It is made of roots, of grey tangled people and of unravelling threads. Nobody built it from outside.'),
         L('','Wefi Lan Kewün!','¡Apareció Lan Kewün!','Lan Kewün appeared!')],
       post:()=>lkAfter()},
     {id:'lkback',kind:'npc',look:'kona',x:11,y:10,dir:'up',fixed:1,talk:()=>lkBoat(true),bub:['Wampo']}]};
+/* grey peaks on both sides of the island, so the tower has something to tower over */
+let LKPK=null;
+function lkPeaks(c,cx,cy){if(!LKPK){const [cv,g]=mk(20*T,6*T);
+    const peak=(x0,w,h,base,tone)=>{const top=base-h,mx=x0+w/2;g.fillStyle=tone[0];g.beginPath();g.moveTo(x0,base);g.lineTo(mx-w*.08,top+h*.06);g.lineTo(mx,top);g.lineTo(mx+w*.12,top+h*.1);g.lineTo(x0+w,base);g.closePath();g.fill();
+      g.fillStyle=tone[1];g.beginPath();g.moveTo(mx,top);g.lineTo(mx+w*.12,top+h*.1);g.lineTo(x0+w,base);g.lineTo(mx+w*.05,base);g.closePath();g.fill();   // shaded side
+      g.fillStyle='#d8dde4';g.beginPath();g.moveTo(mx,top);g.lineTo(mx-w*.1,top+h*.2);g.lineTo(mx-w*.02,top+h*.16);g.lineTo(mx+w*.06,top+h*.22);g.lineTo(mx+w*.12,top+h*.1);g.closePath();g.fill();   // snow
+      for(let k=0;k<5;k++){g.fillStyle='rgba(20,22,30,.35)';g.fillRect(Math.round(mx-w*.25+k*w*.12),Math.round(top+h*(.35+.1*(k%3))),2,Math.round(h*.25))}};
+    const A=['#5c6270','#3c414c'],Bt=['#4c515c','#30343d'];
+    peak(2*T,4*T,4.6*T,6*T,Bt);peak(3.4*T,3.6*T,5.6*T,6*T,A);peak(12.6*T,3.8*T,5.4*T,6*T,A);peak(14*T,3.6*T,4.4*T,6*T,Bt);
+    LKPK=cv}
+  c.drawImage(LKPK,-cx,VY-cy)}
 /* the boat from Ngoyman mapu, once the tower has risen */
 MAPS.ngoyman.ents.push({id:'lkboat',kind:'npc',look:'kona',x:3,y:9,dir:'right',fixed:1,req:'lk_risen',talk:()=>lkBoat(false),bub:['Wampo','Lan Kewün...']});
 function lkBoat(back){const en=S.gloss==='en';
@@ -112,5 +126,5 @@ function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('sw
   return ls}})();
 
 /* the Weichawe: fight it again once beaten */
-ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:'fjord',fog:1,o:{song:'lanKewun'}});
+ARENA.push({g:1,t:'lk1',party:['lk1','lk2','lk3'],nm:'Lan Kewün',f:'lk_won',bg:'mount',fog:1,o:{song:'lanKewun'}});
 (function(){const _an=arenaName;arenaName=function(a){return a&&a.nm?a.nm:_an.apply(this,arguments)}})();
