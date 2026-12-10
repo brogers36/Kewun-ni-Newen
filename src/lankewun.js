@@ -289,6 +289,7 @@ function lkStormDraw(c,front){const S0=B.lkStorm;if(!S0)return;
       const big=Math.random()<.45;setTimeout(()=>{if(B&&B.lkStorm){sfx('boom');if(big)B.shake=Math.max(B.shake||0,10)}},250+rnd(650));
       S0.next=frame+150+rnd(200)}
     if(S0.f2&&frame>=S0.f2){B.flash=Math.max(B.flash||0,7);S0.f2=0}   // the second flicker
+    if(B.lkRub&&typeof LK_RUB!=='undefined'&&LK_RUB.complete&&LK_RUB.naturalWidth){c.save();c.scale(-1,1);c.drawImage(LK_RUB,-(LK_CX+Math.round(LK_RUB.width/2)),LK_RUBY);c.restore()}
     const b=S0.bolt;if(b&&b.t<14){b.t++;const a=b.t<4?1:Math.max(0,1-(b.t-4)/10),line=(P,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
       c.save();c.lineJoin='round';line(b.pts,5,'rgba(150,180,255,'+(a*.35).toFixed(2)+')');line(b.pts,2,'rgba(220,235,255,'+a.toFixed(2)+')');line(b.pts,1,'rgba(255,255,255,'+a.toFixed(2)+')');
       if(b.br.length)line(b.br,1,'rgba(220,235,255,'+(a*.8).toFixed(2)+')');c.restore()}
@@ -320,6 +321,7 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
   if(B.lkSeq){const q=B.lkSeq;q.t++;
     if(q.t===18){B.shake=Math.max(B.shake||0,18);sfx('boom');B.flash=Math.max(B.flash||0,3)}   // frame 4 of the sheet: the slam
     if(q.t<LK_SEQN*LK_SEQF)return;
+    if(q.row===0)B.lkRub=1;   // Dec 9 (5, Brandon): keep the rubble pile
     B.lkSeq=null;for(const e of B.en)if(e.lkGone!=null)e.lkGone=frame-99;   // the fall is already drawn: place the tiers where the sheet leaves them
     for(const e of B.en){if(!ET[e.t]||!ET[e.t].lk||e.dead)continue;e.lkY=LK_Y[e.t]+B.en.filter(x=>x.t<e.t&&x.dead).reduce((s,x)=>s+(LK_H[x.t]||0),0);e.lkV=0}
     return}
