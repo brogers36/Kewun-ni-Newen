@@ -135,11 +135,35 @@ function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('sw
     N('«Tiene tres pisos, como el camino de quien aprende la lengua: abajo, We chillkatufe; en medio, Kiñeke kimün; arriba, Füta chillkatufe. Cada uno cae ante su propio nivel de mapudungun.»','"It has three tiers, like the road of anyone learning the language: below, We chillkatufe; in the middle, Kiñeke kimün; on top, Füta chillkatufe. Each one falls to its own level of Mapudungun."'),
     N('«Tus órdenes de siempre no alcanzan allá arriba: vas a necesitar todo lo que aprendiste. Recorre los cinco lof: en cada uno hay gente que te necesita, y gente que te hará practicar. Cuando los cinco hayan hecho su parte, un bote te espera en Ngoyman mapu.»','"Your usual commands will not reach up there: you will need everything you have learned. Go through all five lof: in each there are people who need you, and people who will make you practise. When all five have done their part, a boat waits for you in Ngoyman mapu."')],()=>{if(typeof qboxSync==='function')qboxSync()})}
 
+
+/* Dec 10 (Brandon): make it obvious who to talk to. lkTargets() lists, for every lof part still open, the people the player
+   needs next (a bobbing gold marker over them on the map, render.js) and lkStepText() says it in words for the Küdaw list.
+   When all five are done, the marker moves to the wampofe on the west shore of Ngoyman mapu. */
+function lkSteps(){const F=S.flags,T=[];if(!F.lk_risen||F.lk_won)return T;
+  const add=(m,ids,es,en)=>T.push({m,ids,es,en});
+  if(!F.lkq_laf){if(!F.lkl_n)add('lof',['lknawel'],'Lafkenche: habla con Nawel, el pescador de la caleta.','Lafkenche: talk to Nawel, the fisherman at the cove.');
+    else if(!F.lkl_a)add('lof',['lkayelen'],'Lafkenche: habla con Ayelen, la que remienda la red.','Lafkenche: talk to Ayelen, who is mending the net.');
+    else if(!F.lkl_r)add('lof',['lknawel'],'Lafkenche: vuelve con Nawel y cuéntale lo que dijo Ayelen.','Lafkenche: go back to Nawel and tell him what Ayelen said.');
+    else add('lof',['lknawel'],'Lafkenche: Nawel quiere ver lo que sabes antes de que vayas a la torre; habla con él.','Lafkenche: Nawel wants to see what you know before you go to the tower; talk to him.')}
+  if(!F.lkq_nag){if(!F.lkn_ask)add('n_lof',['lkpapay'],'Nagche: habla con la papay del trigo.','Nagche: talk to the papay with the wheat.');
+    else if(lkHN()<3)add('n_lof',[1,2,3].filter(k=>!F['lkh'+k]).map(k=>'lkh'+k),'Nagche: pide ayuda a los jóvenes que trabajan cerca ('+lkHN()+'/3).','Nagche: ask the young people working nearby for help ('+lkHN()+'/3).');
+    else add('n_lof',['lkpapay'],'Nagche: vuelve con la papay.','Nagche: go back to the papay.')}
+  if(!F.lkq_pew){if(!F.lkp_ask)add('p_lof',['lkkona'],'Pewenche: habla con el kona del lof.','Pewenche: talk to the kona of the lof.');
+    else if(!F.lkp_seen)add('p_lof',['lkkuku'],'Pewenche: visita a la kuku que vive arriba, apartada.','Pewenche: visit the kuku who lives up above, apart from the others.');
+    else add('p_lof',['lkkona'],'Pewenche: vuelve con el kona.','Pewenche: go back to the kona.')}
+  if(!F.lkq_wil)add('w_lof',['lkweche'],'Williche: habla con la joven que escucha a los mayores.','Williche: talk to the young woman listening to the elders.');
+  if(!F.lkq_puel){if(!F.lke_ask)add('e_lof',['lkulfe'],'Puelmapu: habla con la ülkantufe, la que canta sola.','Puelmapu: talk to the ülkantufe, who sings alone.');
+    else if(lkSN()<3)add('e_lof',[1,2,3].filter(k=>!F['lks'+k]).map(k=>'lks'+k),'Puelmapu: busca a los tres que todavía saben los cantos ('+lkSN()+'/3).','Puelmapu: find the three who still know the songs ('+lkSN()+'/3).');
+    else add('e_lof',['lkulfe'],'Puelmapu: vuelve con la ülkantufe.','Puelmapu: go back to the ülkantufe.')}
+  if(!T.length)add('ngoyman',['lkboat'],'El wampofe te espera con su bote en la orilla oeste (izquierda) de Ngoyman mapu.','The wampofe is waiting with his boat on the west (left) shore of Ngoyman mapu.');
+  return T}
+function lkMarked(map,id){for(const t of lkSteps())if(t.m===map&&t.ids.includes(id))return true;return false}
+
 /* Küdaw */
 (function(){const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=S.flags;
   if(F.lk_risen&&!F.lk_won){const n=lkLofsDone(),NM={lafkenche:'Lafkenche',nagche:'Nagche',pewenche:'Pewenche',williche:'Williche',puelmapu:'Puelmapu'},left=LK_LOFS.filter(([f])=>!F[f]).map(([,r])=>NM[r]).join(', '),
-      es=n<5?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Recorre los cinco lof: cada uno tiene su parte en derribarla ('+n+'/5; faltan: '+left+').':'Los cinco lof hicieron su parte. Toma el bote en Ngoyman mapu y cruza a la torre.',
-      en=n<5?'A tower rose on the island between Ngoyman mapu and the coast. Go through all five lof: each has its part in bringing it down ('+n+'/5; still to go: '+left+').':'All five lof have done their part. Take the boat in Ngoyman mapu and cross to the tower.';
+      st=lkSteps(),es=n<5?'Una torre se alzó en la isla entre Ngoyman mapu y la costa. Cada lof tiene su parte en derribarla ('+n+'/5). '+st.map(t=>t.es).join(' '):'Los cinco lof hicieron su parte. '+st.map(t=>t.es).join(' '),
+      en=n<5?'A tower rose on the island between Ngoyman mapu and the coast. Each lof has its part in bringing it down ('+n+'/5). '+st.map(t=>t.en).join(' '):'All five lof have done their part. '+st.map(t=>t.en).join(' ');
     QL.unshift({t:'Lan Kewün',done:false,es,en});ls.unshift(L('','▶ Lan Kewün',es,en))}
   return ls}})();
 
@@ -158,7 +182,8 @@ function lkDrill(k,flag,post){lkAsk(lkPick(k,3,new Set()),'Lan Kewün (práctica
   if(!ok)return say([N('«Todavía no. Repasa y vuelve a hablarme cuando quieras.»','"Not yet. Review, and come back to talk to me whenever you like."')]);
   lkSet(flag);sfx('lvl');say(post.concat(lkPartDone()))})}
 const lkSet=f=>{S.flags[f]=1;persist();if(typeof qboxSync==='function')qboxSync()};
-function lkPartDone(f){return [N('Tu parte en este lof está hecha. ('+(lkLofsDone())+'/5)','Your part in this lof is done. ('+(lkLofsDone())+'/5)')]}
+function lkPartDone(f){const n=lkLofsDone();return [N('Tu parte en este lof está hecha. ('+n+'/5)','Your part in this lof is done. ('+n+'/5)')].concat(n<5?[]:[
+  N('¡Los cinco lof hicieron su parte! El wampofe te espera con su bote en Ngoyman mapu, en la orilla oeste (a la izquierda). Desde allí se cruza a la torre.','All five lof have done their part! The wampofe is waiting with his boat in Ngoyman mapu, on the west shore (to the left). From there you cross to the tower.')])}
 
 /* Lafkenche: envy between two fishers, then a beginner drill */
 MAPS.lof.ents.push({id:'lknawel',kind:'npc',look:'fisher',x:27,y:7,dir:'left',fixed:1,req:'lk_risen',talk:()=>lkNawel(),bub:['...']},
