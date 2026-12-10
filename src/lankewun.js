@@ -155,7 +155,15 @@ function lkAfter(){S.flags.lk_won=1;persist();
 /* the tower rises: the next time you reach a lof after the ending */
 (function(){const _um=updateMap;updateMap=function(){_um.apply(this,arguments);
   if(!S||!S.flags||mode!=='map'||active||S.flags.lk_risen||!S.flags.won||!(LK_LIVE||S.flags.lk_on))return;
-  if(!LOFIDS.includes(CUR))return;lkRise()}})();
+  if(!LOFIDS.includes(CUR))return;
+  /* Dec 10 (Brandon): the tower only rises once every boss in the game has fallen: the 6 of the main story, the 8 secret
+     wekufü and the 5 of the secret areas (Santiago and Münche lafken), 19 in all (the Weichawe list, arena.js ARENA) */
+  const AB=typeof ARENA!=='undefined'?ARENA.filter(a=>!/^lk/.test(a.t)):[],nb=AB.filter(a=>S.flags[a.f]).length,tb=AB.length||19;
+  if(nb<tb){if((S.flags.lk_hint|0)<nb&&!(S.flags.lk_hint>0)){S.flags.lk_hint=nb;persist();
+      say([N('Por un momento el mar se queda quieto, como si algo bajo el agua contuviera la respiración... y luego nada.','For a moment the sea goes still, as if something under the water were holding its breath... and then nothing.'),
+        N('Dicen los mayores que hay algo dormido que solo despierta cuando han caído todos los wekufü de Wallmapu, también los secretos y los de los lugares escondidos.','The elders say something sleeps that only wakes when every wekufü of Wallmapu has fallen, the secret ones and those of the hidden places too.'),N('Wekufü: '+nb+' / '+tb,'Wekufü: '+nb+' / '+tb)])}
+    return}
+  lkRise()}})();
 function lkRise(){S.flags.lk_risen=1;persist();sfx('enc');setTimeout(()=>sfx('swirl'),400);
   say([N('La tierra tiembla bajo el lof. Lejos, sobre el mar, entre Ngoyman mapu y la costa, algo enorme se levanta entre la niebla.','The ground shakes under the lof. Far away over the sea, between Ngoyman mapu and the coast, something enormous rises through the fog.'),
     L('Kuku','Fey ta Lan Kewün.','Esa es Lan Kewün.','That is Lan Kewün.'),
