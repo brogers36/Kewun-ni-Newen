@@ -843,3 +843,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ (Dec 9, Brandon) Contra Langümkewünfe el personaje se para más atrás (y el menú se corre un poco a la derecha para dejarle lugar).
 - ✓ (Dec 9) Langümkewünfe: nueva animación en pelea mirando al personaje (tres cuartos) y animación de derrota de Brandon (6 cuadros; los cuadros 7-8 eran solo bruma y se reemplazaron por un desvanecido).
 - ✓/⚠ (Dec 9, Brandon) Al ganar una pelea: «¡Los wekufü se van!» → «Wewaymi!» (¡Venciste!), en la forma que escribió Brandon. Duda para revisar: con la regla de las terminaciones y→i (-imi) quedaría «Wewaimi»; y si el sentido es pasado («venciste»), ¿«Wewimi»? (-a- es futuro).
+- ✓ (Dec 9, Brandon) «Wewaimi!» (¡Venciste!) queda así, con -imi.
