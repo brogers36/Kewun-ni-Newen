@@ -865,7 +865,7 @@ function renderBattle(){
   });
   if(!B.ngenA){
     const lkS=typeof lkBattle==='function'&&lkBattle(),hsc=lkS?1.15:2,hb=0;   // feet stay planted (no idle bob); smaller against Lan Kewün's tower
-    let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:116):(window.FILM_HX?LW-FILM_HX:LW-52),hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
+    let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:LK_HXT):(window.FILM_HX?LW-FILM_HX:LW-52),hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;

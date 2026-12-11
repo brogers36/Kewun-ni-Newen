@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='02d71a1-202612102329'</script>
+<script>window.KEWUN_BUILD='23d7449-202612102333'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='02d71a1-202612102329';
+window.KEWUN_BUILD='23d7449-202612102333';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -9098,7 +9098,7 @@ function renderBattle(){
   });
   if(!B.ngenA){
     const lkS=typeof lkBattle==='function'&&lkBattle(),hsc=lkS?1.15:2,hb=0;   // feet stay planted (no idle bob); smaller against Lan Kewün's tower
-    let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:116):(window.FILM_HX?LW-FILM_HX:LW-52),hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
+    let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:LK_HXT):(window.FILM_HX?LW-FILM_HX:LW-52),hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
@@ -11995,7 +11995,7 @@ function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;
       B.lkShield?'Her words crash against your word shield and come apart. The shield has one charge left.':'Her words crash against your word shield and come apart. The shield goes out.');
     l.fx=()=>{sfx('shatter');B.flash=Math.max(B.flash||0,6);pop(LK_HX4+8,LH-70,en?'Blocked!':__pt('¡Bloqueado!'),'#a0e8ff')};return say([l],next)}let k;do{k=LK_CURSES[rnd(LK_CURSES.length)]}while(k===B.lkLastCurse||(tower&&k==='steal')||(B.lkHeroStun&&k==='tralkantu'));B.lkLastCurse=k;
   const mh=maxHP(),hurt=f=>{let d=Math.max(1,Math.round(mh*f*(S.hm?1.25:1)));d=Math.min(d,Math.max(0,S.hp-1));S.hp-=d;return d};
-  const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:116)+8,b:LH-30,fire:false,snow:false}];
+  const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:LK_HXT)+8,b:LH-30,fire:false,snow:false}];
   const hitFx=d=>()=>{pop(60,30,'-'+d,'#ff6050');B.shake=Math.max(B.shake||0,6)};
   if(k==='steal'){const n=Math.min(S.sp||0,S.hm?3:2);
     if(!n){const d=hurt(.08);const l0=N(__pt('Langümkewünfe estira la mano hacia ti buscando tu newen... no encuentra nada y te arranca fuerzas.'),'Langümkewünfe reaches for your newen... finds none, and tears at your strength instead.');l0.fx=hitFx(d);return say([l0],next)}
@@ -12340,6 +12340,7 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
 /* Dec 9 (7, Brandon): when the last tier falls the fight is not over. A dust cloud swallows everything, the crowned figure
    floats out of it, her lantern bursts, and she becomes Langümkewünfe (Brandon's name), who falls only to everything the
    player has learned: each answer to her is three questions in a row, one of each level, mixed. */
+const LK_HXT=128;   /* Dec 10 (Brandon): and during the tower too (was 116) */
 const LK_HX4=180;   /* Dec 10 (Brandon): against her final forms the hero stands further right (was 140, then 168) */
 const LK_F2DX=28;   /* and Füta Langümkewünfe stands further right, so her far arm is not cut off by the edge */
 const LK_FCX=64,LK_FTOP=Math.round(LH-6-270*.65);LK_Y.lk4=LK_FTOP+1;LK_CXT.lk4=LK_FCX-83+82;   // where the idle sprite sits inside the 166x187 frame
