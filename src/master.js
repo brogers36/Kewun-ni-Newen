@@ -148,6 +148,7 @@ function mMenu(){
     {m:en?'Learn every word':'Aprender todas las palabras',g:en?'All verb roots, for testing any fight':'Todas las raíces verbales, para probar cualquier pelea',v:'roots'},
     {m:'Lawentuwün',g:en?'Learn the self-heal word (resets its uses)':'Aprender la palabra de autocuración (reinicia sus usos)',v:'laww'},
     {m:(en?'Battles: ':'Peleas: ')+(MNOENC?(en?'off':'no'):(en?'on':'sí')),g:en?'Off: only minibosses and bosses fight':'No: solo pelean minijefes y jefes',v:'enc'},
+    {m:(en?'Long fights (trial): ':'Peleas largas (prueba): ')+(LONGF?(en?'on':'sí'):(en?'off':'no')),g:en?'Ordinary wekufü have more newen (×1.5 Lafkenche, ×1.8 Nagche, ×2.2 after), normal bite. Only this copy':'Wekufü comunes con más newen (×1,5 Lafkenche, ×1,8 Nagche, ×2,2 después) y golpe normal. Solo en esta copia',v:'lf'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
@@ -157,6 +158,7 @@ function mMenu(){
     if(v==='laww'){S.flags.lawW=1;S.lawuses=0;sfx('lvl');persist();return mMenu()}
     if(v==='roots'){for(const r of Object.keys(ROOTS))if(!S.roots.includes(r))S.roots.push(r);sfx('lvl');persist();return mMenu()}
     if(v==='enc'){MNOENC=!MNOENC;return mMenu()}
+    if(v==='lf'){LONGF=!LONGF;sfx('pick');return mMenu()}
   },true);
 }
 (function(){
