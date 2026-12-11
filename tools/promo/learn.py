@@ -102,7 +102,7 @@ SC.append((108, s4, lambda i: [((W / 2, 250), '3', F(120), RED, ease(i / 8), 'mm
                                ((W / 2, 1530), '-mu', F(84), GOLD, ease((i - 36) / 10), 'mm'), ((W / 2, 1630), '«a dos»', F(52), CREAM, ease((i - 42) / 10), 'mm')], 'small'))
 # 5 · the word is the attack
 def s5(i):
-    return bat(188 + min(i, 36)) if i < 60 else bat(226 + min(i - 60, 30))
+    return bat(188 + min(i, 36)) if i < 60 else bat(226 + min(i - 60, 5))
 SC.append((144, s5, lambda i: [((W / 2, 290), 'amutumu!', F(118), GOLD, ease(i / 6), 'mm'), ((W / 2, 420), '¡Váyanse, ustedes dos!', F(52), CREAM, ease((i - 8) / 10), 'mm'),
                                ((W / 2, 1540), 'Cada palabra bien armada', F(52), CREAM, ease((i - 55) / 10), 'mm'),
                                ((W / 2, 1620), 'es tu ataque.', F(52), CREAM, ease((i - 60) / 10), 'mm')], 'small'))
