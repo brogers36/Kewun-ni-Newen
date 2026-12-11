@@ -43,7 +43,7 @@ def intro(i):
 SC.append((fb(4), intro))
 # explore: bars 4-12, one map shot per bar, captions every two bars
 MAPS = ['m_A', 'm_C', 'm_E', 'm_G', 'm_N', 'm_P', 'm_feria', 'm_dark']
-CAPS = [['EXPLORA WALLMAPU'], ['APRENDE PALABRAS', 'QUE ABREN CAMINOS'], ['DESCUBRE LUGARES', 'SECRETOS'], ['SANTIAGO', 'MÜNCHE LAFKEN']]
+CAPS = [['EXPLORA WALLMAPU'], ['APRENDE Y ARMA PALABRAS', 'QUE ABREN CAMINOS'], ['DESCUBRE LUGARES', 'SECRETOS'], ['SANTIAGO', 'MÜNCHE LAFKEN']]
 def explore(i):
     b = min(i // fb(1), 7); j = i - b * fb(1); nm = MAPS[b]
     img = capshot(nm, j + 6, 1.0, 1.08, fb(1), .6 * (1 if b % 2 else -1))
