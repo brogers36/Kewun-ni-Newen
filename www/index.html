@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='c7f2a51-202612111109'</script>
+<script>window.KEWUN_BUILD='b857865-202612111203'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='c7f2a51-202612111109';
+window.KEWUN_BUILD='b857865-202612111203';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -219,6 +219,7 @@ body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{le
           <button class="hero" id="hA"><canvas width="32" height="48"></canvas><span>Ayelen</span></button>
           <button class="hero" id="hL"><canvas width="32" height="48"></canvas><span>Llanka</span></button>
           <button class="hero" id="hK"><canvas width="32" height="48"></canvas><span>Kallfürüngi</span></button>
+          <button class="hero" id="hN" style="display:none"><canvas width="32" height="48"></canvas><span>Lienkura</span></button>
         </div>
         <div class="row">
           <button id="bNew" data-es="Llitun · Nuevo juego" data-en="Llitun · New game">Llitun · Nuevo juego</button>
@@ -1142,7 +1143,9 @@ function atk(){return Math.max(1,S.baseAtk+(S.gear.newenwino?6:3*(+S.gear.futraw
 function def(){return Math.max(0,S.baseDef+2*(+S.gear.makun||0)+(S.gear.trarilongko?3:0)-(S.kutran?2:0))}
 function xpNeed(){return 10+S.lvl*10}
 /* the four heroes you can play: two women and two men, each with their own skin, clothes and battle sprite */
-const HEROES={millaray:{name:'Millaray',fem:1},ayelen:{name:'Ayelen',fem:1},llanka:{name:'Llanka',fem:0},kallfurungi:{name:'Kallfürüngi',fem:0}};
+const HEROES={millaray:{name:'Millaray',fem:1},ayelen:{name:'Ayelen',fem:1},llanka:{name:'Llanka',fem:0},kallfurungi:{name:'Kallfürüngi',fem:0},
+  lienkura:{name:'Lienkura',fem:1,proxy:'ayelen'}};   /* Dec 11 (Brandon): a fifth hero. Until her own art exists she borrows Ayelen's drawings (proxy) and only the master copy offers her (LIEN_LIVE) */
+const LIEN_LIVE=false;
 function newState(hero){if(!HEROES[hero])hero='llanka';const fem=!!HEROES[hero].fem;return{hero,fem,name:HEROES[hero].name,gloss:LANG,map:'rupu',x:1,y:6,hp:24,baseMax:24,baseAtk:5,baseDef:1,lvl:1,xp:0,gold:0,
   items:{kulon:2,diwen:0,kofke:0,lawen:0,mate:0},gear:{},roots:['amutu'],runes:[],flags:{},piwke:0,keys:0,sp:0,curse:0,hints:true,
   pw:{speed:0,pewen:0,gold:0},save:{map:'rupu',x:1,y:6}}}
@@ -1157,7 +1160,8 @@ function heroState(src,hero){const s=newState(hero||src.hero||'llanka');   // we
   s.items=Object.assign(s.items,src.items||{});s.gear=Object.assign({},src.gear||{});s.hm=(src.hm||0)+1;
   s.hp=s.baseMax+(s.gear.trariwe?4:0);s.hmDef0=null;return s}
 function heroHurt(){const d=Math.max(1,Math.round(maxHP()*.1));S.hp=Math.max(1,S.hp-d);sfx('bad');return d}
-const heroLook=()=>HEROES[S.hero]?S.hero:'llanka';
+const heroArt=h=>(HEROES[h]&&HEROES[h].proxy&&!(typeof GEMD!=='undefined'&&GEMD.pc&&GEMD.pc[h]))?HEROES[h].proxy:h;   /* a hero whose drawings are not in yet shows her stand-in's */
+const heroLook=()=>heroArt(HEROES[S.hero]?S.hero:'llanka');
 
 /* ---------- verbs ---------- */
 const ROOTS={
@@ -1363,6 +1367,7 @@ const LOOKS={
   millaray:{t:'F',r:'#2a64c8',c:'#8a2458',fixedSkin:1},
   ayelen:{t:'F',fixedSkin:1,c:'#2a2634',C:'#18151f',r:'#c83030',s:'#b47446',S:'#80492a',q:'#c4865a'},          // black küpam, red trariwe, darker skin than Millaray
   kallfurungi:{t:'M',fixedSkin:1,p:'#3e3c46',P:'#26252c',b:'#5a3ab8',B:'#c8b8ff',r:'#5a3ab8',w:'#e8e2f0',s:'#94603a',S:'#643820',q:'#a6704a'},   // charcoal makuñ, kallfü (violet-blue) trarilonko, darker skin than Llanka
+  lienkura:{t:'F',fixedSkin:1,c:'#1c2a4a',C:'#101a30',r:'#2f8d6a',b:'#b8c0cc',B:'#eef2f6',s:'#a86a40',S:'#784626',q:'#bc7c52'},   // Dec 11: navy küpam, green trariwe, silver (lien) trarilonko and trapelakucha
   kuku:{t:'F',fixedSkin:1,h:'#c8c8d0',H:'#f4f4fa',s:'#d09868',S:'#a87048',c:'#4a2a5a',C:'#2e1a3a',r:'#c03030'},
   lonko:{t:'M',p:'#6a2818',P:'#481408',w:'#f0dca0',r:'#202020',b:'#c82828'},
   seller:{t:'M',p:'#9a6a30',P:'#6e4a1c',b:'#2f8d4a',r:'#2f8d4a',s:'#d8986a'},
@@ -10860,9 +10865,9 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
    ====================================================================== */
 const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
 let EPU_STYLE='paint';   // 'paint': the four animated paintings (in the game); 'layers': option 2, the scene built from separate pieces (for comparison)
-const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&S.hero]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
+const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&heroLook()]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
 function epuScene(cb){if((EPU_STYLE==='layers'||(S&&S.flags&&S.flags.epu_opt2))&&B&&eplReady()){const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;B.epuSc={t:0,cb,lay:1,pt:[]};B.epuLaid=1;if(typeof ngenWake==='function')ngenWake();return}
-  if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&S.hero]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
+  if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&heroLook()]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
 function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;if(s.lay&&s.sp)B.epuLay={ang:s.sp.angF,dep:18,cr:s.sp.cr};B.epuSc=null;s.cb()}
@@ -10878,7 +10883,7 @@ function epuFog(){if(EPU_FOG)return EPU_FOG;const W=LW*2,[cv,g]=mk(W,LH);let sd=
 (function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const s=B&&B.epuSc;if(!s)return r;
   if(s.lay){drawEpuLayers(lx,s);OV=[];if(s.t>=EPL_TOT)epuSceneEnd();return r}
   const c=lx,t=s.t++;let i=0,t0=0;while(i<3&&t>=t0+EPU_T[i]){t0+=EPU_T[i];i++}
-  const u=t-t0,fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1,FX=EPU_FX[S&&S.hero]||EPU_FX.llanka;
+  const u=t-t0,fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1,FX=EPU_FX[S&&heroLook()]||EPU_FX.llanka;
   const geo=im=>{const k=LH/im.naturalHeight;return{w:im.naturalWidth*k,x0:Math.round((LW-im.naturalWidth*k)/2)}};
   let shx=0,shy=0;const shk=(amp,len)=>{if(u<len){const q=amp*(1-u/len);shx=Math.round((Math.random()-.5)*2*q);shy=Math.round((Math.random()-.5)*2*q)}};
   if(i===1)shk(2.5,20);if(i===3)shk(4,16);
@@ -10919,7 +10924,7 @@ const _epuPB=pressB;pressB=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=
    the spear flies across the screen with a golden trail into the giant; flash, shake, sparks; the hero stands firm.
    ====================================================================== */
 const EPL_TOT=300;
-function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&S.hero]||I.hero.llanka,HD=EPL.hero[S&&S.hero]||EPL.hero.llanka;
+function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&heroLook()]||I.hero.llanka,HD=EPL.hero[S&&heroLook()]||EPL.hero.llanka;
   const w=Math.round(LH*EPL.bg.w/EPL.bg.h),x0=Math.round((LW-w)/2),X=n=>x0+n*w,Y=n=>n*LH,GY=Math.round(Y(.82));
   const ease=q=>q<0?0:q>1?1:q*q*(3-2*q),fin=t>EPL_TOT-16?Math.max(0,(EPL_TOT-t)/16):1,fin0=Math.min(1,t/12);
   let shx=0,shy=0;const shk=(a,t0,len)=>{if(t>=t0&&t<t0+len){const q=a*(1-(t-t0)/len);shx+=Math.round((Math.random()-.5)*2*q);shy+=Math.round((Math.random()-.5)*2*q)}};
@@ -12918,7 +12923,8 @@ try{const g=localStorage.getItem('kw_gloss');if(g==='es'||g==='en'||g==='pt'){LA
 $('bMus').onclick=()=>toggleMute();
 $('bGfx').onclick=()=>{gemSet(!GEM_ON);gfxLabel();sfx('ok')};gfxLabel();
 musLabel();
-const HEROBTN=[['hM','millaray'],['hA','ayelen'],['hL','llanka'],['hK','kallfurungi']];
+const HEROBTN=[['hM','millaray'],['hA','ayelen'],['hL','llanka'],['hK','kallfurungi'],['hN','lienkura']];
+if(LIEN_LIVE||window.KEWUN_MASTER)$('hN').style.display='';   /* Dec 11: Lienkura shows once her art is in (master copy: always) */
 for(const [id,lk] of HEROBTN){const cvs=$(id).querySelector('canvas'),c=cvs.getContext('2d');c.imageSmoothingEnabled=false;
   let t=0;setInterval(()=>{t++;c.clearRect(0,0,32,48);const fr=HERO===lk?Math.floor(t)%4:0;
     if(GEM_ON&&GEM_READY&&GEMI.ttl[lk]){const s=GEMI.ttl[lk][fr];c.drawImage(s,Math.round((32-s.width)/2),48-s.height-1)}   /* drawn 1:1 at title size, so every pixel stays square */
