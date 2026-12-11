@@ -21,7 +21,8 @@ function wxTick(){const key=wxKey(),w=wxNow();
   if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;WXS.key=key;WXS.last=w;
     if(w&&(changed||!S.flags['wxs_'+key+w])){S.flags['wxs_'+key+w]=1;S.flags.wx_book=1;WXS.txt=WXL[w];WXS.toast=150}
     if(typeof playAmb==='function'&&mode==='map')playAmb(wxAmbKey())}
-  if(WXS.toast>0)WXS.toast--}
+  if(WXS.toast>0&&!wxBannerUp())WXS.toast--}   /* Dec 11: the weather toast waits while a place-name or book banner is up (they used to overlap) */
+function wxBannerUp(){return typeof banner!=='undefined'&&banner&&banner.style.display==='block'}
 function wxSpawn(){const w=wxNow(),t=w&&WXE[w];if(!t||!ET[t]||!ents.some(e=>e.kind==='enemy'))return;if(ET[t].fly&&!S.roots.includes('nagtu'))return;
   for(let k=0;k<60;k++){const x=1+rnd(M.w-2),y=1+rnd(M.h-2);if(!WALK.has(grid[y][x])||Math.abs(x-P.x)+Math.abs(y-P.y)<6||ents.some(e=>e.x===x&&e.y===y))continue;
     ents.push({kind:'enemy',x,y,fx:x,fy:y,ox:x,oy:y,party:t==='chonchon'?['chonchon','chonchon']:[t],cd:30+rnd(60),dir:'down',pi:0,wait:0,bt:rnd(400),wx:1});return}}
@@ -38,7 +39,7 @@ function drawWxMap(c,w,ox,oy,W,H){
     const g=dRad(0,0,10,0,0,60);g.addColorStop(0,'rgba(20,24,40,.16)');g.addColorStop(1,'rgba(20,24,40,0)');c.save();c.translate(Math.round(cx-70),Math.round(cy-40));c.scale(1,.6);g.fill(c,-60,-60,140,140);c.restore()}}
   if(w==='mawun'||w==='tromu'){c.fillStyle=w==='mawun'?'rgba(30,40,60,.10)':'rgba(30,36,52,.06)';c.fillRect(0,VY,W,H)}
   if(w==='pire'){c.fillStyle='rgba(220,230,250,.06)';c.fillRect(0,VY,W,H)}
-  if(WXS.toast>0&&WXS.txt){const a=Math.min(1,WXS.toast/30),t2=WXS.txt,y=VY+52;
+  if(WXS.toast>0&&WXS.txt&&!wxBannerUp()){const a=Math.min(1,WXS.toast/30),t2=WXS.txt,y=VY+52;
     OV.push(()=>{ctx.save();ctx.globalAlpha=a*.55;ctx.fillStyle='#0c0a14';ctx.fillRect((LW/2-50)*2,(y-15)*2,200,62);ctx.globalAlpha=a;txt(t2[0],LW/2,y,'#ffffff',18,'center');txt(S.gloss==='en'?t2[2]:t2[1],LW/2,y+11,'#d4f0e2',12,'center');ctx.restore()})}
 }
 /* battle: over the painted backdrop */
