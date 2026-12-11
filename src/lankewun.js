@@ -519,7 +519,16 @@ function lkForm2(e){e.stag=0;active=null;if(typeof menu!=='undefined')menu.style
 /* Dec 10 (5, Brandon): from Langümkewünfe to Füta Langümkewünfe. She shudders and comes apart into stone; the stones of the
    fallen tower fly in from all sides and gather round her mask; bronze woven rings close in spinning; the shell takes form
    (her figure fades out, Brandon's art of the new form fades in) and her four moons flare out into orbit. Drawn by the game. */
-function lkRingStep(c){const q=B&&B.lkRing;if(!q)return;const e=q.e;q.t++;const t=q.t,T=130;
+const LK_RINGI=typeof LK_RINGA!=='undefined'?(()=>{const i=new Image();i.src=LK_RINGA.src;return i})():null;
+function lkRingStep(c){const q=B&&B.lkRing;if(!q)return;const e=q.e;
+  /* Dec 10 (6, Brandon): his drawn frames (as seen on screen, so not mirrored); the cell slides from where she floated to where
+     the new form will stand, and the last frame lands exactly on it */
+  if(LK_RINGI&&LK_RINGI.complete&&LK_RINGI.naturalWidth){const A=LK_RINGA,F=16;q.t++;const t=q.t,i=Math.min(A.n-1,Math.floor(t/F)),
+      x0=LK_CXT.lk4,x2=x0+(typeof LK_F2DX!=='undefined'?LK_F2DX:0),cx=x0+(x2-x0)*i/(A.n-1),y=e.lkY!=null?Math.round(e.lkY):LK_Y.lk4;
+    c.save();c.imageSmoothingEnabled=false;c.drawImage(LK_RINGI,i*A.fw,0,A.fw,A.fh,Math.round(cx-A.w/2-A.ox),Math.round(y+3-A.oy),A.fw,A.fh);c.restore();
+    if(t%F===1){const sd=['shatter','shatter','swirl','swirl','cast','boom','cast'][i];sfx(sd);if(i===5)B.shake=10;if(i===6)B.flash=Math.max(B.flash||0,5)}
+    if(t>=A.n*F+10){B.lkRing=null;q.done()}return}
+  q.t++;const t=q.t,T=130;
   const A1=LK_ART[1]&&LK_ART[1].idl&&LK_ART[1].idl[0],A2=LK_ART[2]&&LK_ART[2].en;if(!LK_ART[2])lkArt(1);
   const x1=LK_CXT.lk4,y1=e.lkY!=null?Math.round(e.lkY):LK_Y.lk4,cx=x1+(typeof LK_F2DX!=='undefined'?LK_F2DX*t/T:0),cy=y1+86;
   const fade=k=>Math.max(0,Math.min(1,k));c.save();c.scale(-1,1);c.imageSmoothingEnabled=false;
