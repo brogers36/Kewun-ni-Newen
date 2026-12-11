@@ -132,7 +132,7 @@ function renderTrue(){const q=TCUT,t=++q.t,c=lx;
   caLetterbox(c,t+30)}
 function endTrue(){const q=TCUT;TCUT=null;$('ui').classList.remove('cutm');dlg.style.display='none';active=null;
   playCredits(()=>{mode='map';AU.name=null;loadMap(q.m,q.x,q.y,true);showBanner(M.name,G(M.g));
-    setTimeout(()=>{if(!active)say([N('Chaltu may por jugar Kewün Newen.','Chaltu may for playing Kewün Newen.'),L('','Küpalelu dewma epulechi troy "Kuifi Mapu" pingey...','¡Ya se viene el segundo capítulo: "Kuifi Mapu"!','The second chapter is coming: "Kuifi Mapu"!')])},400)})}
+    setTimeout(()=>{if(!active)say([N('Chaltu may por jugar Kewün Newen.','Chaltu may for playing Kewün Newen.'),L('','Küpalelu dewma epulechi troy "Kuyfi Mapu" pingey...','¡Ya se viene el segundo capítulo: "Kuyfi Mapu"!','The second chapter is coming: "Kuyfi Mapu"!')])},400)})}
 
 /* Dec 10 (Brandon): once the five hidden evils (sb1-sb5) have fallen, the Epunamun calls the player himself, as a voice from
    nowhere, and says where to find him (Ngoyman mapu, by the carved stone), whether or not Ngoymatulfe has been beaten yet.
