@@ -10,9 +10,9 @@ function epuLook(){const h=heroLook();return (typeof EPU_ART!=='undefined'&&EPU_
 function epuCracks(){return [...Array(7)].map((_,k)=>{const a0=k/7*6.28+Math.random()*.5;let x=0,y=0;const pts=[[0,0]];for(let j=0;j<4;j++){x+=Math.cos(a0+(Math.random()-.5)*.9)*(3+Math.random()*4);y+=Math.sin(a0+(Math.random()-.5)*.9)*(3+Math.random()*4);pts.push([x,y])}return pts})}
 function epuSpear(e,d){if(!B)return;
   if(B.epuLay){B.spear={e,d,t:0,hit:0,lay:B.epuLay,g0:99};epuSpearHit(1);return}   // option 2: the scene already threw it; it stays where the scene left it
-  B.spear={e,d,t:0,hit:0,lay:{ang:-2.96,dep:18,cr:epuCracks(),fly:1},g0:0}}   // option 1 (Dec 6): after the paintings the spear flies in from his side and sinks into the same spot on the chest   // after the layered scene the spear is already in: it stays where the scene left it
+  B.spear={e,d,t:0,hit:0,lay:{ang:2.92,dep:18,cr:epuCracks(),fly:1},g0:0}}   // option 1 (Dec 6): after the paintings the spear flies in from his side and sinks into the same spot on the chest   // after the layered scene the spear is already in: it stays where the scene left it
 function epuSpearHit(quiet){const sp=B&&B.spear;if(!sp||sp.hit)return;sp.hit=1;const e=sp.e;e.hp=Math.max(1,e.hp-sp.d);e.hit=16;
-  if(!quiet){B.flash=16;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90)}const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
+  if(!quiet){B.flash=7;B.shake=14;sfx('hit');setTimeout(()=>sfx('cast'),90)}const p=epos(e);B.pops.push({x:p.x,y:p.y-14,txt:'-'+sp.d,col:'#ffd27a',t:60})}
 /* a spear lying along +x with its point at (0,0) and its butt at (-len,0) */
 function drawSpear(c,x,y,ang,al,len){len=len||70;c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(ang);if(Math.cos(ang)<0)c.scale(1,-1);
   c.fillStyle='#2a160a';c.fillRect(-len,-2,len-16,4);c.fillStyle='#7a4a22';c.fillRect(-len,-1,len-16,2);c.fillStyle='#b07a40';c.fillRect(-len,-1,len-16,1);
@@ -191,15 +191,26 @@ function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&epuLook()]||I.h
    The spear quivers and fades after about two seconds; the wound (a dark hole and glowing cracks) stays on the giant
    for the rest of the battle, and goes away only when it is defeated. */
 function drawLaySpear(c,sp){if(typeof EPL_IMG==='undefined')return;const e=sp.e,cv=e._cvs;if(!cv||e.dead||B.defA||!B.en.includes(e))return;sp.t++;
-  const L=sp.lay,FT=14,tx=e._cx+Math.ceil(cv.width/2)-EPU_WX,ty=e._y+(e._ly||0)+EPU_WY,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),ca=Math.cos(L.ang),sa=Math.sin(L.ang);
+  const L=sp.lay,FT=12,tx=e._cx+Math.ceil(cv.width/2)-EPU_WX,ty=e._y+(e._ly||0)+EPU_WY,SK=.7,w=Math.round(EPL.spear.w*SK),h=Math.round(EPL.spear.h*SK),ca=Math.cos(L.ang),sa=Math.sin(L.ang);
   const k=L.fly?sp.t-FT:sp.t+40;sp.k=k;   // frames since the spear went in (option 2: it went in during the scene)
-  if(k>=0)e.wnd=sp;   // from here the wound and the spear are part of the sprite (woundCanvas)
+  if(k>=-1)e.wnd=sp;   // one frame early, so the lodged spear is already drawn when the flying one arrives   // from here the wound and the spear are part of the sprite (woundCanvas)
   if(L.fly&&k===0){epuSpearHit();for(let i=0;i<16;i++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=.8+Math.random()*1.6;B.parts.push({x:tx,y:ty,vx:Math.cos(a)*v+.4,vy:Math.sin(a)*v,t:34+rnd(16),col:['#b8ab90','#8e826c','#d8ccb0'][i%3],big:i%3===0})}
     for(let i=0;i<18;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.8;B.parts.push({x:tx,y:ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:20+rnd(14),col:['#fff2c0','#ffd27a','#ffb050'][i%3]})}}
   if(L.fly&&k>=0&&k<16){const q=k/16;c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,230,170,'+(1-q).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(tx,ty,4+q*34,3+q*20,0,0,6.28);c.stroke();c.restore()}   // the shockwave
-  if(k<0){const q=(k+FT)/FT,D=230*(1-q*q*(1.6-.6*q)),px=tx-ca*D,py=ty-sa*D,tl=50;   // option 1: flying in along the same line, speeding up
-    c.save();c.translate(px,py);c.rotate(L.ang-Math.PI);const gr=c.createLinearGradient(w*.3,0,w+tl,0);gr.addColorStop(0,'rgba(255,240,190,.95)');gr.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=gr;c.fillRect(Math.round(w*.3),-2,Math.round(w*.7+tl),4);
-    c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}}
+  if(k<0){   /* Dec 11 (Brandon: it tipped and looked flimsy, then cut to a straight shot): the spear now comes from beyond the
+     right edge, high, on one arc that ends exactly along the line it lodges on, so the flight and the hit are one motion.
+     It turns with its path, moves fast from the first frame, and leaves a motion blur and a glowing wake. */
+    const Sx=LW+70,Sy=ty-20,Dc=150,Cx=tx-ca*Dc,Cy=ty-sa*Dc;
+    const at=q=>{const a=(1-q)*(1-q),b=2*(1-q)*q,d=q*q;return[a*Sx+b*Cx+d*tx,a*Sy+b*Cy+d*ty]};
+    const tan=q=>Math.atan2(2*(1-q)*(Cy-Sy)+2*q*(ty-Cy),2*(1-q)*(Cx-Sx)+2*q*(tx-Cx));
+    const qq=u=>Math.min(1,Math.max(0,u)),q=qq((k+FT)/FT);
+    c.save();c.globalCompositeOperation='lighter';c.lineCap='round';   // the wake along the path already flown
+    for(let j=0;j<10;j++){const q0=qq(q-(j+1)*.045),q1=qq(q-j*.045);if(q1<=0)break;const [x0,y0]=at(q0),[x1,y1]=at(q1);
+      c.strokeStyle='rgba(255,'+(226-j*12)+','+(160-j*12)+','+(.55-j*.05).toFixed(2)+')';c.lineWidth=Math.max(1,5-j*.45);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}
+    c.restore();
+    for(let j=3;j>=0;j--){const qj=qq(q-j*.03),[x,y]=at(qj);c.save();c.globalAlpha=j?.22/j:1;c.translate(Math.round(x),Math.round(y));c.rotate(tan(qj)-Math.PI);
+      c.drawImage(EPL_IMG.spear,0,-Math.round(h/2),w,h);c.restore()}
+    if(k===-FT)sfx('cast')}}
 /* Dec 6: the wound itself is ChatGPT's (Brandon's wounded-giant sheet): its hole, cracks and glow were cut out of that
    drawing, flipped for the battle's mirror, and are laid onto the giant's own frames at the same spot on the body.
    The giant alternates two slightly different drawings, so for each frame the chest is matched against the first one
