@@ -29,7 +29,7 @@ addEventListener('pointerdown',lockLand,{once:true});document.addEventListener('
 if([1,2,3].some(n=>loadSave(n)))$('bCont').style.display='';
 /* install options on the title screen (hidden inside the installed app or the Android APK) */
 let PWAQ=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAQ=e});
-(function(){const ua=navigator.userAgent,inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!window.Capacitor||/; wv\)/.test(ua);
+(function(){const ua=navigator.userAgent,inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!window.Capacitor||!!window.KEWUN_DESKTOP||/; wv\)/.test(ua);
   if(inApp)return;$('instRow').style.display='';
   const APK='https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk';
   $('bAnd').onclick=()=>{const h=$('andhint');h.style.display=h.style.display==='none'?'block':'none';$('ioshint').style.display='none';$('title').classList.toggle('inst',h.style.display==='block')};

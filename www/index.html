@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='3a581d1-202612111555'</script>
+<script>window.KEWUN_BUILD='c5a3743-202612111627'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='3a581d1-202612111555';
+window.KEWUN_BUILD='c5a3743-202612111627';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -12961,7 +12961,7 @@ addEventListener('pointerdown',lockLand,{once:true});document.addEventListener('
 if([1,2,3].some(n=>loadSave(n)))$('bCont').style.display='';
 /* install options on the title screen (hidden inside the installed app or the Android APK) */
 let PWAQ=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAQ=e});
-(function(){const ua=navigator.userAgent,inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!window.Capacitor||/; wv\)/.test(ua);
+(function(){const ua=navigator.userAgent,inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!window.Capacitor||!!window.KEWUN_DESKTOP||/; wv\)/.test(ua);
   if(inApp)return;$('instRow').style.display='';
   const APK='https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk';
   $('bAnd').onclick=()=>{const h=$('andhint');h.style.display=h.style.display==='none'?'block':'none';$('ioshint').style.display='none';$('title').classList.toggle('inst',h.style.display==='block')};
@@ -13039,6 +13039,51 @@ requestAnimationFrame(loop);
 (function(){const t0=Date.now();const go=()=>{fit();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('boot')))};
   const wait=()=>{const ok=(typeof GEM_READY==='undefined'||GEM_READY)&&(typeof paintedBG!=='function'||paintedBG('cut_dusk'));
     if(ok||Date.now()-t0>3000)go();else setTimeout(wait,60)};wait()})();
+
+/* ============================================================
+   CONTROLLERS AND KEYBOARD ON THE TITLE SCREEN (Dec 11, for the desktop / Steam build; works on the web too)
+   1. A game controller (standard mapping) is read every frame and turned into the keys the game already knows:
+      d-pad or left stick = arrows, A = Z (accept), B = X (back), Start = M (menu). Held directions repeat like keys do.
+   2. The title screen was mouse/touch only. Now the arrows move a highlight between its buttons (nearest one in that
+      direction), and Z / Enter / Space presses it. Nothing changes while a menu or dialog is open over the title.
+   ============================================================ */
+(function(){
+  const send=(type,key,code,rep)=>dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true,repeat:!!rep}));
+  const DIRS=[['up','ArrowUp',12,1,-1],['down','ArrowDown',13,1,1],['left','ArrowLeft',14,0,-1],['right','ArrowRight',15,0,1]];
+  const BTN=[[0,'z','KeyZ'],[1,'x','KeyX'],[9,'m','KeyM']];
+  const st={};
+  function poll(){
+    const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];const g=pads[0];const now=performance.now();
+    if(g){
+      for(const [n,key,bi,ax,sg] of DIRS){const on=!!(g.buttons[bi]&&g.buttons[bi].pressed)||(g.axes[ax]||0)*sg>.55,s=st[n]||(st[n]={on:false,t:0});
+        if(on&&!s.on){s.on=true;s.t=now+380;send('keydown',key,key)}
+        else if(on&&now>=s.t){s.t=now+140;send('keydown',key,key,true)}
+        else if(!on&&s.on){s.on=false;send('keyup',key,key)}}
+      for(const [bi,key,code] of BTN){const on=!!(g.buttons[bi]&&g.buttons[bi].pressed),s=st['b'+bi]||(st['b'+bi]={on:false});
+        if(on&&!s.on){send('keydown',key,code)}if(!on&&s.on)send('keyup',key,code);s.on=on}}
+    requestAnimationFrame(poll)}
+  addEventListener('gamepadconnected',()=>{if(!st.run){st.run=1;requestAnimationFrame(poll)}});
+
+  // title-screen navigation
+  const css=document.createElement('style');css.textContent='#title .kbsel{outline:3px solid #ffd060!important;outline-offset:2px}';document.head.appendChild(css);
+  let cur=null;
+  const onTitle=()=>typeof mode!=='undefined'&&mode==='title'&&!active&&(!dlg||dlg.style.display==='none'||dlg.style.display==='')&&getComputedStyle($('title')).display!=='none';
+  const btns=()=>[...document.querySelectorAll('#title button, #title a.ib')].filter(b=>b.offsetParent&&!b.disabled&&getComputedStyle(b).visibility!=='hidden');
+  const mark=b=>{if(cur)cur.classList.remove('kbsel');cur=b;if(b){b.classList.add('kbsel');try{b.focus({preventScroll:true})}catch(e){}}};
+  addEventListener('keydown',e=>{if(!onTitle())return;
+    const k=e.key,dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[k];
+    const bs=btns();if(!bs.length)return;
+    if(cur&&!bs.includes(cur))mark(null);
+    if(dir){e.preventDefault();e.stopImmediatePropagation();
+      if(!cur)return mark(bs.find(b=>b.id==='bCont'&&b.offsetParent)||bs.find(b=>b.id==='bNew')||bs[0]);
+      const r0=cur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;let best=null,bd=1e9;
+      for(const b of bs){if(b===cur)continue;const r=b.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy,along=dx*dir[0]+dy*dir[1];
+        if(along<=4)continue;const side=Math.abs(dx*dir[1])+Math.abs(dy*dir[0]),d=along+side*2.2;if(d<bd){bd=d;best=b}}
+      if(best)mark(best);return}
+    if(['z','Z','Enter',' '].includes(k)&&cur){e.preventDefault();e.stopImmediatePropagation();const b=cur;b.click()}
+  },true);
+  addEventListener('pointerdown',()=>mark(null),true);
+})();
 
 </script>
 </body>

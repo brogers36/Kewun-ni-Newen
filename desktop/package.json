@@ -1,0 +1,9 @@
+{
+  "name": "kewun-newen",
+  "productName": "Kewün Newen",
+  "version": "1.0.0",
+  "description": "Kewün Newen: la fuerza de la lengua. Un RPG para aprender mapudungun.",
+  "author": "Brandon M. A. Rogers",
+  "main": "main.js",
+  "private": true
+}
