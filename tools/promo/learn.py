@@ -72,7 +72,7 @@ def holdseq(a, b, n):   # play footage a..b then hold b, over n frames
     return lambda i: bat(a + min(i, b - a))
 SC = []
 # 1 · hook over the village
-SC.append((105, lambda i: mapf('m_C', i // 2, 1.0, 1.15, 52),
+SC.append((108, lambda i: mapf('m_C', i // 2, 1.0, 1.15, 52),
            lambda i: [((W / 2, 330), '¿Y si aprender\nmapudungun fuera\nuna aventura?', F(70), GOLD, ease(i / 12), 'mm'),
                       ((W / 2, 1540), 'Un RPG para aprender', F(46), CREAM, ease((i - 30) / 12), 'mm'),
                       ((W / 2, 1610), 'la lengua mapuche', F(46), CREAM, ease((i - 30) / 12), 'mm')], 'logo'))
@@ -82,7 +82,7 @@ def s2(i):
     if 85 <= i < 105: fr = tap(fr, *AMUTU, (i - 85) / 20)
     if i >= 105: fr = bat(90 + min(i - 105, 10))
     return fr
-SC.append((120, s2, lambda i: [((W / 2, 250), '1', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), 'Elige una raíz', F(72), GOLD, ease(i / 10), 'mm'),
+SC.append((144, s2, lambda i: [((W / 2, 250), '1', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), 'Elige una raíz', F(72), GOLD, ease(i / 10), 'mm'),
                                ((W / 2, 1530), 'amutu-', F(84), GOLD, ease((i - 40) / 10), 'mm'), ((W / 2, 1630), '«irse»', F(52), CREAM, ease((i - 46) / 10), 'mm')], 'small'))
 # 3 · to whom
 def s3(i):
@@ -90,7 +90,7 @@ def s3(i):
     if 70 <= i < 90: fr = tap(fr, *KOM, (i - 70) / 20)
     if i >= 90: fr = bat(135 + min(i - 90, 10))
     return fr
-SC.append((105, s3, lambda i: [((W / 2, 250), '2', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), '¿A quién le hablas?', F(66), GOLD, ease(i / 10), 'mm'),
+SC.append((108, s3, lambda i: [((W / 2, 250), '2', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), '¿A quién le hablas?', F(66), GOLD, ease(i / 10), 'mm'),
                                ((W / 2, 1530), 'kom', F(84), GOLD, ease((i - 36) / 10), 'mm'), ((W / 2, 1630), '«a todos juntos»', F(52), CREAM, ease((i - 42) / 10), 'mm')], 'small'))
 # 4 · how many
 def s4(i):
@@ -98,23 +98,23 @@ def s4(i):
     if 70 <= i < 90: fr = tap(fr, *MU, (i - 70) / 20)
     if i >= 90: fr = bat(180 + min(i - 90, 8))
     return fr
-SC.append((105, s4, lambda i: [((W / 2, 250), '3', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), '¿Cuántos son?', F(72), GOLD, ease(i / 10), 'mm'),
+SC.append((108, s4, lambda i: [((W / 2, 250), '3', F(120), RED, ease(i / 8), 'mm'), ((W / 2, 400), '¿Cuántos son?', F(72), GOLD, ease(i / 10), 'mm'),
                                ((W / 2, 1530), '-mu', F(84), GOLD, ease((i - 36) / 10), 'mm'), ((W / 2, 1630), '«a dos»', F(52), CREAM, ease((i - 42) / 10), 'mm')], 'small'))
 # 5 · the word is the attack
 def s5(i):
     return bat(188 + min(i, 36)) if i < 60 else bat(226 + min(i - 60, 42))
-SC.append((120, s5, lambda i: [((W / 2, 290), 'amutumu!', F(118), GOLD, ease(i / 6), 'mm'), ((W / 2, 420), '¡Váyanse, ustedes dos!', F(52), CREAM, ease((i - 8) / 10), 'mm'),
+SC.append((144, s5, lambda i: [((W / 2, 290), 'amutumu!', F(118), GOLD, ease(i / 6), 'mm'), ((W / 2, 420), '¡Váyanse, ustedes dos!', F(52), CREAM, ease((i - 8) / 10), 'mm'),
                                ((W / 2, 1540), 'Cada palabra bien armada', F(52), CREAM, ease((i - 55) / 10), 'mm'),
                                ((W / 2, 1620), 'es tu ataque.', F(52), CREAM, ease((i - 60) / 10), 'mm')], 'small'))
 # 6 · explore
 EX = [('m_A', 'Juega palín', 0.6), ('m_G', 'Habla con la gente del lof', -0.4), ('m_E', 'Enfrenta a los wekufü', 0.5)]
 def s6(i):
-    k = min(i // 40, 2); j = i - k * 40; nm = EX[k][0]
-    return mapf(nm, j, 1.05, 1.18, 40, EX[k][2])
-SC.append((120, s6, lambda i: [((W / 2, 320), 'Recorre\nWallmapu', F(92), GOLD, ease(i / 10), 'mm'),
-                               ((W / 2, 1560), EX[min(i // 40, 2)][1], F(50), CREAM, min(ease((i % 40) / 6), ease((40 - i % 40) / 6) if i < 80 else 1), 'mm')], 'small'))
+    k = min(i // 36, 2); j = i - k * 36; nm = EX[k][0]
+    return mapf(nm, j, 1.05, 1.18, 36, EX[k][2])
+SC.append((108, s6, lambda i: [((W / 2, 320), 'Recorre\nWallmapu', F(92), GOLD, ease(i / 10), 'mm'),
+                               ((W / 2, 1560), EX[min(i // 36, 2)][1], F(50), CREAM, min(ease((i % 36) / 6), ease((36 - i % 36) / 6) if i < 72 else 1), 'mm')], 'small'))
 # 7 · end card
-SC.append((150, None, lambda i: [((W / 2, 980), 'la fuerza de la lengua', F(46), CREAM, ease((i - 10) / 12), 'mm'),
+SC.append((144, None, lambda i: [((W / 2, 980), 'la fuerza de la lengua', F(46), CREAM, ease((i - 10) / 12), 'mm'),
                                  ((W / 2, 1150), 'Gratis · sin anuncios', F(58), GOLD, ease((i - 24) / 12), 'mm'),
                                  ((W / 2, 1240), 'navegador · Android · iPhone', F(44), CREAM, ease((i - 30) / 12), 'mm'),
                                  ((W / 2, 1420), 'brogers36.github.io', F(50), BLUE, ease((i - 40) / 12), 'mm'),
@@ -162,7 +162,7 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] != "/dev/null":
     dur = starts[-1] / FPS
     if len(sys.argv) > 2:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', sys.argv[2], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                        '-af', 'afade=t=in:d=0.5,afade=t=out:st=%.2f:d=2' % (dur - 2), '-t', '%.2f' % dur, '-movflags', '+faststart', OUT], check=True)
+                        '-t', '%.2f' % dur, '-movflags', '+faststart', OUT], check=True)
         os.remove(tmp)
     else: os.replace(tmp, OUT)
     print('ok', dur)
