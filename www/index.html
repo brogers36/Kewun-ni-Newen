@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='1c34cb0-202612102202'</script>
+<script>window.KEWUN_BUILD='b2ebaa6-202612102210'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='1c34cb0-202612102202';
+window.KEWUN_BUILD='b2ebaa6-202612102210';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -12393,13 +12393,45 @@ function lkArt(f){if(typeof GEMI==='undefined')return;GEMI.idl=GEMI.idl||{};GEMI
   GEMI.en.lk4=A.en;GEMI.idl.lk4=A.idl;for(const k in ECACHE)if(/lk4/.test(k))delete ECACHE[k]}
 function lkFormSet(e,f,pct,name){e.lkF2=f;ET.lk4.name=name;e.dead=false;e.fadeT=0;e.stag=0;e.lkSh=0;e.max0=e.max0||e.max;
   const mx=Math.round(e.max0*pct);e.max=mx;e.hp=mx;e.label=GR(name);active=null;if(typeof menu!=='undefined')menu.style.display='none'}
-function lkForm2(e){lkFormSet(e,2,S.hm?.85:.7,'Füta Langümkewünfe');lkArt(2);
-  B.flash=18;B.shake=18;sfx('boom');setTimeout(()=>{sfx('swirl');B.shake=12},500);
-  say([N(__pt('Langümkewünfe se deshace... y los pedazos no caen. Las piedras y los anillos tejidos de la torre se cierran alrededor de su máscara, y sus lunas giran a su alrededor.'),'Langümkewünfe comes apart... and the pieces do not fall. The stones and woven rings of the tower close round her mask, and her moons circle around her.'),
-    L('','Wefi Füta Langümkewünfe!',__pt('¡Apareció Füta Langümkewünfe!'),'Füta Langümkewünfe appeared!'),
+function lkForm2(e){e.stag=0;active=null;if(typeof menu!=='undefined')menu.style.display='none';
+  B.flash=18;B.shake=18;sfx('boom');
+  say([N(__pt('Langümkewünfe se deshace... y los pedazos no caen. Las piedras y los anillos tejidos de la torre se cierran alrededor de su máscara, y sus lunas giran a su alrededor.'),'Langümkewünfe comes apart... and the pieces do not fall. The stones and woven rings of the tower close round her mask, and her moons circle around her.')],()=>{e.lkGhost=1;
+    B.lkRing={t:0,e,done:()=>{lkFormSet(e,2,S.hm?.85:.7,'Füta Langümkewünfe');lkArt(2);e.lkGhost=0;B.flash=6;B.shake=12;sfx('boom');
+  say([L('','Wefi Füta Langümkewünfe!',__pt('¡Apareció Füta Langümkewünfe!'),'Füta Langümkewünfe appeared!'),
     S.hm?N(__pt('Ya no tiene barrera: ahora ataca. Lanzará tus propias palabras en tu contra cada turno, a veces dos veces. Para alcanzarla tendrás que responder cuatro preguntas seguidas.'),'She has no barrier now: now she attacks. She will throw your own words back at you every turn, sometimes twice. To reach her you will have to answer four questions in a row.')
       :N(__pt('Ya no tiene barrera: ahora ataca. Lanzará tus propias palabras en tu contra casi cada turno. Para alcanzarla tendrás que responder tres preguntas seguidas.'),'She has no barrier now: now she attacks. She will throw your own words back at you almost every turn. To reach her you will have to answer three questions in a row.'),
-    N(__pt('Si sus hechizos te agobian, elige «Escudo de palabras»: detiene los dos próximos.'),'If her spells wear you down, choose "Word shield": it stops the next two.')],battleMenu)}
+    N(__pt('Si sus hechizos te agobian, elige «Escudo de palabras»: detiene los dos próximos.'),'If her spells wear you down, choose "Word shield": it stops the next two.')],battleMenu)}}})}
+/* Dec 10 (5, Brandon): from Langümkewünfe to Füta Langümkewünfe. She shudders and comes apart into stone; the stones of the
+   fallen tower fly in from all sides and gather round her mask; bronze woven rings close in spinning; the shell takes form
+   (her figure fades out, Brandon's art of the new form fades in) and her four moons flare out into orbit. Drawn by the game. */
+function lkRingStep(c){const q=B&&B.lkRing;if(!q)return;const e=q.e;q.t++;const t=q.t,T=130;
+  const A1=LK_ART[1]&&LK_ART[1].idl&&LK_ART[1].idl[0],A2=LK_ART[2]&&LK_ART[2].en;if(!LK_ART[2])lkArt(1);
+  const x1=LK_CXT.lk4,y1=e.lkY!=null?Math.round(e.lkY):LK_Y.lk4,cx=x1+(typeof LK_F2DX!=='undefined'?LK_F2DX*t/T:0),cy=y1+86;
+  const fade=k=>Math.max(0,Math.min(1,k));c.save();c.scale(-1,1);c.imageSmoothingEnabled=false;
+  /* her figure: shaking, then crumbling away from the bottom up */
+  if(A1&&A1.complete&&A1.naturalWidth){const a=1-fade((t-30)/50),sh=t<40?Math.round(Math.sin(t*1.9)*Math.min(3,t/8)):0;
+    if(a>0){c.globalAlpha=a;const cut=Math.round(A1.height*fade((t-30)/60));c.drawImage(A1,0,0,A1.width,A1.height-cut,-x1-A1.width/2+sh,y1+3,A1.width,A1.height-cut)}}
+  /* the new form, growing out of the gathered stone */
+  if(A2&&A2.complete&&A2.naturalWidth){const a=fade((t-62)/40);if(a>0){const k=.82+.18*fade((t-62)/50),w=A2.width*k,h=A2.height*k;c.globalAlpha=a;
+    c.drawImage(A2,-cx-w/2,y1+3+(A2.height-h)/2,w,h)}}
+  c.restore();
+  /* stones of the tower flying in from all sides */
+  q.st=q.st||Array.from({length:46},(_,n)=>({a:Math.random()*6.283,d:150+Math.random()*120,s:2+rnd(4),t0:8+rnd(50),c:['#6e6a62','#8a857a','#4e4b46','#a49e90'][n%4]}));
+  c.save();for(const p of q.st){const k=fade((t-p.t0)/34);if(k<=0||t>p.t0+44)continue;const r=p.d*(1-k)*(1-k),x=cx+Math.cos(p.a)*r*1.2,y=cy+Math.sin(p.a)*r*.8;
+    c.globalAlpha=1;c.fillStyle=p.c;c.fillRect(Math.round(x),Math.round(y),p.s,p.s);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(Math.round(x),Math.round(y)+p.s-1,p.s,1)}
+  /* bronze woven rings closing in, spinning */
+  for(let n=0;n<4;n++){const k=fade((t-30-n*8)/45);if(k<=0)continue;const out=t>108?fade((t-108)/16):0,R=58*(1-k)+30+n*5,tilt=frame/18*(n%2?-1:1)+n*.8;
+    c.globalAlpha=(1-out)*.9;c.strokeStyle=n%2?'#b08a3e':'#d8b060';c.lineWidth=3;c.beginPath();c.ellipse(cx,cy,R,R*(.25+.2*Math.abs(Math.sin(tilt))),tilt*.6,0,6.283);c.stroke();
+    c.strokeStyle='rgba(60,40,10,.7)';c.lineWidth=1;c.stroke()}
+  /* purple fire in the cracks, then the moons flaring out into orbit */
+  c.globalCompositeOperation='lighter';
+  if(t>50&&t<100){const g=c.createRadialGradient(cx,cy-20,0,cx,cy-20,40);g.addColorStop(0,'rgba(190,110,255,'+(.6*fade((t-50)/20)*(1-fade((t-85)/15)))+')');g.addColorStop(1,'rgba(120,40,200,0)');c.globalAlpha=1;c.fillStyle=g;c.fillRect(cx-50,cy-70,100,100)}
+  if(t>92){const k=fade((t-92)/26);[['#dfe8ef',0],['#e8b860',1.6],['#a888e8',3.1],['#8ad8c0',4.7]].forEach(([col,a0])=>{const a=a0+k*2.2,x=cx+Math.cos(a)*70*k,y=cy-20+Math.sin(a)*52*k;
+    c.globalAlpha=1-fade((t-118)/12);c.fillStyle=col;c.beginPath();c.arc(x,y,5,0,6.283);c.fill();c.globalAlpha*=.4;c.beginPath();c.arc(x,y,9,0,6.283);c.fill()})}
+  c.restore();
+  if(t===2)sfx('shatter');if(t===30||t===50)sfx('swirl');if(t===62){B.shake=10;sfx('boom')}if(t===92){sfx('cast');B.flash=Math.max(B.flash||0,5)}
+  if(t>=T){B.lkRing=null;q.done()}}
+(function(){const _rb=renderBattle;renderBattle=function(){_rb.apply(this,arguments);if(B&&B.lkRing)lkRingStep(lx)}})();
 function lkForm3(e){active=null;if(typeof menu!=='undefined')menu.style.display='none';
   B.flash=16;B.shake=16;sfx('shatter');e.lkGhost=1;
   say([N(__pt('Las piedras se parten y los anillos caen al suelo. De la máscara solo quedan brasas...'),'The stones split and the rings fall to the ground. Of the mask only embers are left...')],()=>{
