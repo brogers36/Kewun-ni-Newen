@@ -811,12 +811,14 @@ function renderBattle(){
     if(e.hit>0&&!e._dh){e._dh=1;if(gnd)battleDust(cx,y+cvs.height-3,4,0)}else if(!(e.hit>0))e._dh=0;
     e._cx=cx;e._y=y;e._bse=bse;e._cvs=cvs;e._ly=ly;const inDef=B.defA&&B.defA.e===e;
     if(e.t==='ngamlef'&&!e.dead&&!inDef)ngamThread(c,cx,y+ly,cvs);
+    if(e.lkF2&&!e.dead&&!inDef){c.save();c.scale(-1,1);c.globalCompositeOperation='lighter';c.globalAlpha=.45+.2*Math.sin(frame/9);   /* Dec 10 (2): Füta Langümkewünfe burns red (her own art is still to come) */
+      c.filter='blur(7px) brightness(0.7) sepia(1) saturate(8) hue-rotate(-35deg)';c.drawImage(cvs,-(cx+Math.ceil(cvs.width/2)),y);c.restore()}
     const lfx=B.lanFx&&B.lanFx.e===e?B.lanFx:null;
     if(lfx&&!inDef)drawLanPortal(c,lfx,cx,y,cvs);
     const rzf=lfx&&GEM_ON&&GEMI.rz&&GEMI.rz[e.t];
     if(lfx&&!inDef&&rzf&&rzf[2]){const r=lanRaise(lfx),im=rzf[r<.15?0:r<.6?1:2],bot=y+ly+cvs.height-3,k=Math.min(1,(bot-2)/im.height),w=Math.round(im.width*k),h=Math.round(im.height*k);c.save();c.scale(-1,1);c.imageSmoothingEnabled=false;c.drawImage(im,-(cx+Math.ceil(w/2)),bot-h,w,h);c.restore()}   /* a giant whose raised arms would leave the screen is drawn a little smaller for the moment */   // Gemini's frames: the arms really rise
     else if(lfx&&!inDef&&e.t==='ngoyman4'){c.save();c.scale(-1,1);drawArmsUp(c,cvs,-(cx+Math.ceil(cvs.width/2)),y+ly,lanRaise(lfx));c.restore()}
-    else if(!inDef){c.save();c.scale(-1,1);
+    else if(!inDef){c.save();c.scale(-1,1);if(e.lkF2&&!e.dead)c.filter='sepia(0.9) saturate(3.2) hue-rotate(-38deg) brightness(0.72) contrast(1.25)';
       if(gnd&&!e.dead){   // alive but grounded: the upper body settles a pixel and rises again (breathing) in whole pixels, so the art never warps; the feet never move
         const W=cvs.width,H=cvs.height,sR=Math.round(H*.55),x0=-(cx+adx)-Math.ceil(W/2),yt=y+ly,
           bo=e.crouchK>0?Math.round(e.crouchK*4):(GEMI.idl&&GEMI.idl[e.t])?0:(Math.sin(frame/32+i*1.7)>.2?1:0);
