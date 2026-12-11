@@ -105,7 +105,7 @@ function lkBarrier(e){const lv=4-e.lkSh,n=S.hm?4:2;B.lkSeen=B.lkSeen||new Set();
 const LK_CURSES=['steal','wutre','lupum','nag','tralkantu'];
 function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;let k;do{k=LK_CURSES[rnd(LK_CURSES.length)]}while(k===B.lkLastCurse||(tower&&k==='steal')||(B.lkHeroStun&&k==='tralkantu'));B.lkLastCurse=k;
   const mh=maxHP(),hurt=f=>{let d=Math.max(1,Math.round(mh*f*(S.hm?1.25:1)));d=Math.min(d,Math.max(0,S.hp-1));S.hp-=d;return d};
-  const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?140:116)+8,b:LH-30,fire:false,snow:false}];
+  const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:116)+8,b:LH-30,fire:false,snow:false}];
   const hitFx=d=>()=>{pop(60,30,'-'+d,'#ff6050');B.shake=Math.max(B.shake||0,6)};
   if(k==='steal'){const n=Math.min(S.sp||0,S.hm?3:2);
     if(!n){const d=hurt(.08);const l0=N('Langümkewünfe estira la mano hacia ti buscando tu newen... no encuentra nada y te arranca fuerzas.','Langümkewünfe reaches for your newen... finds none, and tears at your strength instead.');l0.fx=hitFx(d);return say([l0],next)}
@@ -422,6 +422,8 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
 /* Dec 9 (7, Brandon): when the last tier falls the fight is not over. A dust cloud swallows everything, the crowned figure
    floats out of it, her lantern bursts, and she becomes Langümkewünfe (Brandon's name), who falls only to everything the
    player has learned: each answer to her is three questions in a row, one of each level, mixed. */
+const LK_HX4=168;   /* Dec 10 (Brandon): against her final forms the hero stands further right (was 140) */
+const LK_F2DX=28;   /* and Füta Langümkewünfe stands further right, so her far arm is not cut off by the edge */
 const LK_FCX=64,LK_FTOP=Math.round(LH-6-270*.65);LK_Y.lk4=LK_FTOP+1;LK_CXT.lk4=LK_FCX-83+82;   // where the idle sprite sits inside the 166x187 frame
 /* her idle loop goes in once all three frames have loaded (the battle draws 0,1,0,2) */
 (function(){if(typeof GEMI==='undefined'||typeof LK_IDLE==='undefined')return;const ims=LK_IDLE.map(u=>{const i=new Image();i.src=u;return i});let n=0;ims.forEach(i=>i.onload=()=>{if(++n===ims.length){GEMI.idl=GEMI.idl||{};GEMI.idl.lk4=ims}})})();
