@@ -1,3 +1,5 @@
+/* Dec 11: the Epunamun scene is drawn for the first four heroes; Lienkura borrows Ayelen's until she has her own */
+function epuLook(){const h=heroLook();return (typeof EPU_ART!=='undefined'&&EPU_ART[h])?h:((HEROES[h]&&HEROES[h].proxy)||'llanka')}
 /* ======================================================================
    Epunamun's spear (Nov 29): in the last form of the final battle, if you beat the Epunamun, his second spear flies in
    from the upper right (the hero's side), trailing light, and runs Rüf Fütra Ngoymatulfe through: the head drives into
@@ -57,9 +59,9 @@ function spearMask(e){const cv=e._cvs;if(!cv)return null;const k=cv.width+'|'+e.
    ====================================================================== */
 const EPU_T=[60,90,90,60],EPU_TOT=EPU_T.reduce((a,b)=>a+b,0),EPU_X=12;
 let EPU_STYLE='paint';   // 'paint': the four animated paintings (in the game); 'layers': option 2, the scene built from separate pieces (for comparison)
-const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&heroLook()]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
+const eplReady=()=>typeof EPL_IMG!=='undefined'&&[EPL_IMG.bg,EPL_IMG.spear,...EPL_IMG.epu,...(EPL_IMG.hero[S&&epuLook()]||EPL_IMG.hero.llanka)].every(im=>im.complete&&im.naturalWidth);
 function epuScene(cb){if((EPU_STYLE==='layers'||(S&&S.flags&&S.flags.epu_opt2))&&B&&eplReady()){const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;B.epuSc={t:0,cb,lay:1,pt:[]};B.epuLaid=1;if(typeof ngenWake==='function')ngenWake();return}
-  if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&heroLook()]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
+  if(typeof EPU_IMGS!=='undefined')EPU_IMG=EPU_IMGS[S&&epuLook()]||EPU_IMGS.llanka;if(!B||typeof EPU_IMG==='undefined'||!EPU_IMG.every(im=>im.complete&&im.naturalWidth))return cb();
   const d=document.getElementById('dlg');if(d)d.style.display='none';active=null;
   B.epuSc={t:0,cb};if(typeof ngenWake==='function')ngenWake()}
 function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;if(s.lay&&s.sp)B.epuLay={ang:s.sp.angF,dep:18,cr:s.sp.cr};B.epuSc=null;s.cb()}
@@ -75,7 +77,7 @@ function epuFog(){if(EPU_FOG)return EPU_FOG;const W=LW*2,[cv,g]=mk(W,LH);let sd=
 (function(){const _rb=renderBattle;renderBattle=function(){const r=_rb.apply(this,arguments);const s=B&&B.epuSc;if(!s)return r;
   if(s.lay){drawEpuLayers(lx,s);OV=[];if(s.t>=EPL_TOT)epuSceneEnd();return r}
   const c=lx,t=s.t++;let i=0,t0=0;while(i<3&&t>=t0+EPU_T[i]){t0+=EPU_T[i];i++}
-  const u=t-t0,fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1,FX=EPU_FX[S&&heroLook()]||EPU_FX.llanka;
+  const u=t-t0,fin=t>=EPU_TOT-EPU_X?Math.max(0,(EPU_TOT-t)/EPU_X):1,fin0=t<EPU_X?t/EPU_X:1,FX=EPU_FX[S&&epuLook()]||EPU_FX.llanka;
   const geo=im=>{const k=LH/im.naturalHeight;return{w:im.naturalWidth*k,x0:Math.round((LW-im.naturalWidth*k)/2)}};
   let shx=0,shy=0;const shk=(amp,len)=>{if(u<len){const q=amp*(1-u/len);shx=Math.round((Math.random()-.5)*2*q);shy=Math.round((Math.random()-.5)*2*q)}};
   if(i===1)shk(2.5,20);if(i===3)shk(4,16);
@@ -116,7 +118,7 @@ const _epuPB=pressB;pressB=function(){if(mode==='battle'&&B&&B.epuSc){B.epuSc.t=
    the spear flies across the screen with a golden trail into the giant; flash, shake, sparks; the hero stands firm.
    ====================================================================== */
 const EPL_TOT=300;
-function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&heroLook()]||I.hero.llanka,HD=EPL.hero[S&&heroLook()]||EPL.hero.llanka;
+function drawEpuLayers(c,s){const t=s.t++,I=EPL_IMG,H0=I.hero[S&&epuLook()]||I.hero.llanka,HD=EPL.hero[S&&epuLook()]||EPL.hero.llanka;
   const w=Math.round(LH*EPL.bg.w/EPL.bg.h),x0=Math.round((LW-w)/2),X=n=>x0+n*w,Y=n=>n*LH,GY=Math.round(Y(.82));
   const ease=q=>q<0?0:q>1?1:q*q*(3-2*q),fin=t>EPL_TOT-16?Math.max(0,(EPL_TOT-t)/16):1,fin0=Math.min(1,t/12);
   let shx=0,shy=0;const shk=(a,t0,len)=>{if(t>=t0&&t<t0+len){const q=a*(1-(t-t0)/len);shx+=Math.round((Math.random()-.5)*2*q);shy+=Math.round((Math.random()-.5)*2*q)}};
