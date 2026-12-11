@@ -482,7 +482,14 @@ function lkForm3(e){active=null;if(typeof menu!=='undefined')menu.style.display=
       say([L('','Awem! Petu mongeley Langümkewünfe!','¡Awem! ¡Langümkewünfe todavía vive!','Awem! Langümkewünfe is still alive!'),
         N('Las brasas se juntan otra vez y ella vuelve, ardiendo. Ahora lanza tus palabras con más rabia. Cuatro preguntas seguidas para alcanzarla; su última prueba será de cinco.','The embers gather again and she comes back, burning. Now she throws your words with more rage. Four questions in a row to reach her; her last test will be five.')],battleMenu)}}})}
 /* the embers drifting back together (until there is drawn art for it) */
-function lkEmbStep(c){const q=B&&B.lkEmb;if(!q)return;const e=q.e;q.t++;const cx=e._cx!=null?e._cx:LK_FCX,cy=(e._y!=null?e._y:LK_FTOP)+(e._cvs?e._cvs.height*.42:80);
+const LK_EMBI=typeof LK_EMBA!=='undefined'?(()=>{const i=new Image();i.src=LK_EMBA.src;return i})():null;
+function lkEmbStep(c){const q=B&&B.lkEmb;if(!q)return;const e=q.e;
+  /* Dec 10 (Brandon): his drawn frames of the embers gathering, placed so the last one lands where her idle sprite will stand */
+  if(LK_EMBI&&LK_EMBI.complete&&LK_EMBI.naturalWidth){const A=LK_EMBA,F=11;q.t++;const i=Math.min(A.n-1,Math.floor(q.t/F)),cx=e._cx!=null?e._cx:LK_FCX,y=e._y!=null?e._y:LK_FTOP;
+    c.save();c.scale(-1,1);c.imageSmoothingEnabled=false;c.drawImage(LK_EMBI,i*A.fw,0,A.fw,A.fh,Math.round(-cx-A.w/2-A.ox),Math.round(y+3-A.oy),A.fw,A.fh);c.restore();
+    if(q.t%22===1)sfx(i<3?'swirl':'cast');if(i===A.n-1&&q.t===(A.n-1)*F)B.flash=Math.max(B.flash||0,6);
+    if(q.t>=A.n*F+8){B.lkEmb=null;q.done()}return}
+  q.t++;const cx=e._cx!=null?e._cx:LK_FCX,cy=(e._y!=null?e._y:LK_FTOP)+(e._cvs?e._cvs.height*.42:80);
   q.p=q.p||Array.from({length:120},()=>({a:Math.random()*6.283,r:50+Math.random()*110,s:.7+Math.random()*.6,y0:(Math.random()-.5)*150}));
   const k=Math.min(1,q.t/70);c.save();c.globalCompositeOperation='lighter';
   for(const p of q.p){const f=Math.max(0,1-k*p.s),r=p.r*f+3,a=p.a+q.t*.03*p.s,x=cx+Math.cos(a)*r*.6,y=cy+Math.sin(a)*r*.4+p.y0*(1-k)*.9;
