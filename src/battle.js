@@ -46,7 +46,7 @@ const ORDHIT=1.3;
 /* Dec 11 (Brandon: test before it goes in the game): the long-fights trial, MAESTRO copy only, switched in the Maestro menu.
    Ordinary wekufü get LF_HP times their newen so an on-curve fight lasts two to three rounds and strength shortens it;
    their bite goes back to ×1 because the extra rounds already cost newen. The players' copy never sets LONGF. */
-const LF_HPR={lafkenche:1.5,nagche:1.8},LF_HP=2.2,LF_HIT=1.0;let LONGF=!!window.KEWUN_MASTER;   // the first two lands get less, so a beginner is not worn down
+const LF_HPR={lafkenche:1.5,nagche:1.8},LF_HP=2.2,LF_HIT=1.0;let LONGF=false;   // Dec 11: parked (Brandon); switch it on in the Maestro menu to try it   // the first two lands get less, so a beginner is not worn down
 const lfHP=()=>(typeof M!=='undefined'&&M&&LF_HPR[M.region])||LF_HP;
 function balance(t){if(S.hm)return null;const X=regExp();if(!X)return null;
   const bs=ET[t].boss?.5:1,f=(r,lo,hi,eo)=>r<1?Math.max(lo,Math.pow(r,.8)):Math.min(hi,Math.pow(r,eo||.35));
