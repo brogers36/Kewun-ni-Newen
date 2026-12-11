@@ -877,4 +877,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ✓ (Dec 10, Brandon) «Weñeñmaeymew mi newen!» (¡Te robó tu newen!; weñen 'robar') cuando Langümkewünfe roba newen.
 - ✓ (Dec 10, Brandon) «Awem! Petu mongeley Langümkewünfe!» cuando las brasas se juntan y vuelve en su forma de brasas (modo weichafe). Glosa mía: «¡Awem! ¡Langümkewünfe todavía vive!».
 - ⚠ Dec 10: «Füta Langümkewünfe» ahora es la forma de piedra y anillos (segunda forma en weichafe); la forma de brasas se llama otra vez «Langümkewünfe».
-- ⚠ Dec 10: nueva opción en modo weichafe contra las últimas formas de Langümkewünfe: «Escudo de palabras» (dos respuestas seguidas: detiene sus dos próximos hechizos). Falta su nombre en mapudungun.
+- ⚠ Dec 10: nueva opción contra las últimas formas de Langümkewünfe: «Escudo de palabras» (una respuesta en modo normal, dos en weichafe: detiene sus dos próximos hechizos). Falta su nombre en mapudungun.

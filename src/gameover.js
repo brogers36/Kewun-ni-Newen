@@ -57,7 +57,7 @@ function defeat(){
   const bs=[...el.querySelectorAll('button')];let sel=0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
   const done=k=>{removeEventListener('keydown',kd,true);el.classList.remove('on');el.style.display='none';active=null;
     S.curse=0;S.hp=maxHP();
-    if(k==='r'&&args){S.sp=SPMAX;B=null;mode='map';startBattle(args.p,args.o);return}
+    if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';startBattle(args.p,args.o);return}
     const gm=MAPS[CUR].region==='nagche'?'chuchu':MAPS[CUR].region==='pewenche'?'laku':MAPS[CUR].region==='williche'?'cheche':'kuku';
     playSong('intro');mode='map';B=null;const sv=S.save;AU.name=null;
     say([N('Tu '+gm+' te encuentra y te lleva junto al kütral.','Your '+gm+' finds you and carries you back to the fire.')],()=>loadMap(sv.map,sv.x,sv.y))};
