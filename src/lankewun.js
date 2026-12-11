@@ -95,7 +95,7 @@ function lkBarrier(e){const lv=4-e.lkSh,n=S.hm?4:2;B.lkSeen=B.lkSeen||new Set();
      the crowned figure on top of the tower already throws your weather at you, a little less often */
   if(lkBattle()&&B.lkSpT!==B.turn){const e4=B.en.find(x=>x.t==='lk4'&&!x.dead&&x.hp>0&&!x.stag),args=arguments,go=()=>_ep.apply(this,args);
     if(e4&&Math.random()<(S.hm?1:.85)){B.lkSpT=B.turn;
-      const two=S.hm&&Math.random()<(e4.lkF2?.5:.3);return lkCurse(e4,two?()=>lkCurse(e4,go):go)}
+      const two=S.hm&&Math.random()<(e4.lkF2===3?.6:e4.lkF2?.45:.3);return lkCurse(e4,two?()=>lkCurse(e4,go):go)}
     const e3=!e4&&B.en.find(x=>x.t==='lk3'&&!x.dead&&x.hp>0);
     if(e3&&!B.lkFin&&Math.random()<(S.hm?.45:.3)){B.lkSpT=B.turn;return lkCurse(e3,go,1)}}
   return _ep.apply(this,arguments)}})();
@@ -111,7 +111,8 @@ function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;let k;do{
     if(!n){const d=hurt(.08);const l0=N('Langümkewünfe estira la mano hacia ti buscando tu newen... no encuentra nada y te arranca fuerzas.','Langümkewünfe reaches for your newen... finds none, and tears at your strength instead.');l0.fx=hitFx(d);return say([l0],next)}
     S.sp-=n;let h=0;if(!(e.lkSh>0)){h=Math.round(e.max*.03*n);e.hp=Math.min(e.max,e.hp+h)}
     const l=N(h?'Langümkewünfe estira la mano: tu newen se le va a ella, y con él recupera fuerzas.':'Langümkewünfe estira la mano: tu newen se le va a ella.',h?'Langümkewünfe reaches out: your newen flows to her, and with it she recovers her strength.':'Langümkewünfe reaches out: your newen flows to her.');
-    l.fx=()=>{sfx('swirl');pop(60,44,'-'+n+' newen','#8cf08c');if(h){const p=epos(e);pop(p.x,p.y-10,'+'+h,'#80ff90')}};return say([l],next)}
+    l.fx=()=>{sfx('swirl');pop(60,44,'-'+n+' newen','#8cf08c');if(h){const p=epos(e);pop(p.x,p.y-10,'+'+h,'#80ff90')}};
+    return say([l,L('','Weñeñmaeymew mi newen!','¡Te robó tu newen!','She stole your newen!')],next)}   /* Dec 10 (Brandon): weñen 'to steal' */
   if(k==='wutre'){const d=hurt(.09);S.chill=Math.max(S.chill||0,2);
     const a=L(nm,'Wütrengepe!','¡Que haga frío!','Let it be cold!');a.fx=()=>{freezeFx([]);B.frz.sp=spot()};
     const b=N('Tus propias palabras se vuelven contra ti: el frío te muerde y se te entumen las manos (fuerza −2).','Your own words turn against you: the cold bites and your hands go numb (strength −2).');b.fx=hitFx(d);return say([a,b],next)}
@@ -125,7 +126,7 @@ function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;let k;do{
   return say([a,N('El trueno te revienta en los oídos. Te quedas aturdida, aturdido: pierdes tu próximo turno.','The thunder bursts in your ears. You are stunned: you lose your next turn.')],next)}
 (function(){const _bm=battleMenu;battleMenu=function(){
   if(lkBattle()&&B.lkHeroStun){B.lkHeroStun=0;return say([N('Todavía te zumban los oídos por el trueno. No alcanzas a hacer nada.','Your ears are still ringing from the thunder. You cannot do anything.')],enemyPhase)}
-  if(lkBattle()&&!B.lkIntro){B.lkIntro=1;ET.lk4.name='Langümkewünfe';
+  if(lkBattle()&&!B.lkIntro){B.lkIntro=1;ET.lk4.name='Langümkewünfe';lkArt(1);
     return say([N('La torre respira. Abajo, We chillkatufe; en medio, Kiñeke kimün; arriba, Füta chillkatufe. Cada uno cae ante su propio nivel de mapudungun.','The tower breathes. Below, We chillkatufe; in the middle, Kiñeke kimün; on top, Füta chillkatufe. Each one falls to its own level of Mapudungun.'),
       N('Elige su nombre en el menú para responderle con lo que aprendiste: palabras y frases al de abajo, gramática al del medio, conversación al de arriba. Tus órdenes de siempre solo le hacen daño de verdad a We chillkatufe.','Choose its name in the menu to answer it with what you have learned: words and phrases for the one below, grammar for the one in the middle, conversation for the one on top. Your usual commands only really hurt We chillkatufe.')],_bm)}
   return _bm.apply(this,arguments)}})();
@@ -440,7 +441,7 @@ function lkFinStep(){lkDieStep();const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
   else if(q.st==='rise'&&q.t===70){sfx('shatter');B.flash=Math.max(B.flash||0,10)}
   else if(q.st==='rise'&&q.t>=80){q.wait=1;say([N('La figura coronada sale flotando del polvo. Su lámpara arde hasta romperse.','The crowned figure floats out of the dust. Her lantern burns until it shatters.')],()=>{q.st='trans';q.t=0;q.wait=0;B.flash=16;B.shake=10;sfx('cast')})}
   else if(q.st==='trans'&&q.t%10===0&&q.t<60)sfx(q.t%20?'cast':'zap');
-  else if(q.st==='trans'&&q.t>=62){B.lkFin=null;ET.lk4.name='Langümkewünfe';const e=mkEnemy('lk4');e.lkY=LK_Y.lk4;e.lkSh=3;B.en.push(e);relabel();B.flash=12;B.shake=14;sfx('boom');
+  else if(q.st==='trans'&&q.t>=62){B.lkFin=null;ET.lk4.name='Langümkewünfe';lkArt(1);const e=mkEnemy('lk4');e.lkY=LK_Y.lk4;e.lkSh=3;B.en.push(e);relabel();B.flash=12;B.shake=14;sfx('boom');
     say([L('','Wefi Langümkewünfe!','¡Apareció Langümkewünfe!','Langümkewünfe appeared!'),
       N('Ya no es un piso de la torre: es todo lo que hace callar una lengua, junto. Solo cae con todo lo que aprendiste: palabras, gramática y conversación, mezcladas.','It is no longer a tier of the tower: it is everything that silences a language, all at once. It falls only to everything you have learned: words, grammar and conversation, mixed together.'),
       N('Pero una barrera de tres capas la protege, y nada la toca mientras resista. Cada capa cae ante un nivel: la primera ante lo de principiante, la segunda ante lo intermedio, la tercera ante lo avanzado.','But a barrier of three layers protects her, and nothing touches her while it holds. Each layer falls to one level: the first to beginner language, the second to intermediate, the third to advanced.')],battleMenu)}}
@@ -455,23 +456,49 @@ function lkFinStep(){lkDieStep();const q=B&&B.lkFin;if(!q||q.wait)return;q.t++;
   return _v.apply(this,arguments)}})();
 (function(){const _rb=renderBattle;renderBattle=function(){lkFinStep();return _rb.apply(this,arguments)}})();
 
-/* Dec 10 (2, Brandon): weichafe mode only. After her last test Langümkewünfe does not fall: she swallows what is left of the
-   tower and rises again as Füta Langümkewünfe (⚠ name for review). No barrier this time, but she casts every turn (often twice),
-   your ordinary commands barely touch her, each answer to her is four questions (one of each level plus one more of
-   conversation), and her last test is five. Drawn with Langümkewünfe's art darkened and burning red until her own art exists. */
-function lkForm2(e){e.lkF2=1;ET.lk4.name='Füta Langümkewünfe';e.dead=false;e.fadeT=0;e.stag=0;e.lkSh=0;
-  const mx=Math.round(e.max*.85);e.max=mx;e.hp=mx;e.label=GR(ET.lk4.name);active=null;if(typeof menu!=='undefined')menu.style.display='none';
+/* Dec 10 (2-3, Brandon): weichafe mode only. After her last test Langümkewünfe does not fall. She takes two more forms (Brandon's art):
+   F2 Füta Langümkewünfe (⚠ name for review): the stones and woven rings of the tower close round her mask, with the moons of her
+      weather circling it. No barrier; she casts every turn (45% twice); ordinary commands do 40% less; four questions per answer.
+   F3 then that shell breaks, the embers gather again and she is back, burning: «Awem! Petu mongeley Langümkewünfe!» (Brandon's
+      line). Casts every turn (60% twice); four questions per answer; her last test is five. Then she really falls. */
+const LK_ART={};
+function lkArt(f){if(typeof GEMI==='undefined')return;GEMI.idl=GEMI.idl||{};GEMI.en=GEMI.en||{};
+  if(!LK_ART[1]){LK_ART[1]={en:GEMI.en.lk4,idl:GEMI.idl.lk4};const ld=a=>a.map(u=>{const i=new Image();i.src=u;return i});
+    if(typeof LK_F2!=='undefined'){const g=ld(LK_F2);LK_ART[2]={en:g[0],idl:[g[0],g[0],g[0]]}}
+    if(typeof LK_F3!=='undefined'){const m=ld(LK_F3);LK_ART[3]={en:m[0],idl:m}}}
+  const A=LK_ART[f]||LK_ART[1];if(!A||!A.en)return;if(f===1&&!LK_ART[1].en){LK_ART[1]={en:GEMI.en.lk4,idl:GEMI.idl.lk4}}
+  GEMI.en.lk4=A.en;GEMI.idl.lk4=A.idl;for(const k in ECACHE)if(/lk4/.test(k))delete ECACHE[k]}
+function lkFormSet(e,f,pct,name){e.lkF2=f;ET.lk4.name=name;e.dead=false;e.fadeT=0;e.stag=0;e.lkSh=0;e.max0=e.max0||e.max;
+  const mx=Math.round(e.max0*pct);e.max=mx;e.hp=mx;e.label=GR(name);active=null;if(typeof menu!=='undefined')menu.style.display='none'}
+function lkForm2(e){lkFormSet(e,2,.85,'Füta Langümkewünfe');lkArt(2);
   B.flash=18;B.shake=18;sfx('boom');setTimeout(()=>{sfx('swirl');B.shake=12},500);
-  say([N('Langümkewünfe se deshace... y los pedazos no caen. Se juntan otra vez, más oscuros, ardiendo en rojo.','Langümkewünfe comes apart... and the pieces do not fall. They gather again, darker, burning red.'),
+  say([N('Langümkewünfe se deshace... y los pedazos no caen. Las piedras y los anillos tejidos de la torre se cierran alrededor de su máscara, y sus lunas giran a su alrededor.','Langümkewünfe comes apart... and the pieces do not fall. The stones and woven rings of the tower close round her mask, and her moons circle around her.'),
     L('','Wefi Füta Langümkewünfe!','¡Apareció Füta Langümkewünfe!','Füta Langümkewünfe appeared!'),
     N('Ya no tiene barrera: ahora ataca. Lanzará tus propias palabras en tu contra cada turno, a veces dos veces. Para alcanzarla tendrás que responder cuatro preguntas seguidas.','She has no barrier now: now she attacks. She will throw your own words back at you every turn, sometimes twice. To reach her you will have to answer four questions in a row.')],battleMenu)}
-function lkLastTest(){const e=B.en.find(x=>x.t==='lk4'),hm=!!S.hm,n=e.lkF2?5:hm?4:2,pct=hm?.5:.3;B.lkSeen=B.lkSeen||new Set();
-  const lv=e.lkF2?[1,2,3,3,1+rnd(3)]:hm?[1,2,3,1+rnd(3)]:[1,2,3].sort(()=>Math.random()-.5).slice(0,2);
+function lkForm3(e){active=null;if(typeof menu!=='undefined')menu.style.display='none';
+  B.flash=16;B.shake=16;sfx('shatter');e.lkGhost=1;
+  say([N('Las piedras se parten y los anillos caen al suelo. De la máscara solo quedan brasas...','The stones split and the rings fall to the ground. Of the mask only embers are left...')],()=>{
+    B.lkEmb={t:0,e,done:()=>{lkFormSet(e,3,.7,'Langümkewünfe');lkArt(3);e.lkGhost=0;B.flash=18;B.shake=14;sfx('boom');
+      say([L('','Awem! Petu mongeley Langümkewünfe!','¡Awem! ¡Langümkewünfe todavía vive!','Awem! Langümkewünfe is still alive!'),
+        N('Las brasas se juntan otra vez y ella vuelve, ardiendo. Ahora lanza tus palabras con más rabia. Cuatro preguntas seguidas para alcanzarla; su última prueba será de cinco.','The embers gather again and she comes back, burning. Now she throws your words with more rage. Four questions in a row to reach her; her last test will be five.')],battleMenu)}}})}
+/* the embers drifting back together (until there is drawn art for it) */
+function lkEmbStep(c){const q=B&&B.lkEmb;if(!q)return;const e=q.e;q.t++;const cx=e._cx!=null?e._cx:LK_FCX,cy=(e._y!=null?e._y:LK_FTOP)+(e._cvs?e._cvs.height*.42:80);
+  q.p=q.p||Array.from({length:120},()=>({a:Math.random()*6.283,r:50+Math.random()*110,s:.7+Math.random()*.6,y0:(Math.random()-.5)*150}));
+  const k=Math.min(1,q.t/70);c.save();c.globalCompositeOperation='lighter';
+  for(const p of q.p){const f=Math.max(0,1-k*p.s),r=p.r*f+3,a=p.a+q.t*.03*p.s,x=cx+Math.cos(a)*r*.6,y=cy+Math.sin(a)*r*.4+p.y0*(1-k)*.9;
+    c.fillStyle=['#ff6a20','#ffb040','#ff3010'][(p.r|0)%3];c.globalAlpha=.5+.5*Math.random();c.fillRect(Math.round(x),Math.round(y),2,2);if(p.r%7<1)c.fillRect(Math.round(x),Math.round(y)-2,1,1)}
+  if(q.t>55){const g=c.createRadialGradient(cx,cy,0,cx,cy,8+(q.t-55)*.35);g.addColorStop(0,'rgba(255,200,120,.7)');g.addColorStop(1,'rgba(255,60,10,0)');c.globalAlpha=Math.min(1,(q.t-55)/30);c.fillStyle=g;c.fillRect(cx-40,cy-40,80,80)}
+  c.restore();if(q.t%14===0)sfx('cast');
+  if(q.t>=96){B.lkEmb=null;q.done()}}
+(function(){const _rb=renderBattle;renderBattle=function(){_rb.apply(this,arguments);if(B&&B.lkEmb)lkEmbStep(lx)}})();
+function lkLastTest(){const e=B.en.find(x=>x.t==='lk4'),hm=!!S.hm,n=e.lkF2===3?5:hm?4:2,pct=hm?.5:.3;B.lkSeen=B.lkSeen||new Set();
+  const lv=e.lkF2===3?[1,2,3,3,1+rnd(3)]:hm?[1,2,3,1+rnd(3)]:[1,2,3].sort(()=>Math.random()-.5).slice(0,2);
   const qs=lv.map(l=>lkPick(l,1,B.lkSeen)[0]).filter(Boolean).sort(()=>Math.random()-.5);
   e.dead=false;e.fadeT=0;e.hp=1;e.stag=1;active=null;
   say([N('Langümkewünfe se tambalea, a punto de deshacerse... pero todavía no cae. Te queda una última prueba: '+n+' preguntas seguidas. Si fallas una, recupera fuerzas.','Langümkewünfe staggers, about to come apart... but she has not fallen yet. One last test remains: '+n+' questions in a row. Miss one and she gets her strength back.')],
     ()=>lkAsk(qs,'Lan Kewün (última prueba)',ok=>{e.stag=0;
-      if(ok&&hm&&!e.lkF2)return lkForm2(e);   /* Dec 10 (2, Brandon): in weichafe mode she is not done yet */
+      if(ok&&hm&&!e.lkF2)return lkForm2(e);   /* Dec 10 (2, Brandon): in weichafe mode she is not done yet: two more forms */
+      if(ok&&hm&&e.lkF2===2)return lkForm3(e);
       if(ok){B.lkLast=1;e.hp=0;sfx('lvl');B.flash=14;return say([N('Respondes la última pregunta sin dudar.','You answer the last question without hesitating.')],()=>{e.dead=true;e.fadeT=20;victory()})}   /* Dec 10: she stays on screen through this line so her barrier can shatter */
       const h=Math.round(e.max*pct);e.hp=h;sfx('bad');B.flash=8;
       say([N('Langümkewünfe se endereza y recupera fuerzas (+'+h+').','Langümkewünfe straightens up and recovers her strength (+'+h+').')],enemyPhase)}))}
