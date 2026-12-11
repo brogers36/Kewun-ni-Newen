@@ -103,7 +103,10 @@ function lkBarrier(e){const lv=4-e.lkSh,n=S.hm?4:2;B.lkSeen=B.lkSeen||new Set();
    newen or casts one of your own weather commands back at you (the same words the game teaches you): cold numbs your hands,
    fire burns, the lightning finds you (worse in the rain), the thunder makes you lose your next turn. Never kills by itself. */
 const LK_CURSES=['steal','wutre','lupum','nag','tralkantu'];
-function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;let k;do{k=LK_CURSES[rnd(LK_CURSES.length)]}while(k===B.lkLastCurse||(tower&&k==='steal')||(B.lkHeroStun&&k==='tralkantu'));B.lkLastCurse=k;
+function lkCurse(e,next,tower){const en=S.gloss==='en',nm=ET[e.t].name;
+  if(B.lkShield>0){B.lkShield--;B.lkShHit=18;const l=N(B.lkShield?'Sus palabras chocan contra tu escudo de palabras y se deshacen. Al escudo le queda una carga.':'Sus palabras chocan contra tu escudo de palabras y se deshacen. El escudo se apaga.',
+      B.lkShield?'Her words crash against your word shield and come apart. The shield has one charge left.':'Her words crash against your word shield and come apart. The shield goes out.');
+    l.fx=()=>{sfx('shatter');B.flash=Math.max(B.flash||0,6);pop(LK_HX4+8,LH-70,en?'Blocked!':'¡Bloqueado!','#a0e8ff')};return say([l],next)}let k;do{k=LK_CURSES[rnd(LK_CURSES.length)]}while(k===B.lkLastCurse||(tower&&k==='steal')||(B.lkHeroStun&&k==='tralkantu'));B.lkLastCurse=k;
   const mh=maxHP(),hurt=f=>{let d=Math.max(1,Math.round(mh*f*(S.hm?1.25:1)));d=Math.min(d,Math.max(0,S.hp-1));S.hp-=d;return d};
   const spot=()=>[{x:(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:116)+8,b:LH-30,fire:false,snow:false}];
   const hitFx=d=>()=>{pop(60,30,'-'+d,'#ff6050');B.shake=Math.max(B.shake||0,6)};
@@ -344,6 +347,24 @@ function lkSinger(k){const F=S.flags,en=S.gloss==='en';
     [{m:'Kiñewün ülkantuaiñ',g:en?'We will sing together':'Cantaremos juntos',v:1},{m:'Feley',g:en?'All right':'Está bien',v:0}],v=>{
       if(!v)return;lkSet('lks'+k);say([L('Che','May! Kimün ta ül.','¡Sí! Sí sé los cantos.','Yes! I do know the songs.'),N('('+lkSN()+'/3)','('+lkSN()+'/3)')])},true))}
 
+/* Dec 10 (Brandon): in weichafe mode, against her last forms, the player can raise a word shield: answer two questions in a row
+   (one intermediate, one advanced) and it blocks her next two spells (stolen newen and thrown weather alike), even the ones she
+   casts this same turn. A miss raises nothing. Holds two charges at most; her ordinary blows still land.
+   ⚠ the option has no Mapudungun name yet (Brandon to give one). */
+(function(){const _lo=lkOpts;lkOpts=function(){const r=_lo();if(!lkBattle()||!S.hm||!lkPhase4()||B.lkFin||!B.en.some(e=>e.t==='lk4'&&!e.dead))return r;const en=S.gloss==='en',n=B.lkShield||0;
+  return r.concat([{m:en?'Word shield':'Escudo de palabras',g:(en?'two answers in a row: blocks her next two spells':'dos respuestas seguidas: detiene sus dos próximos hechizos')+(n?(en?' (charges: ':' (cargas: ')+n+'/2)':''),v:'lkv:8',dis:n>=2}])}})();
+(function(){const _lv=lkVirtue;lkVirtue=function(k){if(k!==8)return _lv(k);B.lanBoon=0;B.lkSeen=B.lkSeen||new Set();
+  const qs=[2,3].map(l=>lkPick(l,1,B.lkSeen)[0]).filter(Boolean);
+  lkAsk(qs,'Lan Kewün (escudo)',ok=>{let ls;
+    if(ok){B.lkShield=2;sfx('lvl');B.lkShHit=24;ls=[N('Tus palabras se tejen a tu alrededor como un escudo. Detendrá sus dos próximos hechizos.','Your words weave around you like a shield. It will stop her next two spells.')]}
+    else ls=[N('Las palabras se te deshacen antes de cerrarse. No hay escudo.','The words come apart before they close. There is no shield.')];
+    say(ls,()=>enemyPhase())})}})();
+/* the shield around the hero: a woven ring of light, brighter for each charge, flaring when it stops a spell */
+(function(){const _rb=renderBattle;renderBattle=function(){_rb.apply(this,arguments);if(!B||!lkBattle())return;const n=B.lkShield||0,h=B.lkShHit||0;if(!n&&!h)return;if(h)B.lkShHit--;
+  const c=lx,cx=LK_HX4+10,cy=LH-46,a=(n?.35+.18*n:0)+h/30;c.save();c.globalCompositeOperation='lighter';
+  for(let k=0;k<3;k++){c.globalAlpha=Math.min(1,a*(1-k*.28));c.strokeStyle=['#9fe4ff','#d8f4ff','#6fb8ff'][k];c.lineWidth=k?1:2;c.beginPath();c.ellipse(cx,cy,24+k*3+Math.sin(frame/8+k)*1.2,34+k*3,0,0,6.283);c.stroke()}
+  for(let i=0;i<10;i++){const t=frame/24+i*.628;c.globalAlpha=Math.min(1,a);c.fillStyle='#e8fbff';c.fillRect(Math.round(cx+Math.cos(t)*26),Math.round(cy+Math.sin(t)*36),2,2)}
+  c.restore()}})();
 /* the two helps in the fight: the poncho (Pewenche) and the song (Puelmapu) */
 (function(){const _lo=lkOpts;lkOpts=function(){const r=_lo();if(!lkBattle()||!S.flags.lksong)return r;const en=S.gloss==='en';
   return r.concat([{m:'Ülkantun',g:en?'Sing the song of the Puelmapu lof: your strength comes back (once per fight)':'Cantar el canto del lof de Puelmapu: recuperas tus fuerzas (una vez por pelea)',v:'lkv:9',dis:!!B.lkSang}])}})();
@@ -358,7 +379,7 @@ function lkSinger(k){const F=S.flags,en=S.gloss==='en';
 /* Dec 9 (Brandon): a storm over the tower. Dark sky, slanting rain in front of everything, lightning bolts
    behind the tower with a white flash, and the thunder a moment later (sfx 'boom', the same rumble as wütrengepe). */
 (function(){const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
-  if(lkBattle()){B.wx='mawun';B.lkStorm={next:frame+70,bolt:null};if(typeof playAmb==='function'){playAmb('wind|mawun');ambVol(.8)}}
+  if(lkBattle()){B.lkShield=0;B.wx='mawun';B.lkStorm={next:frame+70,bolt:null};if(typeof playAmb==='function'){playAmb('wind|mawun');ambVol(.8)}}
   return r}})();
 function lkBolt(){const x0=20+rnd(LW-40),pts=[[x0,-4]];let x=x0,y=-4;
   while(y<70+rnd(40)){y+=6+rnd(10);x+=rnd(19)-9;pts.push([x,y])}
