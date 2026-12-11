@@ -121,7 +121,7 @@ SC.append((144, None, lambda i: [((W / 2, 980), 'la fuerza de la lengua', F(46),
                                  ((W / 2, 1490), '/Kewun-ni-Newen', F(50), BLUE, ease((i - 40) / 12), 'mm'),
                                  ((W / 2, 1700), '© 2026 Brandon M. A. Rogers', F(28, False), DIM, ease((i - 50) / 12), 'mm')], 'end'))
 
-X0 = [200, 0, 0, 200, 200, 200, 0]
+X0 = [200, 0, 0, 200, 0, 200, 0]
 def frame(k, i):
     n, foot, ov, lg = SC[k]
     img = BASE.copy().convert('RGBA')
