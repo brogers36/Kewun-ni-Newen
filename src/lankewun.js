@@ -453,7 +453,7 @@ function lkCollapseStep(){if(!B||!lkBattle())return;
 /* Dec 9 (7, Brandon): when the last tier falls the fight is not over. A dust cloud swallows everything, the crowned figure
    floats out of it, her lantern bursts, and she becomes Langümkewünfe (Brandon's name), who falls only to everything the
    player has learned: each answer to her is three questions in a row, one of each level, mixed. */
-const LK_HX4=168;   /* Dec 10 (Brandon): against her final forms the hero stands further right (was 140) */
+const LK_HX4=180;   /* Dec 10 (Brandon): against her final forms the hero stands further right (was 140, then 168) */
 const LK_F2DX=28;   /* and Füta Langümkewünfe stands further right, so her far arm is not cut off by the edge */
 const LK_FCX=64,LK_FTOP=Math.round(LH-6-270*.65);LK_Y.lk4=LK_FTOP+1;LK_CXT.lk4=LK_FCX-83+82;   // where the idle sprite sits inside the 166x187 frame
 /* her idle loop goes in once all three frames have loaded (the battle draws 0,1,0,2) */
