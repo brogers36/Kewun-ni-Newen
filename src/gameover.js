@@ -61,8 +61,12 @@ function defeat(){
     const gm=MAPS[CUR].region==='nagche'?'chuchu':MAPS[CUR].region==='pewenche'?'laku':MAPS[CUR].region==='williche'?'cheche':'kuku';
     playSong('intro');mode='map';B=null;const sv=S.save;AU.name=null;
     say([N('Tu '+gm+' te encuentra y te lleva junto al kütral.','Your '+gm+' finds you and carries you back to the fire.')],()=>loadMap(sv.map,sv.x,sv.y))};
-  const kd=e=>{const k=e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(k)){sel=1-sel;mark()}
+  /* Dec 10 (Brandon's bug): the tap that advanced the last battle line ended (its click) on top of the new screen and chose
+     «Volver al kütral» before the screen had even faded in. Now nothing counts for the first second, and a tap counts only
+     if the finger came down on that button after the screen was up. */
+  const t0=performance.now(),ready=()=>performance.now()-t0>1000;
+  const kd=e=>{const k=e.key;if(!ready()){e.preventDefault();e.stopPropagation();return}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(k)){sel=1-sel;mark()}
     else if(k==='Enter'||k===' '||k==='z'||k==='x'){done(bs[sel].dataset.k)}else if(k==='1')done('r');else if(k==='2')done('k');else return;
     e.preventDefault();e.stopPropagation()};
-  addEventListener('keydown',kd,true);bs.forEach((b,i)=>b.onclick=e=>{e.stopPropagation();done(b.dataset.k)});
+  addEventListener('keydown',kd,true);if(active&&active.kind==='gover')active.a=()=>{if(ready())done(bs[sel].dataset.k)};   /* the touch A button picks the highlighted one */bs.forEach((b,i)=>{b.addEventListener('pointerdown',()=>{b._pd=performance.now()});b.onclick=e=>{e.stopPropagation();if(!ready()||!b._pd||b._pd-t0<1000)return;done(b.dataset.k)}});
 }
