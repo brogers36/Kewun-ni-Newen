@@ -28,8 +28,8 @@ function defeat(){
   el.innerHTML='<div class="gv"><div class="t1">'+esc(GR('Newe ta newentuwelaymi...'))+'</div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+
     (missed.length?'<div class="ms"><div class="mh">'+esc(goT('Las respuestas que se te escaparon:','The answers that slipped away:'))+'</div><ul>'+mw+'</ul></div>':'')+
     (lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
-    '<div class="bt"><button data-k="r"><b>'+esc(GR('Ka rupa weichayan'))+'</b><i>'+esc(goT('Reintentar la pelea','Fight again'))+'</i></button>'+
-    '<button data-k="k"><b>'+esc(GR('Inaltu kütral mew wiñotuan'))+'</b><i>'+esc(goT('Volver al kütral','Back to the fire'))+'</i></button></div></div>';
+    '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
+    '<button class="opt" data-k="k"><span class="om">'+esc(GR('Inaltu kütral mew wiñotuan'))+'</span><span class="og">'+esc(goT('Volver al kütral','Back to the fire'))+'</span></button></div></div>';
   el.style.display='flex';requestAnimationFrame(()=>el.classList.add('on'));
   const bs=[...el.querySelectorAll('button')];let sel=0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
   const done=k=>{removeEventListener('keydown',kd,true);el.classList.remove('on');el.style.display='none';active=null;
