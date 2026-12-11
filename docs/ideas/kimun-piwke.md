@@ -7,7 +7,10 @@ Status: **parked by Brandon on Dec 11. Not in the game.** What is live is listed
 - Kimün bar under «kimün N» on the map HUD.
 - One-time explanation after the first real win and after the first level-up.
 - Pause menu: «Kimün» status in readable lines; new page «Cómo funcionan el kimün y los piwke».
-- Balance: full compensation below the hero a region expects, only partial above it (ratio^0.35, max ×1.2). Ordinary wekufü bite ×1.3 (not bosses, tutorial, arena or weichafe). See `balance()` and `ORDHIT` in src/battle.js.
+- (Balance left as of Dec 7: full compensation both ways. The asymmetric rule and the ordinary bite ×1.3 were live for a few hours on Dec 11 and are now parked with the long-fights trial.)
+
+## Parked: asymmetric balance and ordinary bite ×1.3
+Below the expected hero: compensate (ratio^0.8, floor .6/.75); above: only partly (ratio^0.35, max ×1.2). Ordinary wekufü bite ×`ORDHIT` = 1.3. Effect measured: Lafkenche kimün 4 hit 6% → 8% of newen; Pewenche kimün 25 enemy newen 48 → 37. Only active with the long-fights toggle now.
 
 ## Parked: long fights (trial, MAESTRO copy only, off by default)
 Toggle: Maestro menu, «Peleas largas (prueba)». Code: `LONGF`, `LF_HPR`, `LF_HP`, `LF_HIT`, `lfHP()` in src/battle.js.

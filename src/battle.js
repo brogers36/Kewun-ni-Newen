@@ -42,15 +42,20 @@ function regExp(){if(typeof M==='undefined'||!M||REGLV[M.region]==null)return nu
    (a little less than before); above it they grow back only partly (ratio^0.35, at most ×1.2), so extra hearts and
    strength are felt as shorter fights and smaller bites. Ordinary wekufü also bite harder (×1.3) so a fight's hits and
    a wrong answer's free turn cost real newen; bosses, the tutorial, the arena and weichafe are unchanged by that. */
-const ORDHIT=1.3;
+const ORDHIT=1.3;   // Dec 11: parked, not used in the live game (see docs/ideas/kimun-piwke.md)
 /* Dec 11 (Brandon: test before it goes in the game): the long-fights trial, MAESTRO copy only, switched in the Maestro menu.
    Ordinary wekufü get LF_HP times their newen so an on-curve fight lasts two to three rounds and strength shortens it;
    their bite goes back to ×1 because the extra rounds already cost newen. The players' copy never sets LONGF. */
 const LF_HPR={lafkenche:1.5,nagche:1.8},LF_HP=2.2,LF_HIT=1.0;let LONGF=false;   // Dec 11: parked (Brandon); switch it on in the Maestro menu to try it   // the first two lands get less, so a beginner is not worn down
 const lfHP=()=>(typeof M!=='undefined'&&M&&LF_HPR[M.region])||LF_HP;
 function balance(t){if(S.hm)return null;const X=regExp();if(!X)return null;
-  const bs=ET[t].boss?.5:1,f=(r,lo,hi,eo)=>r<1?Math.max(lo,Math.pow(r,.8)):Math.min(hi,Math.pow(r,eo||.35));
-  const dm=Math.pow(f(maxHP()/X.hp,.6,1.2),bs),hm=Math.pow(f(atk()/X.atk,.75,1.2,LONGF?.15:.35),bs)*(ET[t].boss?1:(REGHP[M.region]||1));
+  const bs=ET[t].boss?.5:1;
+  if(!LONGF){   // Dec 11 (Brandon): the live game keeps the Dec 7 rule (full compensation both ways); the asymmetric rule below is parked with the long-fights trial
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const dm=Math.pow(cl(maxHP()/X.hp,.6,1.5),bs),hm=Math.pow(cl(atk()/X.atk,.75,1.5),bs)*(ET[t].boss?1:(REGHP[M.region]||1));
+    return{dm:+dm.toFixed(3),hm:+hm.toFixed(3)}}
+  const f=(r,lo,hi,eo)=>r<1?Math.max(lo,Math.pow(r,.8)):Math.min(hi,Math.pow(r,eo||.35));
+  const dm=Math.pow(f(maxHP()/X.hp,.6,1.2),bs),hm=Math.pow(f(atk()/X.atk,.75,1.2,.15),bs)*(ET[t].boss?1:(REGHP[M.region]||1));
   return{dm:+dm.toFixed(3),hm:+hm.toFixed(3)}}
 function mkEnemy0(t){const k=progK(),bs=ET[t].boss?.5:1,hp0=Math.round(ET[t].hp*(1+.07*k*bs)*(S.hm?1+(heroMul()*Math.max(1,atk()/heroExp().atk)-1)*(ET[t].boss?.75:1):1));return{t,hp:hp0,max:hp0,gr:0,sl:0,hit:0,dead:false,fadeT:0,fear:0,stun:0,tall:t==='witranalwe'||ET[t].tower?1:0,armor:ET[t].armor?1:0,burn:ET[t].fire?1:0,hidden:ET[t].hide?1:0,dreaming:ET[t].dream?1:0,dreamT:0,down:0,seals:ET[t].seals?ET[t].seals.slice():null}}
 function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?wxNow():null;
@@ -511,7 +516,7 @@ function enemyPhase(){
   const hitP=(e,mult,tag)=>{
     if(B.blocked&&B.blocked.has(e)){fx.push(e.label+': ¡bloqueado!');fxe.push(e.label+': blocked!');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'✋','#ffe080');sfx('block')});return}
     const T=ET[e.t],rush=B.rush&&B.rush.has(e);
-    const dm=(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1)*(e.am||1)*(e.am&&!T.boss&&!S.hm&&!B.o.arena&&!B.o.tut?(LONGF?LF_HIT:ORDHIT):1);const rawD=Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*dm);let d=rawD-(S.hm?heroExp().def:def());/* Nov 29: defense used to be subtracted after the floor of 1, so a strong defense turned hits into healing; the floor now comes last */if(!S.hm){d=Math.max(1,d,Math.round(rawD*.6));   /* defense softens a hit but never takes off more than 40% of it, so every region's wekufü still matter */
+    const dm=(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1)*(e.am||1)*(e.am&&!T.boss&&!S.hm&&!B.o.arena&&!B.o.tut&&LONGF?LF_HIT:1);const rawD=Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*dm);let d=rawD-(S.hm?heroExp().def:def());/* Nov 29: defense used to be subtracted after the floor of 1, so a strong defense turned hits into healing; the floor now comes last */if(!S.hm){d=Math.max(1,d,Math.round(rawD*.6));   /* defense softens a hit but never takes off more than 40% of it, so every region's wekufü still matter */
     /* Ngoyman mapu (the stolen lands and Ngoyman ñi lolo): the last region's wekufü hit through a late-game defense */if(typeof M!=='undefined'&&M&&M.region==='ngoyman'&&!T.boss)d=Math.max(d,Math.round((6+T.atk*.35+rnd(3)-1)*dm))}if(S.hm){const X=heroExp();if(S.hmDef0==null)S.hmDef0=def();d=Math.max(1,Math.round(Math.max(1.5,d,rawD*.6)*heroMul()*maxHP()/X.hp*Math.min(1,Math.max(.4,1-.04*(def()-S.hmDef0)))))}/* weichafe: each defense point gained since the mode began takes 4% off (up to 60%) */if(B.o.tut)d=Math.min(3,Math.max(1,Math.round(d*.4)));S.hp-=d;dmgTotal+=d;
     fx.push(e.label+(tag?tag.es:' te golpea')+' (−'+d+').');fxe.push(e.label+(tag?tag.en:' hits you')+' (−'+d+').');
     if(T.drain){const hl=Math.ceil(d/2);e.hp=Math.min(e.max,e.hp+hl);fx.push(e.label+' bebe tu fuerza (+'+hl+').');fxe.push(e.label+' drinks your strength (+'+hl+').');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+hl,'#80ff90')})}

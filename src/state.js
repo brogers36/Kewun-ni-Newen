@@ -17,8 +17,8 @@ function lvlUpLines(){const ls=[];if(S.xp<xpNeed())return ls;
   const h1=Math.ceil(maxHP()/HPQ),a1=atk(),d1=def();
   ls.push(N('Piwke '+h0+' → '+h1+' · fuerza '+a0+' → '+a1+' · defensa '+d0+(d1!==d0?' → '+d1:' (sube en el próximo nivel)')+'. Tu newen se llena entero.',
     'Hearts '+h0+' → '+h1+' · strength '+a0+' → '+a1+' · defense '+d0+(d1!==d0?' → '+d1:' (goes up next level)')+'. Your newen fills up completely.'));
-  if(!S.flags.tipLvl){S.flags.tipLvl=1;ls.push(N('Con más piwke aguantas más golpes y más errores; con más fuerza ganas en menos turnos. Todo está en el menú, en «Kimün».',
-    'More hearts let you take more hits and more mistakes; more strength wins fights in fewer turns. It is all in the menu, under «Kimün».'))}
+  if(!S.flags.tipLvl){S.flags.tipLvl=1;ls.push(N('Con más piwke aguantas más golpes y más errores; con más fuerza, sobre todo, les ganas a los jefes. Todo está en el menú, en «Kimün».',
+    'More hearts let you take more hits and more mistakes; more strength helps above all against the bosses. It is all in the menu, under «Kimün».'))}
   return ls}
 /* the four heroes you can play: two women and two men, each with their own skin, clothes and battle sprite */
 const HEROES={millaray:{name:'Millaray',fem:1},ayelen:{name:'Ayelen',fem:1},llanka:{name:'Llanka',fem:0},kallfurungi:{name:'Kallfürüngi',fem:0},
