@@ -1,4 +1,4 @@
-/* Dec 11: the Epunamun scene is drawn for the first four heroes; Lienkura borrows Ayelen's until she has her own */
+/* Dec 11: Lienkura's Epunamun frames are Ayelen's with the clothes recoloured (light-blue küpam, green trariwe, silver trarilonko); heroes without frames fall back */
 function epuLook(){const h=heroLook();return (typeof EPU_ART!=='undefined'&&EPU_ART[h])?h:((HEROES[h]&&HEROES[h].proxy)||'llanka')}
 /* ======================================================================
    Epunamun's spear (Nov 29): in the last form of the final battle, if you beat the Epunamun, his second spear flies in
@@ -68,7 +68,7 @@ function epuSceneEnd(){const s=B&&B.epuSc;if(!s)return;if(s.lay&&s.sp)B.epuLay={
 /* Dec 6: the frames move. Each frame pushes in slowly; fog drifts across; the crack of light flickers (frames 1-2);
    a small shake as he steps out (2); the raised spear pulses and sheds sparks (3); a flash, a shake and a streak of
    light along the thrown spear (4). Where the light is in each painting was measured from the frames (EPU_FX). */
-const EPU_FX={"llanka": {"crack": [0.879, 0.34], "glow": [0.565, 0.182, 0.823, 0.399], "streak": [0.336, 0.406, 0.693]}, "millaray": {"crack": [0.869, 0.34], "glow": [0.63, 0.241, 0.893, 0.396], "streak": [0.424, 0.405, 0.638]}, "ayelen": {"crack": [0.899, 0.34], "glow": [0.586, 0.173, 0.948, 0.399], "streak": [0.367, 0.402, 0.625]}, "kallfurungi": {"crack": [0.916, 0.34], "glow": [0.547, 0.202, 0.922, 0.399], "streak": [0.349, 0.412, 0.737]}};
+const EPU_FX={"llanka": {"crack": [0.879, 0.34], "glow": [0.565, 0.182, 0.823, 0.399], "streak": [0.336, 0.406, 0.693]}, "millaray": {"crack": [0.869, 0.34], "glow": [0.63, 0.241, 0.893, 0.396], "streak": [0.424, 0.405, 0.638]}, "ayelen": {"crack": [0.899, 0.34], "glow": [0.586, 0.173, 0.948, 0.399], "streak": [0.367, 0.402, 0.625]}, "lienkura": {"crack": [0.899, 0.34], "glow": [0.586, 0.173, 0.948, 0.399], "streak": [0.367, 0.402, 0.625]}, "kallfurungi": {"crack": [0.916, 0.34], "glow": [0.547, 0.202, 0.922, 0.399], "streak": [0.349, 0.412, 0.737]}};
 let EPU_FOG=null;
 function epuFog(){if(EPU_FOG)return EPU_FOG;const W=LW*2,[cv,g]=mk(W,LH);let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
   for(let i=0;i<46;i++){const x=rn()*W,y=LH*(.35+rn()*.7),rx=30+rn()*70,ry=8+rn()*18,gr=g.createRadialGradient(x,y,1,x,y,rx);
