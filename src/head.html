@@ -169,6 +169,12 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #ab{display:flex;gap:10px;align-items:center}
 #ab button{width:58px;height:58px;border-radius:50%}
 #ab .sm{width:46px;height:34px;border-radius:8px;font-size:11px}
+/* Dec 10 (Brandon): landscape only. On a phone or tablet held upright, a full-screen card asks the player to turn it */
+#rotate{display:none;position:fixed;inset:0;z-index:999;background:#0c0818;color:#ffe9b0;align-items:center;justify-content:center;flex-direction:column;gap:1.2em;text-align:center;padding:2em;font:bold 18px/1.4 ui-monospace,Menlo,monospace}
+#rotate .ph{width:64px;height:104px;border:5px solid #ffe9b0;border-radius:12px;animation:rot 2.4s ease-in-out infinite;box-shadow:0 4px 0 #7a3a1a}
+#rotate .sub{font-size:.8em;color:#cfe6ff;font-weight:normal}
+@keyframes rot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
 @media (hover:hover) and (pointer:fine){#pad{opacity:.55}.help .tc{display:none}}
 @media (hover:none),(pointer:coarse){#pad{display:none}.help .kb{display:none}}
 #menu{touch-action:pan-y}
@@ -178,6 +184,8 @@ body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{le
 </style>
 </head>
 <body class="boot">
+<div id="rotate"><div class="ph"></div><div data-es="Gira tu teléfono" data-en="Turn your phone">Gira tu teléfono</div><div class="sub" data-es="Kewün Newen se juega en horizontal." data-en="Kewün Newen is played sideways (landscape).">Kewün Newen se juega en horizontal.</div></div>
+
 <div id="wrap">
   <div id="screen">
     <canvas id="cv" width="512" height="448"></canvas>

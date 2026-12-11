@@ -9,6 +9,10 @@ function fit(){
   const si=s>=2?Math.floor(s*2)/2:s;$('screen').style.setProperty('--s',si);setBacking(si);
 }
 addEventListener('resize',fit);fit();
+/* Dec 10 (Brandon): landscape only. Ask the browser to hold landscape wherever it allows it (Android installed app or
+   fullscreen); elsewhere the #rotate card covers the game while the phone is upright. */
+function lockLand(){try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}}
+addEventListener('pointerdown',lockLand,{once:true});document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lockLand()});
 (function(){
   const d=document.documentElement,b=$('fsbtn');if(!b)return;
   const can=d.requestFullscreen||d.webkitRequestFullscreen;
