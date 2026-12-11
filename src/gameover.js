@@ -18,6 +18,27 @@
       if(!B.missed.some(x=>x.a===mm[1]))B.missed.push({q:qt.length>70?qt.slice(0,68)+'…':qt,a:mm[1]})}}
   return _say.apply(this,arguments)}})();
 
+
+/* the title-screen lettering for any text: blocky stepped capitals with the logo's colours, row by row from cream to
+   ember red, a lighter left edge, a dark outline and drop shadow, and under it the ñimin band of red and white diamonds
+   (one tile cut from the logo). Drawn at 1x on a canvas and shown scaled up with crisp pixels. */
+const WOV_L=[[255,255,230],[255,255,230],[255,255,230],[255,255,170],[255,255,170],[255,255,170],[255,226,110],[255,226,110],[255,180,80],[255,180,80],[255,180,80],[255,126,70],[255,126,70],[255,126,70],[220,90,66],[220,90,66],[165,67,49]];
+const WOV_D=[[255,255,230],[255,246,200],[255,246,200],[255,226,140],[255,226,140],[255,226,140],[255,196,80],[255,196,80],[250,150,50],[250,150,50],[250,150,50],[226,96,40],[226,96,40],[226,96,40],[190,60,36],[190,60,36],[142,45,27]];
+const WOV_BAND=(()=>{const i=new Image();i.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAJCAYAAAALpr0TAAAAV0lEQVR4XmM8oaLxn4EIwCjFJ4Sh8NatAwxqag4o2pnQDQMpumITBqaRAYpCmCIQQFcMV4isSOfIKgzFKG5EVgwCIA0wt6JYDRKEmYasCASI9jUjseEIAEPkL3sJSNHQAAAAAElFTkSuQmCC';return i})();
+function wovenText(str,band){str=String(str).toUpperCase();
+  const m=document.createElement('canvas').getContext('2d');const F='bold 22px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';m.font=F;
+  const tw=Math.ceil(m.measureText(str).width)+8,th=30,c=document.createElement('canvas');c.width=tw;c.height=th;const g=c.getContext('2d');
+  g.font=F;g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillText(str,4,24);
+  const src=g.getImageData(0,0,tw,th).data,on=(x,y)=>x>=0&&y>=0&&x<tw&&y<th&&src[(y*tw+x)*4+3]>110;
+  let y0=th,y1=0;for(let y=0;y<th;y++)for(let x=0;x<tw;x++)if(on(x,y)){y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const W=tw+2,H=(y1-y0+1)+3+(band?12:0),out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d'),id=o.createImageData(W,H),d=id.data;
+  const set=(x,y,r,gg,b)=>{if(x<0||y<0||x>=W||y>=H)return;const k=(y*W+x)*4;d[k]=r;d[k+1]=gg;d[k+2]=b;d[k+3]=255};
+  const hh=y1-y0+1;
+  for(let y=y0;y<=y1;y++)for(let x=0;x<tw;x++)if(on(x,y)){for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[1,1],[2,2],[1,2],[2,1]])if(!on(x+dx,y+dy))set(x+1+dx,y-y0+1+dy,40,10,10)}
+  for(let y=y0;y<=y1;y++)for(let x=0;x<tw;x++)if(on(x,y)){const r=Math.min(16,Math.floor((y-y0)*17/hh)),C=on(x-1,y)?WOV_D[r]:WOV_L[r];set(x+1,y-y0+1,C[0],C[1],C[2])}
+  o.putImageData(id,0,0);
+  if(band&&WOV_BAND.complete&&WOV_BAND.naturalWidth){const by=H-10;for(let x=2;x<W-2;x+=10)o.drawImage(WOV_BAND,0,0,Math.min(10,W-2-x),9,x,by,Math.min(10,W-2-x),9)}
+  return out}
 function goT(es,en){return G({es,en})}
 function defeat(){
   if(B&&B.o&&B.o.arena)return arenaLose();
@@ -25,11 +46,13 @@ function defeat(){
   if(typeof playSong==='function')playSong(null);sfx('bad');active={kind:'gover',a:()=>{}};dlg.style.display='none';
   let el=document.getElementById('gover');if(!el){el=document.createElement('div');el.id='gover';document.body.appendChild(el)}
   const mw=missed.slice(0,6).map(w=>'<li>'+(w.q?'<span class="q">'+esc(w.q)+'</span> → ':'')+'<b>'+esc(GR(w.a))+'</b></li>').join('');
-  el.innerHTML='<div class="gv"><div class="t1">'+esc(GR('Newe ta newentuwelaymi...'))+'</div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+
+  el.innerHTML='<div class="gv"><div class="t1"></div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+
     (missed.length?'<div class="ms"><div class="mh">'+esc(goT('Las respuestas que se te escaparon:','The answers that slipped away:'))+'</div><ul>'+mw+'</ul></div>':'')+
     (lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
     '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
     '<button class="opt" data-k="k"><span class="om">'+esc(GR('Inaltu kütral mew wiñotuan'))+'</span><span class="og">'+esc(goT('Volver al kütral','Back to the fire'))+'</span></button></div></div>';
+  {const t1=el.querySelector('.t1'),cv=wovenText(GR('Newe ta newentuwelaymi...'),true);cv.className='wov';cv.setAttribute('role','img');cv.setAttribute('aria-label',GR('Newe ta newentuwelaymi...'));
+    cv.style.width='min(88vw,'+Math.round(cv.width*2.4)+'px)';t1.appendChild(cv)}
   el.style.display='flex';requestAnimationFrame(()=>el.classList.add('on'));
   const bs=[...el.querySelectorAll('button')];let sel=0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
   const done=k=>{removeEventListener('keydown',kd,true);el.classList.remove('on');el.style.display='none';active=null;
