@@ -6,7 +6,8 @@ function openPause(){
   choose({es:'Menú',en:'Menu',mh:langChips()},[
     {m:'Adümkan'+(n?' · '+n:''),g:en?'Learning: sounds, book, words, review, report':'Aprendizaje: sonidos, libro, palabras, repaso, informe',v:'hub'},
     {m:'Chemkün',g:en?'Items':'Cosas',v:'items'},
-    {m:'Kimün',g:en?'Status':'Estado',v:'stats'},
+    {m:'Kimün',g:en?'Status: level, hearts, strength, defense':'Estado: nivel, piwke, fuerza, defensa',v:'stats'},
+    {m:en?'How kimün and hearts work':'Cómo funcionan el kimün y los piwke',g:en?'What levels give you and how to grow':'Qué te da cada nivel y cómo crecer',v:'how'},
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},
     {m:'Mapa',g:en?'Progress by land':'Avance por tierra',v:'mapa'},
     {m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'},
@@ -18,10 +19,17 @@ function openPause(){
     if(v==='hub')return openHub(openPause);
     if(v==='fb')return openFeedback(openPause);
     if(v==='items'){choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return;if(S.flags.ngw_lock)return say([N('Aquí no: la niebla te tiene agarrado y no te deja recuperarte antes de la pelea.','Not here: the fog has hold of you and will not let you recover before the fight.')]);const l=useItem(k);persist();say([l])},true)}
-    else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅';
-      say([N(`${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · fuerza ${atk()} · defensa ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · llaves ${S.keys||0}`+(S.curse?' · MALDICIÓN':'')+(S.kutran?' · WEDA KUTRAN':''),
-        `${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · strength ${atk()} · defense ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · keys ${S.keys||0}`+(S.curse?' · CURSED':'')+(S.kutran?' · WEDA KUTRAN':'')),
+    else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅',mx=maxHP(),hs=Math.ceil(mx/HPQ),fx=(S.curse?' · MALDICIÓN':'')+(S.kutran?' · WEDA KUTRAN':''),fxe=(S.curse?' · CURSED':'')+(S.kutran?' · WEDA KUTRAN':'');
+      say([N(S.name+' · kimün '+S.lvl+' · '+S.xp+'/'+xpNeed()+' para el próximo nivel',S.name+' · kimün '+S.lvl+' · '+S.xp+'/'+xpNeed()+' to the next level'),
+        N('Piwke '+hs+' · newen '+Math.max(0,S.hp)+'/'+mx+' (cada piwke son '+HPQ+') · fuerza '+atk()+' · defensa '+def()+fx,'Hearts '+hs+' · newen '+Math.max(0,S.hp)+'/'+mx+' (each heart is '+HPQ+') · strength '+atk()+' · defense '+def()+fxe),
+        N('Pedazos de piwke '+(S.piwke%4)+'/4 · ngülliw '+numP(S.gold)+' · llaves '+(S.keys||0),'Heart pieces '+(S.piwke%4)+'/4 · ngülliw '+numP(S.gold)+' · keys '+(S.keys||0)),
         N('Equipo: '+g,'Gear: '+g)])}
+    else if(v==='how')say([
+      N('El kimün es lo que vas sabiendo. Lo ganas venciendo wekufü (los grandes dan más), en los repasos junto al kütral, en el nemülwe y ayudando a la gente de cada lof.','Kimün is what you come to know. You earn it by beating wekufü (the big ones give more), in the reviews by the kütral, in the nemülwe and by helping the people of each lof.'),
+      N('Cuando llenas la barra de kimün subes de nivel: un piwke más, fuerza +1, defensa +1 cada dos niveles, y tu newen se llena entero.','When you fill the kimün bar you level up: one more heart, strength +1, defense +1 every second level, and your newen fills up completely.'),
+      N('Los piwke son tu newen. Los wekufü te quitan newen cada turno, y equivocarte les regala una vuelta, porque esa vez tus palabras no los hieren. Si te quedas sin newen, puedes reintentar la pelea o volver al kütral.','Your hearts are your newen. The wekufü take newen every turn, and a mistake hands them a free round, because that time your words do not hurt them. If your newen runs out, you can fight again or go back to the fire.'),
+      N('Fuerza: cuánto hieren tus palabras. Defensa: cuánto te quita cada golpe. Los wekufü se ajustan un poco a ti para que nadie quede atascado, pero con más kimün se nota: ganas en menos turnos y aguantas más.','Strength: how much your words hurt. Defense: how much each hit takes from you. The wekufü adjust to you a little so nobody gets stuck, but more kimün shows: you win in fewer turns and last longer.'),
+      N('Más piwke: subir de nivel, juntar 4 pedazos de piwke, el trariwe y la ayuda de cada ngen. Más fuerza: subir de nivel y los wiño. Más defensa: subir de nivel y el makuñ.','More hearts: level up, collect 4 heart pieces, the trariwe and the help of each ngen. More strength: level up and the wiño sticks. More defense: level up and the makuñ.')])
     else if(v==='trariwe'){const R5=[['lafkenche','Lafkenche'],['nagche','Nagche'],['pewenche','Pewenche'],['williche','Williche'],['puelche','Puelmapu']];
       say([L('','Trariwe trokiñ · '+(S.pieces||[]).length+'/5',R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   '),R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   ')),
         N('Con los cinco trokiñ, el trariwe completo podrá atravesar la niebla de Ti Fütra Ngoymatulfe, al oeste del camino del mar.','With all five trokiñ, the complete trariwe will be able to pass through the fog of Ti Fütra Ngoymatulfe, west of the sea road.')])}

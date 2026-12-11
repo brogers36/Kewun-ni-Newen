@@ -117,9 +117,7 @@ function teacherTalk(){
     },false,true)});
 }
 }
-function levelUpCheck(){const ls=[];while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;S.baseMax+=HPQ;S.hp+=HPQ;S.baseAtk+=1;if(S.lvl%2===0||S.hm)S.baseDef+=1;
-  ls.push(L('','Doy kimün nietuimi! Akuimi kimün nivel '+S.lvl+'. Llowfimi ka piwke ka doy newentuimi.','¡Ahora tienes más conocimiento! Llegas a kimün '+S.lvl+': ganas un corazón y más fuerza.','Now you have more knowledge! You reach kimün '+S.lvl+': you gain a heart and more strength.'))}
-  if(ls.length){sfx('lvl');persist();say(ls)}}
+function levelUpCheck(){const ls=lvlUpLines();if(ls.length){sfx('lvl');persist();say(ls)}}
 function kidTalk(i){
   const T=[[L('Pichiche','Kiñe, epu, küla, meli!','¡Uno, dos, tres, cuatro!','One, two, three, four!'),L('Pichiche','Kechu, kayu... regle?','Cinco, seis... ¿siete?','Five, six... seven?')],
     [L('Pichiche','Mari mari, '+addr(false)+'!','¡Hola, '+addr(false)+'!','Hello, '+addr(false)+'!'),L('Pichiche','Ayükefiñ mapudungun!','¡Me gusta el mapudungun!','I love Mapudungun!')],

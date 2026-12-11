@@ -409,6 +409,8 @@ function drawHUD(c){
   ell(c,22,8,2,3.2,'#c88a18');ell(c,21.6,7.6,1.4,2.6,'#f0c040');R(c,21,6,1,2,'#fff4b0');
   ell(c,46,8,2.6,2.6,'#5a1a6a');ell(c,45.2,7.2,1.6,1.6,'#8a3aa0');R(c,46,4,1,2,'#2a7a2a');
   if(M&&M.dungeon)c.drawImage(dynCanvas('k',0),62,0);
+  {const bx=M&&M.dungeon?80:60,q=Math.max(0,Math.min(1,S.xp/xpNeed())),fw=Math.round(38*q);   // Dec 11: the kimün bar, how far to the next level
+    R(c,bx,15,40,4,'#181018');R(c,bx+1,16,38,2,'#3a3050');if(fw>0){R(c,bx+1,16,fw,2,'#e0b840');R(c,bx+1,16,fw,1,'#fff0a0')}}
   c.restore();
   // ---- right: hearts in rows of 14, the trariwe strip underneath
   c.save();c.globalAlpha=rfade?.3:1;

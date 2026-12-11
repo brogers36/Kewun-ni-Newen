@@ -6,6 +6,20 @@ function maxHP(){return S.baseMax+4*(+S.gear.trariwe||0)+Math.floor(S.piwke/4)*4
 function atk(){return Math.max(1,S.baseAtk+(S.gear.newenwino?6:3*(+S.gear.futrawino||0))+(S.gear.waiki?2:0)-(S.curse?2:0)-(S.kutran?3:0)-(S.chill>0?2:0))}
 function def(){return Math.max(0,S.baseDef+2*(+S.gear.makun||0)+(S.gear.trarilongko?3:0)-(S.kutran?2:0))}
 function xpNeed(){return 10+S.lvl*10}
+/* Dec 11 (Brandon: levels and hearts felt weightless and unexplained): one level-up routine for battles, reviews and quests.
+   Each level: +1 piwke (4 newen), +1 strength, +1 defense every second level (every level in weichafe), and the newen fills up.
+   The lines say the old and new numbers, so the player sees what the level bought. */
+function lvlUpLines(){const ls=[];if(S.xp<xpNeed())return ls;
+  const h0=Math.ceil(maxHP()/HPQ),a0=atk(),d0=def();
+  while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;S.baseMax+=HPQ;S.baseAtk+=1;if(S.lvl%2===0||S.hm)S.baseDef+=1;
+    const l=L('','Doy kimün nietuimi! Akuimi kimün nivel '+S.lvl+'. Llowfimi ka piwke ka doy newentuimi.','¡Ahora tienes más conocimiento! Llegas a kimün '+S.lvl+': ganas un corazón y más fuerza.','Now you have more knowledge! You reach kimün '+S.lvl+': you gain a heart and more strength.');l.fx=()=>sfx('lvl');ls.push(l)}
+  S.hp=maxHP();
+  const h1=Math.ceil(maxHP()/HPQ),a1=atk(),d1=def();
+  ls.push(N('Piwke '+h0+' → '+h1+' · fuerza '+a0+' → '+a1+' · defensa '+d0+(d1!==d0?' → '+d1:' (sube en el próximo nivel)')+'. Tu newen se llena entero.',
+    'Hearts '+h0+' → '+h1+' · strength '+a0+' → '+a1+' · defense '+d0+(d1!==d0?' → '+d1:' (goes up next level)')+'. Your newen fills up completely.'));
+  if(!S.flags.tipLvl){S.flags.tipLvl=1;ls.push(N('Con más piwke aguantas más golpes y más errores; con más fuerza ganas en menos turnos. Todo está en el menú, en «Kimün».',
+    'More hearts let you take more hits and more mistakes; more strength wins fights in fewer turns. It is all in the menu, under «Kimün».'))}
+  return ls}
 /* the four heroes you can play: two women and two men, each with their own skin, clothes and battle sprite */
 const HEROES={millaray:{name:'Millaray',fem:1},ayelen:{name:'Ayelen',fem:1},llanka:{name:'Llanka',fem:0},kallfurungi:{name:'Kallfürüngi',fem:0},
   lienkura:{name:'Lienkura',fem:1,proxy:'ayelen'}};   /* Dec 11 (Brandon): a fifth hero. Until her own art exists she borrows Ayelen's drawings (proxy) and only the master copy offers her (LIEN_LIVE) */
