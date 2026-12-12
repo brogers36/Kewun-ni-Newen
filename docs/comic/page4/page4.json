@@ -1,0 +1,161 @@
+{
+ "folio": "4",
+ "panels": [
+  {
+   "n": 1,
+   "rect": [
+    75,
+    75,
+    1650,
+    740
+   ],
+   "img": "p4_1.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "The choñchoñ dives at the fire; its mist silences the people.",
+   "sfx": [
+    [
+     60,
+     40,
+     "¡TUE TUE!",
+     96,
+     6
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "rect": [
+    75,
+    845,
+    810,
+    880
+   ],
+   "img": "p4_2.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Llanka points his spear at the sky.",
+   "balloons": [
+    {
+     "x": 25,
+     "y": 25,
+     "w": 300,
+     "m": "Amutunge!",
+     "tail": [
+      250,
+      175
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "rect": [
+    915,
+    845,
+    810,
+    880
+   ],
+   "img": "p4_3.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Too high: the word fizzles below the choñchoñ.",
+   "balloons": [
+    {
+     "x": 30,
+     "y": 600,
+     "w": 330,
+     "m": "¡No le llega!",
+     "tail": [
+      515,
+      585
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "rect": [
+    75,
+    1755,
+    810,
+    885
+   ],
+   "img": "p4_4.png",
+   "focus": [
+    0.5,
+    0
+   ],
+   "note": "Millaray raises her hand; light gathers in her palm.",
+   "balloons": [
+    {
+     "x": 15,
+     "y": 12,
+     "w": 600,
+     "m": "Vuelan alto. Mi chuchu decía: primero se les dice que bajen.",
+     "tail": [
+      260,
+      275
+     ],
+     "size": 32
+    },
+    {
+     "x": 500,
+     "y": 185,
+     "w": 290,
+     "m": "Nagtunge!",
+     "tail": [
+      460,
+      330
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "rect": [
+    915,
+    1755,
+    810,
+    885
+   ],
+   "img": "p4_5.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "The choñchoñ is pulled down; Llanka finishes it.",
+   "balloons": [
+    {
+     "x": 20,
+     "y": 20,
+     "w": 300,
+     "m": "Amutunge!",
+     "tail": [
+      235,
+      265
+     ],
+     "size": 44
+    }
+   ],
+   "sfx": [
+    [
+     470,
+     640,
+     "¡FFSSH!",
+     80,
+     -8
+    ]
+   ]
+  }
+ ]
+}
