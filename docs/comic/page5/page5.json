@@ -1,0 +1,171 @@
+{
+ "folio": "5",
+ "panels": [
+  {
+   "n": 1,
+   "rect": [
+    75,
+    75,
+    1650,
+    600
+   ],
+   "img": "p5_1.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Two more choñchoñ; Kallfürüngi steps up.",
+   "balloons": [
+    {
+     "x": 15,
+     "y": 160,
+     "w": 310,
+     "m": "Ahora yo.",
+     "tail": [
+      320,
+      185
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "rect": [
+    75,
+    705,
+    1040,
+    760
+   ],
+   "img": "p5_2.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Nagtunge! The word passes between them.",
+   "balloons": [
+    {
+     "x": 25,
+     "y": 20,
+     "w": 300,
+     "m": "Nagtunge!",
+     "tail": [
+      285,
+      195
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "rect": [
+    1145,
+    705,
+    580,
+    760
+   ],
+   "img": "p5_3.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Kallfürüngi, confused.",
+   "balloons": [
+    {
+     "x": 15,
+     "y": 15,
+     "w": 320,
+     "m": "¿Por qué no bajan?",
+     "tail": [
+      300,
+      235
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "rect": [
+    75,
+    1495,
+    1000,
+    520
+   ],
+   "img": "p5_4.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Carmen looks up from her notebook.",
+   "balloons": [
+    {
+     "x": 470,
+     "y": 30,
+     "w": 470,
+     "m": "Son dos. A dos se les dice -mu.",
+     "tail": [
+      330,
+      150
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "rect": [
+    1105,
+    1495,
+    620,
+    520
+   ],
+   "img": "p5_4b.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "The notebook page."
+  },
+  {
+   "n": 6,
+   "rect": [
+    75,
+    2045,
+    1650,
+    595
+   ],
+   "img": "p5_5.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Kallfürüngi and Ayelen together.",
+   "balloons": [
+    {
+     "x": 20,
+     "y": 15,
+     "w": 290,
+     "m": "Nagtumu!",
+     "tail": [
+      410,
+      190
+     ],
+     "size": 42
+    },
+    {
+     "x": 40,
+     "y": 135,
+     "w": 270,
+     "m": "Amutumu!",
+     "tail": [
+      440,
+      215
+     ],
+     "size": 42
+    }
+   ]
+  }
+ ]
+}
