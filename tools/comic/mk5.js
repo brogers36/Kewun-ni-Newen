@@ -1,0 +1,40 @@
+const fs=require('fs');const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType,LevelFormat,PageBreak,ImageRun}=require('docx');
+const G='1E7B34',F='Arial',R=(t,o={})=>new TextRun({text:t,font:F,color:G,...o});
+const P=(...r)=>new Paragraph({spacing:{after:120},children:r.map(x=>typeof x==='string'?R(x):x)});
+const H1=t=>new Paragraph({heading:HeadingLevel.HEADING_1,children:[R(t,{bold:true})]});
+const BL=(t,b)=>new Paragraph({numbering:{reference:'b',level:0},spacing:{after:60},children:b?[R(b,{bold:true}),R(t)]:[R(t)]});
+const Q=t=>new Paragraph({spacing:{after:160},indent:{left:360},border:{left:{style:'single',size:12,color:G,space:8}},children:[R(t,{italics:true})]});
+const out=[];
+out.push(new Paragraph({heading:HeadingLevel.TITLE,children:[R('Kiñewün · Page 5 «Dos»: Gemini prompts',{bold:true})]}));
+out.push(P(R('Dec 12, 2026. Six images (five panels, one with a notebook inset). Internal working document.',{italics:true})));
+out.push(H1('How to use this'));
+out.push(BL('paste the style block once, then one panel per message, attaching the references named in each prompt. All references are in the Kiñewün art bin.','Method: '));
+out.push(BL('from now on the heroes\' look comes from their arrival panels on page 3 and the group panel (page 3, panel 5), not from the older sheets. Llanka: grey tunic, red patterned headband. Ayelen: dark blue küpam, red sash, barefoot. Millaray: black küpam, silver trapelakucha, magenta cape. Kallfürüngi: navy tunic with white geometric border, red headband. Carmen: light-blue küpam and cloak, green trariwe.','Clothes: '));
+out.push(BL('the choñchoñ must look like the one on page 2, panel 2 (attach it whenever it appears).','Choñchoñ: '));
+out.push(BL('the same night as pages 2 and 3: bonfire orange, moonlight blue.','Light: '));
+out.push(BL('balloons and sound effects are added by me; leave the spaces each prompt asks for.','Lettering: '));
+out.push(BL('save as p5_1.png, p5_2.png, p5_3.png, p5_4.png, p5_4b.png, p5_5.png.','When done: '));
+out.push(H1('Layout'));
+out.push(new Paragraph({alignment:AlignmentType.CENTER,children:[new ImageRun({type:'png',data:fs.readFileSync('p5/page5_layout.png'),transformation:{width:260,height:401}})]}));
+out.push(new Paragraph({children:[new PageBreak()]}));
+out.push(H1('Style block (paste once at the start of the chat)'));
+out.push(Q('I am making a full-colour comic in the same anime style as the attached reference panels: modern TV anime, clean line art, cel shading, rich natural colours, cinematic lighting. Every image is one comic panel. All the characters are Mapuche, from Wallmapu in southern Chile: brown skin, black hair, dark brown eyes. Keep each hero\'s face, hair and traditional clothes exactly as in their reference panel. Show Mapuche culture respectfully and accurately: rukas with thatched roofs, woven textiles, silver jewellery; no generic "Native American" feathers, headdresses, face paint or tipis. The setting is a lafkenche lof on the Pacific coast of southern Chile at night: rukas near a beach, a big bonfire in the middle, the sea, a full moon. No text, letters, speech bubbles or watermarks in any image. I will send one panel at a time; make only that panel.'));
+const pan=[
+['Panel 1 · Two more','Very wide landscape (about 21:9). Attach: page 2, panel 2 (the choñchoñ) and Kallfürüngi\'s arrival panel (page 3, panel 4).','Wide night shot above the lof: two choñchoñ (exactly like the attached one: a flying human head whose very large ears flap like wings, dark with a faint green glow) come out of the clouds and circle each other in the sky, leaving swirls of green mist, the full moon behind them. In the lower left foreground, Kallfürüngi steps forward, rolling his shoulders, calm and confident, looking up at them. The bonfire glows behind him. Keep the upper and lower edges simple: the image will be cropped a little at the top and bottom. Leave space in the lower middle of the sky for a speech balloon.'],
+['Panel 2 · Nothing happens','Landscape (about 4:3). Attach: Kallfürüngi\'s arrival panel and page 2, panel 2.','Kallfürüngi plants his feet wide and shouts up at the sky with all his strength, fists clenched, mouth open. A beam of warm golden light (his spoken word) rises from him, but it passes between the two circling choñchoñ without touching them and fades out. The two choñchoñ keep circling, unbothered. His face is fully visible. Leave the upper left as open sky for a speech balloon.'],
+['Panel 3 · Confused','Tall portrait (about 3:4). Attach: Kallfürüngi\'s arrival panel.','Medium close-up, a light comic moment: Kallfürüngi, confused, scratches his head and frowns up at the sky, a comic sweat drop on his temple. Behind him, small in the night sky, the two choñchoñ still circling. Bonfire light on his face. Leave the top quarter as open sky for a speech balloon.'],
+['Panel 4 · Carmen and her notebook','Wide landscape (about 2:1). Attach: page 3, panel 5 (the group by the fire) for Carmen\'s look.','Medium shot: Carmen, in her light-blue küpam and cloak with the green trariwe and silver trarilonko, holds her small, worn notebook open in both hands and looks up from it at the sky, with the look of someone who has just understood something. The notebook pages face her, so the reader cannot see them. Firelight on her face, the rukas and the sea behind. She is on the left half of the image; leave the upper right as open sky for a speech balloon.'],
+['Panel 4b · The notebook page','Nearly square (about 6:5). Attach: nothing.','Close-up from directly above of a small, worn, open notebook with cream-coloured lined pages, held in two brown hands, a short pencil resting in the fold, warm firelight falling across it. The pages are COMPLETELY BLANK: no writing, no letters, no marks. (I will add the handwriting.)'],
+['Panel 5 · Both at once','Very wide landscape (about 21:9). Attach: Kallfürüngi\'s and Ayelen\'s arrival panels (page 3, panels 2 and 4) and page 2, panel 2.','Kallfürüngi and Ayelen stand side by side in front of the bonfire, shouting up at the sky together, Ayelen with one fist raised. Two beams of warm golden light rise from them and strike the two choñchoñ, which drop out of the sky toward them, ears folding, as if pulled down. Both faces are fully visible. Keep the upper and lower edges simple: the image will be cropped a little at the top and bottom. Leave the upper left and upper middle as open sky for two speech balloons.']];
+for(const p of pan){out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[R(p[0],{bold:true})]}));out.push(P(R('Shape and references: ',{bold:true}),R(p[1])));out.push(Q(p[2]))}
+out.push(H1('If something comes out wrong'));
+out.push(BL('"Same image, but [one change]." One change at a time.'));
+out.push(BL('If clothes drift: "Match the face and clothes exactly to the attached reference panel."'));
+out.push(BL('If Gemini writes on the notebook: "The pages must be completely blank." If it adds a third choñchoñ: "Exactly two."'));
+const doc=new Document({styles:{default:{document:{run:{font:F,size:22,color:G}}},paragraphStyles:[
+ {id:'Title',name:'Title',basedOn:'Normal',run:{font:F,size:36,bold:true,color:G},paragraph:{spacing:{before:0,after:120},keepNext:true}},
+ {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:28,bold:true,color:G},paragraph:{spacing:{before:240,after:100},keepNext:true,outlineLevel:0}},
+ {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true,color:G},paragraph:{spacing:{before:200,after:80},keepNext:true,outlineLevel:1}}]},
+ numbering:{config:[{reference:'b',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:720,hanging:360}}}}]}]},
+ sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:out}]});
+Packer.toBuffer(doc).then(b=>fs.writeFileSync('p5/Kiñewün_page5_Gemini_prompts.docx',b));
