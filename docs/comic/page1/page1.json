@@ -19,6 +19,10 @@
      "En la waria, la ciudad, viven miles de mapuche. Muchos crecieron oyendo la lengua de sus abuelos... sin aprender a hablarla.",
      40
     ]
+   ],
+   "focus": [
+    0.5,
+    0.62
    ]
   },
   {
@@ -39,6 +43,10 @@
      "Llanka entendía algunas palabras. No sabía contestar ninguna.",
      36
     ]
+   ],
+   "focus": [
+    0.5,
+    0.5
    ]
   },
   {
@@ -54,11 +62,15 @@
    "captions": [
     [
      24,
-     24,
-     520,
+     20,
+     470,
      "A Ayelen le enseñaron a no decir su apellido muy fuerte.",
-     36
+     34
     ]
+   ],
+   "focus": [
+    0.5,
+    0.5
    ]
   },
   {
@@ -74,11 +86,15 @@
    "captions": [
     [
      24,
-     24,
-     540,
+     20,
+     480,
      "Millaray tenía a su chuchu. Pero su chuchu no iba a estar siempre.",
-     36
+     34
     ]
+   ],
+   "focus": [
+    0.5,
+    0.45
    ]
   },
   {
@@ -94,11 +110,16 @@
    "captions": [
     [
      24,
-     24,
-     520,
+     496,
+     470,
      "Kallfürüngi siempre contestaba en castellano.",
-     36
+     36,
+     "bl"
     ]
+   ],
+   "focus": [
+    0.5,
+    0.4
    ]
   },
   {
@@ -119,6 +140,10 @@
      "Carmen anotaba cada palabra de su kuku en un cuaderno, para no perderlas.",
      34
     ]
+   ],
+   "focus": [
+    0.6,
+    0.5
    ]
   },
   {
@@ -140,6 +165,10 @@
      40,
      "br"
     ]
+   ],
+   "focus": [
+    0.5,
+    0.5
    ]
   }
  ]
