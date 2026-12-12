@@ -1539,8 +1539,27 @@ function portalMenu(){
       loadMap('s_plaza',3,11)}
     else loadMap('l_ruka2',7,4)},true,true);
 }
+/* Dec 11 (Brandon): Carmen's real name is Lienkura. It comes to light at her kuku's ruka, the first visit after the great
+   forgetting is defeated, just before the kuku sends her back to the city, where shame (yewen) makes people hide their names.
+   She chooses: stay Carmen, or go by Lienkura (+2 strength). Asked once. */
+function lienReveal(next){const en=S.gloss==='en';
+  say([L('Kuku','Petu kiñe dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.'),
+    N('La kuku deja el telar. «En Santiago te anotaron Carmen. Pero cuando naciste, tu ñuke y yo te dimos otro nombre, y en la waria lo guardamos, por vergüenza.»','Your kuku sets down her loom. "In Santiago they registered you as Carmen. But when you were born, your ñuke and I gave you another name, and in the city we kept it hidden, out of shame."'),
+    L('Kuku','Eymi Lienkura pingeymi.','«Tu nombre es Lienkura.» Lien es plata; kura es piedra: piedra de plata.','"Your name is Lienkura." Lien is silver; kura is stone: silver stone.'),
+    N('«Ahora que vuelves a la waria, tú decides con qué nombre caminas.»','"Now that you are going back to the city, you decide which name you walk with."')],
+  ()=>choose({m:'Chem pingeymi?',es:'¿Cómo te llamas?',en:'What is your name?'},
+    [{m:'Carmen pingen.',g:en?'Keep going by Carmen':'Seguir llamándome Carmen',v:'c'},{m:'Lienkura pingen.',g:en?'Go by Lienkura':'Llamarme Lienkura',v:'l'}],v=>{
+    S.flags.lienrev=v;
+    if(v==='l'){S.name='Lienkura';S.baseAtk+=2;persist();sfx('lvl');
+      return say([L(S.name,'Lienkura pingen.','Me llamo Lienkura.','My name is Lienkura.'),
+        L('Kuku','Kümey, Lienkura.','«Bien, Lienkura.» La kuku sonríe como si hubiera esperado mucho tiempo para decirlo.','"Good, Lienkura." Your kuku smiles as if she had waited a long time to say it.'),
+        N('Decir tu nombre en voz alta te endereza por dentro. Fuerza +2.','Saying your name out loud straightens something inside you. Strength +2.')],next)}
+    persist();
+    say([L(S.name,'Carmen pingen.','Me llamo Carmen.','My name is Carmen.'),
+      L('Kuku','Kümey. Fey ka mi üy.','«Bien. Ese también es tu nombre.» La kuku vuelve a su telar.','"Good. That is your name too." Your kuku goes back to her loom.')],next)}))}
 function kukuHome(){
   const en=S.gloss==='en';
+  if(S.hero==='lienkura'&&stgoOpen()&&!S.flags.lienrev&&!S.flags.stgo_done)return lienReveal(()=>kukuHome());
   if(S.flags.stgo_done)return say([L('Kuku','Waria mew ka mongeley taiñ dungun. Chaltu may, '+nm()+'.','También en la ciudad vive nuestra lengua. Gracias, '+nm()+'.','In the city, too, our language lives. Thank you, '+nm()+'.'),
     N('La kuku teje junto al kütral. «Cuando quieras, el portal sigue ahí. Las dos casas son tuyas.»','Your kuku weaves beside the fire. "Whenever you want, the portal is still there. Both homes are yours."')]);
   if(stgoOpen())return say([L('Kuku','Akuimi, '+nm()+'.','Llegaste, '+nm()+'.','You came, '+nm()+'.'),

@@ -22,7 +22,7 @@ function lvlUpLines(){const ls=[];if(S.xp<xpNeed())return ls;
   return ls}
 /* the four heroes you can play: two women and two men, each with their own skin, clothes and battle sprite */
 const HEROES={millaray:{name:'Millaray',fem:1},ayelen:{name:'Ayelen',fem:1},llanka:{name:'Llanka',fem:0},kallfurungi:{name:'Kallfürüngi',fem:0},
-  lienkura:{name:'Lienkura',fem:1,proxy:'ayelen'}};   /* Dec 11 (Brandon): a fifth hero. Until her own art exists she borrows Ayelen's drawings (proxy) and only the master copy offers her (LIEN_LIVE) */
+  lienkura:{name:'Carmen',fem:1,proxy:'ayelen',trueName:'Lienkura'}};   // Dec 11 (Brandon): she plays as Carmen; her name Lienkura comes to light at the kuku's (lienReveal, scripts.js)   /* Dec 11 (Brandon): a fifth hero. Until her own art exists she borrows Ayelen's drawings (proxy) and only the master copy offers her (LIEN_LIVE) */
 const LIEN_LIVE=true;   // Dec 11: her art is in
 function newState(hero){if(!HEROES[hero])hero='llanka';const fem=!!HEROES[hero].fem;return{hero,fem,name:HEROES[hero].name,gloss:LANG,map:'rupu',x:1,y:6,hp:24,baseMax:24,baseAtk:5,baseDef:1,lvl:1,xp:0,gold:0,
   items:{kulon:2,diwen:0,kofke:0,lawen:0,mate:0},gear:{},roots:['amutu'],runes:[],flags:{},piwke:0,keys:0,sp:0,curse:0,hints:true,

@@ -21,7 +21,7 @@ const PORT={};
 function portraitFor(l){
   if(!l.who||typeof ctCharSpriteBig!=='function'||!S)return null;
   let look=null,tn,ey,hr;
-  if(S.name&&l.who.indexOf(S.name)===0){look=heroLook()}
+  if(S.name&&(l.who===S.name||l.who.indexOf(S.name+' ñi ')===0)){look=heroLook()}
   else if(WHOLOOK[l.who]&&(!TALKER||TALKER.look!==WHOLOOK[l.who])){look=WHOLOOK[l.who]}
   else if(TALKER&&TALKER.kind==='npc'&&typeof LOOKS!=='undefined'&&LOOKS[TALKER.look]){look=TALKER.look;tn=TALKER.tn;ey=TALKER.ey2;hr=TALKER.hr2}
   if(!look||!LOOKS[look])return null;
