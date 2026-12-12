@@ -1,0 +1,146 @@
+{
+ "folio": "1",
+ "panels": [
+  {
+   "n": 1,
+   "rect": [
+    75,
+    75,
+    1650,
+    520
+   ],
+   "img": "p1_1.png",
+   "note": "Santiago at dusk from a hill; grey blocks, highway, cordillera behind.",
+   "captions": [
+    [
+     30,
+     30,
+     880,
+     "En la waria, la ciudad, viven miles de mapuche. Muchos crecieron oyendo la lengua de sus abuelos... sin aprender a hablarla.",
+     40
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "rect": [
+    75,
+    625,
+    810,
+    520
+   ],
+   "img": "p1_2.png",
+   "note": "Metro car. Llanka with headphones; old man across answers the phone in Mapudungun, almost hiding.",
+   "captions": [
+    [
+     24,
+     24,
+     520,
+     "Llanka entendía algunas palabras. No sabía contestar ninguna.",
+     36
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "rect": [
+    915,
+    625,
+    810,
+    520
+   ],
+   "img": "p1_3.png",
+   "note": "Classroom. Teacher stumbles over a surname at roll call; classmates laugh; Ayelen grips her pencil.",
+   "captions": [
+    [
+     24,
+     24,
+     520,
+     "A Ayelen le enseñaron a no decir su apellido muy fuerte.",
+     36
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "rect": [
+    75,
+    1175,
+    810,
+    520
+   ],
+   "img": "p1_4.png",
+   "note": "Kitchen with a wood stove. Millaray's chuchu names things; Millaray repeats, laughing.",
+   "captions": [
+    [
+     24,
+     24,
+     540,
+     "Millaray tenía a su chuchu. Pero su chuchu no iba a estar siempre.",
+     36
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "rect": [
+    915,
+    1175,
+    810,
+    520
+   ],
+   "img": "p1_5.png",
+   "note": "Fruit stall at the vega. Kallfürüngi carrying crates; his father calls him in Mapudungun; he answers in Spanish.",
+   "captions": [
+    [
+     24,
+     24,
+     520,
+     "Kallfürüngi siempre contestaba en castellano.",
+     36
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "rect": [
+    75,
+    1725,
+    583,
+    915
+   ],
+   "img": "p1_6.png",
+   "note": "Night, small apartment. Carmen at a table copying her kuku's words into an old notebook.",
+   "captions": [
+    [
+     20,
+     24,
+     543,
+     "Carmen anotaba cada palabra de su kuku en un cuaderno, para no perderlas.",
+     34
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "rect": [
+    688,
+    1725,
+    1037,
+    915
+   ],
+   "img": "p1_7.png",
+   "note": "Bus terminal at night. Five buses south, five strangers, each at a different window.",
+   "captions": [
+    [
+     1007,
+     885,
+     640,
+     "Cinco wariache, cada uno por su lado, volvieron al sur. A aprender la lengua.",
+     40,
+     "br"
+    ]
+   ]
+  }
+ ]
+}
