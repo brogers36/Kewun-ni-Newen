@@ -47,6 +47,20 @@
    "focus": [
     0.5,
     0.5
+   ],
+   "balloons": [
+    {
+     "x": 548,
+     "y": 8,
+     "w": 255,
+     "m": "Kümelen, eymi kay?",
+     "es": "Estoy bien, ¿y tú?",
+     "tail": [
+      700,
+      180
+     ],
+     "size": 30
+    }
    ]
   },
   {
@@ -95,6 +109,32 @@
    "focus": [
     0.5,
     0.45
+   ],
+   "balloons": [
+    {
+     "x": 540,
+     "y": 20,
+     "w": 250,
+     "m": "Kütral.",
+     "es": "Fuego.",
+     "tail": [
+      640,
+      230
+     ],
+     "size": 38
+    },
+    {
+     "x": 8,
+     "y": 190,
+     "w": 190,
+     "m": "Kü... ¿kütral?",
+     "es": "",
+     "tail": [
+      190,
+      300
+     ],
+     "size": 28
+    }
    ]
   },
   {
@@ -120,6 +160,32 @@
    "focus": [
     0.5,
     0.4
+   ],
+   "balloons": [
+    {
+     "x": 20,
+     "y": 15,
+     "w": 270,
+     "m": "Küpange, fotüm!",
+     "es": "¡Ven, hijo!",
+     "tail": [
+      175,
+      160
+     ],
+     "size": 34
+    },
+    {
+     "x": 520,
+     "y": 15,
+     "w": 250,
+     "m": "¡Ya voy, papá!",
+     "es": "",
+     "tail": [
+      480,
+      130
+     ],
+     "size": 36
+    }
    ]
   },
   {
@@ -144,6 +210,20 @@
    "focus": [
     0.6,
     0.5
+   ],
+   "balloons": [
+    {
+     "x": 270,
+     "y": 210,
+     "w": 280,
+     "m": "Chaltu may... chaltu may.",
+     "es": "Gracias... gracias.",
+     "tail": [
+      300,
+      380
+     ],
+     "size": 30
+    }
    ]
   },
   {
@@ -161,7 +241,7 @@
      1007,
      885,
      640,
-     "Cinco wariache, cada uno por su lado, volvieron al sur. A aprender la lengua.",
+     "Cinco wariache que no se conocían. El mismo bus al sur. A aprender la lengua.",
      40,
      "br"
     ]
