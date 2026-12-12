@@ -54,7 +54,7 @@
      "y": 8,
      "w": 255,
      "m": "Kümelen, eymi kay?",
-     "es": "Estoy bien, ¿y tú?",
+     "es": "",
      "tail": [
       700,
       180
@@ -116,7 +116,7 @@
      "y": 20,
      "w": 250,
      "m": "Kütral.",
-     "es": "Fuego.",
+     "es": "",
      "tail": [
       640,
       230
@@ -167,7 +167,7 @@
      "y": 6,
      "w": 215,
      "m": "Küpange, fotüm!",
-     "es": "¡Ven, hijo!",
+     "es": "",
      "tail": [
       235,
       185
@@ -217,7 +217,7 @@
      "y": 210,
      "w": 280,
      "m": "Chaltu may... chaltu may.",
-     "es": "Gracias... gracias.",
+     "es": "",
      "tail": [
       300,
       380
