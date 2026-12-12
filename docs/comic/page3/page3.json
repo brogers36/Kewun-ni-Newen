@@ -129,57 +129,57 @@
    "note": "Carmen at the LEFT edge of the firelight, notebook in hand; the four on the right look at her, then at each other.",
    "balloons": [
     {
-     "x": 30,
-     "y": 20,
-     "w": 340,
+     "x": 20,
+     "y": 15,
+     "w": 330,
      "m": "Mari mari, lamngen.",
      "tail": [
-      290,
-      250
+      300,
+      280
      ],
      "size": 38
     },
     {
      "x": 560,
-     "y": 30,
-     "w": 330,
+     "y": 15,
+     "w": 320,
      "m": "¿Y tú quién eres?",
      "tail": [
-      930,
-      250
+      850,
+      270
      ],
      "size": 34
     },
     {
-     "x": 390,
-     "y": 170,
-     "w": 340,
+     "x": 240,
+     "y": 140,
+     "w": 330,
      "m": "Carmen. De Santiago.",
      "tail": [
-      345,
-      265
+      330,
+      285
      ],
      "size": 34
     },
     {
-     "x": 900,
-     "y": 30,
+     "x": 920,
+     "y": 15,
      "w": 370,
      "m": "¿De Santiago? Yo también.",
      "tail": [
-      1130,
-      215
+      1060,
+      260
      ],
      "size": 32
     },
     {
-     "x": 1300,
-     "y": 20,
+     "x": 1320,
+     "y": 15,
      "w": 300,
      "m": "...Yo también.",
      "tail": [
-      1480,
-      200
+      1445,
+      245
      ],
      "size": 32
     }
