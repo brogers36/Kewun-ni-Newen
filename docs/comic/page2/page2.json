@@ -1,0 +1,120 @@
+{
+ "folio": "2",
+ "panels": [
+  {
+   "n": 1,
+   "rect": [
+    75,
+    75,
+    1650,
+    1000
+   ],
+   "img": "p2_1.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Night, lafkenche lof by the sea, big kütral, people gathered. Leave the top third as sky for the title.",
+   "overlays": [
+    {
+     "img": "logo.png",
+     "x": 275,
+     "y": 60,
+     "w": 1100
+    }
+   ],
+   "titles": [
+    [
+     825,
+     330,
+     "KIÑEWÜN",
+     110
+    ]
+   ],
+   "captions": [
+    [
+     1620,
+     970,
+     520,
+     "Un lof lafkenche, junto al mar.",
+     38,
+     "br"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "rect": [
+    75,
+    1105,
+    1650,
+    600
+   ],
+   "img": "p2_2.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "A choñchoñ (flying head, huge ears as wings) crossing the full moon above the rukas.",
+   "sfx": [
+    [
+     80,
+     60,
+     "TUE...",
+     90,
+     6
+    ],
+    [
+     1130,
+     300,
+     "TUE...",
+     110,
+     -6
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "rect": [
+    75,
+    1735,
+    972,
+    905
+   ],
+   "img": "p2_3.png",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "note": "The Challwafe, net on his shoulder, points at the sky and shouts. People turn.",
+   "balloons": [
+    {
+     "x": 30,
+     "y": 25,
+     "w": 400,
+     "m": "Wefi choñchoñ!",
+     "tail": [
+      440,
+      300
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "rect": [
+    1077,
+    1735,
+    648,
+    905
+   ],
+   "img": "p2_4.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Pichiche, the child, hides behind a woman, staring at the sky."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "folio": "3",
+ "panels": [
+  {
+   "n": 1,
+   "rect": [
+    75,
+    75,
+    648,
+    1500
+   ],
+   "img": "p3_1.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "Llanka drops from a ruka roof, spear in hand, landing in a crouch.",
+   "balloons": [
+    {
+     "x": 40,
+     "y": 40,
+     "w": 420,
+     "m": "¡Yo me encargo!",
+     "tail": [
+      330,
+      560
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "rect": [
+    753,
+    75,
+    972,
+    480
+   ],
+   "img": "p3_2.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "Ayelen arrives running along the beach, fists up.",
+   "balloons": [
+    {
+     "x": 560,
+     "y": 20,
+     "w": 380,
+     "m": "¿Tú? Llegué primero.",
+     "tail": [
+      520,
+      200
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "rect": [
+    753,
+    585,
+    972,
+    480
+   ],
+   "img": "p3_3.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "Millaray walks out of the dark between the trees, cape in the wind.",
+   "balloons": [
+    {
+     "x": 560,
+     "y": 20,
+     "w": 380,
+     "m": "Ninguno de los dos.",
+     "tail": [
+      520,
+      200
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "rect": [
+    753,
+    1095,
+    972,
+    480
+   ],
+   "img": "p3_4.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "Kallfürüngi, out of breath, still carrying a bundle of firewood.",
+   "balloons": [
+    {
+     "x": 560,
+     "y": 20,
+     "w": 380,
+     "m": "...¿Qué me perdí?",
+     "tail": [
+      520,
+      200
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "rect": [
+    75,
+    1605,
+    1650,
+    1035
+   ],
+   "img": "p3_5.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "Carmen at the LEFT edge of the firelight, notebook in hand; the four on the right look at her, then at each other.",
+   "balloons": [
+    {
+     "x": 40,
+     "y": 30,
+     "w": 380,
+     "m": "Mari mari, lamngen.",
+     "tail": [
+      260,
+      340
+     ],
+     "size": 40
+    },
+    {
+     "x": 560,
+     "y": 30,
+     "w": 360,
+     "m": "¿Y tú quién eres?",
+     "tail": [
+      700,
+      330
+     ],
+     "size": 36
+    },
+    {
+     "x": 40,
+     "y": 230,
+     "w": 400,
+     "m": "Carmen. De Santiago.",
+     "tail": [
+      240,
+      380
+     ],
+     "size": 36
+    },
+    {
+     "x": 960,
+     "y": 30,
+     "w": 400,
+     "m": "¿De Santiago? Yo también.",
+     "tail": [
+      1080,
+      330
+     ],
+     "size": 34
+    },
+    {
+     "x": 1320,
+     "y": 220,
+     "w": 300,
+     "m": "...Yo también.",
+     "tail": [
+      1400,
+      380
+     ],
+     "size": 34
+    }
+   ]
+  }
+ ]
+}

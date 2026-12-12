@@ -1,0 +1,46 @@
+const fs=require('fs');const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType,LevelFormat,PageBreak,ImageRun}=require('docx');
+const G='1E7B34',F='Arial',R=(t,o={})=>new TextRun({text:t,font:F,color:G,...o});
+const P=(...r)=>new Paragraph({spacing:{after:120},children:r.map(x=>typeof x==='string'?R(x):x)});
+const H1=t=>new Paragraph({heading:HeadingLevel.HEADING_1,children:[R(t,{bold:true})]});
+const BL=(t,b)=>new Paragraph({numbering:{reference:'b',level:0},spacing:{after:60},children:b?[R(b,{bold:true}),R(t)]:[R(t)]});
+const Q=t=>new Paragraph({spacing:{after:160},indent:{left:360},border:{left:{style:'single',size:12,color:G,space:8}},children:[R(t,{italics:true})]});
+const IMG=f=>new Paragraph({alignment:AlignmentType.CENTER,children:[new ImageRun({type:'png',data:fs.readFileSync(f),transformation:{width:260,height:401}})]});
+const out=[];
+out.push(new Paragraph({heading:HeadingLevel.TITLE,children:[R('Kiñewün · Pages 2 and 3: Gemini prompts',{bold:true})]}));
+out.push(P(R('Dec 12, 2026. Nine panels. Internal working document.',{italics:true})));
+out.push(H1('How to use this'));
+out.push(BL('same as page 1: paste the style block once, then one panel per message, attaching the sheets named in each prompt.','Method: '));
+out.push(BL('from page 2 on the heroes wear their traditional clothes exactly as in their anime character sheets.','Clothes: '));
+out.push(BL('night on the coast, lit by the big fire (warm orange) and the moon (cold blue). Keep that light in every panel so the two pages feel like one night.','Light: '));
+out.push(BL('the title on page 2 (the game logo and KIÑEWÜN) and all balloons and sound effects are added by me; leave the spaces each prompt asks for.','Lettering: '));
+out.push(BL('save as p2_1.png … p2_4.png and p3_1.png … p3_5.png.','When done: '));
+out.push(H1('Layouts'));
+out.push(new Paragraph({alignment:AlignmentType.CENTER,children:[new ImageRun({type:'png',data:fs.readFileSync('p2/page2_layout.png'),transformation:{width:250,height:385}}),R('    '),new ImageRun({type:'png',data:fs.readFileSync('p3/page3_layout.png'),transformation:{width:250,height:385}})]}));
+out.push(new Paragraph({children:[new PageBreak()]}));
+out.push(H1('Style block (paste once at the start of the chat)'));
+out.push(Q('I am making a full-colour comic in the same anime style as the attached character sheets: modern TV anime, clean line art, cel shading, rich natural colours, cinematic lighting. Every image is one comic panel. All the characters are Mapuche, from Wallmapu in southern Chile: brown skin, black hair, dark brown eyes. Keep each hero\'s face, hair and traditional clothes exactly as in their character sheet. Show Mapuche culture respectfully and accurately: rukas with thatched roofs, woven textiles, silver jewellery; no generic "Native American" feathers, headdresses, face paint or tipis. The setting is a lafkenche lof (a Mapuche community on the Pacific coast of southern Chile) at night: rukas near a beach, a big bonfire (kütral) in the middle, the sea, a full moon behind clouds. No text, letters, speech bubbles or watermarks in any image. I will send one panel at a time; make only that panel.'));
+const pan=[
+['PAGE 2'],
+['Page 2 · Panel 1 · The lof at night','Wide landscape (about 16:9). Attach: nothing.','Wide establishing shot at night: a lafkenche lof of five or six thatched rukas on a grassy slope above a dark beach, waves breaking white, a big bonfire burning in the middle of the lof with fifteen or twenty people gathered around it for a trawün (a community gathering): elders on benches, women in küpam with silver jewellery, men in ponchos, a few children. Warm orange firelight on the faces, cold blue moonlight on the sea. Full moon half behind clouds. Leave the upper third of the image as calm night sky (no moon there) for the title.'],
+['Page 2 · Panel 2 · The choñchoñ','Very wide landscape (about 21:9). Attach: nothing.','Night sky above the rukas\' thatched roofs, a huge full moon. Crossing in front of the moon, seen as a dark silhouette with a faint sickly green glow, a choñchoñ: a creature from Mapuche folklore, a flying human head whose very large ears flap like wings. Eerie and mysterious rather than gory: no blood, no wounds. It is small in the frame, far away, the moon and the sky dominate. Leave the left and right ends of the sky empty.'],
+['Page 2 · Panel 3 · The Challwafe','Nearly square (about 1:1). Attach: nothing.','Medium shot by the bonfire: the Challwafe, the lof\'s fisherman, a weathered Mapuche man in his fifties with a short dark beard, a woollen poncho and a fishing net over his shoulder, points up at the sky with his whole arm, shouting in alarm. Behind him, people around the fire turn their heads upward, startled. Orange firelight from below. Keep the top-left area as dark sky.'],
+['Page 2 · Panel 4 · Pichiche','Tall portrait (about 2:3). Attach: nothing.','A small Mapuche child (about six years old, short black hair, a woollen sweater) hides behind a woman\'s küpam skirt, peeking up at the night sky with wide, frightened eyes, holding a fold of the fabric. The woman rests a hand on the child\'s head. Firelight on one side, moonlight on the other.'],
+['PAGE 3'],
+['Page 3 · Panel 1 · Llanka arrives','Tall portrait (about 9:16). Attach: Llanka\'s character sheet.','Dynamic low-angle shot at night: Llanka lands in a crouch on the ground right after jumping down from a ruka\'s thatched roof, one hand on the ground, his wooden spear (waiki) held in the other, dust and pieces of straw in the air around him, his woven band flying. Confident grin. The bonfire glows behind him. Leave the top quarter as night sky and roof for a speech balloon.'],
+['Page 3 · Panel 2 · Ayelen arrives','Wide landscape (about 2:1). Attach: Ayelen\'s character sheet.','Ayelen running along the wet sand of the beach toward the lof at night, fists already raised, determined frown, hair and clothes flowing with her speed, footprints and spray behind her, the sea at her side, the bonfire small in the distance. She is on the left half of the image, running to the right. Leave the upper right as sky for a balloon.'],
+['Page 3 · Panel 3 · Millaray arrives','Wide landscape (about 2:1). Attach: Millaray\'s character sheet.','Millaray walking calmly out of the dark between tall trees (a coastal forest at night) into the firelight, her magenta cape moving in the wind, a faint pink glow in her open hand, serene and a little mysterious. She is on the left half of the image. Leave the upper right as dark sky and branches for a balloon.'],
+['Page 3 · Panel 4 · Kallfürüngi arrives','Wide landscape (about 2:1). Attach: Kallfürüngi\'s character sheet.','Kallfürüngi arriving at the lof out of breath, sweating, still carrying a big bundle of firewood on his shoulder that he forgot to put down, looking around confused. Funny moment. He is on the left half of the image. Leave the upper right as night sky for a balloon.'],
+['Page 3 · Panel 5 · Carmen and the four','Wide landscape (about 3:2). Attach: all five character sheets.','By the bonfire at night. On the LEFT, at the edge of the firelight, a bit apart, Carmen stands holding her old notebook against her chest, shy but steady, raising one hand in greeting. On the RIGHT, the other four heroes in a loose group (from left to right: Ayelen with her fists lowered, Llanka leaning on his spear, Millaray, Kallfürüngi still with the firewood) turn to look at her, surprised. Firelight between them. Everyone\'s full figure visible. Leave the top third of the image as night sky and smoke for several speech balloons.']];
+for(const p of pan){if(p.length===1){out.push(new Paragraph({children:[new PageBreak()]}));out.push(H1(p[0]));continue}
+  out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[R(p[0],{bold:true})]}));out.push(P(R('Shape and references: ',{bold:true}),R(p[1])));out.push(Q(p[2]))}
+out.push(H1('If something comes out wrong'));
+out.push(BL('"Same image, but [one change]." One change at a time.'));
+out.push(BL('If a face drifts: "Match the face and clothes exactly to the attached character sheet."'));
+out.push(BL('If the choñchoñ looks gory or like a monster from another culture: "A human head with very large ears as wings, eerie but not bloody, Mapuche folklore."'));
+const doc=new Document({styles:{default:{document:{run:{font:F,size:22,color:G}}},paragraphStyles:[
+ {id:'Title',name:'Title',basedOn:'Normal',run:{font:F,size:36,bold:true,color:G},paragraph:{spacing:{before:0,after:120},keepNext:true}},
+ {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:28,bold:true,color:G},paragraph:{spacing:{before:240,after:100},keepNext:true,outlineLevel:0}},
+ {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true,color:G},paragraph:{spacing:{before:200,after:80},keepNext:true,outlineLevel:1}}]},
+ numbering:{config:[{reference:'b',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:720,hanging:360}}}}]}]},
+ sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:out}]});
+Packer.toBuffer(doc).then(b=>fs.writeFileSync('Kiñewün_pages2-3_Gemini_prompts.docx',b));

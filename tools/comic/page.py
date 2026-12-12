@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 W, H = 1800, 2775
 FB = '/usr/share/fonts/truetype/google-fonts/ofl/comicrelief/ComicRelief-Bold.ttf'
 FR = '/usr/share/fonts/truetype/google-fonts/ofl/comicrelief/ComicRelief-Regular.ttf'
+FX = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
 def font(p, s): return ImageFont.truetype(p, s)
 def wrap(d, text, f, maxw):
     words, lines, cur = text.split(), [], ''
@@ -38,6 +39,15 @@ def balloon(im, d, x, y, w, mp, es, tail, size=38):
     for l in lm: d.text((cx, yy), l, font=fm, fill=(15, 15, 18), anchor='ma'); yy += lhm
     if lm and le: yy += 8
     for l in le: d.text((cx, yy), l, font=fe, fill=(70, 70, 80), anchor='ma'); yy += lhe
+def sfx(im, x, y, text, size=90, rot=-8, fill=(255, 240, 200), stroke=(20, 10, 10)):
+    """a sound effect: big condensed letters with a dark outline, slightly tilted"""
+    f = font(FX, size); tmp = Image.new('RGBA', (int(size * len(text) * .7) + 80, int(size * 1.6)), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((40, 10), text, font=f, fill=fill, stroke_width=max(4, size // 14), stroke_fill=stroke)
+    tmp = tmp.rotate(rot, expand=True, resample=Image.BICUBIC); im.paste(tmp, (int(x), int(y)), tmp)
+def overlay(im, root, x, y, o):
+    """an image (e.g. the game's logo) placed on top of a panel, scaled to width w"""
+    lg = Image.open(os.path.join(root, o['img'])).convert('RGBA'); k = o['w'] / lg.width
+    lg = lg.resize((o['w'], int(lg.height * k)), Image.NEAREST if k >= 1 else Image.LANCZOS); im.paste(lg, (x + o['x'], y + o['y']), lg)
 def render(spec, out, root):
     im = Image.new('RGB', (W, H), (250, 248, 242)); d = ImageDraw.Draw(im)
     for p in spec['panels']:
@@ -51,6 +61,9 @@ def render(spec, out, root):
             ny = y + int(h * .45)
             for i, l in enumerate(wrap(d, p.get('note', ''), f, w - 48)[:8]): d.text((x + 24, ny + i * 44), l, font=f, fill=(90, 90, 110))
         d.rectangle((x, y, x + w, y + h), outline=(10, 10, 14), width=7)
+        for o in p.get('overlays', []): overlay(im, root, x, y, o)
+        for t in p.get('sfx', []): sfx(im, x + t[0], y + t[1], t[2], t[3] if len(t) > 3 else 90, t[4] if len(t) > 4 else -8)
+        for t in p.get('titles', []): d.text((x + t[0], y + t[1]), t[2], font=font(FX, t[3]), fill=(255, 244, 220), anchor='mm', stroke_width=6, stroke_fill=(20, 12, 10))
         for b in p.get('balloons', []): balloon(im, d, x + b['x'], y + b['y'], b['w'], b.get('m', ''), b.get('es', ''), (x + b['tail'][0], y + b['tail'][1]), b.get('size', 38))
         for c in p.get('captions', []): caption(im, d, x + c[0], y + c[1], c[2], c[3], c[4] if len(c) > 4 else 40, c[5] if len(c) > 5 else 'tl')
     if spec.get('folio'): d.text((W // 2, H - 52), spec['folio'], font=font(FR, 30), fill=(120, 120, 120), anchor='mm')
