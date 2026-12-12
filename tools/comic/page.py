@@ -30,11 +30,12 @@ def balloon(im, d, x, y, w, mp, es, tail, size=38):
     lm = wrap(d, mp, fm, w - 70) if mp else []; le = wrap(d, es, fe, w - 70) if es else []
     lhm, lhe = int(size * 1.15), int(size * .72 * 1.2); th = lhm * len(lm) + lhe * len(le) + (8 if lm and le else 0)
     h = th + 56; cx, cy = x + w / 2, y + h / 2
-    tx, ty = tail; bx = cx + (tx - cx) * .25; ang = 1 if tx > cx else -1
-    base = [(bx - 22 * ang, cy + h * .3), (bx + 26 * ang, cy + h * .3)]
-    def poly(grow): return [(base[0][0] - grow, base[0][1]), (base[1][0] + grow, base[1][1]), (tx, ty)]
-    d.ellipse((x - 5, y - 5, x + w + 5, y + h + 5), fill=(15, 15, 18)); d.polygon(poly(6), fill=(15, 15, 18))
-    d.ellipse((x, y, x + w, y + h), fill=(255, 255, 255)); d.polygon([(base[0][0], base[0][1] - 10), (base[1][0], base[1][1] - 10), (tx - (tx - cx) * .03, ty - 9 if ty > cy else ty + 9)], fill=(255, 255, 255))
+    import math
+    tx, ty = tail; vx, vy = tx - cx, ty - cy; L = math.hypot(vx, vy) or 1; ux, uy = vx / L, vy / L; px, py = -uy, ux
+    bx, by = cx + ux * min(w, h) * .25, cy + uy * min(w, h) * .25          # tail base inside the balloon, toward the speaker
+    def tri(half, back=0): return [(bx + px * half - ux * back, by + py * half - uy * back), (bx - px * half - ux * back, by - py * half - uy * back), (tx, ty)]
+    d.ellipse((x - 5, y - 5, x + w + 5, y + h + 5), fill=(15, 15, 18)); d.polygon(tri(30), fill=(15, 15, 18))
+    d.ellipse((x, y, x + w, y + h), fill=(255, 255, 255)); d.polygon([(a - ux * 0, b) for a, b in tri(22)][:2] + [(tx - ux * 9, ty - uy * 9)], fill=(255, 255, 255))
     yy = cy - th / 2
     for l in lm: d.text((cx, yy), l, font=fm, fill=(15, 15, 18), anchor='ma'); yy += lhm
     if lm and le: yy += 8

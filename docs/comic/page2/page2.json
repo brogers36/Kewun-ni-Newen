@@ -65,10 +65,10 @@
      6
     ],
     [
-     1130,
-     300,
+     1180,
+     140,
      "TUE...",
-     110,
+     100,
      -6
     ]
    ]
@@ -89,13 +89,13 @@
    "note": "The Challwafe, net on his shoulder, points at the sky and shouts. People turn.",
    "balloons": [
     {
-     "x": 30,
-     "y": 25,
+     "x": 520,
+     "y": 30,
      "w": 400,
      "m": "Wefi choñchoñ!",
      "tail": [
-      440,
-      300
+      690,
+      270
      ],
      "size": 46
     }
