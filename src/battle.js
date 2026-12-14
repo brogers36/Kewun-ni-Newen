@@ -166,7 +166,10 @@ function pickEnd(r,k,tg){
     return say([L('Kuku',one?'Kiñe: amutunge.':'Epu: amutumu.',one?'"Le hablas a uno solo: '+base+'-nge. La terminación dice a cuántos les hablas."':'"Les hablas a los dos juntos: '+base+'-mu. Si fueran tres o más: -mün."',one?'"You are speaking to just one: '+base+'-nge. The ending says how many you are speaking to."':'"You are speaking to the two together: '+base+'-mu. If there were three or more: -mün."')],()=>pickEnd(r,k,tg))}
   const hint=S.hints?[en?'to one':'a uno',en?'to two':'a dos',en?'to three or more':'a tres o más']:['','',''];
   const who=coll?{es:'Les hablas a todos juntos. ¿Cuántos son?',en:'You are speaking to all of them together. How many are there?'}:{es:'Le hablas solo a '+B.en[tg].label+'.',en:'You are speaking only to '+B.en[tg].label+'.'};
-  choose({m:base+'-___',es:who.es,en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
+  /* Dec 14 (playtest feedback): after a wrong ending, the next ending menu keeps the rule in view: «Kom · epu (2) → -mu» */
+  let mh;if(B.hintEnd){B.hintEnd=0;const NW=['','kiñe','epu','küla','meli','kechu','kayu','regle','pura','aylla','mari'],nw=NW[n]||String(n),e=ENDS[endFor(n)];
+    mh='<span class="endhint">'+(coll?'Kom · ':'')+nw+' ('+n+') → -'+e+'</span>'}
+  choose({mh,m:base+'-___',es:who.es,en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
     if(i===null){if(aliveE().length===1){B.cursor=null;return pickRoot()}return pickTarget(r,k)}resolve(r,k,tg,i)},true);
   void n;
 }
@@ -359,7 +362,7 @@ function resolve(r,kil,tg,ei){
   const lines=[L(S.name,form+'!',gl.es,gl.en)];lines[0].auto=1;
   if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
-    sfx('bad');
+    sfx('bad');B.hintEnd=1;
     if(coll)lines.push(N('Los wekufü se miran confundidos. Les hablas a todos y son '+numP(n)+': para '+(n===2?'dos':'tres o más')+' se usa -'+ENDS[need]+'.',
       'The wekufü look at each other, confused. You are speaking to all of them and there are '+numP(n)+': for '+(n===2?'two':'three or more')+' you use -'+ENDS[need]+'.'));
     else lines.push(N(B.en[tg].label+' no entiende. Le hablas a uno solo: se usa -nge.',B.en[tg].label+' does not understand. You are speaking to just one: you use -nge.'));

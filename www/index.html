@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='54e1a69-202612112100'</script>
+<script>window.KEWUN_BUILD='bf474aa-202612141109'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='54e1a69-202612112100';
+window.KEWUN_BUILD='bf474aa-202612141109';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -56,7 +56,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @keyframes bl{50%{opacity:0}}
 #menu,#dlg{z-index:20}#menu{display:none;max-height:50%;overflow:hidden;flex-direction:column}#menu::before,#menu::after{z-index:3}#menu .p{flex:0 1 auto;overflow-y:auto;min-height:1.6em}#menu .bchips{flex:0 0 auto;margin:0 0 .45em}#menu .bchips .rq{position:static;margin-left:auto;font-weight:bold;font-size:1.05em;padding:.2em .8em;background:#e8d49a;color:#1a1430;border-color:#fff2c0;box-shadow:0 0 0 2px #1a1430,0 0 8px #e8d49a88}#menu .bchips .rq.on{background:#ffcf6a}#menu .bchips .hc{padding:.3em .7em}
 #menu.arm .list{opacity:.4;pointer-events:none}#menu .list{transition:opacity .18s}#menu .list{flex:1 1 auto;min-height:3.4em;overflow-y:auto;padding:2px 2px 4px}
-#menu .p{margin-bottom:.45em;position:relative}
+#menu .p{margin-bottom:.45em;position:relative}#menu .endhint{display:inline-block;padding:.15em .7em;margin-bottom:.3em;border-radius:6px;background:#ffcf6a;color:#1a1430;font-weight:bold;box-shadow:0 0 0 2px #1a1430}
 .hid{display:none!important}
 .ds{position:absolute;right:calc(10px + 1.9em);top:4px;z-index:4;width:1.9em;height:1.9em;touch-action:manipulation;border-radius:50%;border:2px solid #a0e0b8;background:#1a2a3a;color:#c8f0d8;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
 #sndp{display:none;top:3%;bottom:auto;z-index:21;max-height:86%;overflow:hidden;flex-direction:column;padding:calc(3px*var(--s) + 10px) .9em}#sndp .sc,#desgp .sc{overflow-y:auto;min-height:0;flex:1 1 auto}#sndp .sh{display:flex;align-items:center;gap:.5em;margin-bottom:.2em}#sndp .sh b{color:#ffe48a;font-size:1.15em}#sndp .sh .sx{margin-left:auto;flex:0 0 auto;padding:.25em .8em}#sndp .sn{font-size:.85em;color:#c8d2f0;margin-bottom:.4em}#sndp table{border-collapse:collapse;width:100%;font-size:.92em}#sndp th{text-align:left;color:#ffe48a;border-bottom:1px solid rgba(255,228,138,.5);padding:.2em .4em}#sndp td{border-bottom:1px solid rgba(255,255,255,.12);padding:.3em .4em;vertical-align:top}#sndp .sl{font-weight:bold;font-size:1.2em;color:#fff;white-space:nowrap}#sndp .sl span{display:block;font-size:.65em;font-weight:normal;color:#9fb0dc}#sndp .se{color:#ffe48a;white-space:nowrap}
@@ -1112,7 +1112,7 @@ function choose(prompt,opts,cb,cancel,one,onSel){
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
   /* Dec 8-9: a battle menu that opens right after the player tapped through dialogue ("fresh") fades in, and its options cannot be touched until it is fully shown
      (the finger must come down on the option after that). With A or the keys, the first press only shows the cursor; the next one, after a short pause, chooses. */
-  const fresh=mode==='battle'&&t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;
+  const fresh=t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;   /* Dec 14 (playtest feedback): the same guard now covers every menu, quizzes included, not only battle */
   const ok=n=>n>ready;
   if(fresh){menu.classList.add('arm');setTimeout(()=>menu.classList.remove('arm'),ready-t0)}else menu.classList.remove('arm');
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
@@ -6743,7 +6743,10 @@ function pickEnd(r,k,tg){
     return say([L('Kuku',one?'Kiñe: amutunge.':'Epu: amutumu.',one?__pt('"Le hablas a uno solo: ')+__pt(base)+__pt('-nge. La terminación dice a cuántos les hablas."'):__pt('"Les hablas a los dos juntos: ')+__pt(base)+__pt('-mu. Si fueran tres o más: -mün."'),one?'"You are speaking to just one: '+base+'-nge. The ending says how many you are speaking to."':'"You are speaking to the two together: '+base+'-mu. If there were three or more: -mün."')],()=>pickEnd(r,k,tg))}
   const hint=S.hints?[en?'to one':__pt('a uno'),en?'to two':__pt('a dos'),en?'to three or more':__pt('a tres o más')]:['','',''];
   const who=coll?{es:__pt('Les hablas a todos juntos. ¿Cuántos son?'),en:'You are speaking to all of them together. How many are there?'}:{es:__pt('Le hablas solo a ')+__pt(B.en[tg].label)+'.',en:'You are speaking only to '+B.en[tg].label+'.'};
-  choose({m:base+'-___',es:__pt(who.es),en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
+  /* Dec 14 (playtest feedback): after a wrong ending, the next ending menu keeps the rule in view: «Kom · epu (2) → -mu» */
+  let mh;if(B.hintEnd){B.hintEnd=0;const NW=['','kiñe','epu','küla','meli','kechu','kayu','regle','pura','aylla','mari'],nw=NW[n]||String(n),e=ENDS[endFor(n)];
+    mh='<span class="endhint">'+(coll?'Kom · ':'')+nw+' ('+n+') → -'+e+'</span>'}
+  choose({mh,m:base+'-___',es:__pt(who.es),en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
     if(i===null){if(aliveE().length===1){B.cursor=null;return pickRoot()}return pickTarget(r,k)}resolve(r,k,tg,i)},true);
   void n;
 }
@@ -6936,7 +6939,7 @@ function resolve(r,kil,tg,ei){
   const lines=[L(S.name,form+'!',__pt(gl.es),gl.en)];lines[0].auto=1;
   if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
-    sfx('bad');
+    sfx('bad');B.hintEnd=1;
     if(coll)lines.push(N(__pt('Los wekufü se miran confundidos. Les hablas a todos y son ')+__pt(numP(n))+__pt(': para ')+(n===2?__pt('dos'):__pt('tres o más'))+__pt(' se usa -')+__pt(ENDS[need])+'.',
       'The wekufü look at each other, confused. You are speaking to all of them and there are '+numP(n)+': for '+(n===2?'two':'three or more')+' you use -'+ENDS[need]+'.'));
     else lines.push(N(__pt(B.en[tg].label)+__pt(' no entiende. Le hablas a uno solo: se usa -nge.'),B.en[tg].label+' does not understand. You are speaking to just one: you use -nge.'));

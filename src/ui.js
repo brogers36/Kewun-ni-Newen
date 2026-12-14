@@ -102,7 +102,7 @@ function choose(prompt,opts,cb,cancel,one,onSel){
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
   /* Dec 8-9: a battle menu that opens right after the player tapped through dialogue ("fresh") fades in, and its options cannot be touched until it is fully shown
      (the finger must come down on the option after that). With A or the keys, the first press only shows the cursor; the next one, after a short pause, chooses. */
-  const fresh=mode==='battle'&&t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;
+  const fresh=t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;   /* Dec 14 (playtest feedback): the same guard now covers every menu, quizzes included, not only battle */
   const ok=n=>n>ready;
   if(fresh){menu.classList.add('arm');setTimeout(()=>menu.classList.remove('arm'),ready-t0)}else menu.classList.remove('arm');
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
