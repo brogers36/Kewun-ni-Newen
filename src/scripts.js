@@ -486,7 +486,7 @@ const PANGI_EPEW=[
   L('Lonko','Pangi treperkey ka nüfi dewü.','El pangi despertó y atrapó al ratón.','The puma woke up and caught the mouse.'),
   L('Lonko','Dewü pi: «Pangi, ikilen! Kiñe antü kelluaeyu.»','El ratón dijo: «¡Pangi, no me comas! Un día te ayudaré.»','The mouse said: "Puma, don\'t eat me! One day I will help you."'),
   L('Lonko','Pangi ayürkey ka müñalkünufi dewü.','El pangi se rió y dejó en libertad al ratón.','The puma laughed and set the mouse free.'),
-  L('Lonko','Kiñe antü, kiñe wentru trarürkefi pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
+  L('Lonko','Kiñe antü, kiñe wentru trarirkefuy pangi.','Un día, un hombre amarró al pangi.','One day, a man tied up the puma.'),
   L('Lonko','Pangi wirarwirarürkey.','El pangi gritaba y gritaba.','The puma roared and roared.'),
   L('Lonko','Dewü allkütufi ka amupurkey pangi mew.','El ratón lo oyó y fue adonde estaba el pangi.','The mouse heard him and went to the puma.'),
   L('Lonko','Dewü ünafi pangi ñi trarintukun.','El ratón mordió las amarras del pangi.','The mouse gnawed through the puma\'s bonds.'),
