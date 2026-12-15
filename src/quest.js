@@ -101,7 +101,9 @@ let GNX=null,GNXk='';
 function autoGuide(){const F=S.flags;if(!F||!F.intro||(F.pentukun&&(S.pieces||[]).length>=1))return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
 /* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
 const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
-function mainMarked(map,id){const k=LONKO_OF[map];if(!k||id!==k[0]||!S.flags||S.flags[k[1]])return false;const g=guideTarget();return !!g&&g.map===map}
+function mainMarked(map,id){const k=LONKO_OF[map];if(!k||!S.flags||S.flags[k[1]])return false;
+  if(map==='lof'&&!S.flags.pentu_prac){if(id!=='kuku2')return false}else if(id!==k[0])return false;   /* the lonko sends you to practise with your kuku first: mark her until then */
+  const g=guideTarget();return !!g&&g.map===map}
 function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
     if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;

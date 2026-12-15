@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='88028fa-202612151432'</script>
+<script>window.KEWUN_BUILD='a05dff9-202612151637'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Kewün Newen"><meta name="application-name" content="Kewün Newen">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='88028fa-202612151432';
+window.KEWUN_BUILD='a05dff9-202612151637';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -12909,7 +12909,9 @@ let GNX=null,GNXk='';
 function autoGuide(){const F=S.flags;if(!F||!F.intro||(F.pentukun&&(S.pieces||[]).length>=1))return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
 /* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
 const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
-function mainMarked(map,id){const k=LONKO_OF[map];if(!k||id!==k[0]||!S.flags||S.flags[k[1]])return false;const g=guideTarget();return !!g&&g.map===map}
+function mainMarked(map,id){const k=LONKO_OF[map];if(!k||!S.flags||S.flags[k[1]])return false;
+  if(map==='lof'&&!S.flags.pentu_prac){if(id!=='kuku2')return false}else if(id!==k[0])return false;   /* the lonko sends you to practise with your kuku first: mark her until then */
+  const g=guideTarget();return !!g&&g.map===map}
 function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
     if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':__pt('Llegaste'))},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
