@@ -240,8 +240,8 @@ function renderMap(){
       OV.push(()=>{ctx.save();ctx.fillStyle='#fffaf0';ctx.strokeStyle='#2a1a3a';ctx.lineWidth=2;const bx=(X+8)*2-14,yy=by*2-12;ctx.beginPath();ctx.roundRect(bx,yy,28,18,5);ctx.fill();ctx.stroke();
         ctx.fillStyle='#2a1a3a';for(let i=0;i<3;i++)ctx.fillRect(bx+7+i*6,yy+8,3,3);ctx.restore()})}}
   /* Dec 10 (Brandon): Lan Kewün quests: a bobbing gold marker over whoever the player needs to talk to next (lankewun.js lkSteps) */
-  if(typeof lkMarked==='function'&&M.ents&&S.flags.lk_risen&&!S.flags.lk_won)for(const e of M.ents){if(e.kind!=='npc'||(e.req&&!S.flags[e.req])||!lkMarked(CUR,e.id))continue;
-    const X=e.x*T-cx,Y=e.y*T-cy+VY;if(X<-24||X>LW+8||Y<VY-40||Y>VY+VH+8)continue;const by=Y-22-Math.round(Math.abs(Math.sin(frame/10))*4);
+  for(const e of ents){if(e.kind!=='npc'||(e.req&&!S.flags[e.req]))continue;   /* the live NPCs (they wander), not the map's templates */if(!((typeof lkMarked==='function'&&S.flags.lk_risen&&!S.flags.lk_won&&lkMarked(CUR,e.id))||(typeof mainMarked==='function'&&mainMarked(CUR,e.id))))continue;   /* Dec 15: also the lonko the main task needs (quest.js mainMarked) */
+    const X=(e.fx!=null?e.fx:e.x)*T-cx,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY;if(X<-24||X>LW+8||Y<VY-40||Y>VY+VH+8)continue;const by=Y-22-Math.round(Math.abs(Math.sin(frame/10))*4);   // fx/fy: where the NPC is drawn now (they walk)
     OV.push(()=>{ctx.save();const bx=(X+8)*2,yy=by*2;ctx.translate(bx,yy);ctx.fillStyle='#ffd34a';ctx.strokeStyle='#3a1a08';ctx.lineWidth=3;
       ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(11,0);ctx.lineTo(0,13);ctx.lineTo(-11,0);ctx.closePath();ctx.stroke();ctx.fill();
       ctx.fillStyle='#3a1a08';ctx.fillRect(-2,-8,4,10);ctx.fillRect(-2,5,4,4);ctx.restore()})}

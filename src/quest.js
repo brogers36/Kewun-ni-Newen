@@ -96,8 +96,14 @@ function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: 
   const tail=here?(en?' You are there.':' Ya estás ahí.'):(en?' Follow the big gold arrows.':' Sigue las flechas doradas grandes.');
   return N('Pista · '+g.q+': '+g.es+tail,'Hint · '+g.q+': '+g.en+tail)}
 let GNX=null,GNXk='';
-function guideStep(){if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
-    setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
+/* Dec 15 (playtest feedback: "I wandered aimlessly"): until the player has met the first lonko and has the first trokiñ,
+   the guide is on by itself (no need to open the Küdaw list first); it stays quiet on arrival. After that it is on request again. */
+function autoGuide(){const F=S.flags;if(!F||!F.intro||(F.pentukun&&(S.pieces||[]).length>=1))return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
+/* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
+const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
+function mainMarked(map,id){const k=LONKO_OF[map];if(!k||id!==k[0]||!S.flags||S.flags[k[1]])return false;const g=guideTarget();return !!g&&g.map===map}
+function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
+    if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
   if(g.dir){const o=exitOpenings().find(o=>o.d===g.dir);if(!o)return;const mid=o.cells[o.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2;[dx,dy]=DV[g.dir]}
   else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY;dy=-1}else return;
