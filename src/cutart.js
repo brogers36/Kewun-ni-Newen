@@ -190,6 +190,9 @@ function renderEndCut(){
     const hs=cutTint(cutChar(heroLook(),'right',0),'cut_dusk'),ks=cutTint(cutChar('kuku','left',0),'cut_dusk'),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
     ell(c,hx2+hs.width,182,hs.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(hs,hx2,182-hs.height*2,hs.width*2,hs.height*2);
     ell(c,kx2+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,kx2,182-ks.height*2,ks.width*2,ks.height*2);
+    /* Dec 15: when Carmen/Lienkura has given her ñuke her voice back (wen_done), Papay Wentelao sits by the fire too, next to the kuku */
+    if(typeof S!=='undefined'&&S&&S.flags&&S.flags.wen_done&&S.hero==='lienkura'){const ws=cutTint(cutChar('wentelao','left',0),'cut_dusk'),wx=kx2+ks.width*2+6;
+      ell(c,wx+ws.width,182,ws.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ws,wx,182-ws.height*2,ws.width*2,ws.height*2)}
     for(let k=0;k<9;k++){const a2=((frame+k*18)%130)/130;ell(c,LW*.47+Math.sin(a2*7+k)*10,168-a2*110,1.5,1.5,'rgba(255,230,150,'+(1-a2)*.8+')')}
     if(t>60){const al=Math.min(1,(t-60)/120);OV.push(()=>{if(typeof finTitle==='function')return finTitle(al);txt('Kewün Newen',LW/2,34,'rgba(255,233,176,'+al+')',22,'center');txt('AFPUY',LW/2,52,'rgba(232,236,248,'+(al*.8)+')',13,'center')})}}
   cutFx(c,false);caXfadeDraw(c);caLetterbox(c,t);

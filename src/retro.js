@@ -37,6 +37,7 @@ const LOOKS={
   kallfurungi:{t:'M',fixedSkin:1,p:'#3e3c46',P:'#26252c',b:'#5a3ab8',B:'#c8b8ff',r:'#5a3ab8',w:'#e8e2f0',s:'#94603a',S:'#643820',q:'#a6704a'},   // charcoal makuñ, kallfü (violet-blue) trarilonko, darker skin than Llanka
   lienkura:{t:'F',fixedSkin:1,c:'#6fa6cc',C:'#43769c',r:'#3f8f4a',b:'#c8ccd4',B:'#eef2f6',s:'#a86a40',S:'#784626',q:'#bc7c52'},   // Dec 11: navy küpam, green trariwe, silver (lien) trarilonko and trapelakucha
   kuku:{t:'F',fixedSkin:1,h:'#c8c8d0',H:'#f4f4fa',s:'#d09868',S:'#a87048',c:'#4a2a5a',C:'#2e1a3a',r:'#c03030'},
+wentelao:{t:'F',fixedSkin:1,h:'#5a5e66',H:'#8a8e96',s:'#c8905c',S:'#9a6840',c:'#6a1e2e',C:'#2a1a22',r:'#d8d8de'}   /* Dec 15: Papay Wentelao (classic graphics): grey hair, maroon makuñ, silver */,
   lonko:{t:'M',p:'#6a2818',P:'#481408',w:'#f0dca0',r:'#202020',b:'#c82828'},
   seller:{t:'M',p:'#9a6a30',P:'#6e4a1c',b:'#2f8d4a',r:'#2f8d4a',s:'#d8986a'},
   fisher:{t:'M',p:'#4a6a5a',P:'#30483c',b:'#2a64a8',r:'#2a64a8',s:'#c88858'},
