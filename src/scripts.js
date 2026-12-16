@@ -459,7 +459,8 @@ function runPentukun(practice){
       for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
       choose(s.q,opts,v=>{
         if(s.o[v].ok)say([praise()],()=>step(i+1));
-        else{sfx('bad');say([L('Kuku','(…)',(practice?'':'Tu kuku te susurra: ')+s.ex.es,(practice?'':'Your kuku whispers: ')+s.ex.en)],()=>step(i))}
+        else{sfx('bad');if(practice)return say([L('Kuku','(…)',s.ex.es,s.ex.en)],()=>step(i));   /* Dec 16 (playtest feedback): the real one has to be said without a slip, or it starts again; the practice keeps its step-by-step help */
+          say([L('Kuku','(…)','Tu kuku te susurra: '+s.ex.es,'Your kuku whispers: '+s.ex.en),N('El lonko espera con paciencia. El pentukuwün se dice entero y sin errores: empiezas de nuevo desde el saludo.','The lonko waits patiently. The pentukuwün is said whole and without slips: you start again from the greeting.')],()=>step(0))}
       },false,true)};
     if(practice)say([s.ex],go);else go();
   }
@@ -512,7 +513,7 @@ function pangiEpew(done,again){S.flags.epew_pangi=1;persist();
       return say([N('El lonko asiente despacio. «Kümey. Ya lo llevas contigo.» +6 kimün.','The lonko nods slowly. "Good. Now you carry it with you." +6 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();done&&done()})}
     const q=QS[i],opts=q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
     choose(q.q,opts,v=>{if(trk('epew',v,q)){sfx('ok');ask(i+1)}
-      else{sfx('bad');say([N('«Mm. Escucha otra vez.» La respuesta era: '+q.a,'"Mm. Listen again." The answer was: '+(OPT_EN[q.a]||q.a))],()=>ask(i))}},false,true)}
+      else{sfx('bad');const mt=missTell('epew:'+q.a,q.a,OPT_EN[q.a]||q.a);say([N('«Mm. Escucha otra vez.» '+mt[0],'"Mm. Listen again." '+mt[1])],()=>ask(i))}},false,true)}
 }
 
 /* ================= NAGCHE ================= */
@@ -1740,7 +1741,7 @@ function tabletTalk(id){
       return say(ls,()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     const q=T.qs[i],opts=q.o.map(o=>({m:o,v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
     choose(q.q,opts,v=>{if(trk('kuyfi chillka',v,q)){sfx('ok');ask(i+1)}
-      else{sfx('bad');const hd=S.hm?heroHurt():0;say([N((hd?'(−'+hd+') ':'')+'Los signos tiemblan y se apagan. La respuesta era: '+q.a+'. Lee la piedra otra vez.',(hd?'(−'+hd+') ':'')+'The signs tremble and go dark. The answer was: '+(OPT_EN[q.a]||q.a)+'. Read the stone again.')].concat(T.lines),()=>ask(0))}},false,true)}
+      else{sfx('bad');const hd=S.hm?heroHurt():0;const mt=missTell('stone:'+q.a,q.a,OPT_EN[q.a]||q.a);say([N((hd?'(−'+hd+') ':'')+'Los signos tiemblan y se apagan. '+mt[0]+' Lee la piedra otra vez.',(hd?'(−'+hd+') ':'')+'The signs tremble and go dark. '+mt[1]+' Read the stone again.')].concat(T.lines),()=>ask(0))}},false,true)}
 }
 
 /* ---------- Nütramkan: a young visitor in every lof who wants to practise talking ---------- */
@@ -1798,7 +1799,15 @@ function nutkTalk(lofId){
   if(D.who===S.name)D={who:'\u200b'+D.who,set:D.set};   // a namesake (a partner with the player's own name): a hidden mark so their lines keep their own portrait
   const sub=s=>s.replace('@',nm);
   say([L(D.who,'Mari mari! Nütramkayafuyu am?','¡Hola! ¿Conversamos? Estoy aprendiendo y quiero practicar.','Hello! Shall we talk? I am learning and I want to practise.')],()=>{
-    choose(L('','Nütramkayaiñ?','¿Conversas con '+D.who+'?','Talk with '+D.who+'?'),[{m:'May',g:S.gloss==='en'?'Yes, let us talk':'Sí, conversemos',v:1},{m:'Wüla feman',g:S.gloss==='en'?'Later':'Después',v:0}],v=>{if(v)step(0)},true,true)});
+    choose(L('','Nütramkayaiñ?','¿Conversas con '+D.who+'?','Talk with '+D.who+'?'),[{m:'May',g:S.gloss==='en'?'Yes, let us talk':'Sí, conversemos',v:1},{m:'Kimeltuchefe',g:S.gloss==='en'?'Practise first with the teacher':'Ensayar primero con el kimeltuchefe',v:2},{m:'Wüla feman',g:S.gloss==='en'?'Later':'Después',v:0}],v=>{if(v===2)practise();else if(v)step(0)},true,true)});
+  /* Dec 16 (playtest feedback: practise with someone who gives feedback, then do it for real). The kimeltuchefe plays the
+     partner and corrects each slip; the real conversation must go through without a slip, or it starts over, and it no
+     longer shows the answer. */
+  function practise(){say([L('Kimeltuchefe','Kimeltuaeyu.','Te ayudo a ensayar. Yo hago de '+D.who.replace('\u200b','')+'; si te equivocas, te digo cómo se dice.','I will help you practise. I will play '+D.who.replace('\u200b','')+'; if you slip, I will tell you how it is said.')],()=>pstep(0))}
+  function pstep(i){if(i>=D.set.length)return say([L('Kimeltuchefe','Kümey!','¡Bien! Ahora conversa de verdad: sin errores, o empiezan de nuevo.','Good! Now have the real conversation: no slips, or you start over.')],()=>step(0));
+    const s=D.set[i],opts=s.o.map(o=>({m:sub(o),v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
+    choose(Object.assign({},s.q,{m:sub(s.q.m),who:'Kimeltuchefe'}),opts,v=>{if(v===s.a){sfx('ok');return pstep(i+1)}
+      sfx('bad');say([L('Kimeltuchefe','Feyta chi no.','Eso no. Se dice: «'+sub(s.a)+'». Otra vez.','Not that. It is said: «'+sub(s.a)+'». Again.')],()=>pstep(i))},false,true)}
   function step(i){
     if(i>=D.set.length){const ls=[L(D.who,'Kümey! Pewkayael!','¡Muy bien! ¡Hasta luego!','Very good! See you later!')];
       if(!done){S.flags[fl]=1;S.gold+=15;S.xp+=6;sfx('lvl');ls.push(N('+15 ngülliw · +6 kimün.','+15 ngülliw · +6 kimün.'));
@@ -1809,7 +1818,7 @@ function nutkTalk(lofId){
       return say(ls,()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     const s=D.set[i],opts=s.o.map(o=>({m:sub(o),v:o}));for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
     const sq=Object.assign({},s.q,{m:sub(s.q.m)});choose(sq,opts,v=>{track('nütramkan',v===s.a,sq,s.o.map(sub),sub(s.a));if(v===s.a){sfx('ok');step(i+1)}
-      else{sfx('bad');say([L(D.who,'Feyta chi no...','Eso no...','Not that...'),N('Se podía decir: «'+sub(s.a)+'». Probemos otra vez.','You could say: «'+sub(s.a)+'». Let us try again.')],()=>step(i))}},false,true)}
+      else{sfx('bad');say([L(D.who,'Feyta chi no...','Eso no...','Not that...')],()=>choose({es:'¿Qué haces?',en:'What now?'},[{m:'Ka rupa',g:S.gloss==='en'?'Start the conversation over':'Empezar la conversación de nuevo',v:1},{m:'Kimeltuchefe',g:S.gloss==='en'?'Practise with the teacher':'Ensayar con el kimeltuchefe',v:2},{m:'Wüla feman',g:S.gloss==='en'?'Later':'Después',v:0}],v=>{if(v===2)practise();else if(v)step(0)},true,true))}},false,true)}
 }
 
 /* ---------- Trawün: in one ruka of every lof, a kimeltuchefe gives a real 2-3 minute Mapudungun lesson.

@@ -198,9 +198,9 @@ function updateMap(){
     const dist=Math.abs(e.x-P.x)+Math.abs(e.y-P.y);let d;
     const toward=()=>Math.abs(P.x-e.x)>Math.abs(P.y-e.y)?(P.x>e.x?'right':'left'):(P.y>e.y?'down':'up');
     if(S.pw.pewen>0&&dist<=5)d=OPP[toward()];
-    else if(dist<=4&&Math.random()<.65)d=toward();else d=['up','down','left','right'][rnd(4)];
+    else if(!e.calm&&dist<=4&&Math.random()<.65)d=toward();   /* Dec 16: a wekufü you ran from stops chasing you */else d=['up','down','left','right'][rnd(4)];
     const [dx,dy]=DV[d],nx=e.x+dx,ny=e.y+dy;
-    if(nx===P.x&&ny===P.y){if(S.pw.pewen<=0&&grace<=0&&!P.moving){engage(e);return}continue}
+    if(nx===P.x&&ny===P.y){if(!e.calm&&S.pw.pewen<=0&&grace<=0&&!P.moving){engage(e);return}continue}
     if(walk(nx,ny)&&!entAt(nx,ny,e)&&grid[ny][nx]!=='S'&&!(P.moving&&nx===P.x&&ny===P.y)){e.x=nx;e.y=ny}
   }
   for(const sc of SCN)if(sc.type==='palin'){

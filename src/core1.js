@@ -33,6 +33,16 @@ let SLOT=1;try{SLOT=Math.max(1,Math.min(3,+(localStorage.getItem(SAVE_KEY+'_slot
 const slotKey=n=>SAVE_KEY+(n>1?'_s'+n:'');
 function setSlot(n){SLOT=n;try{localStorage.setItem(SAVE_KEY+'_slot',''+n)}catch(e){}}
 let LANG='es',S=null,mode='title',frame=0,active=null,grace=0,fade=0,HERO='millaray';
+
+/* Dec 16 (playtest feedback: showing the answer at once made quizzes easy to brute-force). Where a missed question comes
+   straight back, the first miss gives only a hint (how the answer starts); the answer itself appears from the second miss
+   on that same question. missTell(key,ans,ansEn) returns [es,en]. */
+const MISSN={};
+function missStart(a){a=String(a);const w=a.split(' ');const lead=w.length>1&&/^(el|la|los|las|un|una|the|a|to)$/i.test(w[0])?w[0]+' ':'';const rest=a.slice(lead.length);
+  const n=/^\d+$/.test(rest)?1:Math.max(1,Math.min(3,Math.ceil(rest.length/4)));return lead+rest.slice(0,n)+'…'}
+function missTell(key,ans,ansEn){const k=String(key);MISSN[k]=(MISSN[k]||0)+1;const ae=ansEn||ans;
+  if(MISSN[k]<2)return ['Pista: empieza con «'+missStart(ans)+'».','Hint: it starts with "'+missStart(ae)+'".'];
+  return ['La respuesta era: '+ans+'.','The answer was: '+ae+'.']}
 const rnd=n=>Math.floor(Math.random()*n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const OUTBG={coast:1,field:1,forest:1,mount:1,pampa:1,rainforest:1,fjord:1,waria:1,feria:1,blocks:1};

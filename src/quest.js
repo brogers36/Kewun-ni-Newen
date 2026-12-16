@@ -16,7 +16,17 @@ function qboxSync(){const b=$('qbox');if(!b||!S||!S.flags)return;
   const tt=b.querySelector('.qt'),bd=b.querySelector('em');
   if(tt.textContent!==t)tt.textContent=t;b.title=g;
   bd.textContent=n?String(nw.length||n):'';bd.style.display=n?'':'none';bd.classList.toggle('new',nw.length>0);b.classList.toggle('new',nw.length>0)}
-function qboxOpen(){if(!S||mode!=='map'||active)return;sfx('ok');const P=questPending();S.qSeen=[...new Set((S.qSeen||[]).concat(P.map(q=>qKey(q.t))))];persist();qboxSync();const ls=questLines();ls.push(guideHint(true));say(ls)}
+/* Dec 16 (playtest feedback: the full list was too dense). Küdaw first says only what to do right now (the guide hint
+   for the main task); the full list is one tap away, titles only, and each task opens on its own. */
+function openKudaw(back,guide){const en=enL(),P=questPending(),D=QL.filter(q=>q.done),bk=()=>back&&back();
+  const list=()=>choose({es:'Küdaw · '+P.length+' pendientes',en:'Küdaw · '+P.length+' pending'},
+    P.map((q,i)=>({m:q.t,v:i})).concat(D.length?[{m:'■ '+(en?'Done':'Hechas')+' ('+D.length+')',v:'d'}]:[]).concat([{m:en?'Close':'Cerrar',v:'x'}]),v=>{
+      if(v==='x'||v===undefined||v===null)return bk();
+      if(v==='d')return say(D.map(q=>L('','■ '+q.t,q.es,q.en)),list);
+      const q=P[v];say([L('','▶ '+q.t,q.es,q.en)],list)},true);
+  if(!P.length)return say([N('No tienes küdaw pendientes.','You have no pending tasks.')],bk);
+  say([guideHint(guide)],()=>choose({es:'¿Algo más?',en:'Anything else?'},[{m:(en?'See all tasks':'Ver todas las tareas')+' ('+P.length+')',v:'all'},{m:en?'Close':'Cerrar',v:'x'}],v=>v==='all'?list():bk(),true))}
+function qboxOpen(){if(!S||mode!=='map'||active)return;sfx('ok');const P=questPending();S.qSeen=[...new Set((S.qSeen||[]).concat(P.map(q=>qKey(q.t))))];persist();qboxSync();openKudaw(null,true)}
 (function(){const b=$('qbox');if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(typeof auInit==='function')auInit();qboxOpen()});
   addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&!e.repeat&&mode==='map'&&!active){e.preventDefault();qboxOpen()}})})();
 

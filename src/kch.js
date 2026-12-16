@@ -45,7 +45,7 @@ function kchStep(){
 /* a wrong answer while it is here: it weeps, and the same question comes again */
 function kchCry(answer,again){KCH_CRY=200;sfx('bad');
   say([L('Afeluwuchi choñchoñ','Fey no tati. Küme llowdungunolmi, aflayay chumkawnorume tañi ngümangümael. Ka kiñe femayu.','Eso no es. Si no contestas bien, mi llanto no tendrá fin. Hagámoslo otra vez.','That is not it. If you do not answer well, my weeping will never end. Let us do it again.'),
-    N('Era: '+answer+'.','It was: '+(typeof OPT_EN!=='undefined'&&OPT_EN[answer]||answer)+'.')],again)}
+    (mt=>N(mt[0],mt[1]))(missTell('kch:'+answer,answer,typeof OPT_EN!=='undefined'&&OPT_EN[answer]||answer))],again)}
 function kchDraw(c,cx,cy){
   if(!KCH||KCH.map!==CUR||!kchOutdoor()||!KCH_IMG.complete)return;
   const bob=Math.sin(frame/(KCH_CRY>0?4:9))*2,flap=(frame>>3)&1,w=58,h=Math.round(58*47/82)-(flap?2:0);

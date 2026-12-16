@@ -43,12 +43,15 @@ function goT(es,en){return G({es,en})}
 function defeat(){
   if(B&&B.o&&B.o.arena)return arenaLose();
   const args=B&&B._args,missed=(B&&B.missed)||[],lost=S.hm?Math.floor(S.gold/4):0;S.gold-=lost;
+  /* Dec 16 (playtest feedback: too much grinding before a boss). Every loss to the same boss takes 10% off its newen for
+     the next tries, up to 30%, so a stuck player can get through by trying again (not in weichafe mode). */
+  let ease=0;if(B&&!S.hm){const bt=[...new Set(B.en.filter(e=>ET[e.t]&&ET[e.t].boss).map(e=>e.t))];if(bt.length){S.bossLoss=S.bossLoss||{};for(const t of bt){const n=Math.min(3,(S.bossLoss[t]||0)+1);if(n>(S.bossLoss[t]||0))ease=n;S.bossLoss[t]=n}}}
   if(typeof playSong==='function')playSong(null);sfx('bad');active={kind:'gover',a:()=>{}};dlg.style.display='none';
   let el=document.getElementById('gover');if(!el){el=document.createElement('div');el.id='gover';document.body.appendChild(el)}
   const mw=missed.slice(0,6).map(w=>'<li>'+(w.q?'<span class="q">'+esc(w.q)+'</span> → ':'')+'<b>'+esc(GR(w.a))+'</b></li>').join('');
   el.innerHTML='<div class="gv"><div class="t1"></div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+
     (missed.length?'<div class="ms"><div class="mh">'+esc(goT('Las respuestas que se te escaparon:','The answers that slipped away:'))+'</div><ul>'+mw+'</ul></div>':'')+
-    (lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
+    (ease?'<div class="ls">'+esc(goT('Tu esfuerzo no se pierde: este wekufü tendrá '+(ease*10)+'% menos newen la próxima vez.','Your effort is not wasted: this wekufü will have '+(ease*10)+'% less newen next time.'))+'</div>':'')+(lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
     '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
     '<button class="opt" data-k="k"><span class="om">'+esc(GR('Inaltu kütral mew wiñotuan'))+'</span><span class="og">'+esc(goT('Volver al kütral','Back to the fire'))+'</span></button></div></div>';
   {const t1=el.querySelector('.t1'),cv=wovenText(GR('Newe ta newentuwelaymi...'),true);cv.className='wov';cv.setAttribute('role','img');cv.setAttribute('aria-label',GR('Newe ta newentuwelaymi...'));

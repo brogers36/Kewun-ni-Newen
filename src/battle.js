@@ -24,7 +24,9 @@ const YEWEN_CALL={wenangkun:['la pena que se queda callada. Despiértala (nepe-)
 const REGLV={lafkenche:4,nagche:10,pewenche:15,williche:20,puelmapu:24,ngoyman:28,chumpall:29,santiago:31,ngoyun:33};
 function lvGap(t){if(S.hm||typeof M==='undefined'||!M||REGLV[M.region]==null)return 0;return Math.max(0,S.lvl-REGLV[M.region])*(ET[t].boss?.5:1)}
 function eRed(e,d){return e&&e.dr?Math.max(1,Math.round(d*(1-e.dr))):d}
-function mkEnemy(t){const sc=mkEnemy0(t),bl=balance(t);if(bl){sc.hp=sc.max=Math.max(1,Math.round(sc.max*bl.hm*(LONGF&&!ET[t].boss?lfHP():1)));sc.am=bl.dm}return sc}
+function mkEnemy(t){const sc=mkEnemy0(t),bl=balance(t);if(bl){sc.hp=sc.max=Math.max(1,Math.round(sc.max*bl.hm*(LONGF&&!ET[t].boss?lfHP():1)));sc.am=bl.dm}
+  const bl2=ET[t].boss&&!S.hm&&S.bossLoss&&S.bossLoss[t];if(bl2)sc.hp=sc.max=Math.max(1,Math.round(sc.max*(1-.1*bl2)));   /* Dec 16: easier after each loss (gameover.js) */
+  return sc}
 /* Dec 7 (Brandon: easier for beginners, not a walkover once you have every heart and secret). Replaces the Nov 29
    level-gap rule. The wekufü are measured against the hero this region expects (its usual level, plus the hearts and
    weapon a player normally has by then) and against the hero who actually walks in:
@@ -95,6 +97,8 @@ function battleMenu(){
       ls.push(L('Kuku','Nagtu-!','«Ese vuela: tus golpes no lo alcanzan allá arriba. Primero dile que baje: nagtu-. Ya en el suelo, pégale.»','"That one flies: your blows will not reach it up there. First tell it to come down: nagtu-. Once it is on the ground, hit it."'))}
     if(!F.tipDream&&S.roots.includes('nepe')&&ak.some(e=>e.dreaming)){F.tipDream=1;
       ls.push(L('Kuku','Nepe-!','«Ese duerme caminando: mientras sueñe, tus golpes se pierden. Primero despiértalo: nepe-. Después pégale.»','"That one sleeps as it walks: while it dreams, your blows are lost. First wake it: nepe-. Then hit it."'))}
+    if(!F.tipLef&&!B.o.boss&&!B.o.mini&&!B.o.arena){F.tipLef=1;
+      ls.push(L('Kuku','Lef!','«Si una pelea no te conviene, toca «Lef (huir)», arriba: casi siempre puedes escaparte. De los jefes no se huye.»','"If a fight is not worth it, tap «Lef (run)» up top: you can almost always get away. You cannot run from bosses."'))}
     if(ls.length){persist();return say(ls,battleMenu)}}
   let rmh;if(B.hintRoot){const hr=B.hintRoot;B.hintRoot=0;
     if(S.roots.includes(hr)&&aliveE().some(e=>hr==='nagtu'?ET[e.t].fly&&e.gr<=0:e.dreaming)){
@@ -105,15 +109,15 @@ function battleMenu(){
   const sky=B.sky||0,kil=!!B.kilOn,rm=r=>kil?ROOTS[r].m.replace(/-$/,'kil-'):ROOTS[r].m;
   const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:rm(r),g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));
   const opts=[...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
-    ...(B.last?[{m:'Ka rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),
     ...(typeof lkOpts==='function'?lkOpts():[]),   // Lan Kewün's virtue phrases, only in that fight
     ...ropts];
   /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */
-  const chips=[...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
+  /* Dec 16 (playtest feedback): «Ka rupa» (same verb again) lives in this fixed row, so the root list never shifts under the player's finger */
+  const chips=[...(B.last?[{m:'Ka rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',t:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again',key:'a'}]:[]),...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
     {m:'Newen '+(S.sp||0)+'/'+SPMAX,t:en?'Special ability':'Habilidad especial',v:'s',key:'s',dis:(S.sp||0)<2},
     {m:'Chemkün',t:en?'Items':'Cosas',v:'i',key:'i'},
     ...(S.gear.trutruka?[{m:'Trutruka',t:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',key:'t',dis:!!B.trut}]:[]),
-    {m:'Lef',t:en?'Run away':'Huir',v:'r',key:'f'}];
+    {m:en?'Lef (run)':'Lef (huir)',t:en?'Run away':'Huir',v:'r',key:'f'}];
   battleMenu.help=0;
   const go=v=>{
     if(v&&String(v).indexOf('lkv:')===0)return lkVirtue(+String(v).slice(4));
@@ -135,7 +139,7 @@ function battleMenu(){
     else if(v==='r'&&B.o.tut){return say([L('Kuku','Petu, '+nm()+'!','¡Todavía no, '+nm()+'! Primero aprende a hablarles. (En las peleas normales, «Lef» sirve para huir; de los jefes no se puede huir.)','Not yet, '+nm()+'! First learn to speak to them. (In ordinary fights «Lef» lets you run away; you cannot run from bosses.)')],battleMenu)}
     else if(v==='r'&&B.o.arena){return say([L('','Lef!','Sales del Weichawe.','You leave the Weichawe.')],()=>endBattle('flee'))}
     else if(v==='r'){if(B.o.boss||B.o.mini){sfx('bad');return say([N('¡No puedes huir de esta pelea!','You cannot run from this fight!')],battleMenu)}
-      if(Math.random()<.65)return say([L('','Lef!','Huyes corriendo.','You run away.')],()=>endBattle('flee'));
+      if(Math.random()<.8)return say([L('','Lef!','Huyes corriendo.','You run away.')],()=>endBattle('flee'));
       sfx('bad');say([N('¡No pudiste escapar!','You could not get away!')],enemyPhase)}
   };
   choose({mh:rmh,es:'Elige una raíz para hablarles. (Hay '+aliveE().length+')',en:'Choose a root to speak to them. ('+aliveE().length+' left)'},opts,go,false,false,(i,o)=>{battleMenu.sel=o&&String(o.v).indexOf('r:')===0?o.v.slice(2):null});
@@ -409,6 +413,7 @@ function resolve(r,kil,tg,ei){
       if(ET[e.t].thick){d=Math.max(1,Math.round(d/2));fx.push(e.label+': su cuerpo de niebla espesa amortigua el golpe.');fxe.push(e.label+': its body of thick fog softens the blow.')}
       if(e.seals&&e.seals.length){d=Math.min(2,d);fx.push(e.label+': la barrera de luz desvía casi todo el golpe.');fxe.push(e.label+': the barrier of light turns aside most of the blow.')}
       if(e.dreaming){B.hintRoot='nepe';d=Math.min(1,d);fx.push(e.label+' duerme caminando: tus golpes se pierden en su sueño gris. Algo te dice que hay que despertarlo.');fxe.push(e.label+' sleeps as it walks: your blows are lost in its grey dream. Something tells you it must be woken.')}
+      if(e.sl>0){d+=3;fx.push(e.label+' duerme y no se defiende (+3).');fxe.push(e.label+' is asleep and cannot defend itself (+3).')}   /* Dec 16: sleep pays off; the blow does not wake it */
       if(e.down){d+=4;e.down=0;fx.push(e.label+' está en el suelo: el golpe entra con todo (+4).');fxe.push(e.label+' is on the ground: the blow lands full force (+4).')}
       if(B.cm)d=Math.max(1,Math.round(d*B.cm));   /* contra (kontra.js): ×2 for a right answer, ×.5 if let be */
       d=eRed(e,d);e.pend=d;e.hp-=d;
@@ -417,7 +422,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='küpa'&&!kil){fx.push('¡Les dijiste que vinieran! Se lanzan sobre ti.');fxe.push('You told them to come! They rush at you.');B.rush=new Set(targets)}
   else if(r==='küpa'){B.blocked=new Set(targets);fx.push(coll?'Los wekufü se detienen: este turno no pueden alcanzarte.':targets[0].label+' se detiene: este turno no puede alcanzarte.');fxe.push(coll?'The wekufü stop: this turn they cannot reach you.':targets[0].label+' stops: this turn it cannot reach you.')}
   else if(r==='umawtu'&&!kil){for(const e of targets){const T=ET[e.t];if(T.boss){fx.push(e.label+' no se duerme.');fxe.push(e.label+' does not fall asleep.');continue}
-      if(Math.random()<(coll?.7:.9)){e.sl=2;fx.push(e.label+' se duerme.');fxe.push(e.label+' falls asleep.')}else{fx.push(e.label+' bosteza, pero no se duerme.');fxe.push(e.label+' yawns, but stays awake.')}}}
+      if(Math.random()<(coll?.7:.9)){e.sl=3;fx.push(e.label+' se duerme.');fxe.push(e.label+' falls asleep.')}else{fx.push(e.label+' bosteza, pero no se duerme.');fxe.push(e.label+' yawns, but stays awake.')}}}
   else if(r==='umawtu'){let w=0;for(const e of targets)if(e.sl){e.sl=0;w=1}fx.push(w?'¡Los despertaste!':'Ninguno dormía.');fxe.push(w?'You woke them up!':'None of them was asleep.')}
   else if(r==='nagtu'&&!kil){let any=0;for(const e of targets)if(ET[e.t].fly){e.gr=3;any=1;fx.push(e.label+' baja al suelo.');fxe.push(e.label+' comes down to the ground.')}
       if(!any){fx.push('No vuela: ya está abajo.');fxe.push('It does not fly: it is already down.')}}
@@ -813,8 +818,8 @@ function ngenQuiz(qb){
       {const op=Q.o.map(o=>Array.isArray(o)?(en?o[1]:o[0]):o);track('pregunta del ngen',v===Q.a,{m:'«'+Q.m+'»',es:Q.es,en:Q.en},op,op[Q.a])}
       if(v===Q.a){sfx('lvl');B.flash=16;B.shake=10;qb.hp=0;B.qok=1;
         say([N('Respondes, y la palabra sale de ti como un golpe de luz. '+qb.label+' cae.','You answer, and the word leaves you like a blow of light. '+qb.label+' falls.')],victory);}
-      else{sfx('bad');qb.stag=0;const rg=Math.max(4,Math.round(ET[qb.t].hp*(.15+Math.random()*.25)));qb.hp=Math.min(ET[qb.t].hp,qb.hp+rg);
-        say([N('La palabra se te escapa... El tiempo vuelve a correr y '+qb.label+' se endereza, recuperando fuerzas (+'+rg+'). La respuesta era: '+(Array.isArray(Q.o[Q.a])?(en?Q.o[Q.a][1]:Q.o[Q.a][0]):Q.o[Q.a])+'.','The word slips away... Time runs again and '+qb.label+' straightens, recovering strength (+'+rg+'). The answer was: '+(Array.isArray(Q.o[Q.a])?(en?Q.o[Q.a][1]:Q.o[Q.a][0]):Q.o[Q.a])+'.')].concat(B.o.sflag==='yewen_won'&&!B.ngoyCall?[N('El Yewen se ríe bajito dentro de la capucha. Tu silencio le dio fuerzas: ahora puede llamar también al Fütra Ngoymatulfe.','The Yewen laughs quietly inside its hood. Your silence gave it strength: now it can also call up the Fütra Ngoymatulfe.')]:[]),()=>{if(B.o.sflag==='yewen_won'&&!B.ngoyCall)B.ngoyCall=1;battleMenu()});}
+      else{sfx('bad');qb.stag=0;const QA=Array.isArray(Q.o[Q.a])?Q.o[Q.a]:[Q.o[Q.a],Q.o[Q.a]],NQM=missTell('ngen:'+Q.m,en?QA[1]:QA[0]);const rg=Math.max(4,Math.round(ET[qb.t].hp*(.15+Math.random()*.25)));qb.hp=Math.min(ET[qb.t].hp,qb.hp+rg);
+        say([N('La palabra se te escapa... El tiempo vuelve a correr y '+qb.label+' se endereza, recuperando fuerzas (+'+rg+'). '+NQM[0],'The word slips away... Time runs again and '+qb.label+' straightens, recovering strength (+'+rg+'). '+NQM[1])].concat(B.o.sflag==='yewen_won'&&!B.ngoyCall?[N('El Yewen se ríe bajito dentro de la capucha. Tu silencio le dio fuerzas: ahora puede llamar también al Fütra Ngoymatulfe.','The Yewen laughs quietly inside its hood. Your silence gave it strength: now it can also call up the Fütra Ngoymatulfe.')]:[]),()=>{if(B.o.sflag==='yewen_won'&&!B.ngoyCall)B.ngoyCall=1;battleMenu()});}
     },false,true);
   });
 }
@@ -865,7 +870,7 @@ function defeat(){
     S.curse=0;S.hp=maxHP();mode='map';B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)});
 }
 function endBattle(how){
-  const o=B.o;mode='map';grace=how==='flee'?90:30;
+  const o=B.o;mode='map';grace=how==='flee'?150:45;if(how==='flee'&&o.ent)o.ent.calm=1;
   if(how==='win'&&o.ent){ents=ents.filter(e=>e!==o.ent);if(o.ent.flag)S.flags[o.ent.flag]=1}
   B=null;persist();
   if(o.arena){if(how!=='win'||!AU.song||(AU.name!=='win'&&AU.name!=='winS'))playSong(mapSong());

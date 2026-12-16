@@ -33,7 +33,7 @@ function openPause(){
     else if(v==='trariwe'){const R5=[['lafkenche','Lafkenche'],['nagche','Nagche'],['pewenche','Pewenche'],['williche','Williche'],['puelche','Puelmapu']];
       say([L('','Trariwe trokiñ · '+(S.pieces||[]).length+'/5',R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   '),R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   ')),
         N('Con los cinco trokiñ, el trariwe completo podrá atravesar la niebla de Ti Fütra Ngoymatulfe, al oeste del camino del mar.','With all five trokiñ, the complete trariwe will be able to pass through the fog of Ti Fütra Ngoymatulfe, west of the sea road.')])}
-    else if(v==='kudaw')say(questLines());
+    else if(v==='kudaw')openKudaw(openPause,true);
     else if(v==='mapa')openAtlas(()=>openPause());
     else if(v==='cfg')openCfg();
   },true);
@@ -43,7 +43,7 @@ function openPause(){
 function langChips(){return '<span class="lchips">'+['es','en','pt'].map(l=>'<button class="hc'+(S.gloss===l?' on':'')+'" data-ql="'+l+'">'+l.toUpperCase()+'</button>').join('')+'</span>'}
 function langChipBind(again){menu.querySelectorAll('[data-ql]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(S.gloss===b.dataset.ql)return;hubLang(b.dataset.ql);sfx('move');menu.style.display='none';active=null;again()})}
 /* the words learned (Dungun), from the menu or the Kimeltun panel */
-function showWords(cb){const ls=S.roots.map(r=>L('',ROOTS[r].m,ROOTS[r].es,ROOTS[r].en));
+function showWords(cb){return openBook(cb,'dungun');const ls=S.roots.map(r=>L('',ROOTS[r].m,ROOTS[r].es,ROOTS[r].en));
   ls.push(L('','-nge · -mu · -mün','a uno · a dos · a tres o más','to one · to two · to three or more'));
   if(S.runes.includes('kil'))ls.push(L('','-kil-','prohibición: "¡no...!"','prohibition: "don\'t...!"'));
   const vl=vocabLines();if(vl.length){ls.push(N('— Pu dungu —','— Words —'));ls.push(...vl)}say(ls,cb)}
@@ -241,13 +241,43 @@ const BOOK={
     L('','epu mari 20 · küla mari 30 · kechu mari 50 · pataka 100','','')]},
   col:{m:'Kelü, kallfü, lig...',es:'Colores',en:'Colors',lines:[
     L('','kelü · kallfü · lig · kurü · karü · chod','rojo · azul · blanco · negro · verde · amarillo','red · blue · white · black · green · yellow')]}};
-function openBook(back){
-  const en=S.gloss==='en';
-  choose(L('','Chillka','Tu libro de palabras. ¿Qué quieres consultar?','Your book of words. What do you want to look up?'),
-    Object.keys(BOOK).filter(k=>!BOOK[k].req||S.flags[BOOK[k].req]).map(k=>({m:BOOK[k].m,g:G(BOOK[k]),v:k})).concat([{m:en?'Close':'Cerrar',v:'x'}]),k=>{
-      if(!k||k==='x')return back&&back();
-      if(BOOK[k].fn)return BOOK[k].fn(()=>openBook(back));
-      say(BOOK[k].lines,()=>openBook(back))},true);
+/* Dec 16 (playtest feedback: the book was cumbersome to browse). The Chillka is now a full-screen book: tabs down the
+   side (Dungun, Chillka, Kuyfi chillka, Trawün, Kake), the entries of the tab on the left page, the chosen entry on the
+   right page. Entries that are tools of their own (Sonidos, Variantes) open with a button. The old list is gone. */
+function bookTabs(){
+  const en=S.gloss==='en',ok=k=>!BOOK[k].req||S.flags[BOOK[k].req];
+  const words={m:'Dungun',es:'Palabras aprendidas',en:'Words learned',lines:(()=>{const ls=S.roots.map(r=>L('',ROOTS[r].m,ROOTS[r].es,ROOTS[r].en));
+    ls.push(L('','-nge · -mu · -mün','a uno · a dos · a tres o más','to one · to two · to three or more'));
+    if(S.runes.includes('kil'))ls.push(L('','-kil-','prohibición: «¡no...!»','prohibition: "don\'t...!"'));ls.push(...vocabLines());return ls})()};
+  const ks=Object.keys(BOOK).filter(ok);
+  const T=[{id:'dungun',m:'Dungun',es:'Palabras',en:'Words',items:[{k:'_w',e:words}]},
+    {id:'chillka',m:'Chillka',es:'Gramática',en:'Grammar',items:ks.filter(k=>!/^(tab_|trw_)/.test(k)&&!BOOK[k].fn&&k!=='wx').map(k=>({k,e:BOOK[k]}))},
+    {id:'kuyfi',m:'Kuyfi chillka',es:'Piedras',en:'Stones',items:ks.filter(k=>/^tab_/.test(k)).map(k=>({k,e:BOOK[k]}))},
+    {id:'trawun',m:'Trawün',es:'Reuniones',en:'Gatherings',items:ks.filter(k=>/^trw_/.test(k)).map(k=>({k,e:BOOK[k]}))},
+    {id:'kake',m:'Kake',es:'Más',en:'More',items:ks.filter(k=>BOOK[k].fn||k==='wx').map(k=>({k,e:BOOK[k]}))}];
+  return T.filter(t=>t.items.length)}
+function openBook(back,tab,item){
+  const en=S.gloss==='en',T=bookTabs();let ti=Math.max(0,T.findIndex(t=>t.id===tab)),ii=item||0;
+  let p=$('bookp');if(!p){p=document.createElement('div');p.id='bookp';dlg.parentNode.appendChild(p)}
+  const prevActive=active;menu.style.display='none';dlg.style.display='none';
+  const close=()=>{p.style.display='none';active=null;sfx('move');back&&back()};
+  const draw=()=>{const t=T[ti];if(ii>=t.items.length)ii=t.items.length-1;if(ii<0)ii=0;const it=t.items[ii],e=it.e;
+    p.innerHTML='<div class="btabs">'+T.map((x,i)=>'<button class="btab'+(i===ti?' on':'')+'" data-t="'+i+'"><b>'+esc(GR(x.m))+'</b><i>'+esc(G(x))+'</i></button>').join('')+'</div>'
+      +'<div class="bspread"><div class="bpage bl"><div class="bh">'+esc(GR(t.m))+'</div><div class="bsc">'
+      +t.items.map((x,i)=>'<button class="bent'+(i===ii?' on':'')+'" data-i="'+i+'"><b>'+esc(GR(x.e.m))+'</b>'+(G(x.e)?'<i>'+esc(G(x.e))+'</i>':'')+'</button>').join('')+'</div></div>'
+      +'<div class="bpage br"><div class="bh">'+esc(GR(e.m))+'<span>'+esc(G(e)||'')+'</span></div><div class="bsc">'
+      +(e.fn?'<button class="opt bopen">'+esc(en?'Open':'Abrir')+'</button>':(e.lines||[]).map(l=>'<div class="bln">'+(l.m?'<b>'+esc(GR(l.m))+'</b>':'')+(G(l)?'<i>'+esc(G(l))+'</i>':'')+'</div>').join(''))
+      +'</div></div></div><button class="opt bx">'+esc(en?'Close':'Cerrar')+'</button>';
+    p.querySelectorAll('[data-t]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();ti=+b.dataset.t;ii=0;sfx('move');draw()});
+    p.querySelectorAll('[data-i]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();ii=+b.dataset.i;sfx('move');draw()});
+    p.querySelector('.bx').onclick=ev=>{ev.stopPropagation();close()};
+    const bo=p.querySelector('.bopen');if(bo)bo.onclick=ev=>{ev.stopPropagation();openIt()};
+    const on=p.querySelector('.bent.on');if(on)on.scrollIntoView({block:'nearest'})};
+  const openIt=()=>{const e=T[ti].items[ii].e;if(!e.fn)return;p.style.display='none';active=null;sfx('ok');const t0=T[ti].id,i0=ii;e.fn(()=>openBook(back,t0,i0))};
+  p.style.display='flex';draw();
+  active={kind:'book',a(){openIt()},b(){close()},
+    mv(d){const n=T[ti].items.length;if(ii+d>=n&&ti<T.length-1){ti++;ii=0}else if(ii+d<0&&ti>0){ti--;ii=T[ti].items.length-1}else ii=Math.max(0,Math.min(n-1,ii+d));sfx('move');draw()},
+    bkeys(k){if(k==='arrowright'||k==='e'){ti=(ti+1)%T.length;ii=0;sfx('move');draw();return true}if(k==='arrowleft'||k==='q'){ti=(ti+T.length-1)%T.length;ii=0;sfx('move');draw();return true}return false}};
 }
 /* the kuyfi chillka lessons go into the book once their stone is awake */
 for(const id of TAB_IDS){const T=TABLETS[id];BOOK['tab_'+id]={m:'Kuyfi chillka',es:T.t.es,en:T.t.en,req:'tab_'+id,lines:T.lines}}
