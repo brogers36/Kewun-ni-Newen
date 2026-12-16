@@ -183,17 +183,7 @@ function renderEndCut(){
     for(const [lk,d,fx] of ppl){const s=cutTint(ctCharSprite(lk,d,Math.floor(frame/9)%4),'cutcity_dawn');ell(c,LW*fx+s.width/2,183,s.width*.4,2,'rgba(0,0,0,.28)');c.drawImage(s,LW*fx,183-s.height)}
     caWords(['mari mari','chaltu','küpange','newen','kümey','pewkayael','mapu','che'],frame,180,8,'255,240,190',12)}
   else{ // home, by the fire, with the kuku
-    c.drawImage(landLayer('dusk'),0,0);
-    const fade=Math.min(1,t/400);cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');c.fillStyle='rgba(8,6,24,'+(fade*(cutLift('cut_dusk')?.1:.35))+')';c.fillRect(0,0,LW,LH);
-    for(let k=0;k<50;k++)if((frame+k*11)%70<60)R(c,(k*97)%LW,(k*37)%80,1,1,'rgba(255,255,255,'+(fade*.9)+')');
-    caRukas(c,[bigRuka(LW*.72,175)],frame,true,'cut_dusk');caFire(c,LW*.47,180,frame,2);
-    const hs=cutTint(cutChar(heroLook(),'right',0),'cut_dusk'),ks=cutTint(cutChar('kuku','left',0),'cut_dusk'),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
-    ell(c,hx2+hs.width,182,hs.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(hs,hx2,182-hs.height*2,hs.width*2,hs.height*2);
-    ell(c,kx2+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,kx2,182-ks.height*2,ks.width*2,ks.height*2);
-    /* Dec 15: when Carmen/Lienkura has given her ñuke her voice back (wen_done), Papay Wentelao sits by the fire too, next to the kuku */
-    if(typeof S!=='undefined'&&S&&S.flags&&S.flags.wen_done&&S.hero==='lienkura'){const ws=cutTint(cutChar('wentelao','left',0),'cut_dusk'),wx=kx2+ks.width*2+6;
-      ell(c,wx+ws.width,182,ws.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ws,wx,182-ws.height*2,ws.width*2,ws.height*2)}
-    for(let k=0;k<9;k++){const a2=((frame+k*18)%130)/130;ell(c,LW*.47+Math.sin(a2*7+k)*10,168-a2*110,1.5,1.5,'rgba(255,230,150,'+(1-a2)*.8+')')}
+    homeFire(c,t);
     if(t>60){const al=Math.min(1,(t-60)/120);OV.push(()=>{if(typeof finTitle==='function')return finTitle(al);txt('Kewün Newen',LW/2,34,'rgba(255,233,176,'+al+')',22,'center');txt('AFPUY',LW/2,52,'rgba(232,236,248,'+(al*.8)+')',13,'center')})}}
   cutFx(c,false);caXfadeDraw(c);caLetterbox(c,t);
 }
@@ -293,4 +283,20 @@ function titleLand(c,F){
   for(let x=0;x<LW;x+=2){const y=(v2?Math.round(191-.075*(x-ox)):165)+Math.round(Math.sin(x/11+F/26)*1.3);R(c,x,y,2,1,(x>>1)%3?'rgba(240,220,230,.7)':'rgba(200,180,210,.6)')}  // the lake lapping the sand
   for(let i=0;i<2;i++){const bx=Math.round((F*.22+i*190)%(LW+30)-15),by=Math.round(70+i*13+Math.sin(F/21+i)*3),f=Math.sin(F/6+i)>0?1:0;
     R(c,bx-1,by,3,1,'#1a1428');R(c,bx-4,by-f,3,1,'#1a1428');R(c,bx+2,by-f,3,1,'#1a1428')}
+}
+
+/* home, by the fire: the kuku, the hero and (for Carmen/Lienkura, after her quest) Papay Wentelao. Used by the normal
+   ending and, drawn live over the film, by the true ending's credits (Dec 15), so the film's fireside shows your own hero. */
+function homeFire(c,t){
+    c.drawImage(landLayer('dusk'),0,0);
+    const fade=Math.min(1,t/400);cutWater(c,'cut_dusk',frame,'rgba(255,170,170,.4)');c.fillStyle='rgba(8,6,24,'+(fade*(cutLift('cut_dusk')?.1:.35))+')';c.fillRect(0,0,LW,LH);
+    for(let k=0;k<50;k++)if((frame+k*11)%70<60)R(c,(k*97)%LW,(k*37)%80,1,1,'rgba(255,255,255,'+(fade*.9)+')');
+    caRukas(c,[bigRuka(LW*.72,175)],frame,true,'cut_dusk');caFire(c,LW*.47,180,frame,2);
+    const hs=cutTint(cutChar(heroLook(),'right',0),'cut_dusk'),ks=cutTint(cutChar('kuku','left',0),'cut_dusk'),hx2=Math.round(LW*.47-28-hs.width*2),kx2=Math.round(LW*.47+28);
+    ell(c,hx2+hs.width,182,hs.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(hs,hx2,182-hs.height*2,hs.width*2,hs.height*2);
+    ell(c,kx2+ks.width,182,ks.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ks,kx2,182-ks.height*2,ks.width*2,ks.height*2);
+    /* Dec 15: when Carmen/Lienkura has given her ñuke her voice back (wen_done), Papay Wentelao sits by the fire too, next to the kuku */
+    if(typeof S!=='undefined'&&S&&S.flags&&S.flags.wen_done&&S.hero==='lienkura'){const ws=cutTint(cutChar('wentelao','left',0),'cut_dusk'),wx=kx2+ks.width*2+6;
+      ell(c,wx+ws.width,182,ws.width*.7,4,'rgba(0,0,0,.3)');c.drawImage(ws,wx,182-ws.height*2,ws.width*2,ws.height*2)}
+    for(let k=0;k<9;k++){const a2=((frame+k*18)%130)/130;ell(c,LW*.47+Math.sin(a2*7+k)*10,168-a2*110,1.5,1.5,'rgba(255,230,150,'+(1-a2)*.8+')')}
 }

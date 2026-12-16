@@ -60,6 +60,18 @@ function playCredits(done){gcEvent('creditos','Créditos finales');
   const go=()=>{tap.style.display='none';v.muted=false;v.play().catch(()=>{v.muted=true;snd.style.display='';v.play().catch(()=>{})})};
   tap.onclick=e=>{e.stopPropagation();go()};
   ov.appendChild(v);ov.appendChild(sk);ov.appendChild(snd);ov.appendChild(tap);document.body.appendChild(ov);
+  /* Dec 15 (Brandon): the film's fireside shot (99.2 to 108.83 s) was filmed with Ayelen; it is now drawn live over the film
+     with the player's own hero (and Papay Wentelao for Carmen/Lienkura), from the same scene as the normal ending. */
+  if(typeof homeFire==='function'){const F0=99.2,F1=108.8333,fc=document.createElement('canvas');fc.width=1280;fc.height=720;
+    fc.style.cssText='position:absolute;display:none;image-rendering:pixelated;pointer-events:none';ov.insertBefore(fc,sk);
+    const fx=fc.getContext('2d'),[oc,ox]=mk(LW,LH);
+    const tick=()=>{if(fin)return;const ct=v.currentTime||0;
+      if(ct>=F0&&ct<F1){const sc=Math.min(innerWidth/1280,innerHeight/720),w=1280*sc,h=720*sc;
+        fc.style.left=((innerWidth-w)/2)+'px';fc.style.top=((innerHeight-h)/2)+'px';fc.style.width=w+'px';fc.style.height=h+'px';fc.style.display='block';
+        try{ox.clearRect(0,0,LW,LH);homeFire(ox,Math.round((ct-F0)*60));fx.imageSmoothingEnabled=false;const s2=Math.max(1280/LW,720/LH);
+          fx.fillStyle='#000';fx.fillRect(0,0,1280,720);fx.drawImage(oc,Math.round((1280-LW*s2)/2),Math.round((720-LH*s2)/2),Math.round(LW*s2),Math.round(LH*s2))}catch(e){fc.style.display='none'}}
+      else fc.style.display='none';
+      requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   if(typeof playSong==='function')playSong(null);if(typeof stopAmb==='function')stopAmb();mode='credits';
   try{v.currentTime=0}catch(e){}v.muted=false;
   const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;snd.style.display='';const p2=v.play();if(p2&&p2.catch)p2.catch(()=>{v.muted=false;snd.style.display='none';tap.style.display=''})});
