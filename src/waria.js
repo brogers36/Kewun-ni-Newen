@@ -86,6 +86,7 @@ addMap('s_feria',Object.assign({},WARIA,{bg:'feria',name:'Santiago · feria',g:{
    {id:'fgrito1',kind:'npc',look:'walker',x:8,y:9,dir:'down',fixed:1,flag:'sw1',talk:()=>noiseTalk(0),bub:['¡Oferta!','¡Barato, barato!']},
    {id:'fgrito2',kind:'npc',look:'kona',x:27,y:9,dir:'down',fixed:1,flag:'sw1',talk:()=>noiseTalk(1),bub:['¡Pasen, pasen!','¡Lleve tres!']},
    {id:'fabuela',kind:'npc',look:'kuku',fem:1,x:33,y:10,dir:'left',fixed:1,talk:()=>noiseTalk(2),bub:['Mari mari...','¿nadie?']},
+   {id:'fkaset',kind:'npc',look:'seller',x:20,y:9,dir:'down',fixed:1,talk:()=>kasetTalk(),bub:['¡Casetes, vinilos!','¡De todo, de antes!']},
    {id:'fkid',kind:'npc',look:'child',x:12,y:12,path:[[12,12],[24,12],[24,10],[12,10]],pause:40,talk:()=>noiseTalk(3),bub:['¡Mamá!']},
    {id:'fdog',kind:'npc',look:'dog',x:30,y:12,path:[[30,12],[36,12]],pause:60,talk:()=>dogTalk()},
    {kind:'enemy',x:5,y:10,party:['wirarun'],flag:'sw1'},{kind:'enemy',x:36,y:8,party:['drone','wirarun'],flag:'sw1'},{kind:'enemy',x:26,y:12,party:['drone','drone'],flag:'sw1'},
@@ -131,6 +132,7 @@ addMap('s_blocks',Object.assign({},WARIA,{bg:'blocks',name:'Santiago · los bloc
    {id:'bteen',kind:'npc',look:'childf',fem:1,x:21,y:9,dir:'left',fixed:1,talk:()=>blocksTalk(1),bub:['...','(audífonos)']},
    {id:'bkids',kind:'npc',look:'child',x:14,y:10,path:[[14,10],[20,10]],pause:30,talk:()=>blocksTalk(2),bub:['¡Pásamela!']},
    {id:'bviejo',kind:'npc',look:'elder',x:12,y:8,dir:'down',seated:1,fixed:1,talk:()=>blocksTalk(3),bub:['Mmm...']},
+   {id:'wentelao',kind:'npc',look:'wentelao',fem:1,x:26,y:8,dir:'down',fixed:1,talk:()=>wentelaoTalk(),bub:['...','Aquí no se habla eso.']},   /* Dec 15: Papay Wentelao, Carmen/Lienkura's ñuke */
    {kind:'enemy',x:30,y:10,party:['drone','wirarun'],flag:'sw3'},{kind:'enemy',x:6,y:10,party:['drone'],flag:'sw3'},
    {id:'fillantu',song:'stgoBoss3',kind:'enemy',x:17,y:8,party:['fillantu'],fixed:1,boss:1,req:'blocks_ready',flag:'sw3',
     pre:[N('En el patio de los blocks, entre el ruido de las teles y los portazos, baja de la oscuridad una cabeza enorme que aletea con las orejas: un chonchón grande como una casa. Tiene la boca cerrada con un cierre; ni siquiera puede gritar «tue tue».','In the courtyard of the blocks, among the noise of TVs and slammed doors, a huge head drops out of the dark, beating its ears like wings: a chonchón as big as a house. Its mouth is closed with a zipper; it cannot even cry "tue tue".'),
@@ -315,3 +317,35 @@ BEST.ngoyngoyun=BEST.ngoyngoyün;
 // more kutral in Santiago: before, the only one was inside the urban ruka, so a long city stretch had nowhere to rest and save
 for(const [k,x,y] of [['s_plaza',14,9],['s_calle',37,13],['s_feria',38,10],['s_metro',2,6],['s_m2',2,8],['s_m3',9,9],['s_blocks',33,9]])
   MAPS[k].rows=MAPS[k].rows.map((r,yy)=>yy===y?r.slice(0,x)+'F'+r.slice(x+1):r);
+
+
+/* ---------- Papay Wentelao: Carmen/Lienkura's ñuke (Dec 15). In the waria she kept the language, and her daughter's
+   name, hidden «por vergüenza» (lienReveal). A cassette of her own mother singing ül, found at the feria, gives her
+   back her voice. For any hero she is a neighbour in the blocks; for Carmen she is her mother. ---------- */
+const WENT='Papay Wentelao';
+function wentelaoTalk(){const F=S.flags,mine=S.hero==='lienkura';
+  if(F.wen_done)return say([L(WENT,'Mari mari, '+nm()+'.','«Hola. Pasa cuando quieras: ahora en esta casa también se habla.»','"Hello. Come by whenever you like: now this house speaks it too."')]);
+  if(!F.wen_met){F.wen_met=1;persist();
+    return say((mine?[N('Tu ñuke está sentada junto a la puerta del block, con su trarilonko de plata. Te abraza fuerte y no te suelta.','Your ñuke is sitting by the door of the block, in her silver trarilonko. She hugs you hard and does not let go.')]
+        :[N('Una señora mayor teje junto a la puerta del block. Lleva un trarilonko de plata, pero cuando la saludas contesta en castellano.','An older woman is knitting by the door of the block. She wears a silver trarilonko, but when you greet her she answers in Spanish.')]).concat([
+      N('Te mira un momento. «Aquí no se habla eso.»','She looks at you for a moment. "That is not spoken here."'),
+      N('«Mi mamá cantaba ül. Tenía un casete con su voz, grabado en el campo... se perdió en una mudanza. Dicen que en la feria venden casetes viejos.»','"My mother used to sing ül. I had a cassette of her voice, recorded in the countryside... it got lost in a move. They say old cassettes are sold at the feria."')]))}
+  if(!F.wen_kaset)return say([N('«¿Fuiste a la feria? Era un casete con la letra de mi mamá en la etiqueta.»','"Did you go to the feria? It was a cassette with my mother\'s handwriting on the label."')]);
+  say([N('Le pasas el casete. Lo pone en una radio vieja. Entre el ruido de la cinta se oye una voz de mujer cantando un ül, despacio. La papay cierra los ojos.','You hand her the cassette. She puts it in an old radio. Through the hiss of the tape comes a woman\'s voice singing an ül, slowly. The papay closes her eyes.'),
+    N('Cuando termina, te mira y te habla en mapudungun, despacio, como quien prueba la voz después de muchos años.','When it ends, she looks at you and speaks to you in Mapudungun, slowly, like someone trying out her voice after many years.')],
+  ()=>convo([
+    {q:N('«Chem pingeymi?»','"Chem pingeymi?"'),o:[nm()+' pingen.',nm()+' pingeymi.',nm()+' pingey.'],a:nm()+' pingen.',hint:['Hablas de ti mismo: «me llamo», con -n.','You are talking about yourself: "my name is", with -n.']},
+    {q:N('«¿Y quién es tu chuchu?»','"And who is your chuchu?"'),o:['Tañi ñuke ñi ñuke.','Tañi chaw ñi ñuke.','Tañi ñuke ñi chaw.'],a:'Tañi ñuke ñi ñuke.',hint:['La chuchu es la mamá de tu mamá.','Your chuchu is your mother\'s mother.']},
+    {q:N('«¿Y tu kuku?»','"And your kuku?"'),o:['Tañi chaw ñi ñuke.','Tañi ñuke ñi ñuke.','Tañi chaw ñi chaw.'],a:'Tañi chaw ñi ñuke.',hint:['La kuku es la mamá de tu papá.','Your kuku is your father\'s mother.']}],()=>{
+    F.wen_done=1;S.xp+=10;sfx('lvl');persist();
+    const end=mine?(S.name==='Lienkura'?[L(WENT,'Lienkura...','«Lienkura. Hace tanto que no decía tu nombre en voz alta.»','"Lienkura. It has been so long since I said your name out loud."'),N('Te toma la cara con las dos manos. «Tu kuku y yo te lo dimos. Nunca debí guardarlo.»','She takes your face in both hands. "Your kuku and I gave it to you. I never should have hidden it."')]
+        :[N('«¿Carmen o Lienkura? Como tú quieras, hija. Las dos eres tú. Pero ya no lo voy a esconder.»','"Carmen or Lienkura? Whichever you like, my girl. Both are you. But I will not hide it any more."')])
+      :[L(WENT,'Chaltu may, '+nm()+'.','«Gracias. Mañana se lo pongo a mis nietos.»','"Thank you. Tomorrow I will play it for my grandchildren."')];
+    say(end.concat([N('+10 kimün.','+10 kimün.')]),()=>{if(S.xp>=xpNeed())levelUpCheck()})},'papay wentelao'))}
+function kasetTalk(){const F=S.flags;
+  if(!F.wen_met||F.wen_kaset)return say([N('El kasetero: «¡Casetes, vinilos, de todo! Lo que busque, aquí está.»','The cassette seller: "Cassettes, records, everything! Whatever you are looking for, it is here."')]);
+  say([N('En una caja de casetes hay uno con la etiqueta escrita a mano: «Ül · ñuke». La letra es apretada y antigua.','In a box of cassettes there is one with a handwritten label: "Ül · ñuke". The handwriting is cramped and old.'),
+    N('El kasetero: «Ese es de los antiguos. ¿Lo quiere? Pídamelo bien, en mapudungun, y se lo dejo.»','The cassette seller: "That one is from the old days. Do you want it? Ask me for it properly, in Mapudungun, and it is yours."')],
+  ()=>convo([{q:N('Pídele el casete.','Ask him for the cassette.'),o:['Elumuen tüfa.','Elun tüfa.','Elumun tüfa.'],a:'Elumuen tüfa.',hint:['Pides que te den algo: elumuen, «dame».','You are asking to be given something: elumuen, "give me".']}],()=>{
+    F.wen_kaset=1;sfx('ok');persist();
+    say([N('«¡Ya po! Lléveselo. Esa voz es de las de antes.»','"There you go! Take it. That voice is from the old days."'),N('Tienes el casete. Llévaselo a la papay, en los blocks.','You have the cassette. Take it to the papay, in the blocks.')])},'casete'))}

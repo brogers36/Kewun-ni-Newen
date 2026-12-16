@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('file:///home/claude/kewun/master/index.html');await p.waitForTimeout(1500);await p.waitForFunction(()=>typeof GEM_READY!=='undefined'&&GEM_READY,null,{timeout:20000});
+const hero=process.argv[2]||'lienkura';
+await p.evaluate(h=>{mStart(MCHK[52]);},hero);await p.waitForTimeout(2500);
+await p.evaluate(h=>{S.hero=h;S.name=h==='lienkura'?'Lienkura':'Llanka';active=null;dlg.style.display='none';menu.style.display='none';loadMap('s_blocks',25,9)},hero).catch(e=>console.log(e.message));
+await p.waitForTimeout(2000);
+console.log('blocks tile 26,8 walk?',await p.evaluate(()=>({w:walk(26,8),ent:!!entAt(26,8)})));
+await p.screenshot({path:'/home/claude/ward2/went_blocks.png'});
+const drain=async(ans)=>{for(let i=0;i<60;i++){const st=await p.evaluate(()=>active?{k:active.kind,t:(dlg.innerText||'').replace(/\n/g,' ').slice(0,140),opts:[...menu.querySelectorAll('button,.opt,[data-i]')].map(e=>e.innerText.split('\n')[0]).slice(0,4)}:null);if(!st)return;
+  if(st.k==='say'){console.log('  say:',st.t);await p.keyboard.press('z');await p.waitForTimeout(450)}
+  else{console.log('  menu:',JSON.stringify(st.opts));const a=ans.shift();await p.waitForTimeout(500);const loc=p.locator('#menu').getByText(a,{exact:true}).first();await loc.click();await p.waitForTimeout(500)}}};
+const talk=async id=>{await p.evaluate(id=>{const e=ents.find(e=>e.id===id);e.talk()},id);await p.waitForTimeout(300)};
+console.log('1st talk');await talk('wentelao');await drain([]);
+console.log('2nd talk');await talk('wentelao');await drain([]);
+await p.evaluate(()=>{loadMap('s_feria',20,10)});await p.waitForTimeout(1500);
+console.log('feria 20,9:',await p.evaluate(()=>({w:walk(20,9)})));await p.screenshot({path:'/home/claude/ward2/went_feria.png'});
+console.log('kaset (wrong first)');await talk('fkaset');await drain(['Elun tüfa.','Elumuen tüfa.']);
+await p.evaluate(()=>{loadMap('s_blocks',25,9)});await p.waitForTimeout(1500);
+const nm=await p.evaluate(()=>S.name);
+console.log('final talk');await talk('wentelao');await drain([nm+' pingen.','Tañi ñuke ñi ñuke.','Tañi chaw ñi ñuke.']);
+console.log('flags',await p.evaluate(()=>({met:S.flags.wen_met,k:S.flags.wen_kaset,d:S.flags.wen_done,xp:S.xp})));
+console.log('errors',errs);await b.close()})();
