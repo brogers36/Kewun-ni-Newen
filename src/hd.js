@@ -175,8 +175,8 @@ hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;
 
 
 setTimeout(()=>{if(typeof KYSIT!=='undefined')kySitFrames('elder')},1500);
-/* on in the master copy first, so Brandon can look before the testers get it */
-function HD_ON(){return !!window.KEWUN_MASTER}
+/* Dec 16, 21:55: Brandon approved the 2x graphics for everyone (it was master-only until then) */
+function HD_ON(){return true}
 /* the hand that holds the wiño (Dec 15): the palin kit sheets swing bare fists, so the stick starts in the fist nearest the front
    (found once per frame from its skin-coloured blobs between belt and knee) and the fist is drawn again over the stick */
 const HDFIST=new Map();
