@@ -127,6 +127,8 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #title .step{color:#ffe9b0;font-weight:bold;font-size:.95em;margin:.5em 0 -.1em;text-shadow:0 0 4px #000}
 #bNew:not(.sub2),#bCont.main{font-size:1.25em!important;padding:.55em 1.4em!important;border:3px solid #ffe48a!important;background:#6a3a14!important;color:#fff!important;box-shadow:0 0 0 2px #1a1430,0 0 14px #ffd04088;animation:lglow 1.4s ease-in-out infinite}
 @media (pointer:coarse){#ui{font-size:calc(7.4px*var(--s))}#qbox .qt{display:none}#qbox{top:24%;font-size:.9em}}
+@media (pointer:coarse) and (max-height:460px){#title{font-size:.82em;gap:.35em;justify-content:safe center;overflow-y:auto}}   /* Dec 17 (evaluation): on a short landscape phone the bigger text pushed the logo off the top */
+@media (pointer:coarse) and (max-height:460px) and (min-width:700px){#menu{max-height:60%}#menu .list:not(.one){grid-template-columns:1fr 1fr 1fr}}   /* and the root list showed only four roots: three columns, a little taller */
 #qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
 #qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
 #qbox .qt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8d2f0;min-width:0}

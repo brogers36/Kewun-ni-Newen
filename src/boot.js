@@ -24,7 +24,7 @@ addEventListener('pointerdown',lockLand,{once:true});document.addEventListener('
   b.onclick=tog;
   const ch=()=>{b.textContent=on()?'⊡':'⛶';setTimeout(fit,60)};
   document.addEventListener('fullscreenchange',ch);document.addEventListener('webkitfullscreenchange',ch);
-  addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.repeat)tog()});
+  addEventListener('keydown',e=>{if(typeof active!=='undefined'&&active&&active.bkeys)return;if((e.key==='f'||e.key==='F')&&!e.repeat)tog()});   // in a fight F is «Huir» (Dec 17)
 })();
 if([1,2,3].some(n=>loadSave(n))){$('bCont').style.display='';$('bCont').classList.add('main');$('bNew').classList.add('sub2')}   // Dec 17: the one to press is the bright one
 /* install options on the title screen (hidden inside the installed app or the Android APK) */

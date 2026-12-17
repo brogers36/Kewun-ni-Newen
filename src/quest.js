@@ -92,6 +92,9 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
   if(!F.pentukun)return{map:'lof',q:'Chalin',es:'El lonko está en el lof lafkenche.',en:'The lonko is in the Lafkenche lof.'};
   if(F.pentukun&&!F.won){
     if(pcs.length<5){const nx=PIECE_LOF.find(([k])=>!pcs.includes(k));if(nx){const nm=MAPS[nx[1]]?GR(MAPS[nx[1]].name):nx[1];
+      /* Dec 17 (evaluation): once that lof's lonko has spoken, point on to its ngen, not back to the lof */
+      const lk=LONKO_OF[nx[1]],ng=['ngen','ngen2','ngen3','ngen4','ngen5'][PIECE_LOF.indexOf(nx)];
+      if(lk&&F[lk[1]]&&MAPS[ng]){const gn=GR(MAPS[ng].name);return{map:ng,q:'Trariwe trokiñ',es:'El lonko ya te habló: el trokiñ está con el ngen, en '+gn+'.',en:'The lonko has spoken to you: the trokiñ is with the ngen, at '+gn+'.'}}
       return{map:nx[1],q:'Trariwe trokiñ',es:'El siguiente trokiñ se busca desde '+nm+': habla con su lonko.',en:'The next trokiñ starts at '+nm+': speak with its lonko.'}}}
     else return{map:'rupu',dir:'left',q:'Ti Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}
   return null}
@@ -100,7 +103,9 @@ function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{
   const prev={[CUR]:null},q=[CUR];
   while(q.length){const id=q.shift();if(id===GUIDE.map)break;const m=MAPS[id];if(!m)continue;
     for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
-    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}
+    if(m.stairs&&m.rows&&MAPS[m.stairs.to]&&!(m.stairs.to in prev)){const y=m.rows.findIndex(r=>r.indexOf('S')>=0);   // Dec 17: stairs down into the ngen's caves count too
+      if(y>=0){prev[m.stairs.to]={from:id,door:m.rows[y].indexOf('S')+','+y};q.push(m.stairs.to)}}}
   if(!(GUIDE.map in prev))return null;let t=GUIDE.map;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
 function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: sigue las tareas de tu küdaw; las flechas doradas marcan las salidas.','Hint: follow the tasks in your küdaw; the gold arrows mark the ways out.');
   if(start)GUIDE=g;const nx=guideNext(),here=CUR===g.map&&!g.dir;
