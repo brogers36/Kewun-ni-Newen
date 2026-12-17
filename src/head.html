@@ -124,6 +124,9 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #fbp .hh{display:flex;align-items:center;gap:.5em}#fbp .hh b{color:#ffe48a;font-size:1.1em}#fbp .hx{margin-left:auto;flex:0 0 auto;padding:.25em .8em}
 #fbp .fq{font-size:.9em;color:#c8d2f0}#fbp textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;border-radius:4px;border:2px solid #4a3d5c;background:#14101c;color:#fff;padding:.4em;resize:vertical}
 #fbp .fi{font:.72em ui-monospace,monospace;color:#9aa4c8;white-space:pre-wrap;margin:0}#fbp .fb{display:flex;gap:.5em}#fbp .fb .opt{flex:1 1 0}#fbp .fs{font-size:.85em;color:#a0e0b8;min-height:1em}
+#title .step{color:#ffe9b0;font-weight:bold;font-size:.95em;margin:.5em 0 -.1em;text-shadow:0 0 4px #000}
+#bNew:not(.sub2),#bCont.main{font-size:1.25em!important;padding:.55em 1.4em!important;border:3px solid #ffe48a!important;background:#6a3a14!important;color:#fff!important;box-shadow:0 0 0 2px #1a1430,0 0 14px #ffd04088;animation:lglow 1.4s ease-in-out infinite}
+@media (pointer:coarse){#ui{font-size:calc(7.4px*var(--s))}#qbox .qt{display:none}#qbox{top:24%;font-size:.9em}}
 #qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
 #qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
 #qbox .qt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8d2f0;min-width:0}
@@ -234,6 +237,7 @@ body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{le
       <div id="title">
         <h1>Kewün Newen</h1>
         <div class="sub" data-es="La fuerza de la lengua · un RPG para aprender mapudungun" data-en="The strength of the language · an RPG for learning Mapudungun">La fuerza de la lengua · un RPG para aprender mapudungun</div>
+        <div class="step" data-es="1 · Elige quién juega" data-en="1 · Choose who plays">1 · Elige quién juega</div>
         <div class="row">
           <button class="hero on" id="hM"><canvas width="32" height="48"></canvas><span>Millaray</span></button>
           <button class="hero" id="hA"><canvas width="32" height="48"></canvas><span>Ayelen</span></button>
@@ -241,6 +245,7 @@ body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{le
           <button class="hero" id="hK"><canvas width="32" height="48"></canvas><span>Kallfürüngi</span></button>
           <button class="hero" id="hN" style="display:none"><canvas width="32" height="48"></canvas><span>Carmen</span></button>
         </div>
+        <div class="step" data-es="2 · Toca para empezar" data-en="2 · Tap to start">2 · Toca para empezar</div>
         <div class="row">
           <button id="bNew" data-es="Llitun · Nuevo juego" data-en="Llitun · New game">Llitun · Nuevo juego</button>
           <button id="bCont" style="display:none" data-es="Continuar" data-en="Continue">Continuar</button>

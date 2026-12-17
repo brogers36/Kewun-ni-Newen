@@ -222,7 +222,7 @@ function fireSave(){
 }
 function openChest(x,y,what){
   if(what==='locked'&&S.flags.wind){setTileFlag(x,y);S.gold+=100;persist();return gainPiwke([N('El viento te deja pasar. Dentro del cofre hay pataka (100) ngülliw y algo rojo...','The wind lets you through. Inside the chest are pataka (100) ngülliw and something red...')])}
-  if(what==='locked')return say([N('Un cofre detrás del viento. Tendrás que volver con el newen de Ngen-kürüf.','A chest behind the wind. You will have to come back with the newen of Ngen-kürüf.')]);
+  if(what==='locked')return say([N('Un cofre detrás del viento: todavía no se puede abrir. Lo abre el newen de Ngen-kürüf, el ngen del viento, que duerme en la región williche. Cuando lo despiertes, vuelve aquí.','A chest behind the wind: it cannot be opened yet. The newen of Ngen-kürüf, the ngen of the wind, opens it; it sleeps in the Williche region. Once you wake it, come back here.')]);   /* Dec 17 (playtest: «boxes I couldn't unlock»): say who and where */
   setTileFlag(x,y);sfx('pick');
   if(what==='numgift'){S.gold+=30;S.items.kofke++;persist();return say([L('','Küla mari ngülliw!','Dentro hay küla mari (30) ngülliw y un kofke.','Inside are küla mari (30) ngülliw and a kofke.')])}
   if(what==='mawgift'){S.gold+=40;S.items.lawen++;persist();return say([L('','Meli mari ngülliw!','Dentro hay meli mari (40) ngülliw y un lawen.','Inside are meli mari (40) ngülliw and a lawen.')])}

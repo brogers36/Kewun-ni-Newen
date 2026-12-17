@@ -275,7 +275,8 @@ function renderMap(){
     // the lip of the fall at the top of the gorge
     {const X=10*T-cx,Y=1*T-cy+VY;c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X,Y-1,3*T,2)}
   }
-  if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy)}   // Dec 7: gold chevrons at every way out
+  if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy)}
+  if(typeof drawPickGlints==='function'){drawPickGlints(c,cx,cy);drawMainPointer(c,cx,cy)}   // Dec 17: twinkling quest pickups, and the way to the marked person   // Dec 7: gold chevrons at every way out
   // trawün rukas carry a small woven banner over the door so players find the lesson
   if(M.doors)for(const k in M.doors){if(!/_(trawun|nemulwe)$/.test(M.doors[k].to))continue;const nemw=/_nemulwe$/.test(M.doors[k].to);const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
@@ -419,6 +420,7 @@ function drawHUD(c){
   c.save();c.globalAlpha=rfade?.3:1;
   plate(px,py,pw,ph);
   for(let i=0;i<hearts;i++){const q=Math.max(0,Math.min(4,hp-i*HPQ)),col=i%PER,row=Math.floor(i/PER);drawMiniHeart(c,px+4+col*6,py+3+row*6,q)}
+  if(S.xhp>0){const n=Math.ceil(S.xhp/HPQ),X0=px-3,Y0=py+9;OV.push(()=>txt('+'+n+' ♥',X0,Y0,'#ffd86a',11,'right'))}   // Dec 17: bonus hearts from reviewing at the kütral, used up first
   {const ty=py+3+rows*6+1,tx=px+4,pcs=S.pieces||[];const RG=['lafkenche','nagche','pewenche','williche','puelche'];
     const PAT={lafkenche:['#2a64c8','#f0f0f0'],nagche:['#2f8d4a','#f0d060'],pewenche:['#6a3a1a','#e8e0d0'],williche:['#8a2458','#f0f0f0'],puelche:['#c87a20','#202020']};
     R(c,tx-1,ty-1,RG.length*12+2,6,'#181018');
@@ -895,6 +897,7 @@ function renderBattle(){
   if(typeof drawFreezeFx==='function')drawFreezeFx(c);
   if(typeof drawBurnFx==='function')drawBurnFx(c);
   if(typeof drawBoltFx==='function')drawBoltFx(c);
+  if(typeof drawVerbFx==='function')drawVerbFx(c);
   if(typeof drawThunFx==='function')drawThunFx(c);
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;const z=p.big?(p.t>20?4:p.t>10?3:2):(p.t>15?2:1);R(c,p.x,p.y,z,z,p.col)}B.parts=B.parts.filter(p=>p.t>0);
   if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks)/.test(B.area))dayTint(c);   // the city backdrops already carry their hour

@@ -26,7 +26,7 @@ addEventListener('pointerdown',lockLand,{once:true});document.addEventListener('
   document.addEventListener('fullscreenchange',ch);document.addEventListener('webkitfullscreenchange',ch);
   addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.repeat)tog()});
 })();
-if([1,2,3].some(n=>loadSave(n)))$('bCont').style.display='';
+if([1,2,3].some(n=>loadSave(n))){$('bCont').style.display='';$('bCont').classList.add('main');$('bNew').classList.add('sub2')}   // Dec 17: the one to press is the bright one
 /* install options on the title screen (hidden inside the installed app or the Android APK) */
 let PWAQ=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAQ=e});
 (function(){const ua=navigator.userAgent,inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!window.Capacitor||!!window.KEWUN_DESKTOP||/; wv\)/.test(ua);

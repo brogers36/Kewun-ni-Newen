@@ -97,8 +97,10 @@ function reviewItems(){const out=[];
   return out}
 function kutralReview(done){
   const its=reviewItems();if(!its.length)return done&&done();let ok=0;
-  const ask=i=>{if(i>=its.length){S.xp+=ok;persist();
-      return say([N('El fuego chisporrotea. '+ok+' de '+its.length+' bien. +'+ok+' kimün.','The fire crackles. '+ok+' of '+its.length+' right. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck();done&&done()})}
+  /* Dec 17 (Brandon: the review stays an option, now with a reward): each right answer is +2 kimün and a bonus heart
+     above the maximum (up to 3, used up first in a fight) */
+  const ask=i=>{if(i>=its.length){const bh=Math.min(3,ok);S.xp+=ok*2;if(bh)S.xhp=Math.min(3*HPQ,(S.xhp||0)+bh*HPQ);persist();if(bh)sfx('lvl');
+      return say([N('El fuego chisporrotea. '+ok+' de '+its.length+' bien. +'+ok*2+' kimün'+(bh?' · +'+bh+' piwke extra (se gastan primero en las peleas).':'.'),'The fire crackles. '+ok+' of '+its.length+' right. +'+ok*2+' kimün'+(bh?' · +'+bh+' bonus hearts (used up first in fights).':'.'))],()=>{if(S.xp>=xpNeed())levelUpCheck();done&&done()})}
     const it=its[i];
     choose(it.q,shuf(it.o).map(o=>({m:o,v:o})),v=>{
       const good=v===it.a;
@@ -118,7 +120,7 @@ fireSave=function(){
         if(v==='y')return kimunTest(due);if(v==='s')return kimunTest(due,null,true);if(v==='off')S.flags.ktOff=1;else S.ktAt=n+6;persist()},true);
     if(n>=(S.revAt||6)&&reviewItems().length){S.revAt=n+6;persist();
       return choose({es:'El fuego crepita. ¿Repasas un poco antes de seguir?',en:'The fire crackles. Review a little before you go on?'},
-        [{m:'May',g:enL()?'Yes: a few quick questions':'Sí: unas preguntas rápidas',v:'y'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'}],v=>{if(v==='y')kutralReview()},true)}})
+        [{m:'May',g:enL()?'Yes: quick questions, for bonus hearts and kimün':'Sí: preguntas rápidas, por piwke extra y kimün',v:'y'},{m:'Wüla',g:enL()?'Later':'Después',v:'n'}],v=>{if(v==='y')kutralReview()},true)}})
 };
 
 /* ---------- 3. Kimün test (test 2 of the study) ---------- */

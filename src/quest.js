@@ -76,7 +76,8 @@ function drawExits(c,cx,cy){
   if(M.doors&&!M.urban)for(const k in M.doors){const D=M.doors[k];if(/_(trawun|nemulwe|weichawe)$/.test(D.to))continue;
     const [qx,qy]=k.split(',').map(Number);if(Math.abs(P.x-qx)+Math.abs(P.y-qy)>5)continue;
     const X=qx*T-cx+T/2,Y=qy*T-cy+VY-4-(Math.sin(frame/9)+1)*2;
-    c.beginPath();c.moveTo(X-5,Y-6);c.lineTo(X,Y);c.lineTo(X+5,Y-6);c.lineWidth=4;c.strokeStyle='rgba(30,20,40,.75)';c.stroke();c.lineWidth=2;c.strokeStyle='rgba(255,214,110,.9)';c.stroke()}
+    const off=GNX&&GUIDE&&!(GNX.door===k);   /* Dec 17: with a guide on, only the door on its path is gold */
+    c.beginPath();c.moveTo(X-5,Y-6);c.lineTo(X,Y);c.lineTo(X+5,Y-6);c.lineWidth=4;c.strokeStyle='rgba(30,20,40,'+(off?.35:.75)+')';c.stroke();c.lineWidth=2;c.strokeStyle=off?'rgba(220,220,230,.45)':'rgba(255,214,110,.9)';c.stroke()}
 }
 
 /* ============================================================
@@ -170,3 +171,19 @@ addEventListener('keydown',e=>{if(!e.repeat||!active||active.kind!=='say')return
 (function(){let iv=null,to=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
   dlg.addEventListener('pointerdown',()=>{stop();to=setTimeout(()=>{iv=setInterval(()=>{if(active&&active.kind==='say'&&dlg.style.display!=='none')active.a();else stop()},170)},500)});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>dlg.addEventListener(ev,stop))})();
+
+/* Dec 17 (playtest feedback). (1) The diweñ and lawen to gather twinkle once their quest is on, so they stand out in
+   the crowded marsh. (2) On the map the guide leads to, the marked person gets a ring, and an arrow on the screen
+   edge points at them when they are off screen, so arriving in a place (or a room) always shows where to go. */
+function drawPickGlints(c,cx,cy){if(!M||!grid)return;const F=S.flags||{};
+  const on=(CUR==='l_wapi'&&F.l_diwq&&!F.l_diwd)||(CUR==='n_menoko'&&F.n_lawq&&!F.n_lawd);if(!on)return;
+  for(let y=0;y<grid.length;y++)for(let x=0;x<grid[y].length;x++){if(grid[y][x]!=='x')continue;
+    const X=x*T-cx+T/2,Y=y*T-cy+VY+T/2;if(X<-10||X>LW+10||Y<-10||Y>LH+10)continue;const ph=(frame/10+x*1.7+y*2.3)%6.283,a=(Math.sin(ph)+1)/2;
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,240,170,'+(.35+.55*a).toFixed(2)+')';const R=3+4*a;
+    c.fillRect(X-.5,Y-R-4,1,R*2);c.fillRect(X-R,Y-4-.5,R*2,1);c.fillStyle='rgba(255,220,120,'+(.28*a).toFixed(2)+')';c.beginPath();c.arc(X,Y-4,9+4*a,0,6.283);c.fill();c.restore()}}
+function drawMainPointer(c,cx,cy){if(!M||typeof ents==='undefined')return;const e=ents.find(e=>e.kind==='npc'&&mainMarked(CUR,e.id));if(!e)return;
+  const X=(e.fx!=null?e.fx:e.x)*T-cx+T/2,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY+T/2,pul=(Math.sin(frame/6)+1)/2;
+  if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle='rgba(255,236,150,'+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(X,Y+6,10+4*pul,5+2*pul,0,0,6.283);c.stroke();c.restore();return}
+  const ang=Math.atan2(Y-LH/2,X-LW/2),r=Math.min((LW/2-14)/Math.abs(Math.cos(ang)||1e-6),(LH/2-14)/Math.abs(Math.sin(ang)||1e-6)),ax=LW/2+Math.cos(ang)*r,ay=LH/2+Math.sin(ang)*r;
+  c.save();c.translate(ax,ay);c.rotate(ang);c.scale(1+.15*pul,1+.15*pul);c.beginPath();c.moveTo(9,0);c.lineTo(-5,-7);c.lineTo(-2,0);c.lineTo(-5,7);c.closePath();
+  c.fillStyle='rgba(255,214,110,.95)';c.strokeStyle='rgba(30,20,40,.85)';c.lineWidth=2;c.fill();c.stroke();c.restore()}
