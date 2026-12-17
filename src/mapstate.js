@@ -62,7 +62,11 @@ function edgeDist(tx,ty,lx,ly,pred){let d=99;const E=15.5;
 const isLand=g=>g!==null&&g!=='~',isWater=g=>g==='~',isGrass=g=>g===','||g==='"'||g==='Y';
 function vnoise(x,y,s,k){const gx=Math.floor(x/s),gy=Math.floor(y/s),fx=x/s-gx,fy=y/s-gy,a=h2(gx,gy,k),b=h2(gx+1,gy,k),c=h2(gx,gy+1,k),d=h2(gx+1,gy+1,k),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-function ditherRamp(ramp,n,gx,gy){const t=Math.max(0,Math.min(.999,n))*(ramp.length-1),i=Math.floor(t),f=t-i;return ramp[Math.min(ramp.length-1,f>(BAYER[gy&3][gx&3]+.5)/16?i+1:i)]}
+/* Dec 13: the ground can be evaluated on a finer grid (GS=2: the 2x overworld, src/kuyhd.js). gx, gy may then be fractional
+   game pixels; GFN() gives the index of the fine pixel, so dithers, grain and checkers come out at the fine size. At GS=1
+   with whole pixels every result is exactly what it was. */
+let GS=1;const GFN=v=>Math.floor(v*GS);
+function ditherRamp(ramp,n,gx,gy){const t=Math.max(0,Math.min(.999,n))*(ramp.length-1),i=Math.floor(t),f=t-i;return ramp[Math.min(ramp.length-1,f>(BAYER[GFN(gy)&3][GFN(gx)&3]+.5)/16?i+1:i)]}
 function ctGrass(gx,gy){
   let n=vnoise(gx,gy,44,5)*.75+vnoise(gx,gy,14,6)*.25;n=Math.max(0,Math.min(1,(n-.22)/.56));
   const ramp=[lerp3(PL.G0,PL.G1,.35),PL.G1,lerp3(PL.G1,PL.G2,.5),PL.G2,lerp3(PL.G2,PL.G3,.4),lerp3(PL.G2,PL.G3,.7)];
@@ -87,7 +91,7 @@ function coastOff(tx,ty,gx,gy){const narrow=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx
   const o=.5+vnoise(gx,gy,15,93)*7.5+vnoise(gx,gy,5,94)*1.8;return narrow?Math.min(o,3):o}
 const gsb=(gx,gy)=>-3.5+vnoise(gx,gy,11,95)*9+vnoise(gx,gy,4,96)*1.5;   // where grass meets sand: >0 grass reaches into the sand tile, <0 sand into the grass tile
 function gpix(gx,gy,f,gov){
-  const tx=gx>>4,ty=gy>>4,lx=gx&15,ly=gy&15,g=gov||GT[ty][tx];
+  const tx=gx>>4,ty=gy>>4,lx=gx-(tx<<4),ly=gy-(ty<<4),g=gov||GT[ty][tx];
   if(g==='~'){
     let dl=edgeDist(tx,ty,lx,ly,isLand);
     if(!M.lava&&!M.urban&&WB){   // round the convex corners of lakes and ponds (small enclosed water gets a wider radius)
@@ -101,11 +105,11 @@ function gpix(gx,gy,f,gov){
     let dep=dl<99?dl:wdep(gx,gy);dep+=Math.sin(gx*.09+gy*.05)*1.6+Math.sin(gx*.031-gy*.07)*2;
     const TIERS=M.lava?[[255,200,80],[250,150,40],[230,100,30],[200,70,24],[170,50,20],[140,36,16]]:[[104,152,228],[80,128,214],[64,108,198],[52,90,180],[42,74,160],[34,60,140]];
     let ti=dep<6?0:dep<10?1:dep<16?2:dep<24?3:dep<34?4:5;
-    const nb=[6,10,16,24,34][ti];if(ti<5&&nb-dep<1.4&&(gx+gy)%2===0)ti++;
+    const nb=[6,10,16,24,34][ti];if(ti<5&&nb-dep<1.4&&((GFN(gx)+GFN(gy))&1)===0)ti++;
     let col=TIERS[ti];
     const ph=f*2.094,w1=Math.sin(gx*.21+gy*.62+ph)+Math.sin(gx*.07-gy*.33+ph*.5+1.3);
     if(M.lava){if(w1>1.5)col=lerp3(col,[255,240,170],.6);else if(w1<-1.5)col=lerp3(col,[60,20,10],.5);return col}
-    if(w1>1.62)col=lerp3(col,[176,212,248],.65);else if(w1>1.45&&(gx&1))col=lerp3(col,[150,196,244],.45);else if(w1<-1.6)col=lerp3(col,[20,40,100],.3);
+    if(w1>1.62)col=lerp3(col,[176,212,248],.65);else if(w1>1.45&&(GFN(gx)&1))col=lerp3(col,[150,196,244],.45);else if(w1<-1.6)col=lerp3(col,[20,40,100],.3);
     const u=(gx+f*3+((gy>>3)%2)*6)%14,v=gy%9;
     if(ti<=2&&((v===3&&(u===0||u===3))||(v===4&&(u===1||u===2))))col=lerp3(col,[200,224,252],.6);
     if(h2(gx>>2,gy,f+50)<.012)return[236,246,255];
@@ -113,21 +117,21 @@ function gpix(gx,gy,f,gov){
   if(M.urban&&g!=='~'){
     // contact shadow cast by buildings and big props (light from the upper left: shade falls below and to the right)
     const hAbove=grid[ty-1]&&grid[ty-1][tx]==='h',hLeft=tx>0&&grid[ty][tx-1]==='h';
-    let ao=0;if(hAbove&&ly<10)ao=Math.max(ao,ly<7?.42:(10-ly)/3*.42*(((gx+gy)&1)?1:.6));if(hLeft&&lx<5)ao=Math.max(ao,(5-lx)/5*.26);
+    let ao=0;if(hAbove&&ly<10)ao=Math.max(ao,ly<7?.42:(10-ly)/3*.42*(((GFN(gx)+GFN(gy))&1)?1:.6));if(hLeft&&lx<5)ao=Math.max(ao,(5-lx)/5*.26);
     // broad dappled light, as in the other regions (passing cloud shade and the canopy of street trees)
-    const dp=vnoise(gx,gy,38,81)*.7+vnoise(gx,gy,13,82)*.3,dap=dp>.62?.13:dp>.56&&((gx+gy)&1)?.07:dp<.3?-.06:0;
-    const AO=col=>{let k=1-dap;if(ao)k*=1-ao*(((gx+gy)&1)?1:.85);return [col[0]*k,col[1]*k*.99,Math.min(255,col[2]*k*1.05)]};
+    const dp=vnoise(gx,gy,38,81)*.7+vnoise(gx,gy,13,82)*.3,dap=dp>.62?.13:dp>.56&&((GFN(gx)+GFN(gy))&1)?.07:dp<.3?-.06:0;
+    const AO=col=>{let k=1-dap;if(ao)k*=1-ao*(((GFN(gx)+GFN(gy))&1)?1:.85);return [col[0]*k,col[1]*k*.99,Math.min(255,col[2]*k*1.05)]};
     if(g==='='){ // asphalt: grain, patches, cracks, a lit curb with a shadowed face
       const dc=edgeDist(tx,ty,lx,ly,x=>x===','||x==='Y'||x==='.'||x==='h');
       if(dc<1)return AO([168,168,172]);if(dc<2)return AO([120,120,126]);if(dc<3)return AO([62,62,68]);
       const n=vnoise(gx,gy,10,51)*.6+vnoise(gx,gy,3,52)*.4;
       let col=ditherRamp([[62,62,69],[70,70,77],[78,78,85],[86,86,92]],n,gx,gy);
-      if(h2(gx,gy,61)<.025)col=[96,96,102];else if(h2(gx,gy,63)<.02)col=[52,52,58];
+      if(h2(GFN(gx),GFN(gy),61)<.025)col=[96,96,102];else if(h2(GFN(gx),GFN(gy),63)<.02)col=[52,52,58];
       if(h2(gx>>3,gy>>3,64)<.05){const u=gx&7,v=gy&7;if(Math.abs(u-v)<1||(u+v===7&&h2(gx>>3,gy>>3,65)<.5))col=[46,46,52]}
       if(vnoise(gx,gy,18,66)>.78)col=lerp3(col,[40,40,48],.35);   // oil stains
       const hor=gAt(tx-1,ty)==='='&&gAt(tx+1,ty)==='=',ver=gAt(tx,ty-1)==='='&&gAt(tx,ty+1)==='=';
       const wide=hor&&(gAt(tx,ty-1)==='='||gAt(tx,ty+1)==='='),wideV=ver&&(gAt(tx-1,ty)==='='||gAt(tx+1,ty)==='=');
-      if(wide&&gAt(tx,ty-1)==='='&&gAt(tx,ty+1)!=='='&&ly<=0&&(gx%12)<7)col=h2(gx,gy,67)<.2?[170,154,80]:[216,196,96];
+      if(wide&&gAt(tx,ty-1)==='='&&gAt(tx,ty+1)!=='='&&ly<=0&&(gx%12)<7)col=h2(GFN(gx),GFN(gy),67)<.2?[170,154,80]:[216,196,96];
       else if(wideV&&gAt(tx-1,ty)==='='&&gAt(tx+1,ty)!=='='&&lx<=0&&(gy%12)<7)col=[216,196,96];
       if(h2(tx,ty,68)<.04){const dx=lx-7.5,dy=ly-7.5,r=Math.hypot(dx,dy);if(r<4.2)col=r>3.3?[44,44,50]:((lx+ly)%2?[92,92,98]:[70,70,76])}  // manhole
       return AO(col)}
@@ -136,35 +140,36 @@ function gpix(gx,gy,f,gov){
       let col;if(u===15||v===15)col=[118,114,112];else if(u===0||v===0)col=[188,184,178];else if(u===14||v===14)col=[138,134,130];
       else{const n=vnoise(gx,gy,7,70);col=ditherRamp([[150,146,142],[158,154,150],[166,162,157],[174,170,164]],n*.9+.05,gx,gy)}
       col=[col[0]+tone,col[1]+tone,col[2]+tone];
-      if(h2(gx,gy,71)<.012)col=[150,150,156];
+      if(h2(GFN(gx),GFN(gy),71)<.012)col=[150,150,156];
       if(h2(sx2,sy2,72)<.06&&Math.abs(u-v-2)<1&&u>2&&u<13)col=[132,132,138];   // a crack across some slabs
       if(gAt(tx,ty+1)==='='&&ly>=14)col=[110,110,116];                          // curb face toward the street
       return AO(col)}
     if(g==='.'){const n=vnoise(gx,gy,9,41)*.7+vnoise(gx,gy,3,42)*.3;let col=ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],n,gx,gy);
-      if(h2(gx,gy,43)<.02)col=PL.D3;if(h2(gx>>1,gy>>1,44)<.012)col=[150,150,150];return AO(col)}
+      if(h2(GFN(gx),GFN(gy),43)<.02)col=PL.D3;if(h2(gx>>1,gy>>1,44)<.012)col=[150,150,150];return AO(col)}
     if(g==='Y'){const de=edgeDist(tx,ty,lx,ly,x=>x!==null&&x!=='Y');if(de<1)return [150,140,110];if(de<2)return [98,90,64];return AO(ctGrass?ctGrass(gx,gy):grassPix(gx,gy,PL.G2))}
   }
   if(g==='.'||g==='='){
     const dg=gov?99:edgeDist(tx,ty,lx,ly,isGrass),thr=(M.urban||M.pave||g!=='.'?1.6+((gx*7+gy*3)%3)*.7:gsb(gx,gy)+1);
     if(dg<thr-1)return grassPix(gx,gy,PL.G2);if(dg<thr)return PL.G0;
-    if(!M.urban&&!M.pave&&g==='.'&&dg<thr+5&&h2(gx,gy,97)<.035)return (h2(gx,gy,98)<.5?PL.G1:PL.G2);   // stray tufts out on the sand
+    if(!M.urban&&!M.pave&&g==='.'&&dg<thr+5&&h2(GFN(gx),GFN(gy),97)<.035)return (h2(GFN(gx),GFN(gy),98)<.5?PL.G1:PL.G2);   // stray tufts out on the sand
     if(g==='.'&&CT){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;return ditherRamp([PL.S1,lerp3(PL.S1,PL.S2,.5),PL.S2,lerp3(PL.S2,PL.S3,.5)],vnoise(gx,gy,14,21)*.6+vnoise(gx,gy,5,22)*.4,gx,gy)}
     if(g==='.'){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;
-      const n=h2(gx,gy,1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
+      const n=h2(GFN(gx),GFN(gy),1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
       if(gy%4===0&&(gx+((gy>>2)%3)*5)%14<3&&h2(gx>>4,gy>>2,5)<.5)return PL.S1;return PL.S2}
     if(M.pave){const u=gx%8,v=gy%8;if(u===7||v===7)return PL.GM;if(u===0||v===0)return lerp3(PL.GL,[255,255,255],.25);return PL.GL}
     const ds=edgeDist(tx,ty,lx,ly,x=>x==='.');if(ds<1.5)return PL.S2;
-    if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (gy&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
-    if(h2(gx>>1,gy>>1,8)<.07)return (gy&1)?PL.D1:PL.D3;return PL.D2}
+    if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (Math.floor(gy)&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
+    if(h2(gx>>1,gy>>1,8)<.07)return (GFN(gy)&1)?PL.D1:PL.D3;return PL.D2}
   if(g==='b'){if(ly<2||ly>13)return ly===0||ly===15?[60,36,20]:[120,78,40];return (gx%4===0)?[90,58,30]:(h2(gx>>2,gy,3)<.2?[150,100,56]:[170,118,66])}
   if(g===','){if(!M.urban&&!M.pave&&!gov){const ds=edgeDist(tx,ty,lx,ly,x=>x==='.'),b=-gsb(gx,gy);if(ds<b)return gpix(gx,gy,f,'.');if(ds<b+1)return PL.G0}return grassPix(gx,gy,PL.G2)}
   if(g==='Y')return grassPix(gx,gy,PL.GY);
   if(g==='"'&&CT){const u=gx%8,v=gy%8,ox=(gx>>3)%2?1:0,d=Math.hypot(u-3.5-ox*.5,v-4);if(d>3.9)return ctGrass(gx,gy);if(d>3.2)return PL.G0;
-    if(h2(gx,gy,77)<.07&&d<2.8)return PL.FY;const leaf=((u*2+v+((gx>>3)*3))%4);return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
+    if(h2(GFN(gx),GFN(gy),77)<.07&&d<2.8)return PL.FY;const leaf=Math.floor(u*2+v+((gx>>3)*3))%4;return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
   if(g==='"'){const u=gx%8,v=gy%8,d=Math.hypot(u-3.5,v-3.5);if(d>3.6)return PL.G2;if(d>2.9)return PL.G0;if(u+v<5&&d<2.4)return PL.G3;if((u===3||u===4)&&(v===3||v===4))return PL.G0;return PL.G1}
-  if(g==='_'){const u=gx%8,v=gy%8;let col=(u===7||v===7)?PL.C1:(u===0||v===0)?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
+  if(g==='_'){const u=gx%8,v=gy%8,fu=(u+8)%8,fv=(v+8)%8,fine=GS>1;   // on the 2x ground gx is fractional: the slab joints are drawn as one fine pixel (they had vanished, leaving only the dark slabs)
+    let col=(fine?(fu>=7.5||fv>=7.5):(u===7||v===7))?PL.C1:(fine?(fu<.5||fv<.5):(u===0||v===0))?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
     if(gAt(tx,ty-1)==='%'&&ly<4)col=lerp3(col,[10,6,4],.45);return col}
-  if(g==='%'){return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
+  if(g==='%'){if(GS>1){const fu=(gx%4+4)%4,fv=(gy%4+4)%4;return ((gx>>2)+(gy>>2))%2&&(fu<.5||fv<.5)?PL.C1:PL.C0}return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
   return PL.S2;
 }
 function wdep(gx,gy){const fx=(gx-8)/16,fy=(gy-8)/16,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;

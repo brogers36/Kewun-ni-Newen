@@ -131,7 +131,7 @@ function renderMap(){
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   CAM.x=cx;CAM.y=cy;
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
-  c.drawImage(LAYERS[wf],-cx,VY-cy);
+  {const g2=typeof hdGround==='function'?hdGround(wf):null;if(g2)c.drawImage(g2,-cx,VY-cy,LAYERS[wf].width,LAYERS[wf].height);else c.drawImage(LAYERS[wf],-cx,VY-cy)}   // the ground at 2x (src/hd.js)
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
   const glows=[],LABP=[];
   // pulsing markers on real map exits, so openings read through the scenery
@@ -166,15 +166,17 @@ function renderMap(){
   const list=[];
   for(const p of PROPS){const sx=p.dx-cx,sy=p.dy-cy+VY;if(sx>LW+40||sy>LH+40||sx<-80||sy<-80)continue;
     list.push({y:p.y,d:()=>{if(CT){ell(c,p.sh[0]-cx+4,p.sh[1]-cy+VY+1,p.sh[2]*1.7,p.sh[3]*2.4,'rgba(0,10,20,.2)');ell(c,p.sh[0]-cx+2,p.sh[1]-cy+VY,p.sh[2]*1.1,p.sh[3]*1.4,'rgba(0,10,20,.22)')}else ell(c,p.sh[0]-cx+1,p.sh[1]-cy+VY,p.sh[2],p.sh[3],'rgba(0,0,0,.28)');
-      if(p.loom)c.drawImage(loomCanvas((frame/50)%15),sx,sy);
-      else if(p.door){c.drawImage(doorwayCanvas(frame%44<6?1:0),sx,sy);ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
-      else if(p.pot){c.drawImage(potCanvas(f4),sx,sy);for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
-      else c.drawImage(p.cvs,sx,sy);
+      const HP=(cv,lk)=>{const h=typeof hdProp==='function'?hdProp(cv,lk):null;if(h)c.drawImage(h,sx,sy,cv.width,cv.height);else c.drawImage(cv,sx,sy)};   // 2x objects (src/hd.js)
+      if(p.loom)HP(loomCanvas((frame/50)%15));
+      else if(p.door){const dc=doorwayCanvas(frame%44<6?1:0);HP(dc,frame%44<6?null:'doorway');ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
+      else if(p.pot){HP(potCanvas(f4));for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
+      else HP(p.cvs);
       if(p.board)OV.push(()=>{ctx.font='bold 11px ui-monospace,monospace';ctx.fillStyle='#f0f0e0';ctx.textAlign='center';ctx.fillText('Mari mari',(sx+12)*2,(sy+7)*2);ctx.fillText('kiñe epu küla',(sx+12)*2,(sy+12)*2+1);ctx.textAlign='left'})}})}
   for(const sc of SCN)if(sc.type==='palin'){
-    sc.pl.forEach((p,i)=>list.push({y:p.y/T+.4,d:()=>{const sx=Math.round(p.x-8-cx),sy=Math.round(p.y-8-cy+VY);drawChar(c,i<2?'palinA':'palinB',sx,sy,p.dir,p.mv?Math.floor(frame/7+i)%4:0,false,i%5,[0,1,5,3][i%4],[0,2,0,3][i%4]);
+    sc.pl.forEach((p,i)=>list.push({y:p.y/T+.4,d:()=>{const sx=Math.round(p.x-8-cx),sy=Math.round(p.y-8-cy+VY);if(typeof HDLAST!=='undefined')HDLAST=null;drawChar(c,i<2?'palinA':'palinB',sx,sy,p.dir,p.mv?Math.floor(frame/7+i)%4:0,false,i%5,[0,1,5,3][i%4],[0,2,0,3][i%4]);
       const d=p.dir==='left'?-1:1,near=Math.hypot(p.x-sc.bx,p.y-sc.by)<22,sw=near?Math.sin(frame/5+i*1.7):Math.sin(frame/40+i)*.3;
-      const hx=sx+8+d*(CT?2:2),hy=sy+(CT?6:9),tx=sx+8+d*((CT?15:10)+Math.round(sw*(CT?4:3))),ty=sy+16-Math.round(Math.max(0,-sw)*(CT?3:2));drawWino(c,hx,hy,tx,ty,d)}}));
+      const hx=sx+8+d*(CT?2:2),hy=sy+(CT?6:9),tx=sx+8+d*((CT?15:10)+Math.round(sw*(CT?4:3))),ty=sy+16-Math.round(Math.max(0,-sw)*(CT?3:2));const gp=HDK===2&&typeof hdGrip==='function'?hdGrip(p.dir,d):null;
+      if(gp){winoHD(c,gp.x,gp.y,sx+8+d*(12+Math.round(sw*3)),sy+15-Math.round(Math.max(0,-sw)*3),d,1.05);hdGripOver(c,gp)}else drawWino(c,hx,hy,tx,ty,d)}}));
     list.push({y:sc.by/T+.45,d:()=>{const bx=Math.round(sc.bx-cx),by=Math.round(sc.by-cy+VY);ell(c,bx,by+3,2,1,'rgba(0,0,0,.3)');ell(c,bx,by,2,2,'#3a2a1a');R(c,bx-1,by-1,1,1,'#8a6a4a')}});
     if(typeof PAL!=='undefined'&&PAL&&PAL.on){
       const X=sc.x*T-cx,Y2=sc.y*T-cy+VY,w2=sc.w*T,h2=sc.h*T;
@@ -200,7 +202,7 @@ function renderMap(){
         if(g.flip){c.save();c.scale(-1,1);c.drawImage(g.im,-x-w,y);c.restore()}else c.drawImage(g.im,x,y)}
       else if(e.look==='dog'){ell(c,sx+8,sy+14,11,3,'rgba(0,0,0,.3)');c.imageSmoothingEnabled=false;c.drawImage(dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir),sx-8,sy-6,32,20)}   // drawn at double size, about half as tall as a person
       else{let fr=e.mv?Math.floor(frame/7)%4:0;if(e.act==='weave'||e.act==='teach')fr=Math.floor(frame/24)%2?1:0;
-        drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);
+        DCMV=!!(e.mv||e.act==='weave'||e.act==='teach');drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);DCMV=null;
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
       if(e.bub&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
     else if(e.kind==='animal'){const ac=(typeof owAnimal==='function'&&owAnimal(e))||animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
@@ -218,9 +220,10 @@ function renderMap(){
           ell(c,vx+2,vy+1,vr*.6,vr*.35,'rgba(140,184,108,'+(.12*(1-ph)).toFixed(2)+')')}
         for(let k=0;k<4;k++){R(c,Math.round(cxp+Math.sin(frame/7+k*3)*cvs.width*.4),Math.round(cyp+Math.cos(frame/9+k*2)*cvs.height*.3),1,1,'rgba(14,18,8,.85)')}}
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
-      c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      {const hd=sz===16&&HDK>1&&typeof enemyCanvasHD==='function'&&!(typeof WALKD!=='undefined'&&WALKD[t]&&!ET[t].fly)?enemyCanvasHD(t,Math.floor(frame/10)%2):null;   // twice the detail, same place and size (src/hd.js)
+        if(hd)c.drawImage(hd,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2),cvs.width,cvs.height);else c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2))}c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
-  list.push({y:P.fy+.5,d:()=>drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0)});
+  list.push({y:P.fy+.5,d:()=>{DCMV=!!P.moving;drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0);DCMV=null}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // enemies behind a tree canopy stay faintly visible
   for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
@@ -1079,6 +1082,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];BUBR=[];
+  setHD(mode==='map'&&M&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY&&HD_ON()?2:1);   // the overworld at twice the resolution (src/hd.js)
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);

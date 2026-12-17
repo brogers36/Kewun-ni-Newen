@@ -105,7 +105,7 @@ function cityLayer(kind){if(typeof paintedBG==='function'&&paintedBG('cutcity_'+
 function caLetterbox(c,t,max){if(window.FILM)return;const b=Math.min(12,Math.round(t/3)),bb=Math.min(38,Math.round(t/1.2));R(c,0,0,LW,b,'#000');R(c,0,LH-bb,LW,bb,'#000');R(c,0,LH-bb,LW,1,'rgba(226,194,122,.45)')}
 let CUTSNAP=null,CUTKEY=null,CUTFADE=0;
 function caXfade(c,key){ // cross-fade from the previous shot
-  if(key!==CUTKEY){if(CUTKEY!==null){CUTSNAP=CUTSNAP||document.createElement('canvas');CUTSNAP.width=LW;CUTSNAP.height=LH;CUTSNAP.getContext('2d').drawImage(LO,0,0);CUTFADE=36}CUTKEY=key}}
+  if(key!==CUTKEY){if(CUTKEY!==null){CUTSNAP=CUTSNAP||document.createElement('canvas');CUTSNAP.width=LW;CUTSNAP.height=LH;CUTSNAP.getContext('2d').drawImage(LO,0,0,LW,LH);CUTFADE=36}CUTKEY=key}}
 function caXfadeDraw(c){if(CUTFADE>0&&CUTSNAP){c.globalAlpha=CUTFADE/36;c.drawImage(CUTSNAP,0,0);c.globalAlpha=1;CUTFADE--}}
 function caWords(list,t,y0,spread,col,size){for(let k=0;k<list.length;k++){const a=((t/110+k/list.length)%1),x=LW*(.1+.8*((k*37)%list.length)/list.length)+Math.sin(a*5+k)*spread;
   OV.push(()=>txt(list[k],x,y0-a*y0*.85,'rgba('+col+','+((a<.15?a/.15:1-a)*.95).toFixed(2)+')',size||12,'center'))}}

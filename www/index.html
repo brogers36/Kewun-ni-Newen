@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='80204ce-202612160930'</script>
+<script>window.KEWUN_BUILD='fbc1015-202612161735'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Kewün Newen"><meta name="application-name" content="Kewün Newen">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='80204ce-202612160930';
+window.KEWUN_BUILD='fbc1015-202612161735';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -289,11 +289,16 @@ function present(){
   else{upx.imageSmoothingEnabled=false;upx.drawImage(LO,0,0,UP.width,UP.height);ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(UP,0,0,cv.width,cv.height)}
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false}
 const LO=document.createElement('canvas');LO.width=LW;LO.height=LH;const lx=LO.getContext('2d');lx.imageSmoothingEnabled=false;
+/* Dec 16 (ported from Kuyfi Mapu, Brandon: the same art overhaul for Kewün): the overworld frame is drawn at twice the
+   resolution (HDK=2) with a 2x transform, so every coordinate stays in game pixels; only art with twice the detail
+   (src/hd.js: the people, the wekufü wandering, the ground and the objects) shows it. Battles, titles and cutscenes stay at 1x. */
+let HDK=1;
+function setHD(k){if(k!==HDK||LO.width!==LW*k||LO.height!==LH*k){HDK=k;LO.width=LW*k;LO.height=LH*k}lx.setTransform(k,0,0,k,0,0);lx.imageSmoothingEnabled=false}
 function setView(lw){
   lw=Math.max(256,Math.min(400,Math.round(lw/2)*2));
   if(lw===LW)return false;
   LW=lw;W=LW*2;
-  LO.width=LW;LO.height=LH;lx.imageSmoothingEnabled=false;
+  LO.width=LW*HDK;LO.height=LH*HDK;lx.setTransform(HDK,0,0,HDK,0,0);lx.imageSmoothingEnabled=false;
   cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;
   document.getElementById('screen').style.setProperty('--lw',LW);
   if(typeof VIGNC!=='undefined'&&VIGNC)VIGNC=null;
@@ -2905,7 +2910,11 @@ function edgeDist(tx,ty,lx,ly,pred){let d=99;const E=15.5;
 const isLand=g=>g!==null&&g!=='~',isWater=g=>g==='~',isGrass=g=>g===','||g==='"'||g==='Y';
 function vnoise(x,y,s,k){const gx=Math.floor(x/s),gy=Math.floor(y/s),fx=x/s-gx,fy=y/s-gy,a=h2(gx,gy,k),b=h2(gx+1,gy,k),c=h2(gx,gy+1,k),d=h2(gx+1,gy+1,k),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-function ditherRamp(ramp,n,gx,gy){const t=Math.max(0,Math.min(.999,n))*(ramp.length-1),i=Math.floor(t),f=t-i;return ramp[Math.min(ramp.length-1,f>(BAYER[gy&3][gx&3]+.5)/16?i+1:i)]}
+/* Dec 13: the ground can be evaluated on a finer grid (GS=2: the 2x overworld, src/kuyhd.js). gx, gy may then be fractional
+   game pixels; GFN() gives the index of the fine pixel, so dithers, grain and checkers come out at the fine size. At GS=1
+   with whole pixels every result is exactly what it was. */
+let GS=1;const GFN=v=>Math.floor(v*GS);
+function ditherRamp(ramp,n,gx,gy){const t=Math.max(0,Math.min(.999,n))*(ramp.length-1),i=Math.floor(t),f=t-i;return ramp[Math.min(ramp.length-1,f>(BAYER[GFN(gy)&3][GFN(gx)&3]+.5)/16?i+1:i)]}
 function ctGrass(gx,gy){
   let n=vnoise(gx,gy,44,5)*.75+vnoise(gx,gy,14,6)*.25;n=Math.max(0,Math.min(1,(n-.22)/.56));
   const ramp=[lerp3(PL.G0,PL.G1,.35),PL.G1,lerp3(PL.G1,PL.G2,.5),PL.G2,lerp3(PL.G2,PL.G3,.4),lerp3(PL.G2,PL.G3,.7)];
@@ -2930,7 +2939,7 @@ function coastOff(tx,ty,gx,gy){const narrow=(isLand(gAt(tx-1,ty))&&isLand(gAt(tx
   const o=.5+vnoise(gx,gy,15,93)*7.5+vnoise(gx,gy,5,94)*1.8;return narrow?Math.min(o,3):o}
 const gsb=(gx,gy)=>-3.5+vnoise(gx,gy,11,95)*9+vnoise(gx,gy,4,96)*1.5;   // where grass meets sand: >0 grass reaches into the sand tile, <0 sand into the grass tile
 function gpix(gx,gy,f,gov){
-  const tx=gx>>4,ty=gy>>4,lx=gx&15,ly=gy&15,g=gov||GT[ty][tx];
+  const tx=gx>>4,ty=gy>>4,lx=gx-(tx<<4),ly=gy-(ty<<4),g=gov||GT[ty][tx];
   if(g==='~'){
     let dl=edgeDist(tx,ty,lx,ly,isLand);
     if(!M.lava&&!M.urban&&WB){   // round the convex corners of lakes and ponds (small enclosed water gets a wider radius)
@@ -2944,11 +2953,11 @@ function gpix(gx,gy,f,gov){
     let dep=dl<99?dl:wdep(gx,gy);dep+=Math.sin(gx*.09+gy*.05)*1.6+Math.sin(gx*.031-gy*.07)*2;
     const TIERS=M.lava?[[255,200,80],[250,150,40],[230,100,30],[200,70,24],[170,50,20],[140,36,16]]:[[104,152,228],[80,128,214],[64,108,198],[52,90,180],[42,74,160],[34,60,140]];
     let ti=dep<6?0:dep<10?1:dep<16?2:dep<24?3:dep<34?4:5;
-    const nb=[6,10,16,24,34][ti];if(ti<5&&nb-dep<1.4&&(gx+gy)%2===0)ti++;
+    const nb=[6,10,16,24,34][ti];if(ti<5&&nb-dep<1.4&&((GFN(gx)+GFN(gy))&1)===0)ti++;
     let col=TIERS[ti];
     const ph=f*2.094,w1=Math.sin(gx*.21+gy*.62+ph)+Math.sin(gx*.07-gy*.33+ph*.5+1.3);
     if(M.lava){if(w1>1.5)col=lerp3(col,[255,240,170],.6);else if(w1<-1.5)col=lerp3(col,[60,20,10],.5);return col}
-    if(w1>1.62)col=lerp3(col,[176,212,248],.65);else if(w1>1.45&&(gx&1))col=lerp3(col,[150,196,244],.45);else if(w1<-1.6)col=lerp3(col,[20,40,100],.3);
+    if(w1>1.62)col=lerp3(col,[176,212,248],.65);else if(w1>1.45&&(GFN(gx)&1))col=lerp3(col,[150,196,244],.45);else if(w1<-1.6)col=lerp3(col,[20,40,100],.3);
     const u=(gx+f*3+((gy>>3)%2)*6)%14,v=gy%9;
     if(ti<=2&&((v===3&&(u===0||u===3))||(v===4&&(u===1||u===2))))col=lerp3(col,[200,224,252],.6);
     if(h2(gx>>2,gy,f+50)<.012)return[236,246,255];
@@ -2956,21 +2965,21 @@ function gpix(gx,gy,f,gov){
   if(M.urban&&g!=='~'){
     // contact shadow cast by buildings and big props (light from the upper left: shade falls below and to the right)
     const hAbove=grid[ty-1]&&grid[ty-1][tx]==='h',hLeft=tx>0&&grid[ty][tx-1]==='h';
-    let ao=0;if(hAbove&&ly<10)ao=Math.max(ao,ly<7?.42:(10-ly)/3*.42*(((gx+gy)&1)?1:.6));if(hLeft&&lx<5)ao=Math.max(ao,(5-lx)/5*.26);
+    let ao=0;if(hAbove&&ly<10)ao=Math.max(ao,ly<7?.42:(10-ly)/3*.42*(((GFN(gx)+GFN(gy))&1)?1:.6));if(hLeft&&lx<5)ao=Math.max(ao,(5-lx)/5*.26);
     // broad dappled light, as in the other regions (passing cloud shade and the canopy of street trees)
-    const dp=vnoise(gx,gy,38,81)*.7+vnoise(gx,gy,13,82)*.3,dap=dp>.62?.13:dp>.56&&((gx+gy)&1)?.07:dp<.3?-.06:0;
-    const AO=col=>{let k=1-dap;if(ao)k*=1-ao*(((gx+gy)&1)?1:.85);return [col[0]*k,col[1]*k*.99,Math.min(255,col[2]*k*1.05)]};
+    const dp=vnoise(gx,gy,38,81)*.7+vnoise(gx,gy,13,82)*.3,dap=dp>.62?.13:dp>.56&&((GFN(gx)+GFN(gy))&1)?.07:dp<.3?-.06:0;
+    const AO=col=>{let k=1-dap;if(ao)k*=1-ao*(((GFN(gx)+GFN(gy))&1)?1:.85);return [col[0]*k,col[1]*k*.99,Math.min(255,col[2]*k*1.05)]};
     if(g==='='){ // asphalt: grain, patches, cracks, a lit curb with a shadowed face
       const dc=edgeDist(tx,ty,lx,ly,x=>x===','||x==='Y'||x==='.'||x==='h');
       if(dc<1)return AO([168,168,172]);if(dc<2)return AO([120,120,126]);if(dc<3)return AO([62,62,68]);
       const n=vnoise(gx,gy,10,51)*.6+vnoise(gx,gy,3,52)*.4;
       let col=ditherRamp([[62,62,69],[70,70,77],[78,78,85],[86,86,92]],n,gx,gy);
-      if(h2(gx,gy,61)<.025)col=[96,96,102];else if(h2(gx,gy,63)<.02)col=[52,52,58];
+      if(h2(GFN(gx),GFN(gy),61)<.025)col=[96,96,102];else if(h2(GFN(gx),GFN(gy),63)<.02)col=[52,52,58];
       if(h2(gx>>3,gy>>3,64)<.05){const u=gx&7,v=gy&7;if(Math.abs(u-v)<1||(u+v===7&&h2(gx>>3,gy>>3,65)<.5))col=[46,46,52]}
       if(vnoise(gx,gy,18,66)>.78)col=lerp3(col,[40,40,48],.35);   // oil stains
       const hor=gAt(tx-1,ty)==='='&&gAt(tx+1,ty)==='=',ver=gAt(tx,ty-1)==='='&&gAt(tx,ty+1)==='=';
       const wide=hor&&(gAt(tx,ty-1)==='='||gAt(tx,ty+1)==='='),wideV=ver&&(gAt(tx-1,ty)==='='||gAt(tx+1,ty)==='=');
-      if(wide&&gAt(tx,ty-1)==='='&&gAt(tx,ty+1)!=='='&&ly<=0&&(gx%12)<7)col=h2(gx,gy,67)<.2?[170,154,80]:[216,196,96];
+      if(wide&&gAt(tx,ty-1)==='='&&gAt(tx,ty+1)!=='='&&ly<=0&&(gx%12)<7)col=h2(GFN(gx),GFN(gy),67)<.2?[170,154,80]:[216,196,96];
       else if(wideV&&gAt(tx-1,ty)==='='&&gAt(tx+1,ty)!=='='&&lx<=0&&(gy%12)<7)col=[216,196,96];
       if(h2(tx,ty,68)<.04){const dx=lx-7.5,dy=ly-7.5,r=Math.hypot(dx,dy);if(r<4.2)col=r>3.3?[44,44,50]:((lx+ly)%2?[92,92,98]:[70,70,76])}  // manhole
       return AO(col)}
@@ -2979,35 +2988,36 @@ function gpix(gx,gy,f,gov){
       let col;if(u===15||v===15)col=[118,114,112];else if(u===0||v===0)col=[188,184,178];else if(u===14||v===14)col=[138,134,130];
       else{const n=vnoise(gx,gy,7,70);col=ditherRamp([[150,146,142],[158,154,150],[166,162,157],[174,170,164]],n*.9+.05,gx,gy)}
       col=[col[0]+tone,col[1]+tone,col[2]+tone];
-      if(h2(gx,gy,71)<.012)col=[150,150,156];
+      if(h2(GFN(gx),GFN(gy),71)<.012)col=[150,150,156];
       if(h2(sx2,sy2,72)<.06&&Math.abs(u-v-2)<1&&u>2&&u<13)col=[132,132,138];   // a crack across some slabs
       if(gAt(tx,ty+1)==='='&&ly>=14)col=[110,110,116];                          // curb face toward the street
       return AO(col)}
     if(g==='.'){const n=vnoise(gx,gy,9,41)*.7+vnoise(gx,gy,3,42)*.3;let col=ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],n,gx,gy);
-      if(h2(gx,gy,43)<.02)col=PL.D3;if(h2(gx>>1,gy>>1,44)<.012)col=[150,150,150];return AO(col)}
+      if(h2(GFN(gx),GFN(gy),43)<.02)col=PL.D3;if(h2(gx>>1,gy>>1,44)<.012)col=[150,150,150];return AO(col)}
     if(g==='Y'){const de=edgeDist(tx,ty,lx,ly,x=>x!==null&&x!=='Y');if(de<1)return [150,140,110];if(de<2)return [98,90,64];return AO(ctGrass?ctGrass(gx,gy):grassPix(gx,gy,PL.G2))}
   }
   if(g==='.'||g==='='){
     const dg=gov?99:edgeDist(tx,ty,lx,ly,isGrass),thr=(M.urban||M.pave||g!=='.'?1.6+((gx*7+gy*3)%3)*.7:gsb(gx,gy)+1);
     if(dg<thr-1)return grassPix(gx,gy,PL.G2);if(dg<thr)return PL.G0;
-    if(!M.urban&&!M.pave&&g==='.'&&dg<thr+5&&h2(gx,gy,97)<.035)return (h2(gx,gy,98)<.5?PL.G1:PL.G2);   // stray tufts out on the sand
+    if(!M.urban&&!M.pave&&g==='.'&&dg<thr+5&&h2(GFN(gx),GFN(gy),97)<.035)return (h2(GFN(gx),GFN(gy),98)<.5?PL.G1:PL.G2);   // stray tufts out on the sand
     if(g==='.'&&CT){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;return ditherRamp([PL.S1,lerp3(PL.S1,PL.S2,.5),PL.S2,lerp3(PL.S2,PL.S3,.5)],vnoise(gx,gy,14,21)*.6+vnoise(gx,gy,5,22)*.4,gx,gy)}
     if(g==='.'){const dw=edgeDist(tx,ty,lx,ly,isWater);if(M.lava?dw<2.2:dw+.5+vnoise(gx,gy,15,93)*7.5<1.6)return PL.S1;
-      const n=h2(gx,gy,1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
+      const n=h2(GFN(gx),GFN(gy),1);if(n<.03)return PL.S1;if(n>.992)return PL.S3;
       if(gy%4===0&&(gx+((gy>>2)%3)*5)%14<3&&h2(gx>>4,gy>>2,5)<.5)return PL.S1;return PL.S2}
     if(M.pave){const u=gx%8,v=gy%8;if(u===7||v===7)return PL.GM;if(u===0||v===0)return lerp3(PL.GL,[255,255,255],.25);return PL.GL}
     const ds=edgeDist(tx,ty,lx,ly,x=>x==='.');if(ds<1.5)return PL.S2;
-    if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (gy&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
-    if(h2(gx>>1,gy>>1,8)<.07)return (gy&1)?PL.D1:PL.D3;return PL.D2}
+    if(CT){if(h2(gx>>1,gy>>1,8)<.035)return (Math.floor(gy)&1)?PL.D1:lerp3(PL.D3,[255,255,255],.25);return ditherRamp([PL.D1,lerp3(PL.D1,PL.D2,.5),PL.D2,lerp3(PL.D2,PL.D3,.5),PL.D3],vnoise(gx,gy,12,31)*.7+vnoise(gx,gy,4,32)*.3,gx,gy)}
+    if(h2(gx>>1,gy>>1,8)<.07)return (GFN(gy)&1)?PL.D1:PL.D3;return PL.D2}
   if(g==='b'){if(ly<2||ly>13)return ly===0||ly===15?[60,36,20]:[120,78,40];return (gx%4===0)?[90,58,30]:(h2(gx>>2,gy,3)<.2?[150,100,56]:[170,118,66])}
   if(g===','){if(!M.urban&&!M.pave&&!gov){const ds=edgeDist(tx,ty,lx,ly,x=>x==='.'),b=-gsb(gx,gy);if(ds<b)return gpix(gx,gy,f,'.');if(ds<b+1)return PL.G0}return grassPix(gx,gy,PL.G2)}
   if(g==='Y')return grassPix(gx,gy,PL.GY);
   if(g==='"'&&CT){const u=gx%8,v=gy%8,ox=(gx>>3)%2?1:0,d=Math.hypot(u-3.5-ox*.5,v-4);if(d>3.9)return ctGrass(gx,gy);if(d>3.2)return PL.G0;
-    if(h2(gx,gy,77)<.07&&d<2.8)return PL.FY;const leaf=((u*2+v+((gx>>3)*3))%4);return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
+    if(h2(GFN(gx),GFN(gy),77)<.07&&d<2.8)return PL.FY;const leaf=Math.floor(u*2+v+((gx>>3)*3))%4;return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
   if(g==='"'){const u=gx%8,v=gy%8,d=Math.hypot(u-3.5,v-3.5);if(d>3.6)return PL.G2;if(d>2.9)return PL.G0;if(u+v<5&&d<2.4)return PL.G3;if((u===3||u===4)&&(v===3||v===4))return PL.G0;return PL.G1}
-  if(g==='_'){const u=gx%8,v=gy%8;let col=(u===7||v===7)?PL.C1:(u===0||v===0)?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
+  if(g==='_'){const u=gx%8,v=gy%8,fu=(u+8)%8,fv=(v+8)%8,fine=GS>1;   // on the 2x ground gx is fractional: the slab joints are drawn as one fine pixel (they had vanished, leaving only the dark slabs)
+    let col=(fine?(fu>=7.5||fv>=7.5):(u===7||v===7))?PL.C1:(fine?(fu<.5||fv<.5):(u===0||v===0))?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
     if(gAt(tx,ty-1)==='%'&&ly<4)col=lerp3(col,[10,6,4],.45);return col}
-  if(g==='%'){return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
+  if(g==='%'){if(GS>1){const fu=(gx%4+4)%4,fv=(gy%4+4)%4;return ((gx>>2)+(gy>>2))%2&&(fu<.5||fv<.5)?PL.C1:PL.C0}return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
   return PL.S2;
 }
 function wdep(gx,gy){const fx=(gx-8)/16,fy=(gy-8)/16,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;
@@ -8566,7 +8576,7 @@ function renderMap(){
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   CAM.x=cx;CAM.y=cy;
   const wf=Math.floor(frame/18)%3,f4=Math.floor(frame/8)%4;
-  c.drawImage(LAYERS[wf],-cx,VY-cy);
+  {const g2=typeof hdGround==='function'?hdGround(wf):null;if(g2)c.drawImage(g2,-cx,VY-cy,LAYERS[wf].width,LAYERS[wf].height);else c.drawImage(LAYERS[wf],-cx,VY-cy)}   // the ground at 2x (src/hd.js)
   const x0=Math.max(0,Math.floor(cx/T)-1),y0=Math.max(0,Math.floor(cy/T)-1),x1=Math.min(M.w-1,Math.ceil((cx+LW)/T)),y1=Math.min(M.h-1,Math.ceil((cy+VH)/T)+1);
   const glows=[],LABP=[];
   // pulsing markers on real map exits, so openings read through the scenery
@@ -8601,15 +8611,17 @@ function renderMap(){
   const list=[];
   for(const p of PROPS){const sx=p.dx-cx,sy=p.dy-cy+VY;if(sx>LW+40||sy>LH+40||sx<-80||sy<-80)continue;
     list.push({y:p.y,d:()=>{if(CT){ell(c,p.sh[0]-cx+4,p.sh[1]-cy+VY+1,p.sh[2]*1.7,p.sh[3]*2.4,'rgba(0,10,20,.2)');ell(c,p.sh[0]-cx+2,p.sh[1]-cy+VY,p.sh[2]*1.1,p.sh[3]*1.4,'rgba(0,10,20,.22)')}else ell(c,p.sh[0]-cx+1,p.sh[1]-cy+VY,p.sh[2],p.sh[3],'rgba(0,0,0,.28)');
-      if(p.loom)c.drawImage(loomCanvas((frame/50)%15),sx,sy);
-      else if(p.door){c.drawImage(doorwayCanvas(frame%44<6?1:0),sx,sy);ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
-      else if(p.pot){c.drawImage(potCanvas(f4),sx,sy);for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
-      else c.drawImage(p.cvs,sx,sy);
+      const HP=(cv,lk)=>{const h=typeof hdProp==='function'?hdProp(cv,lk):null;if(h)c.drawImage(h,sx,sy,cv.width,cv.height);else c.drawImage(cv,sx,sy)};   // 2x objects (src/hd.js)
+      if(p.loom)HP(loomCanvas((frame/50)%15));
+      else if(p.door){const dc=doorwayCanvas(frame%44<6?1:0);HP(dc,frame%44<6?null:'doorway');ell(c,sx+5,sy+13,7,3,'rgba(255,200,110,'+(.10+.05*Math.sin(frame/9))+')')}
+      else if(p.pot){HP(potCanvas(f4));for(let k=0;k<4;k++){const a=((frame+k*18)%72)/72;R(c,sx+6+Math.round(Math.sin(a*6+k)*2),sy+2-a*12,2,2,'rgba(240,240,240,'+(.7-a*.7)+')')}}
+      else HP(p.cvs);
       if(p.board)OV.push(()=>{ctx.font='bold 11px ui-monospace,monospace';ctx.fillStyle='#f0f0e0';ctx.textAlign='center';ctx.fillText('Mari mari',(sx+12)*2,(sy+7)*2);ctx.fillText('kiñe epu küla',(sx+12)*2,(sy+12)*2+1);ctx.textAlign='left'})}})}
   for(const sc of SCN)if(sc.type==='palin'){
-    sc.pl.forEach((p,i)=>list.push({y:p.y/T+.4,d:()=>{const sx=Math.round(p.x-8-cx),sy=Math.round(p.y-8-cy+VY);drawChar(c,i<2?'palinA':'palinB',sx,sy,p.dir,p.mv?Math.floor(frame/7+i)%4:0,false,i%5,[0,1,5,3][i%4],[0,2,0,3][i%4]);
+    sc.pl.forEach((p,i)=>list.push({y:p.y/T+.4,d:()=>{const sx=Math.round(p.x-8-cx),sy=Math.round(p.y-8-cy+VY);if(typeof HDLAST!=='undefined')HDLAST=null;drawChar(c,i<2?'palinA':'palinB',sx,sy,p.dir,p.mv?Math.floor(frame/7+i)%4:0,false,i%5,[0,1,5,3][i%4],[0,2,0,3][i%4]);
       const d=p.dir==='left'?-1:1,near=Math.hypot(p.x-sc.bx,p.y-sc.by)<22,sw=near?Math.sin(frame/5+i*1.7):Math.sin(frame/40+i)*.3;
-      const hx=sx+8+d*(CT?2:2),hy=sy+(CT?6:9),tx=sx+8+d*((CT?15:10)+Math.round(sw*(CT?4:3))),ty=sy+16-Math.round(Math.max(0,-sw)*(CT?3:2));drawWino(c,hx,hy,tx,ty,d)}}));
+      const hx=sx+8+d*(CT?2:2),hy=sy+(CT?6:9),tx=sx+8+d*((CT?15:10)+Math.round(sw*(CT?4:3))),ty=sy+16-Math.round(Math.max(0,-sw)*(CT?3:2));const gp=HDK===2&&typeof hdGrip==='function'?hdGrip(p.dir,d):null;
+      if(gp){winoHD(c,gp.x,gp.y,sx+8+d*(12+Math.round(sw*3)),sy+15-Math.round(Math.max(0,-sw)*3),d,1.05);hdGripOver(c,gp)}else drawWino(c,hx,hy,tx,ty,d)}}));
     list.push({y:sc.by/T+.45,d:()=>{const bx=Math.round(sc.bx-cx),by=Math.round(sc.by-cy+VY);ell(c,bx,by+3,2,1,'rgba(0,0,0,.3)');ell(c,bx,by,2,2,'#3a2a1a');R(c,bx-1,by-1,1,1,'#8a6a4a')}});
     if(typeof PAL!=='undefined'&&PAL&&PAL.on){
       const X=sc.x*T-cx,Y2=sc.y*T-cy+VY,w2=sc.w*T,h2=sc.h*T;
@@ -8635,7 +8647,7 @@ function renderMap(){
         if(g.flip){c.save();c.scale(-1,1);c.drawImage(g.im,-x-w,y);c.restore()}else c.drawImage(g.im,x,y)}
       else if(e.look==='dog'){ell(c,sx+8,sy+14,11,3,'rgba(0,0,0,.3)');c.imageSmoothingEnabled=false;c.drawImage(dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir),sx-8,sy-6,32,20)}   // drawn at double size, about half as tall as a person
       else{let fr=e.mv?Math.floor(frame/7)%4:0;if(e.act==='weave'||e.act==='teach')fr=Math.floor(frame/24)%2?1:0;
-        drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);
+        DCMV=!!(e.mv||e.act==='weave'||e.act==='teach');drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);DCMV=null;
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
       if(e.bub&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
     else if(e.kind==='animal'){const ac=(typeof owAnimal==='function'&&owAnimal(e))||animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
@@ -8653,9 +8665,10 @@ function renderMap(){
           ell(c,vx+2,vy+1,vr*.6,vr*.35,'rgba(140,184,108,'+(.12*(1-ph)).toFixed(2)+')')}
         for(let k=0;k<4;k++){R(c,Math.round(cxp+Math.sin(frame/7+k*3)*cvs.width*.4),Math.round(cyp+Math.cos(frame/9+k*2)*cvs.height*.3),1,1,'rgba(14,18,8,.85)')}}
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
-      c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      {const hd=sz===16&&HDK>1&&typeof enemyCanvasHD==='function'&&!(typeof WALKD!=='undefined'&&WALKD[t]&&!ET[t].fly)?enemyCanvasHD(t,Math.floor(frame/10)%2):null;   // twice the detail, same place and size (src/hd.js)
+        if(hd)c.drawImage(hd,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2),cvs.width,cvs.height);else c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2))}c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
-  list.push({y:P.fy+.5,d:()=>drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0)});
+  list.push({y:P.fy+.5,d:()=>{DCMV=!!P.moving;drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0);DCMV=null}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   // enemies behind a tree canopy stay faintly visible
   for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
@@ -9514,6 +9527,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];BUBR=[];
+  setHD(mode==='map'&&M&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY&&HD_ON()?2:1);   // the overworld at twice the resolution (src/hd.js)
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);
@@ -10205,7 +10219,7 @@ function cityLayer(kind){if(typeof paintedBG==='function'&&paintedBG('cutcity_'+
 function caLetterbox(c,t,max){if(window.FILM)return;const b=Math.min(12,Math.round(t/3)),bb=Math.min(38,Math.round(t/1.2));R(c,0,0,LW,b,'#000');R(c,0,LH-bb,LW,bb,'#000');R(c,0,LH-bb,LW,1,'rgba(226,194,122,.45)')}
 let CUTSNAP=null,CUTKEY=null,CUTFADE=0;
 function caXfade(c,key){ // cross-fade from the previous shot
-  if(key!==CUTKEY){if(CUTKEY!==null){CUTSNAP=CUTSNAP||document.createElement('canvas');CUTSNAP.width=LW;CUTSNAP.height=LH;CUTSNAP.getContext('2d').drawImage(LO,0,0);CUTFADE=36}CUTKEY=key}}
+  if(key!==CUTKEY){if(CUTKEY!==null){CUTSNAP=CUTSNAP||document.createElement('canvas');CUTSNAP.width=LW;CUTSNAP.height=LH;CUTSNAP.getContext('2d').drawImage(LO,0,0,LW,LH);CUTFADE=36}CUTKEY=key}}
 function caXfadeDraw(c){if(CUTFADE>0&&CUTSNAP){c.globalAlpha=CUTFADE/36;c.drawImage(CUTSNAP,0,0);c.globalAlpha=1;CUTFADE--}}
 function caWords(list,t,y0,spread,col,size){for(let k=0;k<list.length;k++){const a=((t/110+k/list.length)%1),x=LW*(.1+.8*((k*37)%list.length)/list.length)+Math.sin(a*5+k)*spread;
   OV.push(()=>txt(list[k],x,y0-a*y0*.85,'rgba('+col+','+((a<.15?a/.15:1-a)*.95).toFixed(2)+')',size||12,'center'))}}
@@ -11933,6 +11947,223 @@ function sandFeet(c,x,y,w){if(!B||String(B.area).replace('fog:','').split('@')[0
     const n=vnoise(gx,gy,20,91),band=Math.sin(gx*.32+gy*.85+n*8);
     if(band>.9)c=mix(c,SH,.35);else if(band<-.96&&h2(gx,gy,95)<.6)c=mix(c,[255,255,255],.6);
     return c}})();
+
+/* ============================================================
+   KEWÜN NEWEN · THE OVERWORLD AT TWICE THE DETAIL (ported Dec 16 from Kuyfi Mapu's src/kuyhd.js, where it was built Dec 13)
+   Brandon (Dec 16): do the same art overhaul for Kewün. The walk sheets (src/owart.js) and the landscape drawings
+   (src/landart.js) are Kuyfi's, which were drawn from Kewün's own characters and objects. Master copy first (HD_ON).
+   Brandon: "sharpen/polish up the look of all sprites in the overworld". The overworld frame is drawn at 2x (setHD in
+   src/core1.js), so art with twice the detail can be shown at the same size and place:
+   1) People. Each look's walk sheet at 2x (KYOW, src/kuyowart.js, from Gemini's ow_<look> sheets: down / left / up,
+      four frames each, tools/kuyfi_ow.py) when it exists. Until then, standing still, the 2x cutscene body that every
+      NPC already has (GEMI.cc, 36 x 64, the same drawing); walking, the classic frames, so a walk never mixes
+      the two. The four heroes have their walk sheets; Liwen uses the sheet of the heroine the player did not choose,
+      re-dyed as on the classic map (src/kuyworld.js). Seated people keep their own sprites.
+   2) Wekufü wandering the map: built from their battle art at twice the scale instead of shrunk to a tile and a half.
+   Same position, same height, same shadow as the classic sprites; only the detail changes.
+   ============================================================ */
+let DCMV=null;   // set by the map renderer around drawChar: is this person walking (render.js)
+const KYOWI={};
+function kyOwFrames(look){if(typeof KYOW==='undefined'||!KYOW[look])return null;let q=KYOWI[look];
+  if(!q){q=KYOWI[look]={};for(const d in KYOW[look])q[d]=KYOW[look][d].map(u=>{const i=new Image();i.src=u;return i})}
+  for(const d in q)if(!q[d].every(i=>i.complete&&i.naturalWidth>0))return null;return q}
+function hdChar(look,dir,fr){
+  const d=dir==='right'?'left':(dir||'down'),flip=dir==='right',moving=DCMV==null?!!fr:DCMV;
+  // Liwen is the heroine the player did not choose, re-dyed teal (kuyworld.js): her 2x art is that heroine's, dyed the same way
+  const lw=look==='liwen',src=lw?(heroLook()==='ayelen'?'millaray':'ayelen'):look,dye=(im,k)=>!lw?im:(CCACHE['HDL'+src+k]||(CCACHE['HDL'+src+k]=kyDye(gemCv(im,false,im.naturalWidth||im.width,im.naturalHeight||im.height))));
+  const W=kyOwFrames(src);
+  if(W&&W[d]){const i=[0,1,0,2][fr%4]===0?0:fr%4,j=moving?i:0,im=W[d][j];return im?{im:dye(im,'w'+d+j),flip}:null}
+  if(moving||!(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY))return null;
+  if(look===heroLook()||lw)return null;   // the hero and Liwen walk nearly all the time: they wait for their walk sheets, so they never switch detail on every stop
+  const q=GEMI.cc&&GEMI.cc[src],im=q&&q[d];return im&&im.complete&&im.naturalWidth?{im:dye(im,'c'+d),flip}:null}
+var HDLAST=null;   // the last 2x walk frame drawn and where (Dec 15: the palin players grip the wiño with that frame's hand)
+/* seated people at 2x (Dec 16): KYSIT (tools/kuyfi_sit.py), on their own stool; the nod comes every few seconds, each at its own time */
+const KYSITI={};
+function kySitFrames(look){if(typeof KYSIT==='undefined'||!KYSIT[look])return null;let q=KYSITI[look];
+  if(!q){q=KYSITI[look]={};for(const d in KYSIT[look])q[d]=KYSIT[look][d].map(u=>{const i=new Image();i.src=u;return i})}
+  for(const d in q)if(!q[d].every(i=>i.complete&&i.naturalWidth>0))return null;return q}
+{const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr,seated){
+  if(seated&&c===lx&&HDK===2&&CT){const q=kySitFrames(look);if(q){const d=dir==='right'?'left':(q[dir]?dir:'down'),flip=dir==='right',
+      nod=((frame+x*7+y*13)%300)>255?1:0,im=q[d][nod]||q[d][0],w=im.naturalWidth/2,hh=im.naturalHeight/2,X=Math.round((x+8-w/2)*2)/2,Y=y+16-hh;
+    ell(c,x+8.5,y+15.5,8,2.6,'rgba(0,10,20,.32)');const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+    if(flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(im,0,0,w,hh);c.restore()}else c.drawImage(im,X,Y,w,hh);
+    c.imageSmoothingEnabled=sm;return}}
+  if(c!==lx||HDK<2||seated||!CT)return _dc.apply(this,arguments);
+  const h=hdChar(look,dir,fr|0);if(!h)return _dc.apply(this,arguments);
+  const iw=h.im.naturalWidth||h.im.width,ih=h.im.naturalHeight||h.im.height,w=iw/2,hh=ih/2,X=Math.round((x+8-w/2)*2)/2,Y=y+16-hh;
+  ell(c,x+9,y+15,7,2.4,'rgba(0,10,20,.3)');
+  const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+  HDLAST={h,X,Y,w,hh};
+  if(h.flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(h.im,0,0,w,hh);c.restore()}else c.drawImage(h.im,X,Y,w,hh);
+  c.imageSmoothingEnabled=sm}}
+/* the wekufü on the map: the same box as the classic sprite (gemini.js _gEC2, size 16), drawn at twice its pixels */
+function enemyCanvasHD(t,fr){
+  if(!(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY))return null;const im=GEMI.en&&GEMI.en[t];if(!im||!im.width)return null;
+  const key='HDE'+t+'_'+fr;if(ECACHE[key])return ECACHE[key];
+  const s=GEMD.sz[t]||{cw:im.width+6},sc=owScale(t,im),w=Math.round(im.width*sc),h=Math.round(im.height*sc),cw=Math.max(Math.round(s.cw*sc),w+4),ch=h+3+Math.round(3*sc);
+  const K=2,[cv,c]=mk(cw*K,ch*K),W2=w*K,H2=h*K,k=W2/im.width;
+  c.imageSmoothingEnabled=k<.9;if(k<.9)c.imageSmoothingQuality='high';   // shrinking a lot: averaged; near 1:1 or growing: the art's own pixels
+  c.drawImage(im,Math.round((cw*K-W2)/2),ch*K-H2-(fr?K:0)-Math.round(3*sc)*K,W2,H2);
+  if(k<.9){const d=c.getImageData(0,0,cv.width,cv.height),a=d.data;for(let p=3;p<a.length;p+=4)a[p]=a[p]>110?255:0;c.putImageData(d,0,0)}   // crisp edges, no soft halo
+  return ECACHE[key]=cv}
+
+/* ============================================================
+   THE LANDSCAPE AT 2x: PILOT IN THE LOF (Dec 13)
+   Brandon: the people are now more polished than the landscape. Pilot on one map (HDLAND):
+   1) The ground (and everything baked into it: fences, walls, field patches) is enlarged with Scale2x, a pixel-art
+      2x that adds a step to every diagonal edge, so shorelines, paths and patches come out rounder instead of in big
+      stairs; flat colour, dithers and textures stay exactly as they are.
+   2) The objects (trees, rukas, rocks, the loom, the pot, the doorway): Gemini's 2x drawings when they are in
+      (KYLAND, src/kuyland.js, from art/kuyfi/land_<name>.png), otherwise the classic drawing through Scale2x.
+   Same places and sizes as before; only the density of pixels changes. ============================================================ */
+const HDLAND=new Set(['k_lof']);   // the pilot; since the roll-out (Dec 13) every map is on unless HDLAND_OFF says otherwise
+let HDLAND_ALL=true;const HDLAND_OFF=new Set();
+function hdLandOn(){return HDK>1&&typeof M!=='undefined'&&M&&!M.climb&&!HDLAND_OFF.has(CUR)&&(HDLAND_ALL||HDLAND.has(CUR))}   // the tower climb draws its own ground
+function sc2xCv(src){const w=src.width,h=src.height;if(!w||!h)return src;const [a,ac]=mk(w,h);ac.drawImage(src,0,0);
+  const s=ac.getImageData(0,0,w,h).data,[o,oc]=mk(w*2,h*2),od=oc.createImageData(w*2,h*2),d=od.data;
+  const px=(x,y)=>{x=x<0?0:x>=w?w-1:x;y=y<0?0:y>=h?h-1:y;return (y*w+x)*4},eq=(i,j)=>s[i]===s[j]&&s[i+1]===s[j+1]&&s[i+2]===s[j+2]&&s[i+3]===s[j+3];
+  const put=(X,Y,i)=>{const q=(Y*w*2+X)*4;d[q]=s[i];d[q+1]=s[i+1];d[q+2]=s[i+2];d[q+3]=s[i+3]};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const E=px(x,y),B=px(x,y-1),D=px(x-1,y),F=px(x+1,y),H=px(x,y+1);let e0=E,e1=E,e2=E,e3=E;
+    if(!eq(B,H)&&!eq(D,F)){if(eq(D,B))e0=D;if(eq(B,F))e1=F;if(eq(D,H))e2=D;if(eq(H,F))e3=F}
+    put(2*x,2*y,e0);put(2*x+1,2*y,e1);put(2*x,2*y+1,e2);put(2*x+1,2*y+1,e3)}
+  oc.putImageData(od,0,0);return o}
+let HDG=null;   // {L: the LAYERS array it was made from, c: [2x canvases]}
+function hdGround(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;if(!HDG||HDG.L!==LAYERS)HDG={L:LAYERS,c:[]};return HDG.c[wf]||(HDG.c[wf]=sc2xCv(LAYERS[wf]))}
+/* which object a classic canvas is, so Gemini's 2x drawing can stand in for it */
+{const _t=treeCanvas;treeCanvas=function(v,style){const cv=_t.apply(this,arguments);if(cv&&!cv._lk)cv._lk='tree_'+(style||'lafken')+'_'+v;return cv}}
+{const _r=rockCanvas;rockCanvas=function(v){const cv=_r.apply(this,arguments);if(cv&&!cv._lk)cv._lk='rock_'+v;return cv}}
+{const _k=kulonCanvas;kulonCanvas=function(v){const cv=_k.apply(this,arguments);if(cv&&!cv._lk)cv._lk='kulon_'+v;return cv}}
+{const _p=pickCanvas;pickCanvas=function(style,v){const cv=_p.apply(this,arguments);if(cv&&!cv._lk)cv._lk='pick_'+style+'_'+v;return cv}}
+{const _b=boardCanvas;boardCanvas=function(){const cv=_b.apply(this,arguments);if(cv&&!cv._lk)cv._lk='board';return cv}}
+{const _k=rukaCanvas;rukaCanvas=function(bw,bh){const r=_k.apply(this,arguments);if(r&&r.cvs&&!r.cvs._lk)r.cvs._lk='ruka_'+bw+'x'+bh;return r}}
+const HDP=new WeakMap(),KYLANDI={};
+function kyLandIm(k){if(typeof KYLAND==='undefined'||!k||!KYLAND[k])return null;let i=KYLANDI[k];if(!i){i=KYLANDI[k]=new Image();i.src=KYLAND[k]}return i.complete&&i.naturalWidth?i:null}
+/* the lit doorway of a ruka you can enter, drawn at the fine size: the same firelight, banded more finely, the same frame and woven trim */
+function doorway2x(f){const k='dw2x'+f;if(PCACHE[k])return PCACHE[k];const [cv,c]=mk(20,26),id=c.createImageData(20,26),dd=id.data;
+  const C=['#ffe9a8','#f8c060','#c07828','#5a3014'].map(hexRGB),put=(u,v,col)=>{const i=(v*20+u)*4;dd[i]=col[0];dd[i+1]=col[1];dd[i+2]=col[2];dd[i+3]=255};
+  for(let v=0;v<24;v++)for(let u=0;u<20;u++){const X=(u+.5)/2,Y=(v+.5)/2;
+    if(X<1||X>=9){put(u,v,hexRGB('#3a2410'));continue}
+    const d=Math.abs(X-5)/4+(12-Y)/14,t=(BAYER[v&3][u&3]+.5)/16*.12,band=d+t-.06<.55?0:d+t-.06<.8?1:d+t-.06<1.05?2:3;put(u,v,C[band])}
+  for(let v=2;v<22;v++)if(((v>>1)&1)){put(2,v,hexRGB('#8a2a2a'));put(17,v,hexRGB('#1a1a3a'))}
+  c.putImageData(id,0,0);if(f){c.fillStyle='#fff4cc';c.fillRect(8,4,4,14)}return PCACHE[k]=cv}
+{const _d=doorwayCanvas;doorwayCanvas=function(f){const cv=_d.apply(this,arguments);if(cv&&!cv._hd2)cv._hd2=()=>doorway2x(f?1:0);return cv}}
+/* the loom and the cooking pot, drawn at the fine size in code (they animate, so they are not pictures):
+   the loom's posts and bars have grain and lashings, the warp is single threads, the rhombus weave is cut on the fine grid
+   and grows by half rows with the beater stick at its edge; the pot is shaded metal on three shaded stones over live flames */
+function px2(w,h){const [cv,c]=mk(w,h),id=c.createImageData(w,h),d=id.data,put=(u,v,col)=>{if(u<0||v<0||u>=w||v>=h)return;const i=(v*w+u)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255};return {cv,c,id,put}}
+const HXC={},HX=h=>HXC[h]||(HXC[h]=hexRGB(h)),mixC=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+function loom2x(prog){const rf=Math.min(28,Math.floor(prog*2)),k='lm2x'+rf;if(PCACHE[k])return PCACHE[k];const {cv,c,id,put}=px2(32,44);
+  /* warp: single threads with a shadow between them */
+  for(let v=8;v<36;v++)for(let u=6;u<26;u++)put(u,v,HX((u&1)?'#cfc2a2':'#eee4cc'));
+  /* the weave so far, from the bottom up: red rhombi edged in black on cream */
+  for(let r=0;r<rf;r++){const v=35-r;for(let u=6;u<26;u++){const X=(u+.5)/2,Y=(r+.5)/2,qx=((X-8)%6+6)%6-3,qy=((Y%6)+6)%6-3,dd=Math.abs(qx)+Math.abs(qy);
+    let col=HX(dd<=1.25?'#c82828':dd<=2.1?'#181018':'#f0e8d0');if((u+v)&1)col=mixC(col,[0,0,0],.05);put(u,v,col)}}
+  /* the beater stick at the weaving edge */
+  if(rf<28){const v=35-rf;for(let u=4;u<28;u++){put(u,v-1,HX('#c8a070'));put(u,v,HX('#8a6034'))}}
+  /* posts with grain */
+  for(let v=4;v<44;v++){for(const [u0] of [[2],[26]]){const g=h2(u0,v>>1,71)<.25;put(u0,v,HX('#9a6a3a'));put(u0+1,v,HX(g?'#5a3618':'#7a4c26'));put(u0+2,v,HX('#6a4020'));put(u0+3,v,HX('#4a2c14'))}}
+  /* bars, with rope lashings where they cross the posts */
+  for(const v0 of [4,36]){for(let u=0;u<32;u++){put(u,v0,HX('#b88a54'));put(u,v0+1,HX(h2(u>>1,v0,73)<.2?'#6a4626':'#8a5a30'));put(u,v0+2,HX('#7a4e28'));put(u,v0+3,HX('#5a3a1c'))}
+    for(const u0 of [2,26])for(let t=0;t<4;t++){put(u0+t,v0+t,HX('#e0d0a8'));put(u0+t,v0+3-t,HX('#c8b48a'))}}
+  c.putImageData(id,0,0);outline(cv,'#181018');return PCACHE[k]=cv}
+function pot2x(f){f=f&3;const k='pt2x'+f;if(PCACHE[k])return PCACHE[k];const {cv,c,id,put}=px2(32,32);
+  const shade=(u,v,cx,cy,rx,ry)=>{const nx=(u+.5-cx)/rx,ny=(v+.5-cy)/ry,r2=nx*nx+ny*ny;if(r2>1)return -1;const nz=Math.sqrt(1-r2);return Math.max(0,Math.min(1,.45-nx*.35-ny*.45+nz*.35))},dz=(u,v)=>(BAYER[v&3][u&3]/16-.5)*.5;
+  /* the pot, lit from above left and warmed by the fire below */
+  const PC=['#17171b','#26262d','#383842','#50505c','#7a7a88'].map(HX),warm=HX('#ff8a2a');
+  for(let v=6;v<25;v++)for(let u=3;u<29;u++){const l=shade(u,v,16,15.5,12.6,8.6);if(l<0)continue;const sp=Math.max(0,1-Math.hypot(u+.5-11,v+.5-11.5)/3.2);
+    const b=Math.min(4.4,l*4+sp*2.2+dz(u,v));let col=PC[Math.max(0,Math.min(4,Math.floor(b)))];if(v>17)col=mixC(col,warm,Math.min(.5,(v-17)/6*.5)*(1-Math.abs(u+.5-16)/13));put(u,v,col)}
+  /* the rim and the stew, bubbling */
+  for(let u=4;u<28;u++){put(u,8,HX('#70707e'));put(u,9,HX('#4a4a56'));put(u,10,HX('#3a3a44'));put(u,11,HX('#22222a'))}
+  for(let u=6;u<26;u++){put(u,8,HX('#9a7a52'));put(u,9,HX('#7a5c3a'))}
+  for(const [bu,ph] of [[9,0],[14,1],[19,2],[23,3]])if(((f+ph)&3)<2){put(bu,8,HX('#c8a470'));if(((f+ph)&3)===0)put(bu+1,8,HX('#e0c290'))}
+  for(const [u0,dir] of [[2,1],[28,-1]]){put(u0,10,HX('#4a4a56'));put(u0+dir,9,HX('#5a5a66'));put(u0,11,HX('#2a2a32'))}
+  /* the fire: three tongues that lick up over the pot's belly in turn */
+  const T=[[10.5,5+(f&1)*2],[16,7+((f+1)&1)*2],[21.5,5+((f+2)%3?0:2)]],FC=['#fff4b0','#ffc040','#f07020','#c02c10'].map(HX);
+  for(let v=16;v<29;v++)for(let u=6;u<26;u++){let best=2;for(const [tx,H] of T){const t=(28.5-v)/H;if(t<0||t>1)continue;const hw=3.2*Math.sqrt(1-t)+.3,dx=Math.abs(u+.5-tx+Math.sin(v*.9+f*1.6)*.6*t)/hw;if(dx>1)continue;best=Math.min(best,Math.max(t*.9,dx))}
+    if(best<=1){const b=best+dz(u,v)*.25;put(u,v,FC[b<.35?0:b<.6?1:b<.85?2:3])}}
+  /* the stones */
+  const SC=['#34343c','#50505a','#6e6e7a','#9494a0'].map(HX);
+  for(const cx of [5.5,16,26.5])for(let v=23;v<32;v++)for(let u=0;u<32;u++){const l=shade(u,v,cx,27.5,4.4,3.4);if(l<0)continue;const b=l*4+dz(u,v);put(u,v,SC[Math.max(0,Math.min(3,Math.floor(b)))])}
+  c.putImageData(id,0,0);outline(cv,'#101014');return PCACHE[k]=cv}
+{const _l=loomCanvas;loomCanvas=function(prog){const cv=_l.apply(this,arguments);if(cv&&!cv._hd2)cv._hd2=()=>loom2x(prog);return cv}}
+{const _p=potCanvas;potCanvas=function(f){const cv=_p.apply(this,arguments);if(cv&&!cv._hd2)cv._hd2=()=>pot2x(f);return cv}}
+function hdProp(cv,lk){if(!cv||!hdLandOn())return null;if(cv._hd2)return cv._hd2();const k=lk||cv._lk,g=(k&&M.region&&kyLandIm(k+'@'+M.region))||kyLandIm(k);if(g)return g;let q=HDP.get(cv);if(!q){q=sc2xCv(cv);HDP.set(cv,q)}return q}
+
+/* the ground itself at 2x (replaces the Scale2x of the pilot's first pass): gpix is evaluated on the fine grid (GS=2,
+   src/mapstate.js), so edges, curves, dithers and grain come out at the fine size; the walls and fences baked into the
+   ground (drawGroundStatics) go through Scale2x; the ragged borders between snow, path and grass are redone at the fine size */
+function hdSoften(cv,K){
+  if(!M||M.interior||M.dungeon||M.under||M.region==='santiago'||/^cave/.test(M.bg||''))return;
+  const mw=cv.width,mh=cv.height,T2=T*K,g=(x,y)=>(x<0||y<0||x>=M.w||y>=M.h)?null:GT[y][x];
+  const c=cv.getContext('2d'),id=c.getImageData(0,0,mw,mh),d=id.data,s=new Uint8ClampedArray(d);
+  const cp=(px,py,qx,qy)=>{if(px<0||py<0||px>=mw||py>=mh||qx<0||qy<0||qx>=mw||qy>=mh)return;const i=(py*mw+px)*4,j=(qy*mw+qx)*4;d[i]=s[j];d[i+1]=s[j+1];d[i+2]=s[j+2]};
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const a=g(x,y);if(!SOFTG.has(a))continue;const X=x*T2,Y=y*T2;
+    const b=g(x+1,y);if(SOFTG.has(b)&&b!==a)for(let k=0;k<T2;k++){const h=.55*h2(x*T2+T2,y*T2+(k>>1),61)+.45*vnoise(k,y*T2,5,67),n=Math.round(Math.max(0,h*3.6-.6)*K),into=vnoise(k,x*T2+y*91,9,62)<.5;
+      for(let q=0;q<n;q++)into?cp(X+T2-1-q,Y+k,X+T2+7*K-q,Y+k):cp(X+T2+q,Y+k,X+T2-8*K+q,Y+k)}
+    const u=g(x,y+1);if(SOFTG.has(u)&&u!==a)for(let k=0;k<T2;k++){const h=.55*h2(x*T2+(k>>1),y*T2+T2,63)+.45*vnoise(k,x*T2,5,68),n=Math.round(Math.max(0,h*3.6-.6)*K),into=vnoise(k,y*T2+x*91,9,64)<.5;
+      for(let q=0;q<n;q++)into?cp(X+k,Y+T2-1-q,X+k,Y+T2+7*K-q):cp(X+k,Y+T2+q,X+k,Y+T2-8*K+q)}
+    for(const [sx,sy] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=g(x+sx,y),ny=g(x,y+sy);if(!SOFTG.has(nx)||nx===a||ny!==nx)continue;
+      const r=(4+Math.floor(h2(x+sx,y+sy,65)*3))*K,ox=sx>0?X+T2-r:X+r-1,oy=sy>0?Y+T2-r:Y+r-1;
+      for(let j=0;j<r;j++)for(let i=0;i<r;i++){const px=ox+sx*i,py=oy+sy*j;if(i*i+j*j<=(r-1)*(r-1)+h2(px,py,66)*4*K)continue;cp(px,py,px+sx*8*K,py)}}}
+  c.putImageData(id,0,0)}
+/* built a few rows at a time (about 6 ms per frame), so entering a map never stalls: the classic ground is shown until the
+   2x one is finished, a fraction of a second later (the slowest map, with water, takes about half a second in all) */
+function* hdGroundJob(){
+  const mw=M.w*T,mh=M.h*T,W2=mw*2,H2=mh*2,out=[];const [sc,sx]=mk(mw,mh);drawGroundStatics(sx);const st=sc2xCv(sc);let base=null;
+  for(let f=0;f<3;f++){const [cvs,c]=mk(W2,H2),id=c.createImageData(W2,H2),d=id.data;
+    if(!base){for(let v=0;v<H2;v++){GS=2;try{const gy=v/2-.25;for(let u=0;u<W2;u++){const col=gpix(u/2-.25,gy,0),i=(v*W2+u)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255}}finally{GS=1}if(v%4===3)yield}base=new Uint8ClampedArray(d)}
+    else{d.set(base);let any=false;for(let ty=0;ty<M.h;ty++){for(let tx=0;tx<M.w;tx++){if(GT[ty][tx]!=='~')continue;any=true;GS=2;
+          try{for(let v=ty*32;v<ty*32+32;v++)for(let u=tx*32;u<tx*32+32;u++){const col=gpix(u/2-.25,v/2-.25,f),i=(v*W2+u)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2]}}finally{GS=1}}yield}
+      if(!any){out.push(out[0]);continue}}
+    c.putImageData(id,0,0);hdSoften(cvs,2);c.drawImage(st,0,0);out.push(cvs);yield}
+  return out}
+function hdBuildGround(){const g=hdGroundJob();let r;do r=g.next();while(!r.done);return r.value}
+hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;
+  if(!HDG||HDG.L!==LAYERS){HDG={L:LAYERS,c:null,ms:0,job:M.cyber?null:hdGroundJob()};if(M.cyber){const t0=performance.now();HDG.c=LAYERS.map(l=>sc2xCv(l));HDG.ms=Math.round(performance.now()-t0)}}   /* Santiago of the future: its ground is filtered after it is built (kuycyber.js), so it is enlarged as it is */
+  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms)}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
+  return HDG.c&&HDG.c[wf]||null};
+
+
+setTimeout(()=>{if(typeof KYSIT!=='undefined')kySitFrames('elder')},1500);
+/* on in the master copy first, so Brandon can look before the testers get it */
+function HD_ON(){return !!window.KEWUN_MASTER}
+/* the hand that holds the wiño (Dec 15): the palin kit sheets swing bare fists, so the stick starts in the fist nearest the front
+   (found once per frame from its skin-coloured blobs between belt and knee) and the fist is drawn again over the stick */
+const HDFIST=new Map();
+function hdFists(im){let r=HDFIST.get(im);if(r)return r;r=[];HDFIST.set(im,r);
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.drawImage(im,0,0);let d;try{d=g.getImageData(0,0,w,h).data}catch(e){return r}
+  const y0=Math.round(h*.42),y1=Math.round(h*.8),sk=new Uint8Array(w*h),seen=new Uint8Array(w*h);
+  for(let y=y0;y<y1;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,R=d[i],G=d[i+1],B=d[i+2];if(d[i+3]>100&&R>150&&G>85&&G<175&&B<135&&R-G>45&&R-B>80)sk[y*w+x]=1}
+  for(let y=y0;y<y1;y++)for(let x=0;x<w;x++){const k=y*w+x;if(!sk[k]||seen[k])continue;
+    const st=[k],pts=[];seen[k]=1;let n=0,a=w,b=h,A=0,B=0;
+    while(st.length){const q=st.pop(),qx=q%w,qy=(q/w)|0;n++;pts.push([qx,qy]);a=Math.min(a,qx);b=Math.min(b,qy);A=Math.max(A,qx);B=Math.max(B,qy);
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||nx>=w||ny<y0||ny>=y1)continue;const m=ny*w+nx;if(sk[m]&&!seen[m]){seen[m]=1;st.push(m)}}}
+    if(n<5)continue;
+    // the fist is the lowest part of the blob (a hanging hand, or the end of a forearm swung forward): grip there, box only that part
+    const lo=pts.filter(q=>q[1]>B-6),gx=lo.reduce((t,q)=>t+q[0],0)/lo.length,gy=lo.reduce((t,q)=>t+q[1],0)/lo.length;
+    r.push({x:gx,y:gy,a:Math.min(...lo.map(q=>q[0])),A:Math.max(...lo.map(q=>q[0])),b:B-5,B})}
+  return r}
+/* the grip of the last frame drawn (HDLAST) in canvas coordinates: {x,y,box}, or null at 1x */
+function hdGrip(dir,fd){const L=HDLAST;if(!L||!L.h)return null;const f=hdFists(L.h.im);if(!f.length)return null;
+  const prof=dir==='left'||dir==='right',sg=L.h.flip?-1:1;
+  const best=f.slice().sort((p,q)=>prof?p.x-q.x:(fd*sg)*(q.x-p.x))[0];
+  const tx=x=>L.h.flip?L.X+L.w-x/2:L.X+x/2,ty=y=>L.Y+y/2;
+  const x0=Math.min(tx(best.a),tx(best.A+1)),x1=Math.max(tx(best.a),tx(best.A+1));
+  return {x:tx(best.x+.5),y:ty(best.y+.5),box:[x0-.5,ty(best.b)-.5,x1-x0+1,(best.B+1-best.b)/2+1],L}}
+/* the fist again over the stick, so the hand closes round it */
+function hdGripOver(c,g){if(!g)return;const L=g.L,b=g.box;c.save();c.beginPath();c.rect(b[0],b[1],b[2],b[3]);c.clip();
+  const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+  if(L.h.flip){c.translate(L.X+L.w,L.Y);c.scale(-1,1);c.drawImage(L.h.im,0,0,L.w,L.hh)}else c.drawImage(L.h.im,L.X,L.Y,L.w,L.hh);
+  c.imageSmoothingEnabled=sm;c.restore()}
+/* the wiño at the finer grain: a curved stick with a dark edge, lit along its top, the hooked end at the ground */
+function winoHD(c,hx,hy,ex,ey,fd,w){w=w||1;const mx=(hx+ex)/2-fd*1.2,my=(hy+ey)/2-1.5,hk=[ex+fd*3.2,ey-1.6];
+  const path=()=>{c.beginPath();c.moveTo(hx,hy);c.quadraticCurveTo(mx,my,ex,ey);c.quadraticCurveTo(ex+fd*2.4,ey+.6,hk[0],hk[1])};
+  c.save();c.lineCap='round';c.lineJoin='round';
+  path();c.strokeStyle='#1e1008';c.lineWidth=2.6*w;c.stroke();
+  path();c.strokeStyle='#9a6430';c.lineWidth=1.4*w;c.stroke();
+  c.beginPath();c.moveTo(hx,hy-.4);c.quadraticCurveTo(mx,my-.4,ex,ey-.4);c.strokeStyle='#d8a060';c.lineWidth=.5;c.stroke();
+  c.restore()}
 
 /* ============================================================
    AFELUWUCHI CHOÑCHOÑ: a choñchoñ with Brandon's face (Gemini pixel art from his photo, Dec 4) that comes for the words you have not reviewed.
