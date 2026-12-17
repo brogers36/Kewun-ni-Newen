@@ -60,13 +60,10 @@ const ROOTS={
   nepe:{m:'nepe-',es:'despertar',en:'wake up'},
   'ñam':{m:'ñam-',es:'perderse, desaparecer',en:'get lost, vanish'},
   llako:{m:'llako-',es:'calmarse, aplacarse',en:'calm down, settle'},
-  /* Dec 17 (Brandon: like in Kuyfi, more verbs that do damage, so a fight is not amutu- every turn). Said with -chi,
-     «déjame...» (let me...), the form Kuyfi Mapu uses for them: one fixed ending, nothing more to choose */
-  kewa:{m:'kewa-',es:'pelear, golpear',en:'fight, strike',chi:1},
-  'ütrüftu':{m:'ütrüftu-',es:'tirar, lanzar (piedras)',en:'throw (stones)',chi:1},
-  'wirarü':{m:'wirarü-',es:'gritar',en:'shout',chi:1,all:1}};
+  /* Dec 17 (Brandon, as in Kuyfi Mapu): six orders now do damage, amutu- and, with their old effect, lef-, trana-, trafo-,
+     wüñotreka-, and the new kutrantu- (get sick). The -chi verbs tried earlier that day are gone. */
+  kutrantu:{m:'kutrantu-',es:'enfermarse',en:'get sick'}};
 const ENDS=['nge','mu','mün'];
-const CHI_G={kewa:['¡Déjame golpear!','Let me strike!'],'ütrüftu':['¡Déjame tirarte una piedra!','Let me throw a stone!'],'wirarü':['¡Déjame gritar!','Let me shout!']};
 const endFor=n=>n<=1?0:n===2?1:2;
 const VG={
   amutu:{es:['¡Vete!','¡Váyanse (ustedes dos)!','¡Váyanse (todos)!'],en:['Go away!','Go away, you two!','Go away, all of you!'],
@@ -103,7 +100,10 @@ const VG={
        nes:['¡No vuelvas atrás!','¡No vuelvan (ustedes dos)!','¡No vuelvan (todos)!'],nen:["Don't go back!","Don't go back, you two!","Don't go back, all of you!"]},
   llako:{es:['¡Cálmate!','¡Cálmense (ustedes dos)!','¡Cálmense (todos)!'],en:['Calm down!','Calm down, you two!','Calm down, all of you!'],
        nes:['¡No te calmes!','¡No se calmen (ustedes dos)!','¡No se calmen (todos)!'],nen:["Don't calm down!","Don't calm down, you two!","Don't calm down, all of you!"]}};
-for(const r in CHI_G){const [es,en]=CHI_G[r];VG[r]={es:[es,es,es],en:[en,en,en],nes:[es,es,es],nen:[en,en,en]}}   // the -chi verbs say the same thing whoever hears it
+VG.kutrantu={es:['¡Enférmate!','¡Enférmense (ustedes dos)!','¡Enférmense (todos)!'],en:['Get sick!','Get sick, you two!','Get sick, all of you!'],
+  nes:['¡No te enfermes!','¡No se enfermen (ustedes dos)!','¡No se enfermen (todos)!'],nen:["Don't get sick!","Don't get sick, you two!","Don't get sick, all of you!"]};
+/* what share of a blow each damaging order does (Kuyfi's KC_DMG), and the line the root list shows */
+const KW_DMG={amutu:1,lef:.6,trana:.5,trafo:.5,'wüñotreka':.6,kutrantu:.35};
 
 /* ---------- enemies ---------- */
 const ET={

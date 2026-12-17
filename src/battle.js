@@ -107,14 +107,14 @@ function battleMenu(){
   if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],battleMenu)}
   /* Dec 8: the roots are the first menu (no «Dungun» step); -kil- is a switch on the same screen */
   const sky=B.sky||0,kil=!!B.kilOn,rm=r=>kil?ROOTS[r].m.replace(/-$/,'kil-'):ROOTS[r].m;
-  chiLearn();if(B.chiNews){const l=B.chiNews;B.chiNews=null;return say(l,battleMenu)}
-  const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:ROOTS[r].chi?r+'chi':rm(r),g:G(ROOTS[r])+(ROOTS[r].chi?(en?' · let me…':' · déjame…'):'')+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));
+  if(kwTeachKutran())return;
+  const ropts=S.roots.filter(r=>ROOTS[r]).map(r=>({m:(KW_DMG[r]&&!kil?'★ ':'')+rm(r),g:G(ROOTS[r])+(ROOTS[r].imp&&sky>0?'  ☁'+sky:''),v:'r:'+r}));   // ★ = it does damage (Dec 17)
   const opts=[...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
     ...(typeof lkOpts==='function'?lkOpts():[]),   // Lan Kewün's virtue phrases, only in that fight
     ...ropts];
   /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */
   /* Dec 16 (playtest feedback): «Ka rupa» (same verb again) lives in this fixed row, so the root list never shifts under the player's finger */
-  const chips=[...(B.last?[{m:'Ka rupa: '+(ROOTS[B.last.r].chi?B.last.r+'chi':ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-'),t:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again',key:'a'}]:[]),...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
+  const chips=[...(B.last?[{m:'Ka rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',t:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again',key:'a'}]:[]),...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
     {m:'Newen '+(S.sp||0)+'/'+SPMAX,t:en?'Special ability':'Habilidad especial',v:'s',key:'s',dis:(S.sp||0)<2},
     {m:'Chemkün',t:en?'Items':'Cosas',v:'i',key:'i'},
     ...(S.gear.trutruka?[{m:'Trutruka',t:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',key:'t',dis:!!B.trut}]:[]),
@@ -169,21 +169,11 @@ function tutStep(){
   if(!T.d&&(S.sp||0)>=2){T.d=1;return say([
     k('"Cada orden bien dicha carga tu newen: la barrita verde. Con dos, ya puedes usar «Newen»: el golpe de wiño pega el triple."','"Every command said correctly charges your newen: the little green bar. With two you can already use «Newen»: the wiño strike hits three times as hard."','Newentuleimi!')],battleMenu),true}
   return false}
-/* Dec 17: kewa- after the first ngen wakes, ütrüftu- after the second, wirarü- after the third (older saves get them at
-   their next fight); one short line from Kuku when a new one arrives */
-function chiLearn(){const F=S.flags||{},nw=[];const g=(f,r)=>{if(F[f]&&!S.roots.includes(r)){S.roots.push(r);nw.push(r)}};
-  const ng=['ngen1','ngen2','ngen3','ngen4','ngen5'].filter(k=>F[k]).length;if(ng>=1&&!S.roots.includes('kewa')){S.roots.push('kewa');nw.push('kewa')}if(ng>=2&&!S.roots.includes('ütrüftu')){S.roots.push('ütrüftu');nw.push('ütrüftu')}if(ng>=3&&!S.roots.includes('wirarü')){S.roots.push('wirarü');nw.push('wirarü')}
-  if(nw.length&&!chiLearn.busy){chiLearn.busy=1;persist&&persist();const lst=nw.map(r=>r+'chi').join(', ');
-    setTimeout(()=>{chiLearn.busy=0},50);
-    B.chiNews=[L('Kuku',lst+'!','Nueva'+(nw.length>1?'s palabras':' palabra')+' en tu chillka: '+lst+'. Con -chi dices «déjame...»: no hay terminación que elegir. '+nw.map(r=>r+'chi: '+({kewa:'golpe fuerte a uno','ütrüftu':'piedra a uno, baja a los que vuelan','wirarü':'grito a todos, los asusta'})[r]).join(' · '),
-      'New word'+(nw.length>1?'s':'')+' in your chillka: '+lst+'. With -chi you say "let me...": no ending to choose. '+nw.map(r=>r+'chi: '+({kewa:'heavy blow to one','ütrüftu':'a stone at one, grounds fliers','wirarü':'a shout at all, frightens them'})[r]).join(' · '))]}}
 function pickRoot(){battleMenu()}   // Dec 8: the root list is now the battle menu itself
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
   if(ROOTS[r].imp)return resolve(r,k,'all',endFor(al.length));
   const BK={m:'‹ '+(en?'Back':'Volver'),g:en?'choose another verb':'elegir otro verbo',v:'back'};   // Dec 17 (playtest): a visible way back after a mistaken tap
-  if(ROOTS[r].chi){if(ROOTS[r].all||al.length===1)return resolve(r,0,ROOTS[r].all?'all':B.en.indexOf(al[0]),ROOTS[r].all?endFor(al.length):0);
-    return choose({m:r+'chi',es:'¿A cuál?',en:'Which one?'},al.map(e=>({m:e.label,g:'',v:B.en.indexOf(e)})).concat([BK]),v=>{if(v===null||v==='back'){B.cursor=null;return pickRoot()}resolve(r,0,v,0)},true,false,(i,o)=>{B.cursor=o.v})}   // wütrengepe: said about the weather, to no one, so no target and no ending to choose
   if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
   const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)}))).concat([BK]);
   choose({m:base+'-___',es:'¿A quién le hablas? ¿A todos juntos o a uno solo?',en:'Who are you speaking to? All of them together, or just one?'},opts,v=>{
@@ -386,11 +376,10 @@ const LLF_WATER=new Set(['kowek','nguruvilu','nirivilu','kaleuche','skaleuche','
 function resolve(r,kil,tg,ei){
   const al=aliveE(),coll=tg==='all',targets=coll?al:[B.en[tg]],n=targets.length,need=coll?endFor(n):0;
   B.cursor=null;
-  if(ROOTS[r].chi){kil=0;ei=need}
-  const imp=ROOTS[r].imp,form=ROOTS[r].chi?r+'chi':imp?(ROOTS[r].pf?ROOTS[r].pf(kil):r+'nge'+(kil?'kil':'')+'pe'+(ROOTS[r].kom?' kom':'')):r+(kil?'kil':'')+ENDS[ei];
-  const vg=VG[r],gl=ROOTS[r].chi?{es:CHI_G[r][0],en:CHI_G[r][1]}:{es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
+  const imp=ROOTS[r].imp,form=imp?(ROOTS[r].pf?ROOTS[r].pf(kil):r+'nge'+(kil?'kil':'')+'pe'+(ROOTS[r].kom?' kom':'')):r+(kil?'kil':'')+ENDS[ei];
+  const vg=VG[r],gl={es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
   const lines=[L(S.name,form+'!',gl.es,gl.en)];lines[0].auto=1;
-  if(imp)track('-pe',true);else if(ROOTS[r].chi)track('-chi',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
+  if(imp)track('-pe',true);else if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
     sfx('bad');B.hintEnd=1;
     if(coll)lines.push(N('Los wekufü se miran confundidos. Les hablas a todos y son '+numP(n)+': para '+(n===2?'dos':'tres o más')+' se usa -'+ENDS[need]+'.',
@@ -425,23 +414,9 @@ function resolve(r,kil,tg,ei){
     return d};
   lines[0].fx=castFx;
   let burnT=0,selfT=0;
-  if(ROOTS[r].chi){
-    for(const e of targets){const T=ET[e.t],b0=atk()+rnd(4);
-      if(e.hidden){fx.push(e.label+' está escondido en la niebla: no lo alcanzas.');fxe.push(e.label+' is hidden in the fog: you cannot reach it.');e.miss=1;continue}
-      if(r==='kewa'&&T.fly&&e.gr<=0){B.hintRoot='nagtu';fx.push(e.label+' vuela muy alto: tus puños no lo alcanzan.');fxe.push(e.label+' flies too high: your fists cannot reach it.');e.miss=1;continue}
-      if(r!=='wirarü'&&bossBlock(e)){e.miss=1;fx.push(e.label+' se cubre: ¡bloquea tu golpe!');fxe.push(e.label+' guards: it blocks your blow!');continue}
-      let d=r==='kewa'?b0+3:r==='ütrüftu'?b0+1:Math.max(1,Math.round(b0*.5));
-      if(r==='ütrüftu'&&T.fly&&e.gr<=0){d=d*2;if(!T.boss)e.gr=3;fx.push(e.label+': ¡la piedra lo alcanza en el aire'+(T.boss?'!':' y lo baja!'));fxe.push(e.label+': the stone hits it in the air'+(T.boss?'!':' and brings it down!'))}
-      if(r==='wirarü'&&!T.boss&&Math.random()<.5){e.fear=Math.max(e.fear||0,2);fx.push(e.label+' se asusta con el grito.');fxe.push(e.label+' is frightened by the shout.')}
-      if(e.armor){d=Math.max(1,Math.round(d*(r==='ütrüftu'?.5:.25)));fx.push(e.label+': su coraza de piedra aguanta el golpe.');fxe.push(e.label+': its stone crust takes the blow.')}
-      if(ET[e.t].thick)d=Math.max(1,Math.round(d/2));
-      if(e.seals&&e.seals.length)d=Math.min(2,d);
-      if(e.dreaming){B.hintRoot='nepe';d=Math.min(1,d)}
-      if(e.sl>0){d+=3;fx.push(e.label+' duerme y no se defiende (+3).');fxe.push(e.label+' is asleep and cannot defend itself (+3).')}
-      if(e.down){d+=4;e.down=0;fx.push(e.label+' está en el suelo: el golpe entra con todo (+4).');fxe.push(e.label+' is on the ground: the blow lands full force (+4).')}
-      d=dmgMod(e,d);if(B.cm)d=Math.max(1,Math.round(d*B.cm));d=eRed(e,d);e.pend=d;e.hp-=d;
-      if(e.hp<=0&&quizPend(e)){fx.push(e.label+' se tambalea (−'+d+')...');fxe.push(e.label+' staggers (−'+d+')...')}else if(e.hp<=0){fx.push(e.label+' se va (−'+d+').');fxe.push(e.label+' goes away (−'+d+').')}else{fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.')}}
-  }else if(r==='amutu'&&!kil){
+  const kd=kwRootDmg(r,targets,coll,kil,fx,fxe,dmgMod);
+  if(kd==='done'){}
+  else if(r==='amutu'&&!kil){
     for(const e of targets){const T=ET[e.t];
       if(T.fly&&e.gr<=0){B.hintRoot='nagtu';fx.push(e.label+' vuela muy alto: no te alcanza.');fxe.push(e.label+' flies too high: it does not reach.');e.miss=1;continue}
       if(e.hidden){fx.push(e.label+' está escondido en la niebla: tus palabras se pierden.');fxe.push(e.label+' is hidden in the fog: your words are lost.');e.miss=1;continue}
@@ -468,7 +443,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='nagtu'&&!kil){let any=0;for(const e of targets)if(ET[e.t].fly){e.gr=3;any=1;fx.push(e.label+' baja al suelo.');fxe.push(e.label+' comes down to the ground.')}
       if(!any){fx.push('No vuela: ya está abajo.');fxe.push('It does not fly: it is already down.')}}
   else if(r==='nagtu'){fx.push('Les dijiste que no bajaran. Siguen donde estaban.');fxe.push('You told them not to come down. They stay where they were.')}
-  else if(r==='lef'&&!kil){for(const e of targets){const T=ET[e.t];
+  else if(r==='lef'&&!kil&&false){for(const e of targets){const T=ET[e.t];
       if(T.boss||T.mini){fx.push(e.label+' no tiene miedo: no va a correr.');fxe.push(e.label+' is not afraid: it will not run.');continue}
       if(e.hp<=e.max*.5){e.hp=0;e.pend=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}
       else{fx.push(e.label+' todavía tiene fuerzas: no quiere correr.');fxe.push(e.label+' still has strength: it does not want to run.')}}}
@@ -574,11 +549,12 @@ function resolve(r,kil,tg,ei){
 }
 function enemyPhase(){
   const fx=[],fxe=[];let dmgTotal=0;const hitsFx=[];
+  kwSickTick(fx,fxe,hitsFx);   // kutrantu- (Dec 17)
   if(B.o.chain==='llufu'&&B.turn%3===2&&S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+6);fx.push('Los chumpall cantan a tu alrededor: su ül te devuelve fuerzas (+6).');fxe.push('The chumpall sing around you: their ül gives you strength back (+6).');hitsFx.push(()=>{spark(60,30,'#7ae0c0',10);sfx('heal')})}
   const hitP=(e,mult,tag)=>{
     if(B.blocked&&B.blocked.has(e)){fx.push(e.label+': ¡bloqueado!');fxe.push(e.label+': blocked!');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'✋','#ffe080');sfx('block')});return}
     const T=ET[e.t],rush=B.rush&&B.rush.has(e);
-    const dm=(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1)*(e.am||1)*(e.am&&!T.boss&&!S.hm&&!B.o.arena&&!B.o.tut&&LONGF?LF_HIT:1);const rawD=Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*dm);let d=rawD-(S.hm?heroExp().def:def());/* Nov 29: defense used to be subtracted after the floor of 1, so a strong defense turned hits into healing; the floor now comes last */if(!S.hm){d=Math.max(1,d,Math.round(rawD*.6));   /* defense softens a hit but never takes off more than 40% of it, so every region's wekufü still matter */
+    const dm=(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1)*(e.sick>0?.7:1)*(e.am||1)*(e.am&&!T.boss&&!S.hm&&!B.o.arena&&!B.o.tut&&LONGF?LF_HIT:1);const rawD=Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*dm);let d=rawD-(S.hm?heroExp().def:def());/* Nov 29: defense used to be subtracted after the floor of 1, so a strong defense turned hits into healing; the floor now comes last */if(!S.hm){d=Math.max(1,d,Math.round(rawD*.6));   /* defense softens a hit but never takes off more than 40% of it, so every region's wekufü still matter */
     /* Ngoyman mapu (the stolen lands and Ngoyman ñi lolo): the last region's wekufü hit through a late-game defense */if(typeof M!=='undefined'&&M&&M.region==='ngoyman'&&!T.boss)d=Math.max(d,Math.round((6+T.atk*.35+rnd(3)-1)*dm))}if(S.hm){const X=heroExp();if(S.hmDef0==null)S.hmDef0=def();d=Math.max(1,Math.round(Math.max(1.5,d,rawD*.6)*heroMul()*maxHP()/X.hp*Math.min(1,Math.max(.4,1-.04*(def()-S.hmDef0)))))}/* weichafe: each defense point gained since the mode began takes 4% off (up to 60%) */if(B.o.tut)d=Math.min(3,Math.max(1,Math.round(d*.4)));if(S.xhp>0){const ab=Math.min(S.xhp,d);S.xhp-=ab;d-=ab}S.hp-=d;dmgTotal+=d;
     fx.push(e.label+(tag?tag.es:' te golpea')+' (−'+d+').');fxe.push(e.label+(tag?tag.en:' hits you')+' (−'+d+').');
     if(T.drain){const hl=Math.ceil(d/2);e.hp=Math.min(e.max,e.hp+hl);fx.push(e.label+' bebe tu fuerza (+'+hl+').');fxe.push(e.label+' drinks your strength (+'+hl+').');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+hl,'#80ff90')})}
@@ -1102,22 +1078,69 @@ function drawVerbFx(c){const V=B&&B.vfx;if(!V)return;V.t++;const t=V.t,T=60,q=t/
   const al=q<.15?q/.15:1-Math.max(0,(q-.6)/.4);c.save();
   const ring=(x,y,R,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(x,y,R,0,6.28);c.stroke()};
   const hx=Math.round(LW*.86),hy=Math.round(LH*.56);   // where the hero speaks from (the hero stands on the right)
+  /* the blow of the damaging orders (Dec 17): a white star that lands at q≈.3, with sparks flying off */
+  const hit=(x,y,col)=>{const u=(q-.22)/.25;if(u<0||u>1)return;const s=5+u*16;c.globalAlpha=Math.max(0,al*(1-u));c.fillStyle='#ffffff';c.beginPath();
+    for(let k=0;k<16;k++){const a=k*Math.PI/8+.2,R=k%2?s*.4:s;c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}c.closePath();c.fill();ring(x,y,s*1.3,col,2);
+    c.fillStyle=col;for(let k=0;k<6;k++){const a=k*1.05+.4;c.fillRect(x+Math.cos(a)*s*1.8,y+Math.sin(a)*s*1.4,2,2)}c.globalAlpha=Math.max(0,al)};
   for(const p of V.sp){const x=p.x,y=p.b-20;c.globalAlpha=Math.max(0,al);
-    if(r==='amutu'){c.strokeStyle='#e8f4ff';c.lineWidth=2;for(let k=0;k<5;k++){const yy=y-16+k*8,x0=x+40-((t*6+k*17)%80);c.beginPath();c.moveTo(x0,yy);c.lineTo(x0-18,yy-2);c.stroke()}}   // a gust pushing it away (to the left, away from the hero)
-    else if(r==='kewa'){const s=6+q*30;c.fillStyle='#fff2a0';c.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,R=k%2?s*.45:s;c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}c.closePath();c.fill();ring(x,y,s*1.2,'#ffb040',2)}   // an impact star
-    else if(r==='ütrüftu'){const u=Math.min(1,q*1.6),sx=hx+(x-hx)*u,sy=hy+(y-hy)*u-Math.sin(u*Math.PI)*50;c.fillStyle='#8a8478';c.beginPath();c.arc(sx,sy,4,0,6.28);c.fill();c.fillStyle='#b8b0a0';c.fillRect(sx-2,sy-3,2,2);
-      if(u>=1){c.fillStyle='rgba(200,190,170,.8)';for(let k=0;k<6;k++)c.fillRect(x+Math.cos(k)*(q-.6)*60,y+Math.sin(k*2)*(q-.6)*30,3,3)}}   // a stone in an arc, then dust
-    else if(r==='wirarü'){for(let k=0;k<3;k++){const R=((t*3+k*20)%60)+4;ring(hx,hy-20,R*3,'rgba(255,230,160,'+(1-R/64).toFixed(2)+')',2)}}   // rings of the shout
+    if(r==='amutu'){c.strokeStyle='#e8f4ff';c.lineWidth=2;for(let k=0;k<5;k++){const yy=y-16+k*8,x0=x+40-((t*6+k*17)%80);c.beginPath();c.moveTo(x0,yy);c.lineTo(x0-18,yy-2);c.stroke()}hit(x,y-4,'#bfe4ff')}   // a gust pushing it away, and the blow
+    else if(r==='lef'){hit(x,y-4,'#ffe0a0');if(q>.4){const u=(q-.4)/.6;c.fillStyle='rgba(210,190,150,.85)';for(let k=0;k<7;k++)c.fillRect(x-10-u*50-k*5,p.b-3-(k%2)*3-Math.sin(u*9+k)*2,4,3);
+        c.fillStyle='#fff2a0';c.font='bold 12px monospace';c.textAlign='center';c.fillText('!',x+2,y-30-Math.sin(u*12)*2)}}   // the blow, then "!" and dust as it runs off
+    else if(r==='trana'){const u=Math.min(1,q/.3);if(q<.4){c.strokeStyle='#fff0d0';c.lineWidth=3;c.beginPath();c.moveTo(x+10,y-36+u*10);c.lineTo(x-6,y-36+u*34);c.stroke()}hit(x,y,'#ffd890');
+        if(q>.45){const v=(q-.45)/.55;c.fillStyle='rgba(200,180,140,.85)';for(let k=0;k<10;k++)c.fillRect(x-24+k*5,p.b-2-Math.abs(Math.sin(k*1.7+v*5))*9*(1-v),3,3);
+          c.fillStyle='#ffe870';for(let k=0;k<3;k++){const a=t/7+k*2.09;c.fillRect(x+Math.cos(a)*12,y-26+Math.sin(a)*4,3,3)}}}   // a downward strike, it falls in a puff of dust, stars over its head
+    else if(r==='trafo'){hit(x,y-4,'#ffc070');if(q>.3){const v=Math.min(1,(q-.3)/.3);c.strokeStyle='#fff6e0';c.lineWidth=2;
+        for(let k=0;k<5;k++){const a=k*1.26+.3;c.beginPath();c.moveTo(x,y-4);c.lineTo(x+Math.cos(a)*7*v,y-4+Math.sin(a)*7*v);c.lineTo(x+Math.cos(a+.35)*16*v,y-4+Math.sin(a+.35)*16*v);c.stroke()}}}   // the blow, and cracks spreading (trafoFx throws the shards)
+    else if(r==='wüñotreka'){hit(x,y-4,'#d0f0ff');const dx=q*26;c.strokeStyle='#d0f0ff';c.lineWidth=2;for(let k=0;k<2;k++){const o=dx+k*9;c.beginPath();c.moveTo(x-10-o,y-8);c.lineTo(x-20-o,y);c.lineTo(x-10-o,y+8);c.stroke()}
+        if(q>.35){c.fillStyle='rgba(220,220,230,.7)';for(let k=0;k<4;k++)c.fillRect(x-6-(q-.35)*40-k*3,p.b-2,6,1)}}   // the blow, chevrons pushing it back, skid marks
+    else if(r==='kutrantu'){hit(x,y-4,'#a8e070');if(q>.25){c.strokeStyle='rgba(150,210,90,.7)';c.lineWidth=2;c.beginPath();for(let j=0;j<24;j++){const a=j*.5+t/9,R=8+j*.9;c.lineTo(x+Math.cos(a)*R,y-6+Math.sin(a)*R*.45)}c.stroke();
+        for(let k=0;k<6;k++){const yy=y+10-((t*.7+k*9)%34),xx=x-12+k*5+Math.sin(t/6+k)*3;c.fillStyle=k%2?'#9ad060':'#c8f090';c.beginPath();c.arc(xx,yy,2+(k%3),0,6.28);c.fill()}}}   // a little blow, then a green sick haze and bubbles
     else if(r==='umawtu'){c.fillStyle='#bcd8ff';c.font='bold 10px monospace';for(let k=0;k<3;k++){const yy=y-(t*.6+k*12)%36;c.fillText('z',x+6+k*5,yy)}}   // zzz
     else if(r==='nagtu'){c.strokeStyle='#ffe080';c.lineWidth=2;for(let k=0;k<3;k++){const yy=y-40+((t*2+k*12)%36);c.beginPath();c.moveTo(x-6,yy-4);c.lineTo(x,yy);c.lineTo(x+6,yy-4);c.stroke()}}   // down, down
     else if(r==='llüka'){c.strokeStyle='#c890ff';c.lineWidth=2;for(let k=-1;k<=1;k+=2){c.beginPath();for(let j=0;j<6;j++)c.lineTo(x+k*(18+(j%2)*5+Math.sin(t)*2),y-18+j*7);c.stroke()}}   // it shivers
-    else if(r==='wüñotreka'){c.strokeStyle='#d0f0ff';c.lineWidth=2;const dx=q*20;c.beginPath();c.moveTo(x-4-dx,y-6);c.lineTo(x-14-dx,y);c.lineTo(x-4-dx,y+6);c.stroke()}   // pushed back
     else if(r==='küpa'){c.strokeStyle='#ffd0a0';c.lineWidth=1;for(let k=0;k<4;k++){const u=(q*2+k*.25)%1;c.beginPath();c.moveTo(x+u*40,y-8+k*5);c.lineTo(x+u*40+10,y-8+k*5);c.stroke()}}   // pulled toward you
-    else if(r==='lef'){c.fillStyle='rgba(210,190,150,.8)';for(let k=0;k<5;k++)c.fillRect(x-14-q*40-k*4,p.b-4-(k%2)*3,4,3)}   // dust as it runs
     else if(r==='tripa'){c.strokeStyle='rgba(230,240,255,.9)';c.lineWidth=2;c.beginPath();c.ellipse(x,y,10+q*30,6+q*14,0,0,6.28);c.stroke()}   // the fog parts
-    else if(r==='trana'){c.fillStyle='rgba(200,180,140,.85)';for(let k=0;k<8;k++)c.fillRect(x-20+k*5,p.b-2-Math.abs(Math.sin(k+q*6))*8*(1-q),3,3)}   // it falls in a puff of dust
     else if(r==='nepe'){c.strokeStyle='#fff0a0';c.lineWidth=2;for(let k=0;k<8;k++){const a=k*Math.PI/4,R0=8+q*8;c.beginPath();c.moveTo(x+Math.cos(a)*R0,y+Math.sin(a)*R0);c.lineTo(x+Math.cos(a)*(R0+10),y+Math.sin(a)*(R0+10));c.stroke()}}   // it wakes, like sunrise
     else if(r==='ñam'){for(let k=0;k<10;k++){c.fillStyle=k%2?'#e0c8ff':'#ffffff';c.fillRect(x+Math.cos(k*2.4)*(6+q*26),y+Math.sin(k*2.4)*(6+q*20)-q*10,2,2)}}   // it fades into sparks
     else if(r==='llako'){for(let k=0;k<3;k++){const R=((t+k*14)%42)+2;ring(x,y,R,'rgba(150,230,220,'+(1-R/44).toFixed(2)+')',2)}}   // it settles, in calm waves
   }
   c.restore()}
+/* ============================================================
+   Dec 17 (Brandon, the system Kuyfi Mapu uses): orders that do damage besides amutu-, each keeping its old effect.
+   kwRootDmg runs inside resolve() before the old branches; 'done' means the whole effect is here (lef-, kutrantu-).
+   ============================================================ */
+function kwHit(e,d,fx,fxe,mod){
+  if(e.seals&&e.seals.length){d=Math.min(2,d);fx.push(e.label+': la barrera de luz desvía casi todo el golpe.');fxe.push(e.label+': the barrier of light turns aside most of the blow.')}
+  if(ET[e.t].thick)d=Math.max(1,Math.round(d/2));
+  if(e.dreaming){B.hintRoot='nepe';d=Math.min(1,d)}
+  if(e.sl>0){d+=3;fx.push(e.label+' duerme y no se defiende (+3).');fxe.push(e.label+' is asleep and cannot defend itself (+3).')}
+  if(e.down){d+=4;e.down=0;fx.push(e.label+' está en el suelo: el golpe entra con todo (+4).');fxe.push(e.label+' is on the ground: the blow lands full force (+4).')}
+  d=mod(e,d);if(B.cm)d=Math.max(1,Math.round(d*B.cm));d=eRed(e,d);e.pend=d;e.hp-=d;
+  if(e.hp<=0&&quizPend(e)){fx.push(e.label+' se tambalea (−'+d+')...');fxe.push(e.label+' staggers (−'+d+')...')}
+  else if(e.hp<=0){fx.push(e.label+' se va (−'+d+').');fxe.push(e.label+' goes away (−'+d+').')}
+  else{fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.')}}
+function kwRootDmg(r,targets,coll,kil,fx,fxe,mod){
+  if(r==='kutrantu'&&kil){fx.push('Les dijiste que no se enfermaran. Se ven muy sanos.');fxe.push('You told them not to get sick. They look very healthy.');return 'done'}
+  const m=KW_DMG[r];if(kil||!m||r==='amutu')return 0;
+  for(const e of targets){const T=ET[e.t];
+    const base=coll?Math.max(1,Math.round((atk()+rnd(4))*.75)):atk()+rnd(4)+2;let d=Math.max(1,Math.round(base*m));
+    if(e.hidden){fx.push(e.label+' está escondido en la niebla: tus palabras se pierden.');fxe.push(e.label+' is hidden in the fog: your words are lost.');e.miss=1;continue}
+    if(T.fly&&e.gr<=0&&r!=='kutrantu'){B.hintRoot='nagtu';fx.push(e.label+' vuela muy alto: la palabra no lo alcanza.');fxe.push(e.label+' flies too high: the word does not reach it.');e.miss=1;continue}
+    if(r!=='kutrantu'&&bossBlock(e)){e.miss=1;fx.push(e.label+' se cubre: ¡bloquea tu golpe!');fxe.push(e.label+' guards: it blocks your blow!');continue}
+    if(r==='trafo'&&e.armor){d=Math.round(d*1.8);fx.push(e.label+': ¡la coraza revienta con el golpe!');fxe.push(e.label+': the crust bursts with the blow!')}   // the old branch then breaks it for good
+    else if(e.armor){d=Math.max(1,Math.round(d*.25));fx.push(e.label+': el golpe rebota en su coraza de piedra.');fxe.push(e.label+': the blow bounces off its stone crust.')}
+    kwHit(e,d,fx,fxe,mod);
+    if(r==='kutrantu'){if(e.hp>0){e.sick=T.boss||T.mini?2:3;e.sickN=0;fx.push(e.label+' se enferma: cada ronda pierde fuerza, y pega más débil.');fxe.push(e.label+' gets sick: each round it loses strength, and it hits weaker.')}continue}
+    if(r==='lef'){if(T.boss||T.mini){if(e.hp>0){fx.push(e.label+' no tiene miedo: no va a correr.');fxe.push(e.label+' is not afraid: it will not run.')}continue}
+      if(e.hp>0&&e.hp<=e.max*.5&&!quizPend(e)){e.hp=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
+  return r==='lef'||r==='kutrantu'?'done':0}
+/* the sickness, at the start of each enemy phase; it never finishes a wekufü off (that takes a word) */
+function kwSickTick(fx,fxe,hitsFx){for(const e of aliveE()){if(!(e.sick>0)||e.hp<=1)continue;e.sickN=(e.sickN||0)+1;const d=Math.min(e.hp-1,Math.max(2,Math.round(atk()*.3))+e.sickN);e.sick--;
+  if(d<=0)continue;e.hp-=d;fx.push(e.label+' está enfermo (−'+d+').');fxe.push(e.label+' is sick (−'+d+').');hitsFx.push(()=>{const p=epos(e);e.hit=8;pop(p.x,p.y-10,'-'+d,'#a8e070');spark(p.x,p.y,'#9ad060',8)})}}
+/* kutrantu- is new: Kuku teaches it once the first ngen is awake (older saves get it at their next fight) */
+function kwTeachKutran(){const F=S.flags;if(!F||F.kw_kutr||!F.ngen1||B.o.tut)return false;
+  F.kw_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');S.roots=S.roots.filter(r=>ROOTS[r]);persist();sfx('lvl');
+  say([L('Kuku','Kutrantunge!','¡Enférmate!','Get sick!'),
+    N('Una palabra nueva en tu chillka: kutrantu-, «enfermarse». Dicha como orden («kutrantunge»), el wekufü se enferma: le duele un poco ahora, y más cada ronda, y pega más débil.','A new word in your chillka: kutrantu-, "get sick". Said as an order («kutrantunge»), the wekufü gets sick: it hurts a little now, and more each round, and it hits weaker.'),
+    N('Y las órdenes que dañan llevan ★: amutu-, lef-, trana-, trafo-, wüñotreka- y kutrantu-. Cada una hace además lo suyo.','And the orders that hurt are marked ★: amutu-, lef-, trana-, trafo-, wüñotreka- and kutrantu-. Each also does its own thing.')],battleMenu);
+  return true}
