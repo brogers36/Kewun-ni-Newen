@@ -144,3 +144,37 @@ function stall2x(seed){const key='st2'+seed;if(UB2[key])return UB2[key];const {c
   if(h2(seed,9,77)<.6){const hu=8+Math.floor(h2(seed,10,77)*22),ch=h2(seed,11,77)<.5;for(let k=0;k<4;k++){put(hu+k,20+k%2,ub('#6a5a3a'));for(let v=21;v<24;v++)put(hu+k,v+k%2,ch?ub('#d82818'):ub('#ece4d0'))}}
   c.putImageData(id,0,0);outline(cv,'#1a1410');return UB2[key]=cv}
 {const _s=stallCanvas;stallCanvas=function(seed){const cv=_s.apply(this,arguments);if(cv&&!cv._hd2)cv._hd2=()=>stall2x(seed);return cv}}
+
+/* ============================================================
+   Dec 16 (evening): Gemini's Santiago (KSTG, src/stgoart.js, tools/stgo_import.py from Brandon's
+   Kewun_Santiago_2x_Sprites.docx). Each building takes a Gemini front of its height class (houses: 2 tiles, blocks:
+   3, towers: 5; the mural tower when the map asks for a mural), already scaled to its exact width, chosen by seed;
+   the door, the shop front or the metro entrance is laid on the very tile where the map has the door. Stalls, the
+   shelter, cars, the bus, lamps, benches, railings and the metro totem are Gemini's too. Until the pictures are
+   decoded (a moment after a map opens) the code-drawn 2x versions above stand in.
+   ============================================================ */
+const KSI={};
+function ksIm(u){if(!u)return null;let i=KSI[u];if(!i){i=KSI[u]=new Image();i.src=u}return i.complete&&i.naturalWidth?i:null}
+function ksPick(arr,seed){return arr&&arr.length?arr[Math.floor(h2(seed,3,93)*arr.length)%arr.length]:null}
+function bldG(bw,bh,seed,opt){if(typeof KSTG==='undefined')return null;opt=opt||{};
+  const key='g'+bw+'x'+bh+':'+seed+':'+(opt.door??'')+(opt.shop?'s':'')+(opt.mural?'m':'')+(opt.metro?'M':'');if(UB2[key])return UB2[key];
+  const cls=bh<=2?'h':bh===3?'b':(opt.mural?'tm':'t'),body=ksIm(ksPick(KSTG[cls+Math.max(3,Math.min(9,bw))],seed));if(!body)return null;
+  let piece=null,pw=0,ph=0;
+  if(opt.door!==undefined){if(opt.metro){piece=ksIm(KSTG.metro)}else if(opt.shop){piece=ksIm(ksPick(KSTG.shop,seed+1))}else piece=ksIm(KSTG.door[bh<=2?0:1]);if(!piece)return null}
+  const W=(bw*16+2)*2,H=(bh*16+14)*2,[cv,c]=mk(W,H);c.imageSmoothingEnabled=false;c.drawImage(body,0,0,W,H);
+  if(piece){const cx=2+opt.door*32+16,by=H-4,pw=piece.naturalWidth,ph=piece.naturalHeight,x=Math.max(2,Math.min(W-2-pw,Math.round(cx-pw/2)));c.drawImage(piece,x,by-ph)}
+  return UB2[key]=cv}
+{const _h=hdProp;hdProp=function(cv,lk){if(cv&&cv._bld&&hdLandOn()){const [bw,bh,seed,opt]=cv._bld;const g=bldG(bw,bh,seed,opt);if(g)return g}return _h.apply(this,arguments)}}
+/* the street objects: tag the classic canvas with Gemini's picture, the code-drawn 2x as the stand-in */
+const ksObj=(cv,u,fl,code)=>{if(!cv)return cv;cv._hd2=()=>{const im=ksIm(u);if(!im)return code?code():null;if(!fl)return im;const k='fl'+u.length+u.slice(-24);if(UB2[k])return UB2[k];const [o,c]=mk(im.naturalWidth,im.naturalHeight);c.translate(o.width,0);c.scale(-1,1);c.drawImage(im,0,0);return UB2[k]=o};return cv};
+if(typeof KSTG!=='undefined'){
+  {const _s=stallCanvas;stallCanvas=function(seed){return ksObj(_s.apply(this,arguments),KSTG.stall[seed%KSTG.stall.length],false,()=>stall2x(seed))}}
+  {const _s=shelterCanvas;shelterCanvas=function(){return ksObj(_s.apply(this,arguments),KSTG.shelter)}}
+  {const _v=vehicleCanvas;vehicleCanvas=function(n,seed){const cv=_v.apply(this,arguments),flip=h2(seed,1,77)<.5;
+    const u=n>=3?KSTG.bus:[KSTG.car_r,KSTG.car_b,KSTG.car_w,KSTG.car_g,KSTG.car_w][Math.floor(h2(seed,2,77)*5)];return ksObj(cv,u,flip)}}
+  {const _l=lampCanvas;lampCanvas=function(){return ksObj(_l.apply(this,arguments),KSTG.lamp,false,lamp2x)}}
+  {const _b=benchCanvas;benchCanvas=function(){return ksObj(_b.apply(this,arguments),KSTG.bench,false,bench2x)}}
+  {const _r=railCanvas;railCanvas=function(){return ksObj(_r.apply(this,arguments),KSTG.rail,false,rail2x)}}
+  {const _t=metroTotemCanvas;metroTotemCanvas=function(){return ksObj(_t.apply(this,arguments),KSTG.totem)}}
+  /* decode the city's pictures early, so the first look at Santiago is already Gemini's */
+  setTimeout(()=>{for(const k in KSTG){const v=KSTG[k];(Array.isArray(v)?v:[v]).forEach(ksIm)}},2500)}
