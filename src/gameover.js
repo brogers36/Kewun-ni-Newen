@@ -46,7 +46,7 @@ function defeat(){
   /* Dec 16 (playtest feedback: too much grinding before a boss). Every loss to the same boss takes 10% off its newen for
      the next tries, up to 30%, so a stuck player can get through by trying again (not in weichafe mode). */
   let ease=0;if(B&&!S.hm){const bt=[...new Set(B.en.filter(e=>ET[e.t]&&ET[e.t].boss).map(e=>e.t))];if(bt.length){S.bossLoss=S.bossLoss||{};for(const t of bt){const n=Math.min(3,(S.bossLoss[t]||0)+1);if(n>(S.bossLoss[t]||0))ease=n;S.bossLoss[t]=n}}}
-  if(typeof playSong==='function')playSong(null);sfx('bad');active={kind:'gover',a:()=>{}};dlg.style.display='none';
+  if(typeof playSong==='function')playSong(null);sfx('bad');active={kind:'gover',a:()=>{}};if(B)B.pops=[];dlg.style.display='none';
   let el=document.getElementById('gover');if(!el){el=document.createElement('div');el.id='gover';document.body.appendChild(el)}
   const mw=missed.slice(0,6).map(w=>'<li>'+(w.q?'<span class="q">'+esc(w.q)+'</span> → ':'')+'<b>'+esc(GR(w.a))+'</b></li>').join('');
   el.innerHTML='<div class="gv"><div class="t1"></div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+

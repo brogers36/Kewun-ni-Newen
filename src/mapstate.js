@@ -294,6 +294,8 @@ function loadMap(id,x,y,quiet){TALKER=null;
   const [px0,py0]=placeNear(x,y);P.x=px0;P.y=py0;P.fx=P.x;P.fy=P.y;P.moving=false;
   for(const e0 of M.ents||[]){
     if(e0.flag&&S.flags[e0.flag])continue;
+    if(e0.hideIf&&S.flags[e0.hideIf])continue;
+    if(S.flags&&((id==='s_feria'&&S.flags.sw1&&!S.flags.feria_ready)||(id==='s_blocks'&&S.flags.sw3&&!S.flags.blocks_ready))){delete S.flags[id==='s_feria'?'sw1':'sw3']}   // saves hit by that bug: the boss could not have been beaten yet   // Dec 17 (QA): ordinary wekufü that go away after the district's boss, without setting its flag
     if(e0.req&&!S.flags[e0.req])continue;
     const e=Object.assign({},e0);
     if(e.kind==='enemy'&&e.party&&!S.roots.includes('nagtu')){e.party=e.party.filter(t=>!(ET[t]&&ET[t].fly));e.p0=e0.party;if(!e.party.length){FLYHELD.push(e0);continue}}   // no flyers until nagtu- is known

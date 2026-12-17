@@ -257,7 +257,8 @@ function bookTabs(){
     {id:'kake',m:'Kake',es:'Más',en:'More',items:ks.filter(k=>BOOK[k].fn||k==='wx').map(k=>({k,e:BOOK[k]}))}];
   return T.filter(t=>t.items.length)}
 function openBook(back,tab,item){
-  const en=S.gloss==='en',T=bookTabs();let ti=Math.max(0,T.findIndex(t=>t.id===tab)),ii=item||0;
+  const en=S.gloss==='en',T=bookTabs();let ti=Math.max(0,T.findIndex(t=>t.id===tab)),ii=typeof item==='number'?item:0;
+  if(typeof item==='string'){for(let i=0;i<T.length;i++){const j=T[i].items.findIndex(x=>x.k===item);if(j>=0){ti=i;ii=j;break}}}   // Dec 17 (QA): open at a BOOK key, e.g. the page a stone asks about
   let p=$('bookp');if(!p){p=document.createElement('div');p.id='bookp';dlg.parentNode.appendChild(p)}
   const prevActive=active;menu.style.display='none';dlg.style.display='none';
   const close=()=>{p.style.display='none';active=null;sfx('move');back&&back()};

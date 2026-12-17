@@ -463,7 +463,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='ñam'){fx.push('Les dijiste que no se perdieran. Ahí siguen.');fxe.push('You told them not to get lost. There they stay.')}
   else if(r==='tripa'&&!kil){for(const e of targets){if(e.hidden){e.hidden=0;e.hideT=3;fx.push(e.label+' sale de la niebla: ¡ahora sí lo ves!');fxe.push(e.label+' comes out of the fog: now you can see it!')}else{fx.push(e.label+' ya está a la vista.');fxe.push(e.label+' is already in sight.')}}}
   else if(r==='tripa'){fx.push('Les dijiste que no salieran. Nada cambia.');fxe.push('You told them not to come out. Nothing changes.')}
-  else if(r==='trafo'&&!kil){for(const e of targets){if(e.armor){e.armor=0;e.armorT=ET[e.t].boss?4:0;e.trB=1;fx.push(e.label+': ¡se le quiebra la coraza de piedra!');fxe.push(e.label+': its stone crust cracks apart!')}else{fx.push(e.label+' no tiene coraza que quebrar.');fxe.push(e.label+' has no crust to break.')}}}
+  else if(r==='trafo'&&!kil){for(const e of targets){if(e.hp<=0||e.miss)continue;   /* Dec 17 (QA): no side effect on a wekufü the blow finished or missed */if(e.armor){e.armor=0;e.armorT=ET[e.t].boss?4:0;e.trB=1;fx.push(e.label+': ¡se le quiebra la coraza de piedra!');fxe.push(e.label+': its stone crust cracks apart!')}else{fx.push(e.label+' no tiene coraza que quebrar.');fxe.push(e.label+' has no crust to break.')}}}
   else if(r==='trafo'){fx.push('Les dijiste que no se quebraran. Nada cambia.');fxe.push('You told them not to break. Nothing changes.')}
   else if(r==='lüpüm'&&!kil){for(const e of targets){const T=ET[e.t];   // the opposite of wütrengepe: fire feeds on it, snow melts, the rest only get scorched
       if(T.fire){e.hp=Math.min(e.max,e.hp+4);e.burn=1;fx.push(e.label+' es de fuego: ¡le encanta! (+4)');fxe.push(e.label+' is made of fire: it loves it! (+4)');continue}
@@ -514,7 +514,7 @@ function resolve(r,kil,tg,ei){
       if(T.boss&&e.tall){fx.push(e.label+' no siente miedo mientras está erguido.');fxe.push(e.label+' feels no fear while it stands tall.');continue}
       if(T.boss||Math.random()<(coll?.75:.92)){e.fear=3;fx.push(e.label+' tiembla de miedo: golpeará más débil.');fxe.push(e.label+' trembles with fear: it will hit weaker.')}else{fx.push(e.label+' no se asusta.');fxe.push(e.label+' is not scared.')}}}
   else if(r==='llüka'){let w=0;for(const e of targets)if(e.fear){e.fear=0;w=1}fx.push(w?'Les quitaste el miedo... ¡vuelven con toda su fuerza!':'Ninguno tenía miedo.');fxe.push(w?'You took away their fear... they come back at full strength!':'None of them was afraid.')}
-  else if(r==='trana'&&!kil){for(const e of targets){const T=ET[e.t];
+  else if(r==='trana'&&!kil){for(const e of targets){if(e.hp<=0||e.miss)continue;   /* Dec 17 (QA): no side effect on a wekufü the blow finished or missed */const T=ET[e.t];
       if(e.tall)continue;   // stands tall: the word passed beneath it (kwRootDmg said so)
       if(T.fly&&e.gr<=0){fx.push(e.label+' está volando: no tiene dónde caerse.');fxe.push(e.label+' is flying: it has nowhere to fall.');continue}
       if(T.boss){e.down=2;fx.push(e.label+' se tambalea e hinca una rodilla: el próximo golpe le dolerá más.');fxe.push(e.label+' staggers and drops to one knee: the next blow will hurt it more.');continue}
@@ -540,7 +540,7 @@ function resolve(r,kil,tg,ei){
       if(e.dreaming){e.dreaming=0;e.dreamT=4;e.stun=1;fx.push(e.label+' abre los ojos: su sueño gris se deshace y pierde el turno. ¡Ahora tus golpes sí le llegan!');fxe.push(e.label+' opens its eyes: its grey dream falls apart and it loses its turn. Now your blows can reach it!');continue}
       fx.push(e.label+' no dormía: te mira extrañado.');fxe.push(e.label+' was not asleep: it gives you a puzzled look.')}}
   else if(r==='nepe'){fx.push('Les dijiste que no despertaran. Nada cambia.');fxe.push('You told them not to wake up. Nothing changes.')}
-  else if(r==='wüñotreka'&&!kil){for(const e of targets){const T=ET[e.t];
+  else if(r==='wüñotreka'&&!kil){for(const e of targets){if(e.hp<=0||e.miss)continue;   /* Dec 17 (QA): no side effect on a wekufü the blow finished or missed */const T=ET[e.t];
       if(e.tall){e.tall=0;e.low=3;e.stun=1;e.stunWhy='back';fx.push(e.label+' retrocede, se encoge y queda a tu alcance.');fxe.push(e.label+' steps back, shrinks down and is within your reach.');continue}
       if(T.boss&&B.tele){B.tele=false;fx.push(e.label+' retrocede y pierde el impulso: ya no se lanza.');fxe.push(e.label+' steps back and loses its momentum: it no longer lunges.');continue}
       if(!T.boss&&wxStun(e)&&Math.random()<(coll?.6:.85)){e.stun=1;e.stunWhy='back';fx.push(e.label+' retrocede y pierde su turno.');fxe.push(e.label+' steps back and loses its turn.')}else{fx.push(e.label+' se tambalea, pero sigue ahí.');fxe.push(e.label+' staggers, but stays put.')}}}
@@ -648,7 +648,7 @@ function enemyPhase(){
       if(!e.hidden&&!e.hideT&&B.turn===0){e.hidden=1;fx.push('El Kalewche se esconde en la niebla.');fxe.push('The Kalewche hides in the fog.');continue}
       const roll=Math.random(),mc=aliveE().filter(x=>x.t==='mawek').length;
       if(roll<.28&&B.turn>0&&B.turn-(e.lastTele||-9)>2){B.tele=true;e.lastTele=B.turn;fx.push('El Kalewche despliega sus velas: el viento muerto lo empuja hacia ti.');fxe.push('The Kalewche unfurls its sails: a dead wind pushes it toward you.');continue}
-      if(roll<.45&&mc<1&&B.en.length<5){const ne=mkEnemy('mawek');B.en.push(ne);relabel();fx.push('¡Del barco baja '+ne.label+'!');fxe.push(ne.label+' comes down from the ship!');continue}
+      if(roll<.45&&mc<1&&B.en.length<5){const ne=mkEnemy('mawek');if(!S.roots.includes('nagtu'))ne.gr=999;B.en.push(ne);relabel();fx.push('¡Del barco baja '+ne.label+'!'+(ne.gr>99?' Se posa en el agua, al alcance de tus palabras.':''));fxe.push(ne.label+' comes down from the ship!'+(ne.gr>99?' It settles on the water, within reach of your words.':''));continue}   // Dec 17 (QA): without nagtu- (an optional lesson) it does not fly
       hitP(e);continue}
     if(e.t==='cherrufe'){
       if(B.tele){B.tele=false;hitP(e,2.2,{es:' te cae encima como un río de lava',en:' falls on you like a river of lava'});continue}
@@ -841,7 +841,7 @@ function ngenQuiz(qb){
   const en=S.gloss==='en';
   const Q=NGENQ[rnd(NGENQ.length)];
   const who=B.o.chain==='llufu'?['las voces de los chumpall',"the chumpall's voices"]:B.o.final?['las cinco voces de los ngen','the five voices of the ngen']:['la voz del ngen de esta tierra',"the voice of this land's ngen"];
-  say([N(qb.label+' se tambalea, a punto de caer... y el tiempo se detiene. En tu cabeza suena, honda como la tierra, '+who[0]+'.',qb.label+' staggers, about to fall... and time stops. Deep as the earth, '+who[1]+' sounds inside your head.'),
+  say([N(qb.label+' se tambalea, a punto de caer... y el tiempo se detiene. En tu cabeza '+(B.o.final||B.o.chain==='llufu'?'suenan, hondas':'suena, honda')+' como la tierra, '+who[0]+'.',qb.label+' staggers, about to fall... and time stops. Deep as the earth, '+who[1]+' sounds inside your head.'),
     L('','Kiñe ramtun.','«Una pregunta. Si respondes bien, tu palabra será el golpe final.»','"One question. Answer well, and your word will be the final blow."')],()=>{
     const opts=Q.o.map((o,i)=>({m:Array.isArray(o)?(en?o[1]:o[0]):o,v:i}));
     for(let a=opts.length-1;a>0;a--){const b=rnd(a+1);[opts[a],opts[b]]=[opts[b],opts[a]]}
@@ -1153,14 +1153,14 @@ function kwRootDmg(r,targets,coll,kil,fx,fxe,mod){
     kwHit(e,d,fx,fxe,mod);
     if(r==='kutrantu'&&e.seals&&e.seals.length){fx.push(e.label+': la barrera de luz no deja entrar la enfermedad.');fxe.push(e.label+': the barrier of light keeps the sickness out.');continue}   // Dec 17 (evaluation): the seal puzzle stays
     if(r==='kutrantu'){if(e.hp>0){e.sick=T.boss||T.mini?2:3;e.sickN=0;fx.push(e.label+' se enferma: cada ronda pierde fuerza, y pega más débil.');fxe.push(e.label+' gets sick: each round it loses strength, and it hits weaker.')}continue}
-    if(r==='lef'){if(T.boss||T.mini){if(e.hp>0){fx.push(e.label+' no tiene miedo: no va a correr.');fxe.push(e.label+' is not afraid: it will not run.')}continue}
+    if(r==='lef'){if(T.boss||T.mini)continue;   // bosses and minis do not run (no line: it was noise after every blow)
       if(e.hp>0&&e.hp<=e.max*.5&&!quizPend(e)){e.hp=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
   return r==='lef'||r==='kutrantu'?'done':0}
 /* the sickness, at the start of each enemy phase; it never finishes a wekufü off (that takes a word) */
 function kwSickTick(fx,fxe,hitsFx){for(const e of aliveE()){if(!(e.sick>0)||e.hp<=1)continue;e.sickN=(e.sickN||0)+1;let d=Math.max(2,Math.round(atk()*.3))+e.sickN;if(e.seals&&e.seals.length)d=Math.min(1,d);if(e.armor||ET[e.t].thick||ET[e.t].spres)d=Math.max(1,Math.round(d/2));d=Math.min(e.hp-1,d);e.sick--;   // seals, crusts and hides slow the sickness too
   if(d<=0)continue;e.hp-=d;fx.push(e.label+' está enfermo (−'+d+').');fxe.push(e.label+' is sick (−'+d+').');hitsFx.push(()=>{const p=epos(e);e.hit=8;pop(p.x,p.y-10,'-'+d,'#a8e070');spark(p.x,p.y,'#9ad060',8)})}}
 /* kutrantu- is new: Kuku teaches it once the first ngen is awake (older saves get it at their next fight) */
-function kwTeachKutran(){const F=S.flags;if(!F||F.kw_kutr||!F.ngen1||B.o.tut||B.tipShown)return false;
+function kwTeachKutran(){const F=S.flags;if(!F||F.kw_kutr||!F.ngen||B.o.tut||B.tipShown)return false;   // the first boss sets ngen (Dec 17 QA: ngen1 never existed)
   F.kw_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');S.roots=S.roots.filter(r=>ROOTS[r]);persist();sfx('lvl');
   say([L('Kuku','Kutrantunge!','¡Enférmate!','Get sick!'),
     N('Una palabra nueva en tu chillka: kutrantu-, «enfermarse». Dicha como orden («kutrantunge»), el wekufü se enferma: le duele un poco ahora, y más cada ronda, y pega más débil.','A new word in your chillka: kutrantu-, "get sick". Said as an order («kutrantunge»), the wekufü gets sick: it hurts a little now, and more each round, and it hits weaker.'),

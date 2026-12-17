@@ -375,7 +375,7 @@ function stoneTalk(id){
   function ask(i){
     if(i>=qs.length){S.flags[sf]=1;pzOpen();sfx('lvl');S.xp+=4;persist();return say([praise(),L('Kura','Tuteley! Amunge.','¡Muy bien! Pasa.','Well done! Go on through.'),N('La puerta de piedra se abre. +4 kimün.','The stone door opens. +4 kimün.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
     const q=qs[i];choose(q.q,q.o.map(o=>({m:o,v:o})).concat(S.hm?[]:[{m:'Chillka',g:S.gloss==='en'?'Check the book':'Consultar el libro',v:'_book'}]),v=>{
-      if(v==='_book')return openBook(()=>ask(i));
+      if(v==='_book'){const bk={conj:'pers',negfut:'neg',dirmo:'dir',du:'pers',num2:'num'}[id]||id;return BOOK[bk]?openBook(()=>ask(i),'chillka',bk):openBook(()=>ask(i))}   // Dec 17 (QA): at the page the stone asks about
       if(trk('kura (piedras)',v,q)){sfx('ok');ask(i+1)}else{sfx('bad');const hd=S.hm?heroHurt():0;say([L('Kura','Fey no...','Eso no...','Not that...'),N((hd?'La piedra te golpea (−'+hd+'). ':'')+'Vuelve a intentarlo desde el principio.',(hd?'The stone strikes you (−'+hd+'). ':'')+'Try again from the beginning.')],()=>ask(0))}},false,false)}
 }
 const WARPS={lafkenche:[{m:'Lafken inaltu',es:'Entrada de la cueva (orilla)',en:'Cave entrance (lagoon shore)',to:['inaltu',21,5]},{m:'Pu lafkenche ñi lof',es:'El lof de la costa',en:'The coast lof',to:['lof',17,9]}],
@@ -1392,7 +1392,7 @@ function freeCaptive(id,gm,who,whoen,reward,rewardEn,give){
   persist();sfx('lvl');
   const e=ents.find(x=>x.id===id);if(e)ents=ents.filter(x=>x!==e);
   return gainPiwke([praise(),
-    N('La niebla alrededor de '+who+' se afloja, se deshace... y '+who+' se vuelve una luz tibia que vuela hacia el este, de regreso a su tierra.','The fog around '+whoen+' loosens, comes apart... and '+whoen+' becomes a warm light that flies east, back home.'),
+    N((/^(el|o) /.test(who)?'La niebla alrededor del '+who.replace(/^(el|o) /,''):/^a /.test(who)?'La niebla alrededor de la '+who.slice(2):'La niebla alrededor de '+who)+' se afloja, se deshace... y '+who+' se vuelve una luz tibia que vuela hacia el este, de regreso a su tierra.','The fog around '+whoen+' loosens, comes apart... and '+whoen+' becomes a warm light that flies east, back home.'),
     N(reward,rewardEn)].concat(all?[L('','Kechu che tami kellufiel wiñoturkey ñi pu mapu mew.','¡Las cinco personas que ayudaste volvieron a sus tierras! A lo lejos se oye un crujido enorme: la puerta del gran olvido se está abriendo.','The five people you helped have returned to their lands! Far away you hear a huge groan: the gate of the great forgetting is opening.')]:[]));
 }
 function capQuiz(id,gm,label,intro,qs,who,whoen,reward,rewardEn,give){

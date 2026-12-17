@@ -10,13 +10,14 @@ function xpNeed(){return 10+S.lvl*10}
    Each level: +1 piwke (4 newen), +1 strength, +1 defense every second level (every level in weichafe), and the newen fills up.
    The lines say the old and new numbers, so the player sees what the level bought. */
 function lvlUpLines(){const ls=[];if(S.xp<xpNeed())return ls;
-  const h0=Math.ceil(maxHP()/HPQ),a0=atk(),d0=def();
+  const mal=()=>(S.curse?2:0)+(S.kutran?3:0)+(S.chill>0?2:0);   // Dec 17 (QA): show strength without the passing maluses, and say them apart
+  const h0=Math.ceil(maxHP()/HPQ),a0=atk()+mal(),d0=def();
   while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;S.baseMax+=HPQ;S.baseAtk+=1;if(S.lvl%2===0||S.hm)S.baseDef+=1;
     const l=L('','Doy kimün nietuimi! Akuimi kimün nivel '+S.lvl+'. Llowfimi ka piwke ka doy newentuimi.','¡Ahora tienes más conocimiento! Llegas a kimün '+S.lvl+': ganas un corazón y más fuerza.','Now you have more knowledge! You reach kimün '+S.lvl+': you gain a heart and more strength.');l.fx=()=>sfx('lvl');ls.push(l)}
   S.hp=maxHP();
-  const h1=Math.ceil(maxHP()/HPQ),a1=atk(),d1=def();
-  ls.push(N('Piwke '+h0+' → '+h1+' · fuerza '+a0+' → '+a1+' · defensa '+d0+(d1!==d0?' → '+d1:' (sube en el próximo nivel)')+'. Tu newen se llena entero.',
-    'Hearts '+h0+' → '+h1+' · strength '+a0+' → '+a1+' · defense '+d0+(d1!==d0?' → '+d1:' (goes up next level)')+'. Your newen fills up completely.'));
+  const h1=Math.ceil(maxHP()/HPQ),a1=atk()+mal(),d1=def(),m=mal(),mwhy=[S.curse?['la maldición','the curse']:0,S.kutran?['la enfermedad','the sickness']:0,S.chill>0?['el frío','the cold']:0].filter(Boolean);
+  ls.push(N('Piwke '+h0+' → '+h1+' · fuerza '+a0+' → '+a1+' · defensa '+d0+(d1!==d0?' → '+d1:' (sube en el próximo nivel)')+(m?' (por ahora −'+m+' de fuerza por '+mwhy.map(x=>x[0]).join(' y ')+')':'')+'. Tu newen se llena entero.',
+    'Hearts '+h0+' → '+h1+' · strength '+a0+' → '+a1+' · defense '+d0+(d1!==d0?' → '+d1:' (goes up next level)')+(m?' (for now −'+m+' strength from '+mwhy.map(x=>x[1]).join(' and ')+')':'')+'. Your newen fills up completely.'));
   if(!S.flags.tipLvl){S.flags.tipLvl=1;ls.push(N('Con más piwke aguantas más golpes y más errores; con más fuerza, sobre todo, les ganas a los jefes. Todo está en el menú, en «Kimün».',
     'More hearts let you take more hits and more mistakes; more strength helps above all against the bosses. It is all in the menu, under «Kimün».'))}
   return ls}
