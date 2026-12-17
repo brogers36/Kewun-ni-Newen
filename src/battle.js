@@ -414,11 +414,10 @@ function resolve(r,kil,tg,ei){
      verb on the same wekufü turn after turn loses force (it gets used to the word); a wekufü called close with küpa-
      takes +3. Nothing to manage: it shows in the battle text. */
   const combo=!!(B.prevR&&B.prevR!==r);B.prevR2=B.prevR;B.prevR=r;let comboSaid=0;
-  const dmgMod=(e,d)=>{const i=B.en.indexOf(e),f=(B.fat=B.fat||{})[i];let n2=1;if(f&&f.r===r&&f.turn===B.turn-1&&B.prevR2===r)n2=f.n+1;B.fat[i]={r,n:n2,turn:B.turn};   // Dec 17 (evaluation): only the same word said turn after turn; nagtu-, amutu-, nagtu-... is not fatigue
-    if(n2===2){d=Math.max(1,Math.round(d*.7));fx.push(e.label+' ya se acostumbra a esa palabra (golpe más débil). Prueba otra.');fxe.push(e.label+' is getting used to that word (weaker blow). Try another.')}
-    else if(n2>=3){d=Math.max(1,Math.round(d*.45));fx.push(e.label+' ya no le hace caso a esa palabra. ¡Cambia de verbo!');fxe.push(e.label+' hardly listens to that word anymore. Change verbs!')}
+  /* Dec 17 (Brandon): no penalty for saying the same word again (Ka rupa stays a plain shortcut); other words are made attractive instead */
+  const dmgMod=(e,d)=>{
     if(combo){d+=2;if(!comboSaid){comboSaid=1;fx.push('Otra palabra: ¡el golpe sorprende! (+2)');fxe.push('A different word: the blow catches it off guard! (+2)')}}
-    if(e.near){d+=3;e.near=0;fx.push(e.label+' está cerca: ¡el golpe entra fuerte! (+3)');fxe.push(e.label+' is up close: the blow lands hard! (+3)')}
+    if(e.near>0){const b=Math.max(3,Math.round(d*.5));d+=b;e.near--;fx.push(e.label+' está cerca: ¡el golpe entra fuerte! (+'+b+')');fxe.push(e.label+' is up close: the blow lands hard! (+'+b+')')}
     return d};
   lines[0].fx=castFx;
   let burnT=0,selfT=0;
@@ -431,6 +430,7 @@ function resolve(r,kil,tg,ei){
       if(e.tall){fx.push(e.label+' está erguido, altísimo: tus palabras le pasan por debajo.');fxe.push(e.label+' stands tall, towering: your words pass beneath it.');e.miss=1;continue}
       if(bossBlock(e)){e.miss=1;fx.push(e.label+' se cubre: ¡bloquea tu golpe!'+(B.blkHint?'':' (En el suelo no podría cubrirse...)'));fxe.push(e.label+' guards: it blocks your blow!'+(B.blkHint?'':' (On the ground it could not guard...)'));B.blkHint=1;continue}
       let d=coll?Math.max(1,Math.round((atk()+rnd(4))*.75)):atk()+rnd(4)+2;if(e.burn)burnT+=2;
+      if(S.roots.some(x=>x!=='amutu'&&KW_DMG[x]))d=Math.max(1,Math.round(d*.85));   // Dec 17 (Brandon): amutu- a little weaker than the later damaging words, once there are some
       if(e.armor){d=Math.max(1,Math.round(d*.25));fx.push(e.label+': el golpe rebota en su coraza de piedra.');fxe.push(e.label+': the blow bounces off its stone crust.')}
       if(ET[e.t].thick){d=Math.max(1,Math.round(d/2));fx.push(e.label+': su cuerpo de niebla espesa amortigua el golpe.');fxe.push(e.label+': its body of thick fog softens the blow.')}
       if(e.seals&&e.seals.length){d=Math.min(2,d);fx.push(e.label+': la barrera de luz desvía casi todo el golpe.');fxe.push(e.label+': the barrier of light turns aside most of the blow.')}
@@ -442,8 +442,8 @@ function resolve(r,kil,tg,ei){
       d=eRed(e,d);e.pend=d;e.hp-=d;
       if(e.hp<=0&&quizPend(e)){fx.push(e.label+' se tambalea (−'+d+')...');fxe.push(e.label+' staggers (−'+d+')...')}else if(e.hp<=0){const sh=B.o.chain==='llufu'&&ET[e.t].boss;fx.push(e.label+(sh?' cambia de forma (−':' se va (−')+d+(sh?')...':').'));fxe.push(e.label+(sh?' shifts form (−':' goes away (−')+d+(sh?')...':').'))}else{fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.')}}
   }else if(r==='amutu'){fx.push('Les dijiste que no se fueran... y se quedan, felices.');fxe.push('You told them not to leave... so they stay, happily.')}
-  else if(r==='küpa'&&!kil){fx.push('¡Les dijiste que vinieran! Se lanzan sobre ti... y quedan cerca: tu próximo golpe les entra más fuerte (+3).');fxe.push('You told them to come! They rush at you... and end up close: your next blow lands harder (+3).');B.rush=new Set(targets);for(const e of targets)e.near=1;
-    if(!S.flags.tipKupa){S.flags.tipKupa=1;fx.push('(Kuku: «küpa- los trae encima: te pegan, pero de cerca tus palabras pegan más. Llámalos y luego golpea.»)');fxe.push('(Kuku: "küpa- brings them right onto you: they hit you, but up close your words hit harder. Call them, then strike.")')}}
+  else if(r==='küpa'&&!kil){fx.push('¡Les dijiste que vinieran! Se acercan y quedan a tu alcance: tus dos próximos golpes les entran con más fuerza (+50%).');fxe.push('You told them to come! They come close, within your reach: your next two blows land harder on them (+50%).');for(const e of targets)e.near=2;   // Dec 17 (Brandon): no longer a trap; no rush ×1.5
+    if(!S.flags.tipKupa){S.flags.tipKupa=1;fx.push('(Kuku: «küpa- los trae cerca: así tus palabras pegan más fuerte dos veces. Y si no quieres que se te acerquen, «küpakilnge»: ese turno no te alcanzan.»)');fxe.push('(Kuku: "küpa- brings them close: then your words hit harder twice. And if you do not want them near you, «küpakilnge»: that turn they cannot reach you.")')}}
   else if(r==='küpa'){B.blocked=new Set(targets);fx.push(coll?'Los wekufü se detienen: este turno no pueden alcanzarte.':targets[0].label+' se detiene: este turno no puede alcanzarte.');fxe.push(coll?'The wekufü stop: this turn they cannot reach you.':targets[0].label+' stops: this turn it cannot reach you.')}
   else if(r==='umawtu'&&!kil){for(const e of targets){const T=ET[e.t];if(T.boss){fx.push(e.label+' no se duerme.');fxe.push(e.label+' does not fall asleep.');continue}
       if(Math.random()<(coll?.7:.9)){e.sl=3;fx.push(e.label+' se duerme.');fxe.push(e.label+' falls asleep.')}else{fx.push(e.label+' bosteza, pero no se duerme.');fxe.push(e.label+' yawns, but stays awake.')}}}

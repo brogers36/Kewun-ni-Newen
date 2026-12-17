@@ -103,7 +103,7 @@ const VG={
 VG.kutrantu={es:['¡Enférmate!','¡Enférmense (ustedes dos)!','¡Enférmense (todos)!'],en:['Get sick!','Get sick, you two!','Get sick, all of you!'],
   nes:['¡No te enfermes!','¡No se enfermen (ustedes dos)!','¡No se enfermen (todos)!'],nen:["Don't get sick!","Don't get sick, you two!","Don't get sick, all of you!"]};
 /* what share of a blow each damaging order does (Kuyfi's KC_DMG), and the line the root list shows */
-const KW_DMG={amutu:1,lef:.6,trana:.5,trafo:.5,'wüñotreka':.6,kutrantu:.35};
+const KW_DMG={amutu:1,lef:.75,trana:.65,trafo:.65,'wüñotreka':.75,kutrantu:.45};   // Dec 17 (Brandon): the later words a bit stronger, amutu- ×.85 once you have them
 
 /* ---------- enemies ---------- */
 const ET={
