@@ -123,10 +123,42 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
   return null}
 /* Dec 17 (Brandon): optional quests get purple arrows (main quest gold). For now the Santiago side quests: Papay
    Wentelao's cassette and the five wariache. The nearest pending one: on this map first, else the first in the list. */
-function optTarget(){const F=S.flags;if(!F||!F.stgo_seen||!M||M.region!=='santiago')return null;
-  const L=[[!F.wen_met||(F.wen_kaset&&!F.wen_done),'s_blocks','wentelao'],[F.wen_met&&!F.wen_kaset,'s_feria','fkaset'],
-    [!F.st1,'s_plaza','sk1'],[!F.st3,'s_plaza','smural'],[!F.st2,'s_centro','sabuela'],[!F.st4,'s_centro','slider'],[!F.st5,'s_poblacion','steen']].filter(x=>x[0]&&MAPS[x[1]]);
-  const o=L.find(x=>x[1]===CUR)||L[0];return o?{map:o[1],id:o[2]}:null}
+function optList(){const F=S.flags,G=S.gear||{},it=S.items||{},dug=(m,k)=>!!F['dig:'+m+':'+k],pc=m=>typeof pickCount==='function'?pickCount(m):0,L=[];
+  const A=(on,map,id,xy)=>{if(on&&MAPS[map])L.push({map,id,xy})};
+  if(F.stgo_seen&&!F.stgo_done){   // Santiago
+    A(!F.wen_met||(F.wen_kaset&&!F.wen_done),'s_blocks','wentelao');A(F.wen_met&&!F.wen_kaset,'s_feria','fkaset');
+    A(!F.st1,'s_plaza','sk1');A(!F.st3,'s_plaza','smural');A(!F.st2,'s_centro','sabuela');A(!F.st4,'s_centro','slider');A(!F.st5,'s_poblacion','steen')}
+  // the five machi errands: the lonko's part, the thing to dig up, then back to the machi
+  const MQ=[['laf','lof','lonko','l_wapi','12,8'],['nag','n_lof','nlonko','n_menoko','21,3'],['pew','p_lof','plonko','p_pewen','16,12'],['wil','w_lof','wlonko','w_trayen','13,9'],['puel','e_lof','elonko','e_lelfun','9,11']];
+  for(const [r,lof,lk,dm,dk] of MQ){if(F['mq_done_'+r])continue;
+    A(F['mqd_'+r],lof,'machi_'+r);A(F['mql_'+r]&&!F['mqd_'+r],dm,null,dk);A(F['mq_'+r]&&!F['mql_'+r],lof,lk)}
+  A(F.nico_q&&!F.nico_t,'rupu','nico');A(F.nico_t&&!F.nico_d,'lof','nico2');
+  A(F.seba_q&&!F.seba_dog&&!F.seba_d,'n_kullin','sebadog');A(F.seba_dog&&!F.seba_d,'n_lof','seba');
+  A(F.carmen_q&&!F.carmen_d&&(it.kulon||0)>=3,'w_lof','carmen');
+  A(F.l_diwq&&!F.l_diwd,'l_wapi',pc('l_wapi')>=3?'diwfe':null);
+  A(F.n_lawq&&!F.n_lawd,'n_menoko',pc('n_menoko')>=3?'lawfe':null);
+  A(F.n_trut_q&&!G.trutruka,'n_menoko',dug('n_menoko','13,9')?'trutfe':null,dug('n_menoko','13,9')?null:'13,9');
+  A(F.herd_task&&!F.herd,'n_kullin','farmer');
+  A(F.puel_kidq&&!F.puel_pichd,'e_lelfun',null,'12,8');
+  A(F.laf_paliq&&!F.laf_palid,'kuyum',null,'7,3');
+  if(F.intro&&!G.trarilongko&&typeof TABLETS!=='undefined')for(const k in MAPS){const tb=MAPS[k].tablets;if(tb)for(const xy in tb)A(!F['tab_'+tb[xy]],k,null,xy)}
+  if(F.intro&&typeof TRW_IDS!=='undefined')for(const k of TRW_IDS)A(!F['trw_'+k],{lof:'l_trawun',n_lof:'n_trawun',p_lof:'p_trawun',w_lof:'w_trawun',e_lof:'e_trawun'}[k]||'','kimeltuchefe');
+  if(['lof','n_lof','p_lof','w_lof','e_lof'].some(k=>F['ntk_'+k]))for(const k of ['lof','n_lof','p_lof','w_lof','e_lof'])A(!F['ntk_'+k],k,'ntk');
+  if(F.won){A(!F.chboss,'w_wapi',null,'16,10');A(F.llaw_seen&&!F.llaw_won,'rupu','llawcrack')}
+  A(F.sbAll&&!F.epu_won,'ngoyman','epuwar');
+  return L}
+/* Dec 17 (Brandon): purple arrows for every optional quest (gold stays the main quest). The pending one on this map
+   first, else the nearest by the map graph; recomputed when the map changes or every couple of seconds. */
+let OPTc=null,OPTt=0;
+function optTarget(){const F=S.flags;if(!F||!M||!F.pentukun)return null;   // not during the opening, when the gold path is all a new player needs
+  if(OPTc&&OPTc.cur===CUR&&frame-OPTt<120)return OPTc.o;OPTt=frame;
+  const g=guideTarget(),L=optList().filter(x=>!(g&&g.map===x.map&&!x.xy&&x.id&&typeof mainMarked==='function'&&mainMarked(x.map,x.id)));
+  let o=L.find(x=>x.map===CUR)||null;
+  if(!o&&L.length){const dist={[CUR]:0},q=[CUR];while(q.length){const id=q.shift(),m=MAPS[id];if(!m)continue;
+      const nb=[...Object.values(m.edges||{}),...Object.values(m.doors||{})].map(e=>e.to).concat(m.stairs?[m.stairs.to]:[]);
+      for(const t of nb)if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
+    o=L.filter(x=>x.map in dist).sort((a,b)=>dist[a.map]-dist[b.map])[0]||null}
+  OPTc={cur:CUR,o};return o}
 function bfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];
   while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
     for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
@@ -135,9 +167,11 @@ function bfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];
 let OPTk=null,OPTs=null;
 function drawOptGuide(c,cx,cy){const o=optTarget();if(!o)return;const pul=(Math.sin(frame/6+1.5)+1)/2,PUR='rgba(206,150,255,';
   let X,Y;
-  if(o.map===CUR){const e=typeof ents!=='undefined'&&ents.find(e=>e.id===o.id);if(!e)return;if(typeof mainMarked==='function'&&mainMarked(CUR,e.id))return;
+  if(o.map===CUR){if(o.xy){const [qx,qy]=o.xy.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY+T/2;
+      if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(X,Y,8+4*pul,0,6.283);c.stroke();c.restore();return}}
+    else{if(!o.id)return;const e=typeof ents!=='undefined'&&ents.find(e=>e.id===o.id);if(!e)return;if(typeof mainMarked==='function'&&mainMarked(CUR,e.id))return;
     X=(e.fx!=null?e.fx:e.x)*T-cx+T/2;Y=(e.fy!=null?e.fy:e.y)*T-cy+VY+T/2;
-    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(X,Y+6,10+4*pul,5+2*pul,0,0,6.283);c.stroke();c.restore();return}}
+    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(X,Y+6,10+4*pul,5+2*pul,0,0,6.283);c.stroke();c.restore();return}}}
   else{const k=CUR+'>'+o.map;if(k!==OPTk){OPTk=k;OPTs=bfsStep(o.map)}const g=OPTs;if(!g)return;
     const gs=typeof GNX!=='undefined'&&GNX&&GUIDE?GNX:null;   // the gold arrow already marks this way out: the purple one sits beside it
     if(g.dir){const op=exitOpenings().find(x=>x.d===g.dir);if(!op)return;const mid=op.cells[op.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2}
