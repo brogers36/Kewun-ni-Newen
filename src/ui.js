@@ -50,9 +50,9 @@ function say(lines,cb){
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
     if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=(S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50);
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}
-    else if(l.auto){const me=act,k=i,txt=G(l)||l.m||'',ms=Math.min(5000,900+txt.length*32);   // Dec 8: routine battle lines (your command, its effect, the enemies' hits) go by on their own; a tap still skips
-      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
-  const act=active={kind:'say',a(){SAYADV=performance.now();i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
+    else if(l.auto){const me=act,k=i,txt=G(l)||l.m||'',sp=[1,.6,.35][S&&S.bspd||0],ms=(typeof B!=='undefined'&&B&&B.skipT)?220:Math.min(5000,900+txt.length*32)*sp;   // Dec 18: battle text speed (S.bspd), and a tap skips the rest of the turn's routine lines   // Dec 8: routine battle lines (your command, its effect, the enemies' hits) go by on their own; a tap still skips
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a(1)},ms)}};
+  const act=active={kind:'say',a(byTimer){if(!byTimer&&lines[i]&&lines[i].auto&&typeof B!=='undefined'&&B&&typeof mode!=='undefined'&&mode==='battle')B.skipT=1;SAYADV=performance.now();i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
 let SAYT=0,SAYADV=0;   // SAYADV: when the player last moved a dialogue on (tap, A, Z or Enter)

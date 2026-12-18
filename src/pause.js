@@ -56,11 +56,13 @@ function openCfg(){const en=S.gloss==='en';
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
     {m:'Afeluwuchi choñchoñ: '+(S.kch!==0?(en?'on':'sí'):'no'),g:en?'A choñchoñ chases you when your review is overdue':'Un choñchoñ te persigue si tienes el repaso atrasado',v:'kch'},
+    {m:en?'Battle text: '+['normal','fast','very fast'][S.bspd||0]:'Texto en peleas: '+['normal','rápido','muy rápido'][S.bspd||0],g:en?'How long the routine battle lines stay. A tap on one skips the rest of that turn':'Cuánto duran las líneas de rutina de las peleas. Un toque en una salta el resto de ese turno',v:'bspd'},
     {m:en?'Auto-advance: '+['off','slow','fast'][S.autoAdv||0]:'Avance automático: '+['no','lento','rápido'][S.autoAdv||0],g:en?'Lines move on by themselves. Hold A (or a finger on the box) to run through them':'Las líneas avanzan solas. Mantén A (o el dedo en el cuadro) para pasarlas rápido',v:'adv'},
     {m:en?"Kuku's tour":'Recorrido de la kuku',g:en?'See again how the screen works':'Ver otra vez cómo funciona la pantalla',v:'tour'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
     if(v==='tour')return kukuTour();
     if(v==='adv'){S.autoAdv=((S.autoAdv||0)+1)%3;persist();return openCfg()}
+    if(v==='bspd'){S.bspd=((S.bspd||0)+1)%3;persist();return openCfg()}
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
     else if(v==='spot'){S.spotOff=S.spotOff?0:1;if(S.spotOff&&typeof spotOff==='function')spotOff();persist();openCfg()}
     else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}

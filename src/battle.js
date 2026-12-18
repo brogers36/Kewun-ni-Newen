@@ -118,12 +118,12 @@ function battleMenu(){
     ...ropts];
   /* the other actions are a row of small buttons above the roots, so they never scroll out of reach (keys: K -kil-, S Newen, I Chemkün, T Trutruka, F Lef) */
   /* Dec 16 (playtest feedback): «Ka rupa» (same verb again) lives in this fixed row, so the root list never shifts under the player's finger */
-  const chips=[...(B.last?[{m:'Ka rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',t:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again',key:'a'}]:[]),...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
+  const rep=kaRupaFull();const chips=[...(B.last?[{m:'Ka rupa: '+(rep?rep+'!':ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-'),t:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again',key:'a'}]:[]),...(S.runes.includes('kil')?[{m:kil?'-kil- ✓':'-kil-',t:kil?(en?'On: "don\'t...!" (tap to remove)':'Activado: «¡no...!» (toca para quitarlo)'):(en?'Add "don\'t...!" to the next command':'Agregar «¡no...!» a la próxima orden'),v:'kil',key:'k',on:kil}]:[]),
     {m:'Newen '+(S.sp||0)+'/'+SPMAX,t:en?'Special ability':'Habilidad especial',v:'s',key:'s',dis:(S.sp||0)<2},
     {m:'Chemkün',t:en?'Items':'Cosas',v:'i',key:'i'},
     ...(S.gear.trutruka?[{m:'Trutruka',t:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',key:'t',dis:!!B.trut}]:[]),
     {m:en?'🏃 Run':'🏃 Huir',t:en?'Run away (Lef!)':'Huir (¡Lef!)',v:'r',key:'f'}];   // Dec 17 (evaluation): not «Lef», which is now also the root ★ lef-
-  battleMenu.help=0;
+  battleMenu.help=0;B.skipT=0;
   if(B.last&&!B.o.tut&&!S.flags.tipRupa){S.flags.tipRupa=1;spotNext('Ka rupa',{es:'Ka rupa: otra vez el mismo verbo',en:'Ka rupa: the same verb again'})}   // Dec 17: first time the shortcut appears
   const go=v=>{
     if(v&&String(v).indexOf('lkv:')===0)return lkVirtue(+String(v).slice(4));
@@ -134,7 +134,7 @@ function battleMenu(){
     if(v==='kil'){B.kilOn=!B.kilOn;sfx('move');return battleMenu()}
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
-    if(v==='again')pickTarget(B.last.r,B.last.k);
+    if(v==='again'){if(kaRupaFull())resolve(B.last.r,B.last.k,B.last.tg,B.last.ei);else pickTarget(B.last.r,B.last.k)}   // Dec 18: same count, same target: the whole word again
     else if(v==='s')pickSpecial();
     else if(v==='t'){B.trut=1;sfx('trut');
       const ls=[L('','Trutruka!','¡El sonido largo de la trutruka retumba por todas partes!','The long blast of the trutruka booms all around!')];
@@ -174,13 +174,18 @@ function tutStep(){
   if(!T.d&&(S.sp||0)>=2){T.d=1;spotNext('Newen',{es:'Newen: el golpe de wiño, pega el triple',en:'Newen: the wiño strike, triple damage'});return say([
     k('"Cada orden bien dicha carga tu newen: la barrita verde. Con dos, ya puedes usar «Newen»: el golpe de wiño pega el triple."','"Every command said correctly charges your newen: the little green bar. With two you can already use «Newen»: the wiño strike hits three times as hard."','Newentuleimi!')],battleMenu),true}
   return false}
+/* Dec 18 (battle review; like FFVI's cursor memory): Ka rupa repeats the whole command, ending included, while the
+   number of wekufü it spoke to is the same; when the count changes it asks for target and ending again. */
+function kaRupaFull(){const l=B&&B.last;if(!l||l.tg==null||!l.form)return null;const al=aliveE();
+  if(l.tg==='all'){if(al.length!==l.n)return null}else{const e=B.en[l.tg];if(!e||e.dead||e.hp<=0||al.length!==l.n)return null}
+  return l.form}
 function pickRoot(){battleMenu()}   // Dec 8: the root list is now the battle menu itself
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
   if(ROOTS[r].imp)return resolve(r,k,'all',endFor(al.length));
   const BK={m:'‹ '+(en?'Back':'Volver'),g:en?'choose another verb':'elegir otro verbo',v:'back'};   // Dec 17 (playtest): a visible way back after a mistaken tap
   if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
-  const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)}))).concat([BK]);
+  const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.filter(e=>!(e.hp<=0&&quizPend(e))).map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)}))).concat([BK]);   // Dec 18: a staggering boss is not a target of its own
   if(B.o.tut&&B.tut.spotK){B.tut.spotK=0;spotNext(o=>o.v==='all',{es:'Kom: a los dos juntos',en:'Kom: both of them together'},true)}
   choose({m:base+'-___',es:'¿A quién le hablas? ¿A todos juntos o a uno solo?',en:'Who are you speaking to? All of them together, or just one?'},opts,v=>{
     if(v===null||v==='back'){B.cursor=null;return pickRoot()}pickEnd(r,k,v)},true,false,(i,o)=>{B.cursor=o.v});
@@ -402,7 +407,7 @@ function resolve(r,kil,tg,ei){
     if(B.o.tut){lines.push(L('Kuku','Ka rupa!','"¡Otra vez! Cuenta a quién le hablas y elige la terminación."','"Once more! Count who you are speaking to and choose the ending."'));return say(lines,battleMenu)}
     return say(lines,enemyPhase);
   }
-  const pr=praise();B.last={r,k:kil};if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  const pr=praise();B.last={r,k:kil,tg,ei,form,n:aliveE().length};   /* Dec 18: the whole command, for Ka rupa */if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
   {const e0=targets[0];
   if((!coll||n===1||imp)&&e0.seals&&e0.seals.length&&(r+(kil?'kil':''))===e0.seals[0]){
     e0.seals.shift();lines[0].fx=()=>{sfx('lvl');B.flash=14;B.shake=6};
@@ -419,10 +424,10 @@ function resolve(r,kil,tg,ei){
   /* Dec 17 (playtest: «amutu- every turn»). Kewün trawün: a different verb from last turn's adds +2 to a blow; the same
      verb on the same wekufü turn after turn loses force (it gets used to the word); a wekufü called close with küpa-
      takes +3. Nothing to manage: it shows in the battle text. */
-  const combo=!!(B.prevR&&B.prevR!==r);B.prevR2=B.prevR;B.prevR=r;let comboSaid=0;
+  const combo=!!(B.prevR&&B.prevR!==r&&B.prevR2!==r);B.prevR2=B.prevR;B.prevR=r;   /* Dec 18: a word not said in the last two turns (A-B-A-B no longer pays) */let comboSaid=0;
   /* Dec 17 (Brandon): no penalty for saying the same word again (Ka rupa stays a plain shortcut); other words are made attractive instead */
   const dmgMod=(e,d)=>{
-    if(combo){d+=2;if(!comboSaid){comboSaid=1;fx.push('Otra palabra: ¡el golpe sorprende! (+2)');fxe.push('A different word: the blow catches it off guard! (+2)')}}
+    if(combo){d+=2;if(!comboSaid){comboSaid=1;fx.push('Una palabra nueva: ¡lo sorprende! (+2)');fxe.push('A new word: it catches them off guard! (+2)')}}
     if(e.near>0){const b=Math.max(3,Math.round(d*.5));d+=b;e.near--;fx.push(e.label+' está cerca: ¡el golpe entra fuerte! (+'+b+')');fxe.push(e.label+' is up close: the blow lands hard! (+'+b+')')}
     return d};
   lines[0].fx=castFx;
@@ -553,7 +558,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
   if(selfT){S.hp=Math.max(1,S.hp-selfT);fx.push('(−'+selfT+')');fxe.push('(−'+selfT+')')}   // weather hits your side too, but never knocks you out
-  const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));eff.auto=1;
+  briefFx(fx,fxe);const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));eff.auto=1;
   eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);if(r==='wütre'&&!kil)freezeFx(targets);if(r==='lüpüm'&&!kil)burnFx(targets);if(r==='nag'&&!kil)boltFx(targets);if(r==='tralkantu'&&!kil)thunFx(targets);if(selfT)setTimeout(()=>{pop(60,30,'-'+selfT,'#ff6050');B.red=Math.max(B.red||0,6)},500);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
@@ -561,6 +566,7 @@ function resolve(r,kil,tg,ei){
       else if(r==='nagtu'&&e.gr===3){pop(p.x,p.y-10,'↓','#ffe080')}
       else if(r==='küpa'&&kil){pop(p.x,p.y-10,'✋','#ffe080');sfx('block')}}};
   lines.push(eff);
+  {const sb=aliveE().find(e=>e.hp<=0&&quizPend(e));if(sb){sb.hp=0;if(!B.stagHint&&aliveE().some(e=>e!==sb&&e.hp>0)){B.stagHint=1;lines.push(N(sb.label+' se tambalea, pero no cae mientras los demás sigan aquí: ahuyéntalos primero.',sb.label+' staggers, but it will not fall while the others are still here: drive them off first.'))}}}   // Dec 18 (battle review)
   say(lines,()=>{for(const e of targets)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()});
 }
 function enemyPhase(){
@@ -760,8 +766,9 @@ function enemyPhase(){
   if(S.gear.lafkenkura&&S.hp>0&&S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+2)}
   B.blocked=null;B.rush=null;if(B.sky>0)B.sky--;B.turn++;
   const lines=[];
-  if(fx.length){const l=N(fx.join(' '),fxe.join(' '));l.auto=1;l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
+  if(fx.length){briefFx(fx,fxe);const l=N(fx.join(' '),fxe.join(' '));l.auto=1;l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
   const bossE=aliveE().find(x=>ET[x.t].boss),bn=bossE?ET[bossE.t].name:'';
+  if(bossE&&bossE.hp<=0)B.tele=false;   // Dec 18: a staggering boss gathers nothing
   if(B.tele&&bossE)lines.push(L(bn,'Küpaley '+bn+'!','¡'+bn+' viene!',bn+' is coming!'));
   if(bossE&&bossE.hidden&&!B.hideHint&&B.turn>=1&&S.roots.includes('tripa')){B.hideHint=1;lines.push(N('Pista: escondido en la niebla, nada lo alcanza. Quizás si le dices que salga...','Hint: hidden in the fog, nothing reaches it. Maybe if you tell it to come out...'))}
   if(aliveE().some(x=>x.armor)&&!B.armorHint&&B.turn>=1){B.armorHint=1;lines.push(N('Pista: los golpes rebotan en la coraza de piedra. Quizás si le dices que se quiebre...','Hint: blows bounce off the stone crust. Maybe if you tell it to break...'))}
@@ -1135,6 +1142,28 @@ function drawVerbFx(c){drawSickIcons(c);const V=B&&B.vfx;if(!V)return;V.t++;cons
    Dec 17 (Brandon, the system Kuyfi Mapu uses): orders that do damage besides amutu-, each keeping its old effect.
    kwRootDmg runs inside resolve() before the old branches; 'done' means the whole effect is here (lef-, kutrantu-).
    ============================================================ */
+/* Dec 18 (Brandon, from the battle review): effect lines in one short phrase; the full explanation only the first
+   time a mechanic happens in this save (S.seenFx). fx and fxe run side by side. */
+const BRIEF=[
+  ['near',/^(.+) está cerca: ¡el golpe entra fuerte! \(\+(\d+)\)$/,'$1 de cerca (+$2).',/^(.+) is up close: the blow lands hard! \(\+(\d+)\)$/,'$1 up close (+$2).'],
+  ['down',/^(.+) está en el suelo: el golpe entra con todo \(\+4\)\.$/,'$1 en el suelo (+4).',/^(.+) is on the ground: the blow lands full force \(\+4\)\.$/,'$1 on the ground (+4).'],
+  ['sleep',/^(.+) duerme y no se defiende \(\+3\)\.$/,'$1 dormido (+3).',/^(.+) is asleep and cannot defend itself \(\+3\)\.$/,'$1 asleep (+3).'],
+  ['fall',/^(.+) cae al suelo: pierde su turno, y el próximo golpe le dolerá más\.$/,'$1 cae al suelo.',/^(.+) falls to the ground: it loses its turn, and the next blow will hurt it more\.$/,'$1 falls down.'],
+  ['back',/^(.+) retrocede y pierde su turno\.$/,'$1 retrocede.',/^(.+) steps back and loses its turn\.$/,'$1 steps back.'],
+  ['run',/^(.+) sale corriendo y no vuelve\.$/,'$1 huye.',/^(.+) runs off and does not come back\.$/,'$1 runs off.'],
+  ['fly',/^(.+) vuela muy alto: la palabra no lo alcanza\.$/,'$1: muy alto.',/^(.+) flies too high: the word does not reach it\.$/,'$1: too high.'],
+  ['armor',/^(.+): el golpe rebota en su coraza de piedra\.$/,'$1: rebota en la coraza.',/^(.+): the blow bounces off its stone crust\.$/,'$1: bounces off the crust.'],
+  ['sick',/^(.+) se enferma: cada ronda pierde fuerza, y pega más débil\.$/,'$1 se enferma.',/^(.+) gets sick: each round it loses strength, and it hits weaker\.$/,'$1 gets sick.'],
+  ['stag',/^(.+) se tambalea, pero se queda de pie: el próximo golpe le dolerá más\.$/,'$1 se tambalea.',/^(.+) staggers but stays on its feet: the next blow will hurt it more\.$/,'$1 staggers.'],
+  ['crust',/^(.+): ¡la coraza revienta con el golpe!$/,'$1: ¡coraza rota!',/^(.+): the crust bursts with the blow!$/,'$1: crust broken!'],
+  ['hide',/^(.+) está escondido en la niebla: tus palabras se pierden\.$/,'$1: escondido.',/^(.+) is hidden in the fog: your words are lost\.$/,'$1: hidden.'],
+  ['tall',/^(.+) está erguido, muy alto: la palabra le pasa por debajo\.$/,'$1: muy erguido.',/^(.+) stands tall, far above: the word passes beneath it\.$/,'$1: too tall.'],
+  ['up',/^(.+) se levanta del suelo y pierde su turno\.$/,'$1 se levanta.',/^(.+) gets up off the ground and loses its turn\.$/,'$1 gets up.'],
+  ['new',/^Una palabra nueva: ¡lo sorprende! \(\+2\)$/,'Palabra nueva (+2).',/^A new word: it catches them off guard! \(\+2\)$/,'New word (+2).']];
+function briefFx(fx,fxe){const seen=S.seenFx=S.seenFx||{},now={};
+  for(let i=0;i<fx.length;i++)for(const [k,re,sh,ren,shen] of BRIEF){if(!re.test(fx[i]))continue;
+    if(seen[k]){fx[i]=fx[i].replace(re,typeof __pt==='function'?__pt(sh):sh);if(fxe[i]&&ren.test(fxe[i]))fxe[i]=fxe[i].replace(ren,shen)}else now[k]=1;break}
+  Object.assign(seen,now)}
 function kwHit(e,d,fx,fxe,mod){
   if(e.seals&&e.seals.length){d=Math.min(2,d);fx.push(e.label+': la barrera de luz desvía casi todo el golpe.');fxe.push(e.label+': the barrier of light turns aside most of the blow.')}
   if(ET[e.t].thick)d=Math.max(1,Math.round(d/2));
@@ -1160,7 +1189,7 @@ function kwRootDmg(r,targets,coll,kil,fx,fxe,mod){
     if(r==='kutrantu'&&e.seals&&e.seals.length){fx.push(e.label+': la barrera de luz no deja entrar la enfermedad.');fxe.push(e.label+': the barrier of light keeps the sickness out.');continue}   // Dec 17 (evaluation): the seal puzzle stays
     if(r==='kutrantu'){if(e.hp>0){e.sick=T.boss||T.mini?2:3;e.sickN=0;fx.push(e.label+' se enferma: cada ronda pierde fuerza, y pega más débil.');fxe.push(e.label+' gets sick: each round it loses strength, and it hits weaker.')}continue}
     if(r==='lef'){if(T.boss||T.mini)continue;   // bosses and minis do not run (no line: it was noise after every blow)
-      if(e.hp>0&&e.hp<=e.max*.5&&!quizPend(e)){e.hp=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
+      if(e.hp>0&&!quizPend(e)&&(e.hp<=e.max*.33||(e.hp<=e.max*.5&&Math.random()<.4))){e.hp=0;   /* Dec 18: sure only at a third of its newen, a chance up to half */e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
   return r==='lef'||r==='kutrantu'?'done':0}
 /* the sickness, at the start of each enemy phase; it never finishes a wekufü off (that takes a word) */
 function kwSickTick(fx,fxe,hitsFx){for(const e of aliveE()){if(!(e.sick>0)||e.hp<=1)continue;e.sickN=(e.sickN||0)+1;let d=Math.max(2,Math.round(atk()*.3))+e.sickN;if(e.seals&&e.seals.length)d=Math.min(1,d);if(e.armor||ET[e.t].thick||ET[e.t].spres)d=Math.max(1,Math.round(d/2));d=Math.min(e.hp-1,d);e.sick--;   // seals, crusts and hides slow the sickness too
