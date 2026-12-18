@@ -120,6 +120,7 @@ function choose(prompt,opts,cb,cancel,one,onSel){
     b(){if(cancel){menu.style.display='none';active=null;sfx('move');cb(null)}},
     mv(d){if(!cur){cur=true;hl();return}let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
   menu.style.display='flex';le.scrollTop=0;pe.scrollTop=0;hl();
+  if(typeof SPOTQ!=='undefined'&&SPOTQ){if(typeof SPOTQ.match==='function')spotApply(opts,btns,k=>{idx=k;cur=true;hl();btns[k].scrollIntoView({block:'nearest'})});else setTimeout(()=>spotApply(opts,btns),0)}   // Dec 17: the spotlight (spot.js)
 }
 function showBanner(m,g){if(S&&S.nogloss&&m)g='';banner.querySelector('b').textContent=GR(m);banner.querySelector('span').textContent=g;banner.style.display='block';clearTimeout(showBanner.t);showBanner.t=setTimeout(()=>banner.style.display='none',2200)}
 

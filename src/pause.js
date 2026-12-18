@@ -50,7 +50,7 @@ function showWords(cb){return openBook(cb,'dungun');const ls=S.roots.map(r=>L(''
 
 
 function openCfg(){const en=S.gloss==='en';
-  choose({es:'Configuración',en:'Settings'},[    {m:en?'Hints: '+(S.hints?'on':'off'):'Pistas: '+(S.hints?'sí':'no'),g:en?'Show how many each ending addresses':'Mostrar a cuántos se dirige cada terminación',v:'hints'},
+  choose({es:'Configuración',en:'Settings'},[    {m:en?'Hints: '+(S.hints?'on':'off'):'Pistas: '+(S.hints?'sí':'no'),g:en?'Show how many each ending addresses':'Mostrar a cuántos se dirige cada terminación',v:'hints'},{m:en?'Highlight buttons: '+(S.spotOff?'off':'on'):'Destacar botones: '+(S.spotOff?'no':'sí'),g:en?'Light up the button to press the first time something is taught':'Iluminar el botón que hay que tocar la primera vez que se enseña algo',v:'spot'},
     {m:en?'Gloss: English':S.gloss==='pt'?'Glosa: Português':'Glosa: Español',g:'Español → English → Português',v:'lang'},
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
@@ -62,6 +62,7 @@ function openCfg(){const en=S.gloss==='en';
     if(v==='tour')return kukuTour();
     if(v==='adv'){S.autoAdv=((S.autoAdv||0)+1)%3;persist();return openCfg()}
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
+    else if(v==='spot'){S.spotOff=S.spotOff?0:1;if(S.spotOff&&typeof spotOff==='function')spotOff();persist();openCfg()}
     else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='es'?'en':S.gloss==='en'?'pt':'es';try{localStorage.setItem('kw_gloss',S.gloss)}catch(_){}LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}

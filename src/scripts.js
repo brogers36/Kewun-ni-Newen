@@ -54,17 +54,19 @@ function introAfterTut(){
 function kukuTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
   const st=[
     [null,L('Kuku','Ka dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.')],
-    [null,touch?N('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.','Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
+    [touch?'dpad':null,touch?N('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.','Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
               :N('Camina con las flechas. Para hablar con alguien o mirar algo, ponte frente a él y presiona Z o Enter.','Walk with the arrow keys. To talk to someone or look at something, face it and press Z or Enter.')],
+    ['hearts',N('Arriba a la derecha están tus piwke, tus corazones. Si se acaban en una pelea, la pierdes; junto a cada kütral te recuperas.','Top right are your piwke, your hearts. If they run out in a fight, you lose it; beside every kütral you recover.')],
     [null,N('Los caminos a otras tierras están marcados con flechas doradas en el borde del mapa. Al acercarte aparece el nombre de la tierra. Si las flechas están grises, ese camino todavía está cerrado.','The roads to other lands are marked with gold arrows at the edge of the map. As you come close, the name of the land appears. If the arrows are grey, that road is still closed.')],
     ['qbox',N('A la derecha está tu küdaw: lo que tienes pendiente. Cuando aparece algo nuevo, el número se pone rojo. Tócalo'+(touch?'':' (o presiona K)')+' para ver la lista.','On the right is your küdaw: what you still have to do. When something new appears, the number turns red. Tap it'+(touch?'':' (or press K)')+' to see the list.'),'q'],
     ['lbtn',N('El libro abre Adümkan: los sonidos de las letras, tu chillka, las palabras que aprendiste y el repaso. También funciona en las peleas'+(touch?'':' (tecla L)')+'.','The book opens Adümkan: the sounds of the letters, your chillka, the words you have learned and the review. It works in battle too'+(touch?'':' (L key)')+'.'),'l'],
     [touch?'mbtn':'pM',N('En el menú'+(touch?' (☰)':' (M)')+' están tus cosas, tu estado, el mapa de tu avance y la configuración.','In the menu'+(touch?' (☰)':' (M)')+' are your things, your status, the map of your progress and the settings.'),'m'],
     [null,N('Tu avance se guarda solo. Cuando una palabra en un diálogo está subrayada, tócala para ver cómo se arma.','Your progress saves itself. When a word in a dialogue is underlined, tap it to see how it is built.')]];
-  let i=0;const clr=()=>{document.querySelectorAll('.tourhi').forEach(e=>e.classList.remove('tourhi'))};
+  const LB={dpad:{es:'Caminar',en:'Walk'},hearts:{es:'Piwke: tus corazones',en:'Piwke: your hearts'},qbox:{es:'Küdaw: lo pendiente',en:'Küdaw: your tasks'},lbtn:{es:'El libro (Adümkan)',en:'The book (Adümkan)'},mbtn:{es:'Menú',en:'Menu'},pM:{es:'Menú',en:'Menu'}};
+  let i=0;const clr=()=>{document.querySelectorAll('.tourhi').forEach(e=>e.classList.remove('tourhi'));if(typeof spotOff==='function')spotOff()};   // Dec 17: plus the spotlight
   const step=()=>{clr();if(i>=st.length){TOUR=null;dlg.classList.remove('tourup');S.flags.tour_done=1;persist();return done&&done()}
     const [id,line,fl]=st[i++];TOUR={q:1,l:1,m:1};if(typeof qboxSync==='function')qboxSync();
-    const el=id&&$(id);if(el)el.classList.add('tourhi');dlg.classList.toggle('tourup',id==='lbtn'||id==='mbtn');say([line],step)};
+    const el=id&&id!=='hearts'&&$(id);if(el)el.classList.add('tourhi');if(id&&typeof spotOn==='function')spotOn(id==='hearts'?spotHearts:el,LB[id],{keep:true});dlg.classList.toggle('tourup',id==='lbtn'||id==='mbtn');say([line],step)};
   step()}
 function kukuRupu(){say([L('Kuku','Mari mari, '+nm()+'!','¡Hola, '+nm()+'!','Hello, '+nm()+'!'),
   L('Kuku','Kiñe: amutunge. Epu: amutumu. Küla: amutumün.','Uno: amutunge. Dos: amutumu. Tres (o más): amutumün.','One: amutunge. Two: amutumu. Three (or more): amutumün.'),

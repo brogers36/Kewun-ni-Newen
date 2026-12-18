@@ -94,17 +94,20 @@ function battleMenu(){
      the word to use («Vuela → nagtu-», «Duerme → nepe-»), the same way the ending menu shows «Kom · epu (2) → -mu». */
   if(!B.o.tut&&!B.tipDone){B.tipDone=1;const ak=aliveE(),ls=[],F=S.flags;
     if(!F.tipFly&&S.roots.includes('nagtu')&&ak.some(e=>ET[e.t].fly&&e.gr<=0)){F.tipFly=1;
+      spotNext(o=>o.v==='r:nagtu',{es:'nagtu-: «bajar», que baje al suelo',en:'nagtu-: "come down", to the ground'});
       ls.push(L('Kuku','Nagtu-!','«Ese vuela: tus golpes no lo alcanzan allá arriba. Primero dile que baje: nagtu-. Ya en el suelo, pégale.»','"That one flies: your blows will not reach it up there. First tell it to come down: nagtu-. Once it is on the ground, hit it."'))}
     if(!ls.length&&!F.tipDream&&S.roots.includes('nepe')&&ak.some(e=>e.dreaming)){F.tipDream=1;
+      spotNext(o=>o.v==='r:nepe',{es:'nepe-: «despertar»',en:'nepe-: "wake up"'});
       ls.push(L('Kuku','Nepe-!','«Ese duerme caminando: mientras sueñe, tus golpes se pierden. Primero despiértalo: nepe-. Después pégale.»','"That one sleeps as it walks: while it dreams, your blows are lost. First wake it: nepe-. Then hit it."'))}
     if(!ls.length&&!F.tipLef&&!B.o.boss&&!B.o.mini&&!B.o.arena){F.tipLef=1;
+      spotNext('🏃',{es:'Huir: escapar de esta pelea',en:'Run: get away from this fight'});
       ls.push(L('Kuku','Lef!','«Si una pelea no te conviene, toca «🏃 Huir», arriba: casi siempre puedes escaparte. De los jefes no se huye.»','"If a fight is not worth it, tap «🏃 Run» up top: you can almost always get away. You cannot run from bosses."'))}
     if(ls.length){persist();B.tipShown=1;return say(ls,battleMenu)}}   // Dec 17 (evaluation): one tip per fight, the rest come in later fights
   let rmh;if(B.hintRoot){const hr=B.hintRoot;B.hintRoot=0;
     if(S.roots.includes(hr)&&aliveE().some(e=>hr==='nagtu'?ET[e.t].fly&&e.gr<=0:e.dreaming)){
       const w=hr==='nagtu'?(en?'It flies':S.gloss==='pt'?'Voa':'Vuela'):(en?'Sleepwalking':S.gloss==='pt'?'Dorme':'Duerme');
       rmh='<span class="endhint">'+w+' → '+ROOTS[hr].m+'</span>'}}
-  if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],battleMenu)}
+  if(B.o.tut&&!B.tut.r){B.tut.r=1;spotNext(o=>o.v==='r:amutu',{es:'amutu- · «irse»: dile que se vaya',en:'amutu- · "go away": tell it to leave'},true);return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],battleMenu)}
   /* Dec 8: the roots are the first menu (no «Dungun» step); -kil- is a switch on the same screen */
   const sky=B.sky||0,kil=!!B.kilOn,rm=r=>kil?ROOTS[r].m.replace(/-$/,'kil-'):ROOTS[r].m;
   if(kwTeachKutran())return;
@@ -121,6 +124,7 @@ function battleMenu(){
     ...(S.gear.trutruka?[{m:'Trutruka',t:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',key:'t',dis:!!B.trut}]:[]),
     {m:en?'🏃 Run':'🏃 Huir',t:en?'Run away (Lef!)':'Huir (¡Lef!)',v:'r',key:'f'}];   // Dec 17 (evaluation): not «Lef», which is now also the root ★ lef-
   battleMenu.help=0;
+  if(B.last&&!B.o.tut&&!S.flags.tipRupa){S.flags.tipRupa=1;spotNext('Ka rupa',{es:'Ka rupa: otra vez el mismo verbo',en:'Ka rupa: the same verb again'})}   // Dec 17: first time the shortcut appears
   const go=v=>{
     if(v&&String(v).indexOf('lkv:')===0)return lkVirtue(+String(v).slice(4));
     if(v&&String(v).indexOf('r:')===0){const r=v.slice(2);
@@ -162,12 +166,12 @@ function tutStep(){
     k('"Mira: un laftrache, un wekufü chico. A los wekufü no se les pega con los puños: se les habla, en mapudungun."','"Look: a laftrache, a small wekufü. You do not hit wekufü with your fists: you speak to them, in Mapudungun."','Adkintunge!'),
     k('"En cada turno eliges qué hacer. Elige una raíz de tu chillka y arma una orden con tus palabras."','"Each turn you choose what to do. Choose a root from your chillka and build a command with your words."')],battleMenu),true}
   if(B.turn>=1&&!T.b&&aliveE().length===1){T.b=1;const ne=mkEnemy('laftrache');B.en.push(ne);relabel();sfx('enc');return say([
-    k('"¡Mira, viene otro! Ahora son epu, dos."','"Look, another one is coming! Now there are epu, two."','Ka kiñe laftrache!'),
+    (B.tut.spotK=1,k('"¡Mira, viene otro! Ahora son epu, dos."','"Look, another one is coming! Now there are epu, two."','Ka kiñe laftrache!')),
     k('"Puedes hablarle a uno solo, y le pega más fuerte. O elegir «Kom» y hablarles a los dos juntos: más suave, pero a los dos. Para dos, la terminación es -mu."','"You can speak to just one, and it hits harder. Or choose «Kom» and speak to both together: softer, but to both. For two, the ending is -mu."')],battleMenu),true}
-  if(T.b&&!T.c&&S.hp<maxHP()){T.c=1;return say([
+  if(T.b&&!T.c&&S.hp<maxHP()){T.c=1;spotNext('Chemkün',{es:'Chemkün: tus cosas (un maki te devuelve piwke)',en:'Chemkün: your things (a maki gives back piwke)'});return say([
     k('"¡Ay! Te alcanzó. Cuida tus piwke, esos corazones de arriba: si se acaban, pierdes la pelea."','"Ouch! It got you. Watch your piwke, those hearts up top: if they run out, you lose the fight."','Adkintufinge mi pu piwke!'),
     k('"Si te pegan mucho, abre «Chemkün», tus cosas, y come un maki (maqui): te devuelve piwke. Junto a cada kütral te recuperas entero."','"If they hit you a lot, open «Chemkün», your things, and eat a maki (maqui): it gives you piwke back. By every kütral you recover completely."')],battleMenu),true}
-  if(!T.d&&(S.sp||0)>=2){T.d=1;return say([
+  if(!T.d&&(S.sp||0)>=2){T.d=1;spotNext('Newen',{es:'Newen: el golpe de wiño, pega el triple',en:'Newen: the wiño strike, triple damage'});return say([
     k('"Cada orden bien dicha carga tu newen: la barrita verde. Con dos, ya puedes usar «Newen»: el golpe de wiño pega el triple."','"Every command said correctly charges your newen: the little green bar. With two you can already use «Newen»: the wiño strike hits three times as hard."','Newentuleimi!')],battleMenu),true}
   return false}
 function pickRoot(){battleMenu()}   // Dec 8: the root list is now the battle menu itself
@@ -177,6 +181,7 @@ function pickTarget(r,k){
   const BK={m:'‹ '+(en?'Back':'Volver'),g:en?'choose another verb':'elegir otro verbo',v:'back'};   // Dec 17 (playtest): a visible way back after a mistaken tap
   if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
   const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)}))).concat([BK]);
+  if(B.o.tut&&B.tut.spotK){B.tut.spotK=0;spotNext(o=>o.v==='all',{es:'Kom: a los dos juntos',en:'Kom: both of them together'},true)}
   choose({m:base+'-___',es:'¿A quién le hablas? ¿A todos juntos o a uno solo?',en:'Who are you speaking to? All of them together, or just one?'},opts,v=>{
     if(v===null||v==='back'){B.cursor=null;return pickRoot()}pickEnd(r,k,v)},true,false,(i,o)=>{B.cursor=o.v});
   backChip(()=>{B.cursor=null;pickRoot()});
@@ -188,13 +193,14 @@ function backChip(fn){if(!active||active.kind!=='menu'||!matchMedia('(pointer:co
   row.appendChild(bt);menu.insertBefore(row,menu.querySelector('.list'))}
 function pickEnd(r,k,tg){
   const en=S.gloss==='en',base=r+(k?'kil':''),coll=tg==='all',n=coll?aliveE().length:1;B.cursor=tg;
-  if(B.o.tut&&!B.tut['e'+n]){B.tut['e'+n]=1;const one=n===1;
+  if(B.o.tut&&!B.tut['e'+n]){B.tut['e'+n]=1;B.tut.spotE=n;const one=n===1;
     return say([L('Kuku',one?'Kiñe: amutunge.':'Epu: amutumu.',one?'"Le hablas a uno solo: '+base+'-nge. La terminación dice a cuántos les hablas."':'"Les hablas a los dos juntos: '+base+'-mu. Si fueran tres o más: -mün."',one?'"You are speaking to just one: '+base+'-nge. The ending says how many you are speaking to."':'"You are speaking to the two together: '+base+'-mu. If there were three or more: -mün."')],()=>pickEnd(r,k,tg))}
   const hint=S.hints?[en?'to one':'a uno',en?'to two':'a dos',en?'to three or more':'a tres o más']:['','',''];
   const who=coll?{es:'Les hablas a todos juntos. ¿Cuántos son?',en:'You are speaking to all of them together. How many are there?'}:{es:'Le hablas solo a '+B.en[tg].label+'.',en:'You are speaking only to '+B.en[tg].label+'.'};
   /* Dec 14 (playtest feedback): after a wrong ending, the next ending menu keeps the rule in view: «Kom · epu (2) → -mu» */
   let mh;if(B.hintEnd){B.hintEnd=0;const NW=['','kiñe','epu','küla','meli','kechu','kayu','regle','pura','aylla','mari'],nw=NW[n]||String(n),e=ENDS[endFor(n)];
     mh='<span class="endhint">'+(coll?'Kom · ':'')+nw+' ('+n+') → -'+e+'</span>'}
+  if(B.o.tut&&B.tut.spotE===n){B.tut.spotE=0;const e=endFor(n);spotNext(o=>o.v===e,n===1?{es:'-nge: a uno solo',en:'-nge: to just one'}:{es:'-mu: a dos',en:'-mu: to two'},true)}
   choose({mh,m:base+'-___',es:who.es,en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})).concat([{m:'‹ '+(en?'Back':'Volver'),g:'',v:'back'}]),i=>{
     if(i===null||i==='back'){if(aliveE().length===1){B.cursor=null;return pickRoot()}return pickTarget(r,k)}resolve(r,k,tg,i)},true);
   backChip(()=>{if(aliveE().length===1){B.cursor=null;return pickRoot()}pickTarget(r,k)});

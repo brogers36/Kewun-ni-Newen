@@ -221,6 +221,15 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 /* Lan Kewün: the menus and lines take the right half, so the tower on the left stays in view */
 body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{left:58%}body.lkb #menu .list{grid-template-columns:1fr}
 #ui.cutm #dlg{background:transparent!important;border:0!important;box-shadow:none!important;left:6%;right:6%;bottom:1.2%;min-height:0;padding:.2em .4em}#ui.cutm #dlg::before,#ui.cutm #dlg::after{display:none}#ui.cutm #dlg .g{color:#e8e4f4;text-shadow:0 1px 0 #000}#ui.cutm #dlg .who{top:-1.4em}
+/* Dec 17: the spotlight (spot.js) */
+#spot{position:fixed;inset:0;pointer-events:none;z-index:30}
+#spot .sdim{position:fixed;background:rgba(8,6,20,.55)}
+#spot .sbox{position:fixed;border:3px solid #ffd86a;border-radius:9px;box-shadow:0 0 16px 3px rgba(255,216,106,.9);animation:spotp .8s ease-in-out infinite alternate}
+#spot .slab{position:fixed;background:#2b1a0f;color:#ffeab8;border:2px solid #ffd86a;border-radius:7px;padding:.35em .65em;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+#spot .shand{position:fixed;font-size:26px;animation:spoth .7s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+@keyframes spotp{from{box-shadow:0 0 6px 1px rgba(255,216,106,.55)}to{box-shadow:0 0 20px 5px rgba(255,216,106,1)}}
+@keyframes spoth{from{transform:translate(0,6px)}to{transform:translate(0,-2px)}}
+body.spoton #dlg{z-index:35}
 </style>
 </head>
 <body class="boot">
