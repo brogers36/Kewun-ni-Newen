@@ -897,4 +897,4 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 
 - ⚠ (Dec 17) Damage now also from lef-, trana-, trafo-, wüñotreka- (each keeps its old effect) and the new root kutrantu- «enfermarse», with orders «kutrantunge!» / «kutrantumu!» / «kutrantumün!» and with -kil-. Kuku (not Liwen, who is not in Kewün) teaches it once the first ngen is awake: «Kutrantunge!». Please check kutrantu- as a transitive-looking order to a wekufü ("get sick!") is natural.
 
-- ⚠ (Dec 17) Defeat screen, final fight only: new button «Tüfachi rupa mew wiñotuan» for «Seguir desde esta forma» (continue from the form where you fell). Please check or replace the Mapudungun.
+- (Dec 17) Defeat screen, final fight: «Seguir desde esta forma» button now reads «Wiñoweichayan chew ñi lan mew» (Brandon's wording).

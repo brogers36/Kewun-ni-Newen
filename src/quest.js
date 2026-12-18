@@ -107,6 +107,18 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
         if(c)return{map:c[1],q:'Ti Fütra Ngoymatulfe',es:'En la tierra robada de '+GR(MAPS[c[1]].name)+', la niebla tiene '+(/^la /.test(c[2])?'presa a ':'preso a')+(/^el /.test(c[2])?'l '+c[2].slice(3):/^la /.test(c[2])?c[2]:' '+c[2])+'.',en:'In the stolen land of '+GR(MAPS[c[1]].name)+', the fog holds '+c[3]+' captive.'};
         if(MAPS.g_ngoyman)return{map:'g_ngoyman',q:'Ti Fütra Ngoymatulfe',es:'Los cinco cautivos volvieron a sus tierras: la puerta del gran olvido está abierta. Baja por la cueva hasta el fondo.',en:'The five captives have gone home: the gate of the great forgetting is open. Go down through the cave to the very bottom.'}}
       return{map:'rupu',dir:'left',q:'Ti Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}}
+  /* Dec 17 (Brandon): arrows in Santiago too: kuku's ruka, then each district's errands and its silence, then the Yewen */
+  if(F.won&&F.stgo_call&&!F.stgo_seen&&MAPS.l_ruka2)return{map:'l_ruka2',q:'Kuku ñi ruka',es:'Tu kuku te llama desde su ruka, en el lof lafkenche. Allí te espera una puerta de luz.',en:'Your kuku calls you from her ruka, in the Lafkenche lof. A door of light awaits you there.'};
+  if(F.stgo_seen&&!F.stgo_done){
+    if(!F.sw1){if(!F.feria_ok)return{map:'s_feria',q:'Ngoyngoyün',es:'En la feria, al oeste de la plaza: ayuda a la casera con los precios.',en:'In the market, west of the plaza: help the stallholder with the prices.'};
+      if(!F.radio_ok)return{map:'s_radio',q:'Ngoyngoyün',es:'La radio de la ruka, en la feria, no encuentra su señal.',en:'The ruka radio, in the market, cannot find its signal.'};
+      return{map:'s_feria',q:'Ngoyngoyün',es:'El ruido se amontona en medio de la feria. Cálmalo.',en:'The noise is piling up in the middle of the market. Calm it.'}}
+    if(!F.sw2){if(!F.spk_all)return{map:'s_metro',q:'Ngamleftripael',es:'En el metro (entrada en la calle): encuentra a los hablantes perdidos.',en:'In the metro (entrance on the street): find the lost speakers.'};
+      return{map:'s_m3',q:'Ngamleftripael',es:'Los tres hablantes se encontraron. Algo los separa en las cocheras.',en:'The three speakers have found each other. Something keeps them apart in the depot.'}}
+    if(!F.sw3){if(!F.cena_ok)return{map:'s_depto',q:'Mapudungukenoael fillantü',es:'En los blocks: ayuda a una familia en la cena.',en:'In the blocks: help a family at dinner.'};
+      if(!F.tel_ok)return{map:'s_chuchu',q:'Mapudungukenoael fillantü',es:'En los blocks: ayuda a una chuchu con el teléfono.',en:'In the blocks: help a chuchu with the phone.'};
+      return{map:'s_blocks',q:'Mapudungukenoael fillantü',es:'Algo gris bosteza en el patio de los blocks.',en:'Something grey is yawning in the courtyard of the blocks.'}}
+    return{map:'s_poblacion',q:'Santiago waria',es:'Cayeron los tres silencios: en la población te espera el Yewen.',en:'The three silences have fallen: the Yewen awaits you in the población.'}}
   return null}
 function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;
   // breadth-first over map edges and doors, from here to the target
@@ -124,10 +136,10 @@ function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: 
 let GNX=null,GNXk='';
 /* Dec 15 (playtest feedback: "I wandered aimlessly"): until the player has met the first lonko and has the first trokiñ,
    the guide is on by itself (no need to open the Küdaw list first); it stays quiet on arrival. After that it is on request again. */
-function autoGuide(){const F=S.flags;if(!F||!F.intro||(F.pentukun&&(S.pieces||[]).length>=1))return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
+function autoGuide(){const F=S.flags;if(!F||!F.intro)return null;const stg=F.won&&!F.stgo_done&&(F.stgo_seen?(M&&M.region==='santiago'):F.stgo_call);if(F.pentukun&&(S.pieces||[]).length>=1&&!stg)return null;/* Dec 17: also on in Santiago */const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
 /* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
 const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
-function mainMarked(map,id){if(map==='p_ruka2'&&id==='nawel'){const g=guideTarget();return !!g&&g.map==='p_ruka2'}   // Dec 17 (QA)
+function mainMarked(map,id){if((map==='p_ruka2'&&id==='nawel')||(map==='l_ruka2'&&id==='kukuhome')){const g=guideTarget();return !!g&&g.map===map}   // Dec 17 (QA; Santiago)
   const k=LONKO_OF[map];if(!k||!S.flags||S.flags[k[1]])return false;
   if(map==='lof'&&!S.flags.pentu_prac){if(id!=='kuku2')return false}else if(id!==k[0])return false;   /* the lonko sends you to practise with your kuku first: mark her until then */
   const g=guideTarget();return !!g&&g.map===map}
