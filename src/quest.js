@@ -108,6 +108,7 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
         if(MAPS.g_ngoyman)return{map:'g_ngoyman',q:'Ti Fütra Ngoymatulfe',es:'Los cinco cautivos volvieron a sus tierras: la puerta del gran olvido está abierta. Baja por la cueva hasta el fondo.',en:'The five captives have gone home: the gate of the great forgetting is open. Go down through the cave to the very bottom.'}}
       return{map:'rupu',dir:'left',q:'Ti Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}}
   /* Dec 17 (Brandon): arrows in Santiago too: kuku's ruka, then each district's errands and its silence, then the Yewen */
+  if(F.won&&F.stgo_seen&&!F.stgo_done&&M&&M.region!=='santiago'&&MAPS.l_ruka2)return{map:'l_ruka2',q:'Santiago waria',es:'La puerta de luz de tu kuku, en su ruka del lof lafkenche, te lleva de vuelta a Santiago.',en:'Your kuku\'s door of light, in her ruka in the Lafkenche lof, takes you back to Santiago.'};   // Dec 17: the way back
   if(F.won&&F.stgo_call&&!F.stgo_seen&&MAPS.l_ruka2)return{map:'l_ruka2',q:'Kuku ñi ruka',es:'Tu kuku te llama desde su ruka, en el lof lafkenche. Allí te espera una puerta de luz.',en:'Your kuku calls you from her ruka, in the Lafkenche lof. A door of light awaits you there.'};
   if(F.stgo_seen&&!F.stgo_done){
     if(!F.sw1){if(!F.feria_ok)return{map:'s_feria',q:'Ngoyngoyün',es:'En la feria, al oeste de la plaza: ayuda a la casera con los precios.',en:'In the market, west of the plaza: help the stallholder with the prices.'};
@@ -120,6 +121,32 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
       return{map:'s_blocks',q:'Mapudungukenoael fillantü',es:'Algo gris bosteza en el patio de los blocks.',en:'Something grey is yawning in the courtyard of the blocks.'}}
     return{map:'s_poblacion',q:'Santiago waria',es:'Cayeron los tres silencios: en la población te espera el Yewen.',en:'The three silences have fallen: the Yewen awaits you in the población.'}}
   return null}
+/* Dec 17 (Brandon): optional quests get purple arrows (main quest gold). For now the Santiago side quests: Papay
+   Wentelao's cassette and the five wariache. The nearest pending one: on this map first, else the first in the list. */
+function optTarget(){const F=S.flags;if(!F||!F.stgo_seen||!M||M.region!=='santiago')return null;
+  const L=[[!F.wen_met||(F.wen_kaset&&!F.wen_done),'s_blocks','wentelao'],[F.wen_met&&!F.wen_kaset,'s_feria','fkaset'],
+    [!F.st1,'s_plaza','sk1'],[!F.st3,'s_plaza','smural'],[!F.st2,'s_centro','sabuela'],[!F.st4,'s_centro','slider'],[!F.st5,'s_poblacion','steen']].filter(x=>x[0]&&MAPS[x[1]]);
+  const o=L.find(x=>x[1]===CUR)||L[0];return o?{map:o[1],id:o[2]}:null}
+function bfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];
+  while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
+    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
+  if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
+let OPTk=null,OPTs=null;
+function drawOptGuide(c,cx,cy){const o=optTarget();if(!o)return;const pul=(Math.sin(frame/6+1.5)+1)/2,PUR='rgba(206,150,255,';
+  let X,Y;
+  if(o.map===CUR){const e=typeof ents!=='undefined'&&ents.find(e=>e.id===o.id);if(!e)return;if(typeof mainMarked==='function'&&mainMarked(CUR,e.id))return;
+    X=(e.fx!=null?e.fx:e.x)*T-cx+T/2;Y=(e.fy!=null?e.fy:e.y)*T-cy+VY+T/2;
+    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(X,Y+6,10+4*pul,5+2*pul,0,0,6.283);c.stroke();c.restore();return}}
+  else{const k=CUR+'>'+o.map;if(k!==OPTk){OPTk=k;OPTs=bfsStep(o.map)}const g=OPTs;if(!g)return;
+    const gs=typeof GNX!=='undefined'&&GNX&&GUIDE?GNX:null;   // the gold arrow already marks this way out: the purple one sits beside it
+    if(g.dir){const op=exitOpenings().find(x=>x.d===g.dir);if(!op)return;const mid=op.cells[op.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2}
+    else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY}else return;
+    const same=gs&&((gs.dir&&gs.dir===g.dir)||(gs.door&&gs.door===g.door));
+    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.5+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(X,Y,(same?18:10)+5*pul,0,6.283);c.stroke();c.restore();return}}
+  const ang=Math.atan2(Y-LH/2,X-LW/2),r=Math.min((LW/2-14)/Math.abs(Math.cos(ang)||1e-6),(LH/2-14)/Math.abs(Math.sin(ang)||1e-6))-10;
+  c.save();c.translate(LW/2+Math.cos(ang)*r,LH/2+Math.sin(ang)*r);c.rotate(ang);c.scale(.85+.15*pul,.85+.15*pul);c.beginPath();c.moveTo(9,0);c.lineTo(-5,-7);c.lineTo(-2,0);c.lineTo(-5,7);c.closePath();
+  c.fillStyle=PUR+'.95)';c.strokeStyle='rgba(30,20,40,.85)';c.lineWidth=2;c.fill();c.stroke();c.restore()}
 function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;
   // breadth-first over map edges and doors, from here to the target
   const prev={[CUR]:null},q=[CUR];
@@ -136,7 +163,7 @@ function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: 
 let GNX=null,GNXk='';
 /* Dec 15 (playtest feedback: "I wandered aimlessly"): until the player has met the first lonko and has the first trokiñ,
    the guide is on by itself (no need to open the Küdaw list first); it stays quiet on arrival. After that it is on request again. */
-function autoGuide(){const F=S.flags;if(!F||!F.intro)return null;const stg=F.won&&!F.stgo_done&&(F.stgo_seen?(M&&M.region==='santiago'):F.stgo_call);if(F.pentukun&&(S.pieces||[]).length>=1&&!stg)return null;/* Dec 17: also on in Santiago */const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
+function autoGuide(){const F=S.flags;if(!F||!F.intro)return null;const stg=F.won&&!F.stgo_done&&F.stgo_call;if(F.pentukun&&(S.pieces||[]).length>=1&&!stg)return null;/* Dec 17: also on in Santiago */const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
 /* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
 const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
 function mainMarked(map,id){if((map==='p_ruka2'&&id==='nawel')||(map==='l_ruka2'&&id==='kukuhome')){const g=guideTarget();return !!g&&g.map===map}   // Dec 17 (QA; Santiago)
