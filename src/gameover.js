@@ -42,6 +42,8 @@ function wovenText(str,band){str=String(str).toUpperCase();
 function goT(es,en){return G({es,en})}
 function defeat(){
   if(B&&B.o&&B.o.arena)return arenaLose();
+  /* Dec 17 (QA, Brandon): in the five-form final fight, a loss can be picked up at the form where it happened */
+  const ngF=(()=>{if(!B||!B.o||!B.o.final)return 0;const b=B.en.find(e=>/^ngoyman\d$/.test(e.t));const n=b?+b.t.slice(7):0;return n>1?n:0})();
   const args=B&&B._args,missed=(B&&B.missed)||[],lost=S.hm?Math.floor(S.gold/4):0;S.gold-=lost;
   /* Dec 16 (playtest feedback: too much grinding before a boss). Every loss to the same boss takes 10% off its newen for
      the next tries, up to 30%, so a stuck player can get through by trying again (not in weichafe mode). */
@@ -53,13 +55,16 @@ function defeat(){
     (missed.length?'<div class="ms"><div class="mh">'+esc(goT('Las respuestas que se te escaparon:','The answers that slipped away:'))+'</div><ul>'+mw+'</ul></div>':'')+
     (ease?'<div class="ls">'+esc(goT('Tu esfuerzo no se pierde: este wekufü tendrá '+(ease*10)+'% menos newen la próxima vez.','Your effort is not wasted: this wekufü will have '+(ease*10)+'% less newen next time.'))+'</div>':'')+(lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
     '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
+    (ngF?'<button class="opt" data-k="f"><span class="om">'+esc(GR('Tüfachi rupa mew wiñotuan'))+'</span><span class="og">'+esc(goT('Seguir desde esta forma ('+ngF+' de 5)','Continue from this form ('+ngF+' of 5)'))+'</span></button>':'')+
     '<button class="opt" data-k="k"><span class="om">'+esc(GR('Inaltu kütral mew wiñotuan'))+'</span><span class="og">'+esc(goT('Volver al kütral','Back to the fire'))+'</span></button></div></div>';
   {const t1=el.querySelector('.t1'),cv=wovenText(GR('Newe ta newentuwelaymi...'),true);cv.className='wov';cv.setAttribute('role','img');cv.setAttribute('aria-label',GR('Newe ta newentuwelaymi...'));
     cv.style.width='min(88vw,'+Math.round(cv.width*2.4)+'px)';t1.appendChild(cv)}
   el.style.display='flex';requestAnimationFrame(()=>el.classList.add('on'));
-  const bs=[...el.querySelectorAll('button')];let sel=0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
+  const bs=[...el.querySelectorAll('button')];let sel=ngF?1:0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
   const done=k=>{removeEventListener('keydown',kd,true);el.classList.remove('on');el.style.display='none';active=null;
     S.curse=0;S.hp=maxHP();
+    if(k==='f'&&args&&ngF){S.sp=SPMAX;B=null;mode='map';startBattle(args.p,args.o);active=null;dlg.style.display='none';menu.style.display='none';
+      setTimeout(()=>say([N('Vuelves a enfrentarlo donde caíste.','You face it again where you fell.')],()=>ngoyStage(ngF)),300);return}
     if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';startBattle(args.p,args.o);return}
     const gm=MAPS[CUR].region==='nagche'?'chuchu':MAPS[CUR].region==='pewenche'?'laku':MAPS[CUR].region==='williche'?'cheche':'kuku';
     playSong('intro');mode='map';B=null;const sv=S.save;AU.name=null;
@@ -68,8 +73,8 @@ function defeat(){
      «Volver al kütral» before the screen had even faded in. Now nothing counts for the first second, and a tap counts only
      if the finger came down on that button after the screen was up. */
   const t0=performance.now(),ready=()=>performance.now()-t0>1000;
-  const kd=e=>{const k=e.key;if(!ready()){e.preventDefault();e.stopPropagation();return}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(k)){sel=1-sel;mark()}
-    else if(k==='Enter'||k===' '||k==='z'||k==='x'){done(bs[sel].dataset.k)}else if(k==='1')done('r');else if(k==='2')done('k');else return;
+  const kd=e=>{const k=e.key;if(!ready()){e.preventDefault();e.stopPropagation();return}if(['ArrowRight','ArrowDown','d','s'].includes(k)){sel=(sel+1)%bs.length;mark()}else if(['ArrowLeft','ArrowUp','a','w'].includes(k)){sel=(sel+bs.length-1)%bs.length;mark()}
+    else if(k==='Enter'||k===' '||k==='z'||k==='x'){done(bs[sel].dataset.k)}else if(k>='1'&&k<=String(bs.length))done(bs[+k-1].dataset.k);else return;
     e.preventDefault();e.stopPropagation()};
   addEventListener('keydown',kd,true);if(active&&active.kind==='gover')active.a=()=>{if(ready())done(bs[sel].dataset.k)};   /* the touch A button picks the highlighted one */bs.forEach((b,i)=>{b.addEventListener('pointerdown',()=>{b._pd=performance.now()});b.onclick=e=>{e.stopPropagation();if(!ready()||!b._pd||b._pd-t0<1000)return;done(b.dataset.k)}});
 }

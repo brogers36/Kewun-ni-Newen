@@ -1073,7 +1073,7 @@ function pLonkoTalk(){
       N('Un Cherufe, un gigante de roca y lava, salió del degiñ. Su calor seca los pewenes y la nieve se vuelve dura como piedra. Desde entonces hay menos ngülliw y la gente olvida las palabras.','A Cherufe, a giant of rock and lava, came out of the degiñ. Its heat dries the pewen trees and the snow turns hard as stone. Since then there are fewer ngülliw and people forget the words.'),
       L('Lonko','Trafo- kimeltueyu.','Te enseño trafo- ("quebrarse").','I teach you trafo- ("break").'),
       N('Con trafonge, trafomu o trafomün se quiebra la coraza de piedra de los wekufü. Recibiste trafo- y un maki.','With trafonge, trafomu or trafomün the stone crust of the wekufü cracks. You received trafo- and a maki.'),
-      L('Lonko','Degiñ mew amunge, '+nm()+'.','Ve al volcán, '+nm()+'.','Go to the volcano, '+nm()+'.')]);
+      L('Lonko','Degiñ mew amunge, '+nm()+'.','Ve al volcán, '+nm()+'.','Go to the volcano, '+nm()+'.')].concat(S.flags.pew_llawe?[]:[N('Y agrega: «El paso del degiñ está cerrado con hielo. El chachay Nawel, el más viejo del lof, sabe cómo abrirlo: búscalo en su ruka.»','And he adds: "The volcano pass is closed with ice. Chachay Nawel, the oldest man in the lof, knows how to open it: look for him in his ruka."')]));   // Dec 17 (QA): the errand that opens the pass
   }
 }
 function pNutramTalk(){

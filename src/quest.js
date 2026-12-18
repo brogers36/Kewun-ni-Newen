@@ -94,9 +94,19 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
     if(pcs.length<5){const nx=PIECE_LOF.find(([k])=>!pcs.includes(k));if(nx){const nm=MAPS[nx[1]]?GR(MAPS[nx[1]].name):nx[1];
       /* Dec 17 (evaluation): once that lof's lonko has spoken, point on to its ngen, not back to the lof */
       const lk=LONKO_OF[nx[1]],ng=['ngen','ngen2','ngen3','ngen4','ngen5'][PIECE_LOF.indexOf(nx)];
+      if(ng==='ngen3'&&lk&&F[lk[1]]&&!F.pew_llawe){   /* Dec 17 (QA): the volcano pass needs chachay Nawel's key first */
+        if(F.pew_chaiwe&&!F.pew_basket)return{map:'p_pewen',q:'Chaiwe',es:'El canasto del chachay Nawel quedó en el bosque de pewenes, en un rincón escondido al sur, donde crecen los külon.',en:"Chachay Nawel's basket was left in the pewen forest, in a hidden corner to the south, where the maqui grows."};
+        return{map:'p_ruka2',q:'Chaiwe',es:F.pew_basket?'Lleva el canasto al chachay Nawel, en su ruka.':'El paso del volcán está cerrado: el chachay Nawel, en su ruka, sabe cómo abrirlo.',en:F.pew_basket?'Take the basket to chachay Nawel, in his ruka.':'The volcano pass is closed: chachay Nawel, in his ruka, knows how to open it.'}}
       if(lk&&F[lk[1]]&&MAPS[ng]){const gn=GR(MAPS[ng].name);return{map:ng,q:'Trariwe trokiñ',es:'El lonko ya te habló: el trokiñ está con el ngen, en '+gn+'.',en:'The lonko has spoken to you: the trokiñ is with the ngen, at '+gn+'.'}}
       return{map:nx[1],q:'Trariwe trokiñ',es:'El siguiente trokiñ se busca desde '+nm+': habla con su lonko.',en:'The next trokiñ starts at '+nm+': speak with its lonko.'}}}
-    else return{map:'rupu',dir:'left',q:'Ti Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}
+    else{
+      /* Dec 17 (QA): inside the fog, point on to the next captive, then to the gate and the great forgetting */
+      if((M&&M.region==='ngoyman')||F.gm1||F.gm2||F.gm3||F.gm4||F.gm5){
+        const C=[['gm1','g_lafken','el niño','the child'],['gm2','g_nag','el pescador','the fisherman'],['gm3','g_pewen','la recolectora','the gatherer'],['gm4','g_wil','la pescadora','the fisherwoman'],['gm5','g_puel','el werken','the werken']];
+        const c=C.find(x=>!F[x[0]]&&MAPS[x[1]]);
+        if(c)return{map:c[1],q:'Ti Fütra Ngoymatulfe',es:'En la tierra robada de '+GR(MAPS[c[1]].name)+', la niebla tiene '+(/^la /.test(c[2])?'presa a ':'preso a')+(/^el /.test(c[2])?'l '+c[2].slice(3):/^la /.test(c[2])?c[2]:' '+c[2])+'.',en:'In the stolen land of '+GR(MAPS[c[1]].name)+', the fog holds '+c[3]+' captive.'};
+        if(MAPS.g_ngoyman)return{map:'g_ngoyman',q:'Ti Fütra Ngoymatulfe',es:'Los cinco cautivos volvieron a sus tierras: la puerta del gran olvido está abierta. Baja por la cueva hasta el fondo.',en:'The five captives have gone home: the gate of the great forgetting is open. Go down through the cave to the very bottom.'}}
+      return{map:'rupu',dir:'left',q:'Ti Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}}
   return null}
 function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;
   // breadth-first over map edges and doors, from here to the target
@@ -117,7 +127,8 @@ let GNX=null,GNXk='';
 function autoGuide(){const F=S.flags;if(!F||!F.intro||(F.pentukun&&(S.pieces||[]).length>=1))return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
 /* and a gold marker over the lonko the main task needs next, the one in render.js that the Lan Kewün quests use */
 const LONKO_OF={lof:['lonko','pentukun'],n_lof:['nlonko','nag_lonko'],p_lof:['plonko','pew_lonko'],w_lof:['wlonko','wil_lonko'],e_lof:['elonko','puel_lonko']};
-function mainMarked(map,id){const k=LONKO_OF[map];if(!k||!S.flags||S.flags[k[1]])return false;
+function mainMarked(map,id){if(map==='p_ruka2'&&id==='nawel'){const g=guideTarget();return !!g&&g.map==='p_ruka2'}   // Dec 17 (QA)
+  const k=LONKO_OF[map];if(!k||!S.flags||S.flags[k[1]])return false;
   if(map==='lof'&&!S.flags.pentu_prac){if(id!=='kuku2')return false}else if(id!==k[0])return false;   /* the lonko sends you to practise with your kuku first: mark her until then */
   const g=guideTarget();return !!g&&g.map===map}
 function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
