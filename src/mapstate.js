@@ -298,7 +298,8 @@ function loadMap(id,x,y,quiet){TALKER=null;
     if(S.flags&&((id==='s_feria'&&S.flags.sw1&&!S.flags.feria_ready)||(id==='s_blocks'&&S.flags.sw3&&!S.flags.blocks_ready))){delete S.flags[id==='s_feria'?'sw1':'sw3']}   // saves hit by that bug: the boss could not have been beaten yet   // Dec 17 (QA): ordinary wekufü that go away after the district's boss, without setting its flag
     if(e0.req&&!S.flags[e0.req])continue;
     const e=Object.assign({},e0);
-    if(e.kind==='enemy'&&e.party&&!S.roots.includes('nagtu')){e.party=e.party.filter(t=>!(ET[t]&&ET[t].fly));e.p0=e0.party;if(!e.party.length){FLYHELD.push(e0);continue}}   // no flyers until nagtu- is known
+    if(e.kind==='enemy'&&e.party&&!S.roots.includes('nagtu')&&MAPS[id].region!=='santiago'){   // Dec 18 (Brandon): Santiago keeps all its wekufü; its fliers fly low between the buildings (battle.js)
+     e.party=e.party.filter(t=>!(ET[t]&&ET[t].fly));e.p0=e0.party;if(!e.party.length){FLYHELD.push(e0);continue}}   // no flyers until nagtu- is known
     const [ex,ey]=e.fixed||e.path?[e.x,e.y]:placeNear(e.x,e.y,true);e.x=ex;e.y=ey;e.fx=ex;e.fy=ey;e.cd=30+rnd(60);e.dir=e.dir||'down';e.pi=0;e.wait=e.pause||0;e.bt=rnd(400);e.ox=e.x;e.oy=e.y;
     if(e.kind==='npc'){const sd=id+':'+(e.id||e0.x+','+e0.y)+':'+(e.look||'');let h=9;for(let i=0;i<sd.length;i++)h=(h*31+sd.charCodeAt(i))>>>0;
       e.tn=h%5;e.ey2=[0,0,1,1,2,3,4,5][(h>>>3)%8];e.hr2=[0,0,0,1,1,2,3,4][(h>>>6)%8]}

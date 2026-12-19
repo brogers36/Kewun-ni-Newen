@@ -159,6 +159,10 @@ MAPS.s_calle.rows=MAPS.s_calle.rows.map((r,y)=>y===2?r.slice(0,32)+'I'+r.slice(3
 MAPS.s_calle.metroGate={x:31,y:6,w:2,to:'s_metro',tx:10,ty:8};   // a sidewalk stairwell in the open, not hidden under the HUD in the top row
 MAPS.s_calle.signs=Object.assign(MAPS.s_calle.signs||{},{'33,6':[L('','Metro','Una entrada del metro. Bajas por la escalera, al lado del tótem rojo.','A metro entrance. Go down the stairs, next to the red totem.')],'32,2':[L('','Metro','La entrada del metro. Abajo, alguien escribió con plumón: «¿y si le ponemos nombre en mapudungun?».','The metro entrance. Below it, someone wrote in marker: "what if we name it in Mapudungun?".')]});
 for(const e of MAPS.s_poblacion.ents)if(e.id==='yewen')e.req='sw_all';
+/* Dec 18 (Brandon): more wekufü on Santiago's streets, the plaza, the calle and the población, not only the districts */
+for(const [m,x,y,p] of [['s_plaza',24,9,['dewu','wirarun']],['s_plaza',8,13,['drone']],['s_calle',24,6,['wirarun','drone']],['s_calle',8,10,['dewu','dewu']],['s_calle',36,2,['drone','dewu']],
+    ['s_poblacion',6,6,['wirarun']],['s_poblacion',25,10,['dewu','drone']],['s_poblacion',30,2,['drone','drone','wirarun']]])
+  if(MAPS[m]){MAPS[m].ents=MAPS[m].ents||[];MAPS[m].ents.push({kind:'enemy',x,y,party:p})}
 
 /* ---------- district 1: the feria and the radio (ngoyngoyün) ---------- */
 function noiseTalk(i){const en=S.gloss==='en';
