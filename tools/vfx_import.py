@@ -19,6 +19,13 @@ def fit(im,s):
     small=np.asarray(Image.fromarray((pm*255).astype(np.uint8),'RGBA').resize((s,s),Image.LANCZOS)).astype(np.float32)/255
     al=small[...,3:4];rgb=np.where(al>0.01,small[...,:3]/np.maximum(al,1e-3),0)
     out=np.dstack([np.clip(rgb*255,0,255),np.where(al[...,0]>.35,255,0)]).astype(np.uint8);return Image.fromarray(out,'RGBA')
+def feather(im,w=14):
+    a=np.asarray(im).copy();al=a[...,3].astype(np.float32);H,W=al.shape;r=np.linspace(0,1,w)
+    if (al[:,-2:]>0).any():al[:,W-w:]*=r[::-1][None,:]
+    if (al[:,:2]>0).any():al[:,:w]*=r[None,:]
+    if (al[-2:,:]>0).any():al[H-w:,:]*=r[::-1][:,None]
+    if (al[:2,:]>0).any():al[:w,:]*=r[:,None]
+    a[...,3]=al.astype(np.uint8);return Image.fromarray(a,'RGBA')
 def uri(im):b=io.BytesIO();im.save(b,'PNG',optimize=True);return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 def strip(fr):
     W=Image.new('RGBA',(sum(f.size[0] for f in fr),fr[0].size[1]));x=0
@@ -31,6 +38,7 @@ for n,k in enumerate(['amutu','lef','trana','trafo','wüñotreka','kutrantu'],1)
     if k=='kutrantu':   # its last frame fades through pink in the sheet: bring the haze back to green
         x=np.asarray(fr[5]).copy();r,g,b=[x[...,j].astype(int) for j in range(3)];pk=(r-g>20)&(b-g>5)
         x[pk,0]=140;x[pk,1]=190;x[pk,2]=90;fr[5]=Image.fromarray(x,'RGBA')
+    fr=[feather(f) for f in fr]   # Dec 18: Gemini's frames end in a hard cut where the wind reaches the cell edge
     OUT[k]=uri(strip(fr))
 im=key(Image.open('docs/vfx_src/image7.png'));c=im.size[0]//2
 fr=[im.crop((i*c,0,(i+1)*c,im.size[1])) for i in range(2)]

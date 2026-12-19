@@ -1107,7 +1107,13 @@ function drawSickIcons(c){if(!B||!B.en)return;const im=kvfxIm('sick');if(!im)ret
   for(const e of B.en){if(e.dead||e.hp<=0||!(e.sick>0))continue;const sp=fxSpots([e])[0];if(!sp)continue;const top=e._y!=null?e._y:sp.b-48;
     c.drawImage(im,f*22,0,22,22,Math.round(sp.x+8),Math.round(top-6),22,22)}}
 function drawVerbFx(c){drawSickIcons(c);const V=B&&B.vfx;if(!V)return;V.t++;const t=V.t,T=60,q=t/T,r=V.r;if(t>T){B.vfx=null;return}
-  const SH=kvfxIm(r);if(SH){const f=Math.min(5,Math.floor(t/10));for(const p of V.sp)c.drawImage(SH,f*64,0,64,64,Math.round(p.x-32),Math.round(p.b-54),64,64);return}   // the sheet replaces the code drawing
+  const SH=kvfxIm(r);if(SH){   /* Dec 18 (Brandon: «looks chopped»): crossfade between the six frames instead of cutting, and the gust of
+      amutu- travels from the hero onto the wekufü in its first frames */
+    const ft=Math.min(5,t/10),f0=Math.floor(ft),u=ft-f0,dx=r==='amutu'?Math.round(28*Math.max(0,1-t/18)):0,a0=c.globalAlpha;
+    for(const p of V.sp){const X=Math.round(p.x-32+dx),Y=Math.round(p.b-54);
+      c.globalAlpha=a0*(f0<5?1-u:1);c.drawImage(SH,f0*64,0,64,64,X,Y,64,64);
+      if(f0<5&&u>0){c.globalAlpha=a0*u;c.drawImage(SH,(f0+1)*64,0,64,64,X,Y,64,64)}}
+    c.globalAlpha=a0;return}
   const al=q<.15?q/.15:1-Math.max(0,(q-.6)/.4);c.save();
   const ring=(x,y,R,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(x,y,R,0,6.28);c.stroke()};
   const hx=Math.round(LW*.86),hy=Math.round(LH*.56);   // where the hero speaks from (the hero stands on the right)
