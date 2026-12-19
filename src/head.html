@@ -12,23 +12,47 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
+<script>/* Dec 19: the service worker is registered and checked for an update as soon as these first bytes arrive, not at 'load': on a weak
+   connection the whole game page may take minutes to finish arriving, and an old worker that fetches it from the network first stayed in
+   charge all that time. When a new worker takes over while the page is still arriving, the page reloads once, from the saved copy. */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  /* An old worker streaming this page from the network keeps the new one waiting until the stream ends, which on a weak connection can be
+     minutes, on every launch. So when a new worker is waiting while the page is still arriving, the page stops its own download (the old
+     worker's fetch ends, the new one takes over) and reloads once, from the copy saved on the phone. */
+  const had=!!navigator.serviceWorker.controller;let kicked=false;
+  const once=()=>{try{if(sessionStorage.getItem('kyswr'))return false;sessionStorage.setItem('kyswr','1');return true}catch(e){return false}};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(kicked||document.readyState!=='complete'){if(kicked||once())location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
+    kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
+    reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
 window.KEWUN_BUILD='KEWUN_BUILD_ID';
 (function(){
   let shown=0;
-  const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
+  /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
+  const tried=v=>{try{return localStorage.getItem('kv:'+v)||sessionStorage.getItem('kv:'+v)}catch(e){return 0}};
+  const go=v=>{try{localStorage.setItem('kv:'+v,'1');sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
+  /* Dec 19: the installed game opens from the saved copy (sw.js); a new build is downloaded whole in the background first, and only then
+     does the game switch to it (at the title screen at once, mid-game with the banner). With no service worker, as before. */
+  let asked='';
+  const ready=v=>{if(typeof mode!=='undefined'&&mode==='title')return go(v);banner(v)};
+  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.t==='kyupd-ok'&&d.v)ready(d.v);if(d.t==='kyupd-fail')asked=''});
   const chk=()=>{fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
     v=(v||'').trim();
     if(!v||v.length>40||v===window.KEWUN_BUILD)return;
-    let done=0;try{done=sessionStorage.getItem('kv:'+v)}catch(e){}
-    if(!done&&typeof mode!=='undefined'&&mode==='title')return go(v);
+    if(tried(v))return;
+    const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
+    const cn=navigator.connection;if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))return;   // a weak or data-saving connection: no big download now; the next launch or return to the app checks again
+    if(sw){if(asked!==v){asked=v;sw.postMessage({t:'kyupd',v})}return}
+    ready(v)}).catch(()=>{})};
+  const banner=v=>{
     if(shown)return;shown=1;
     const b=document.createElement('div');
     b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99;background:#18186af2;border:2px solid #e8d49a;color:#f4ecd8;border-radius:6px;padding:6px 12px;font:12px ui-monospace,Menlo,monospace;cursor:pointer;box-shadow:0 2px 10px #000';
     b.textContent='⟳ Nueva versión · toca aquí / New version · tap here';
     b.onclick=()=>go(v);
     document.body.appendChild(b);
-  }).catch(()=>{})};
+  };
   addEventListener('load',()=>setTimeout(chk,1200));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,400)});
 })();
