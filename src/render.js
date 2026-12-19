@@ -829,6 +829,15 @@ function renderBattle(){
           bo=e.crouchK>0?Math.round(e.crouchK*4):(GEMI.idl&&GEMI.idl[e.t])?0:(Math.sin(frame/32+i*1.7)>.2?1:0);
         c.drawImage(cvs,0,sR,W,H-sR,x0,yt+sR,W,H-sR);c.drawImage(cvs,0,0,W,sR,x0,yt+bo,W,sR)}
       else c.drawImage(cvs,-(cx+Math.ceil(cvs.width/2)),y+ly);c.restore()}c.globalAlpha=1;
+    if(e.addSt&&!e.dead&&!inDef&&e[e.addSt]){   /* Dec 18: an ordinary wekufü's state (ordStates) shows on its body: grey stone, a veil of fog, a slow grey dream */
+      const st=e.addSt,[tcv,tg]=mk(cvs.width,cvs.height);tg.drawImage(cvs,0,0);tg.globalCompositeOperation='source-atop';
+      if(st==='armor'){tg.fillStyle='rgba(112,94,72,.72)';tg.fillRect(0,0,cvs.width,cvs.height);tg.strokeStyle='rgba(60,52,44,.8)';tg.lineWidth=1;
+        for(let k=0;k<5;k++){const x0=(k*37%cvs.width),y0=(k*23%cvs.height);tg.beginPath();tg.moveTo(x0,y0);tg.lineTo(x0+5,y0+4);tg.lineTo(x0+3,y0+9);tg.stroke()}}
+      else if(st==='dreaming'){tg.fillStyle='rgba(120,110,225,'+(.42+.12*Math.sin(frame/18)).toFixed(2)+')';tg.fillRect(0,0,cvs.width,cvs.height)}
+      else{tg.fillStyle='rgba(200,210,215,.55)';tg.fillRect(0,0,cvs.width,cvs.height)}
+      c.save();c.scale(-1,1);if(st==='hidden')c.globalAlpha=.75;c.drawImage(tcv,-(cx+Math.ceil(cvs.width/2)),y+ly);c.restore();
+      if(st==='hidden')for(let k=0;k<6;k++){const ph=((frame*.5+k*41)%160)/160;ell(c,cx+Math.sin(frame/40+k*1.9)*sz*.45,y+((cvs.height*(.25+.12*k))%cvs.height)+6,12+k%3*4,6,'rgba(214,222,226,'+(.35*(1-Math.abs(ph-.5))).toFixed(2)+')')}
+      if(st==='dreaming'&&frame%60<40){c.fillStyle='rgba(225,220,255,.85)';c.font='bold 10px monospace';c.fillText('z~',cx+sz*.3,y+6-((frame%60)/8|0))}}
     if(e.sl>0){c.fillStyle='rgba(40,40,120,.25)';c.fillRect(cx-sz/2,y,sz,cvs.height)}
     if(!B.ngenA&&e.hit===13)B.heroA=16;
     if(!B.ngenA&&e.hit>6&&e.hit<=14){const sp=(14-e.hit)/8,cyS=y+cvs.height/2;

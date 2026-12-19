@@ -898,3 +898,5 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ (Dec 17) Damage now also from lef-, trana-, trafo-, wüñotreka- (each keeps its old effect) and the new root kutrantu- «enfermarse», with orders «kutrantunge!» / «kutrantumu!» / «kutrantumün!» and with -kil-. Kuku (not Liwen, who is not in Kewün) teaches it once the first ngen is awake: «Kutrantunge!». Please check kutrantu- as a transitive-looking order to a wekufü ("get sick!") is natural.
 
 - (Dec 17) Defeat screen, final fight: «Seguir desde esta forma» button now reads «Wiñoweichayan chew ñi lan mew» (Brandon's wording).
+
+- ⚠ (Dec 18, battle review) New battle names, all drafted by Claude, none checked: «Kiñe dungun» (one word: a single ★ command to all ends an easy fight, offered when the hero is 5+ levels above the land), «Epu dungun» (Newen, 3: two commands in one turn, once per fight), «Ka kiñe dungun: la segunda orden» (the prompt between the two), and Kuku's «Epu dungun!». Please check the names, and whether «Ka kiñe dungun» is natural for "one more word". Epu dungun chains two separate orders; it does not build V1-V2 compounds (those wait for your attested list).

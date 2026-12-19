@@ -53,6 +53,7 @@ function defeat(){
   const mw=missed.slice(0,6).map(w=>'<li>'+(w.q?'<span class="q">'+esc(w.q)+'</span> → ':'')+'<b>'+esc(GR(w.a))+'</b></li>').join('');
   el.innerHTML='<div class="gv"><div class="t1"></div><div class="t2">'+esc(goT('Te quedas sin fuerzas...','You have no strength left...'))+'</div>'+
     (missed.length?'<div class="ms"><div class="mh">'+esc(goT('Las respuestas que se te escaparon:','The answers that slipped away:'))+'</div><ul>'+mw+'</ul></div>':'')+
+    (B&&B.teleKO&&S.runes.includes('kil')&&S.roots.includes('küpa')?'<div class="ls">'+esc(goT('Consejo: cuando el jefe junta fuerza para lanzarse, «küpakilnge» lo frena ese turno.','Tip: when the boss gathers strength to lunge, «küpakilnge» stops it that turn.'))+'</div>':'')+
     (ease?'<div class="ls">'+esc(goT('Tu esfuerzo no se pierde: este wekufü tendrá '+(ease*10)+'% menos newen la próxima vez.','Your effort is not wasted: this wekufü will have '+(ease*10)+'% less newen next time.'))+'</div>':'')+(lost?'<div class="ls">'+esc(goT('Modo weichafe: pierdes ','Weichafe mode: you lose ')+numP(lost)+' ngülliw.')+'</div>':'')+
     '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
     (ngF?'<button class="opt" data-k="f"><span class="om">'+esc(GR('Wiñoweichayan chew ñi lan mew'))+'</span><span class="og">'+esc(goT('Seguir desde esta forma ('+ngF+' de 5)','Continue from this form ('+ngF+' of 5)'))+'</span></button>':'')+
@@ -65,7 +66,7 @@ function defeat(){
     S.curse=0;S.hp=maxHP();
     if(k==='f'&&args&&ngF){S.sp=SPMAX;B=null;mode='map';startBattle(args.p,args.o);active=null;dlg.style.display='none';menu.style.display='none';
       setTimeout(()=>say([N('Vuelves a enfrentarlo donde caíste.','You face it again where you fell.')],()=>ngoyStage(ngF)),300);return}
-    if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';startBattle(args.p,args.o);return}
+    if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';if(args.o&&!args.o.final&&!args.o.chain)args.o._retry=1;startBattle(args.p,args.o);return}
     const gm=MAPS[CUR].region==='nagche'?'chuchu':MAPS[CUR].region==='pewenche'?'laku':MAPS[CUR].region==='williche'?'cheche':'kuku';
     playSong('intro');mode='map';B=null;const sv=S.save;AU.name=null;
     say([N('Tu '+gm+' te encuentra y te lleva junto al kütral.','Your '+gm+' finds you and carries you back to the fire.')],()=>loadMap(sv.map,sv.x,sv.y))};
