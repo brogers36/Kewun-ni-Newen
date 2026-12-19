@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "id": "2026-12-19T01:35:12",
+   "es": "Santiago tiene más enemigos en la plaza, la calle y la población.",
+   "en": "Santiago has more enemies in the plaza, the street and the población.",
+   "pt": "Santiago tem mais inimigos na praça, na rua e na población."
+  },
+  {
+   "id": "2026-12-19T01:35:04",
+   "es": "Un comienzo guiado: el primer combate te muestra qué tocar, con flechas doradas para la misión principal y moradas para las opcionales.",
+   "en": "A guided start: the first fight shows you what to press, with gold arrows for the main quest and purple ones for optional quests.",
+   "pt": "Um começo guiado: o primeiro combate mostra o que tocar, com setas douradas para a missão principal e roxas para as opcionais."
+  },
+  {
+   "id": "2026-12-19T01:35:03",
+   "es": "Seis verbos hacen daño, cada uno con su efecto y su animación; Ka rupa repite la última orden y la velocidad del texto en combate se ajusta.",
+   "en": "Six verbs now do damage, each with its own effect and animation; Ka rupa repeats your last order, and battle text speed can be set.",
+   "pt": "Seis verbos causam dano, cada um com seu efeito e sua animação; Ka rupa repete a última ordem e a velocidade do texto no combate é ajustável."
+  },
+  {
    "id": "2026-12-01T23:31:24",
    "es": "Ahora el juego te avisa cuando hay novedades.",
    "en": "The game now tells you when there is something new.",
