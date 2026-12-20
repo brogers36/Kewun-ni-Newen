@@ -48,7 +48,8 @@ def squares(name):
     out=[]
     for x0,x1 in runs:
         ys=[y for y in range(h) if sum(px[x,y][3]>200 for x in range(x0,x1,3))>(x1-x0)/6]; y0,y1=ys[0],ys[-1]+1; m=4
-        out.append(im.crop((x0+m,y0+m,x1-m,y1-m)).convert('RGB'))
+        q=im.crop((x0+m,y0+m,x1-m,y1-m)).convert('RGB'); w2,h2=q.size; k=min(w2,h2)   # not quite square: keep the middle square (stretching would warp it)
+        out.append(q.crop(((w2-k)//2,(h2-k)//2,(w2-k)//2+k,(h2-k)//2+k)))
     return out
 # map heights (map pixels, one tile = 16): outcrops up to about a tile and a half, features about one tile
 HT={'c0':22,'c1':22,'i0':18,'i1':18}

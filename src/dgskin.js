@@ -83,14 +83,18 @@ function dgSuper(im){const [cv,c]=mk(192,192);c.imageSmoothingEnabled=false;for(
 /* ---------- the ground ---------- */
 const DGG={};
 function dgGround(wf){const sk=DGSKIN_OF(CUR);if(!sk)return null;const key=CUR+'|'+wf;if(DGG[key])return DGG[key];
-  const T3=dgSq(sk),fl=dgSuper(T3[0]),fc=dgSuper(T3[1]),tp=dgSuper(T3[2]),[cv,c]=mk(M.w*32,M.h*32);c.imageSmoothingEnabled=false;
+  const T3=dgSq(sk),LIFT={lafken:1.55,pewen:1.35,wil:1.2,nagche:1.25,puel:1,ngoy:1.1}[sk],
+    fl=(()=>{const f=dgSuper(T3[0]);if(!DGARTI.t[sk]||LIFT===1)return f;const [g,gx]=mk(192,192);gx.filter='brightness('+LIFT+') saturate(1.1)';gx.drawImage(f,0,0);return g})(),   // Gemini's floors are dark under the dungeon's own shade: lifted so the floor stands apart from the walls
+    tp=dgSuper(T3[2]),
+    fc=(()=>{const [f,fx]=mk(192,40);fx.imageSmoothingEnabled=false;const im=T3[1],n=im.naturalWidth||im.width,sc=n/96;   // the wall's face: the lower part of the square (its foot, where the barnacles, mussels and roots are), mirrored side to side
+      fx.drawImage(im,0,56*sc,n,40*sc,0,0,96,40);fx.save();fx.translate(192,0);fx.scale(-1,1);fx.drawImage(im,0,56*sc,n,40*sc,0,0,96,40);fx.restore();return f})(),[cv,c]=mk(M.w*32,M.h*32);c.imageSmoothingEnabled=false;
   const W=(x,y)=>y<0||x<0||y>=M.h||x>=M.w||M.rows[y][x]==='%',deep=(/\d$/.exec(CUR)||['1'])[0]-1;
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const X=x*32,Y=y*32,u=X%192,v=Y%192;
     if(!W(x,y)){if(M.rows[y][x]==='~'){c.drawImage(LAYERS[wf],x*16,y*16,16,16,X,Y,32,32)}else c.drawImage(fl,u,v,32,32,X,Y,32,32);
       if(W(x,y-1)){const g=c.createLinearGradient(0,Y,0,Y+12);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(X,Y,32,12)}
       continue}
-    c.drawImage(tp,u,v,32,32,X,Y,32,32);c.fillStyle='rgba(0,0,0,.6)';c.fillRect(X,Y,32,32);
-    if(!W(x,y+1)){c.drawImage(fc,u,4,32,22,X,Y+10,32,22);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(X,Y+9,32,2);c.fillRect(X,Y+30,32,2)}
+    c.drawImage(tp,u,v,32,32,X,Y,32,32);c.fillStyle='rgba(0,0,0,.68)';c.fillRect(X,Y,32,32);
+    if(!W(x,y+1)){c.drawImage(fc,u,0,32,40,X,Y+10,32,22);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(X,Y+9,32,2);c.fillRect(X,Y+30,32,2)}
     c.fillStyle='rgba(0,0,0,.55)';if(!W(x-1,y))c.fillRect(X,Y,2,W(x,y+1)?32:10);if(!W(x+1,y))c.fillRect(X+30,Y,2,W(x,y+1)?32:10);if(!W(x,y-1))c.fillRect(X,Y,32,2)}
   if(deep>0){c.fillStyle='rgba(0,0,0,'+(.06*deep)+')';c.fillRect(0,0,cv.width,cv.height)}   // each floor down a little darker
   return DGG[key]=cv}
