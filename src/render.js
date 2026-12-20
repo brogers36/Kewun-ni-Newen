@@ -791,6 +791,7 @@ function renderBattle(){
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
+    if(B.lfs>.5)bse-=Math.round(B.lfs);   // Dec 20: with the battle menu along the bottom, the wekufü stand further back too, above it
     const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun'||/^(wallipen|trawko|chadikura|yewen)$/.test(e.t));   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
     let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
@@ -1338,4 +1339,4 @@ function heroClear(hx0,hg0){const m=document.getElementById('menu'),cv=document.
         else ty=Math.max(84,Math.round(my-3))}}   // menu along the bottom: stand further back, above it
     B.hcl=[tx,ty]}
   else if(B.hcl){tx=B.hcl[0];ty=B.hcl[1]}
-  const o=B.hcs||(B.hcs=[hx0,hg0]);o[0]+=(tx-o[0])*.25;o[1]+=(ty-o[1])*.25;return [Math.round(o[0]),Math.round(o[1])]}
+  const o=B.hcs||(B.hcs=[hx0,hg0]);o[0]+=(tx-o[0])*.25;o[1]+=(ty-o[1])*.25;B.lfs=hg0-o[1];return [Math.round(o[0]),Math.round(o[1])]}
