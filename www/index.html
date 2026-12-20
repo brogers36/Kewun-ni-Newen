@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='924164f-202612200928'</script>
+<script>window.KEWUN_BUILD='06d7fe1-202612200946'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Kewün Newen"><meta name="application-name" content="Kewün Newen">
@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KEWUN_BUILD='924164f-202612200928';
+window.KEWUN_BUILD='06d7fe1-202612200946';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -153,9 +153,8 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (pointer:coarse){#ui{font-size:calc(7.4px*var(--s))}#qbox .qt{display:none}#qbox{top:24%;font-size:.9em}}
 @media (pointer:coarse) and (max-height:460px){#title{font-size:.82em;gap:.35em;justify-content:safe center;overflow-y:auto}}   /* Dec 17 (evaluation): on a short landscape phone the bigger text pushed the logo off the top */
 @media (pointer:coarse) and (max-height:460px) and (min-width:700px){#menu{max-height:60%}#menu .list:not(.one){grid-template-columns:1fr 1fr 1fr}
-  body.inbat:not(.lkb) #menu{left:53%;right:2%;top:23%;bottom:3%;max-height:none}body.inbat:not(.lkb) #menu .list:not(.one){grid-template-columns:1fr 1fr}
-  #title .copy{position:static;margin-top:.4em}}   /* in a fight the menu sits on the right under the HUD, over the hero, so the wekufü and their names stay visible; the © line flows under the help box (Dec 17 QA) */
-@media (pointer:fine) and (min-aspect-ratio:3/2){body.inbat:not(.lkb) #menu{left:55%;right:1.5%;top:20%;bottom:3%;max-height:none}body.inbat:not(.lkb) #menu .list:not(.one){grid-template-columns:1fr 1fr}}   /* Dec 20: on a wide screen too the battle menu stands on the right, so the ground, the wekufü and the hero (who steps left of it) stay in view */
+  body.inbat:not(.lkb) #menu{max-height:44%}   /* Dec 20: a lower battle menu, so the hero and the wekufü stay in view above it */
+  #title .copy{position:static;margin-top:.4em}}   /* the © line flows under the help box (Dec 17 QA). Dec 20 (Brandon): the battle menu is back along the bottom of the screen; the right-side layout of Dec 17 is gone */
 #qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
 #qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
 #qbox .qt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8d2f0;min-width:0}
@@ -9545,6 +9544,7 @@ function renderBattle(){
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
+    if(B.lfs>.5)bse-=Math.round(B.lfs);   // Dec 20: with the battle menu along the bottom, the wekufü stand further back too, above it
     const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun'||/^(wallipen|trawko|chadikura|yewen)$/.test(e.t));   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
     let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
@@ -10092,7 +10092,7 @@ function heroClear(hx0,hg0){const m=document.getElementById('menu'),cv=document.
         else ty=Math.max(84,Math.round(my-3))}}   // menu along the bottom: stand further back, above it
     B.hcl=[tx,ty]}
   else if(B.hcl){tx=B.hcl[0];ty=B.hcl[1]}
-  const o=B.hcs||(B.hcs=[hx0,hg0]);o[0]+=(tx-o[0])*.25;o[1]+=(ty-o[1])*.25;return [Math.round(o[0]),Math.round(o[1])]}
+  const o=B.hcs||(B.hcs=[hx0,hg0]);o[0]+=(tx-o[0])*.25;o[1]+=(ty-o[1])*.25;B.lfs=hg0-o[1];return [Math.round(o[0]),Math.round(o[1])]}
 
 /* ============================================================
    DEFEAT ANIMATIONS of the Santiago wardens and the Yewen
