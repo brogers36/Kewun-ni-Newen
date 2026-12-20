@@ -66,7 +66,7 @@ function tryMove(d){
   P.ox=P.x;P.oy=P.y;P.x=nx;P.y=ny;P.t=0;P.moving=true;P.spd=S.pw.speed>0?.22:.125;
 }
 function pushBlock(bx,by,dx,dy){
-  const tx=bx+dx,ty=by+dy;if(!inB(tx,ty)||entAt(tx,ty))return;const t=grid[ty][tx];
+  const tx=bx+dx,ty=by+dy;if(!inB(tx,ty)||entAt(tx,ty)||(M.solid&&M.solid.has(tx+','+ty)))return;const t=grid[ty][tx];
   if(!(t===M.floor||t==='O'))return;
   grid[by][bx]=M.floor;grid[ty][tx]=t==='O'?'Q':'B';sfx('drag');
   if(t==='O'){sfx('door');let left=0;for(const r of grid)for(const ch of r)if(ch==='O')left++;

@@ -4,7 +4,7 @@
 """
 import os,sys,subprocess,time
 ROOT=os.path.dirname(os.path.abspath(__file__))
-ORDER=['core1','audio','ui','spot','state','desglose','spr','spr2','paintbg','retro','urban','polish','maprows','maps','mapstate','weather','maplogic','cutlogic','scripts','pause','learn','waria','battle','ngoyun','kompa','arena','atlas','wardart','render','defeat','cutart','gemanim','qsdata','lkart','lkforms','gemini','defseq','dog','fdungeon','ngwall','quintreman','walkdata','walkcyc','animdata','animwalk','chaway','epuart','epulay','epuspear','epewart','epewscene','practica','nemulwe','variantes','sonidos','kontra','touchup','owart','sitart','landart','hd','stgoart','stgo2x','vfxart','kch','hub','lankewun','finart','finale','gameover','quest','fxart','boot','padnav']
+ORDER=['core1','audio','ui','spot','state','desglose','spr','spr2','paintbg','retro','urban','polish','maprows','maps','mapstate','weather','maplogic','cutlogic','scripts','pause','learn','waria','battle','ngoyun','kompa','arena','atlas','wardart','render','defeat','cutart','gemanim','qsdata','lkart','lkforms','gemini','defseq','dog','fdungeon','ngwall','quintreman','walkdata','walkcyc','animdata','animwalk','chaway','epuart','epulay','epuspear','epewart','epewscene','practica','nemulwe','variantes','sonidos','kontra','touchup','owart','sitart','landart','hd','dgdecor','dgart','dgskin','stgoart','stgo2x','vfxart','kch','hub','lankewun','finart','finale','gameover','quest','fxart','boot','padnav']
 MASTER='--master' in sys.argv
 HD_MASTER_ONLY={'owart','sitart','landart','stgoart'}   # Dec 16: the 2x art rides in the master copy only until Brandon approves it
 # (Dec 16: approved for the player copy too; the filter is off)
