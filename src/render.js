@@ -149,6 +149,7 @@ function renderMap(){
     if(X>-T&&X<LW&&Y>VY-T&&Y<VY+VH)c.drawImage(sbtCanvas(Math.floor(frame/14)%2),X,Y)}
   if(M.deco)M.deco(c,cx,cy);   // per-map painted scenery (Lan Kewün's island peaks)
   if(M.arena){R(c,T-cx,VY+T-cy,(M.w-2)*T,(M.h-2)*T,'rgba(46,0,8,.3)');if(arenaOpen())drawArenaRing(c,M.arena.x*T-cx+8*(M.arena.w||1),M.arena.y*T-cy+VY+9)}
+  if(typeof dgOpenChests==='function')dgOpenChests(c,cx,cy,VY);   // opened chests stay, open (src/dgskin.js)
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=grid[y][x];if(!DYN.has(ch))continue;
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
     if((ch==='N'||ch==='J')&&M.pz){const kk=x+','+y,t=M.pz.tiles[kk];if(t){const lit=PZ.lit.has(kk);ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');
@@ -161,7 +162,8 @@ function renderMap(){
     if(ch==='Ł'){const id=M.tablets&&M.tablets[x+','+y],lit=id&&S.flags['tab_'+id];drawTablet(c,X,Y,lit);if(lit)glows.push([X+8,Y-2]);continue}
     if(ch==='@'){drawPortal(c,X+8,Y+9);continue}
     if(BOB.has(ch)){const b=Math.round(Math.sin(frame/10+x)*1.5);ell(c,X+8,Y+14,4,1.5,'rgba(0,0,0,.25)');c.drawImage(dynCanvas(ch,0),X,Y-3+b);if(frame%40<6)R(c,X+13,Y+1+b,1,1,'#ffffff')}
-    else if('KLEG'.includes(ch)&&typeof dgDoor==='function'&&dgDoor(c,ch,X,Y)){}   // Dec 20: a dungeon's own doors and grates, when drawn (src/dgskin.js)
+    else if('KLEG'.includes(ch)&&typeof dgDoor==='function'&&dgDoor(c,ch,X,Y)){}
+    else if(ch==='C'&&typeof dgChest==='function'&&dgChest(c,X,Y,x,y)){}   // Dec 20: a dungeon's own doors and grates, when drawn (src/dgskin.js)
     else{if('CIK'.includes(ch))ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');c.drawImage(dynCanvas(ch,anim?f4:0),X,Y)}
     if(ch==='F')glows.push([X+8,Y+8])}
   const list=[];

@@ -144,3 +144,14 @@ function dgApply(){const L=typeof DGDECOR!=='undefined'&&DGDECOR[CUR];if(!L||!DG
    Drawn standing in their tile with the top reaching up into the wall above; until they come, the game's own small doors. */
 function dgDoor(c,ch,X,Y){const sk=DGSKIN_OF(CUR);if(!sk)return false;const g=DGARTI.o[sk+'_door'+ch];if(!g)return false;
   c.drawImage(g.im,Math.round(X+8-g.w/2),Math.round(Y+16-g.h),g.w,g.h);return true}
+/* Dec 20: treasure chests in each dungeon's own make, and outside the dungeons the plain one (Gemini: chests_*.png -> DGART.o:
+   chest_<skin>_c / chest_<skin>_o, skin 'main' outside, 'lock' for the chest behind the wind). Once drawn, an opened chest stays
+   where it was, open and empty (still solid: no chest was ever a way through), instead of vanishing. */
+function dgChestKey(){return DGSKIN_OF(CUR)||'main'}
+function dgChest(c,X,Y,x,y){const k=dgChestKey(),lock=M.chests&&M.chests[x+','+y]==='locked'&&DGARTI.o.chest_lock_c,g=lock?DGARTI.o.chest_lock_c:DGARTI.o['chest_'+k+'_c'];if(!g)return false;
+  ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');c.drawImage(g.im,Math.round(X+8-g.w/2),Math.round(Y+16-g.h),g.w,g.h);return true}
+function dgOpenChests(c,cx,cy,VY){if(!M||!S||!M.rows)return;const k=dgChestKey();
+  for(let y=0;y<M.h;y++){const r=M.rows[y];if(r.indexOf('C')<0)continue;for(let x=0;x<M.w;x++){if(r[x]!=='C'||grid[y][x]==='C'||!S.flags['t:'+CUR+':'+x+','+y])continue;
+    const lock=M.chests&&M.chests[x+','+y]==='locked',g=(lock&&DGARTI.o.chest_lock_o)||DGARTI.o['chest_'+k+'_o'];if(!g)continue;
+    M.solid=M.solid||new Set();M.solid.add(x+','+y);const X=x*16-cx,Y=y*16-cy+VY;if(X<-32||Y<-40||X>LW+32||Y>LH+40)continue;
+    ell(c,X+8,Y+15,7,2,'rgba(0,0,0,.28)');c.drawImage(g.im,Math.round(X+8-g.w/2),Math.round(Y+16-g.h),g.w,g.h)}}}
