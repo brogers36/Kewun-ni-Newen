@@ -885,22 +885,23 @@ function renderBattle(){
   if(!B.ngenA){
     const lkS=typeof lkBattle==='function'&&lkBattle(),hsc=lkS?1.15:2,hb=0;   // feet stay planted (no idle bob); smaller against Lan Kewün's tower
     let hx=lkS?(typeof lkPhase4==='function'&&lkPhase4()?LK_HX4:LK_HXT):(window.FILM_HX?LW-FILM_HX:LW-52),hfr=0;   /* Dec 9: against Langümkewünfe the hero steps back */const hg=lkS?200:138;   // against the tower the hero stands small, in front of it, left of the menu
+    let hg2=hg;if(!lkS&&!window.FILM_HX){const o=heroClear(hx,hg);hx=o[0];hg2=o[1]}   // Dec 20: the hero steps out from under the battle menu
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
-    if(B.red===10){B.hurtT=26;battleDust(hx+22,hg,7,1)}
+    if(B.red===10){B.hurtT=26;battleDust(hx+22,hg2,7,1)}
     if(B.hurtT>0){B.hurtT--;const k=(26-B.hurtT)/26;hx+=Math.round((k<.2?k/.2:1-(k-.2)/.8)*7)}   // knocked back a step, then recovers; feet stay on the ground
     {
       const hcv=ctCharSpriteBig(heroLook(),'left',hfr);
-      const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;
-      ell(c,hx+hw/2,hg,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,hg,hw*.3,2,'rgba(0,0,14,.25)');
+      const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;B.hw=hw;
+      ell(c,hx+hw/2,hg2,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,hg2,hw*.3,2,'rgba(0,0,14,.25)');
       c.save();
-      c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(hg+hb-hh),hw,hh);
-      c.restore();
-      if(typeof sandFeet==='function')sandFeet(c,hx+hw/2,hg,hw);
+      c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(hg2+hb-hh),hw,hh);
+      c.restore();B.hxy=[hx+hw/2,hg2-hh/2];
+      if(typeof sandFeet==='function')sandFeet(c,hx+hw/2,hg2,hw);
       if(B.heroA>10){c.save();c.globalCompositeOperation='lighter';
         c.strokeStyle='rgba(255,250,210,'+((B.heroA-10)/6*.8).toFixed(2)+')';c.lineWidth=2;
-        c.beginPath();c.arc(hx-4,hg-6+hb,10,Math.PI-0.9,Math.PI+1.2);c.stroke();c.restore()}
+        c.beginPath();c.arc(hx-4,hg2-6+hb,10,Math.PI-0.9,Math.PI+1.2);c.stroke();c.restore()}
     }
   }
   if(!(PBGI[B.area.replace('fog:','')]&&paintedBG(B.area.replace('fog:','')))){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
@@ -1325,3 +1326,16 @@ function ngamThread(c,cx,y,cvs){let q=NGT[cvs.width+'x'+cvs.height];
   // where it leaves the body: a knot of silk
   ell(c,sx,sy+1,3,2,'rgba(40,36,44,.9)');ell(c,sx-1,sy,1.4,1,'rgba(160,156,170,.7)');
   c.restore()}
+
+/* Dec 20 (Brandon: "the battle options now cover the player completely"): where the hero can stand so the battle menu doesn't hide
+   them. The menu's box is measured on screen; if it sits on the right (phones, wide screens) the hero steps left of it, if it sits
+   along the bottom the hero stands further back (higher). The spot is kept while the menu is closed, and the hero walks there. */
+function heroClear(hx0,hg0){const m=document.getElementById('menu'),cv=document.getElementById('cv');let tx=hx0,ty=hg0;
+  if(m&&cv&&m.style.display!=='none'&&getComputedStyle(m).display!=='none'){const r=cv.getBoundingClientRect(),q=m.getBoundingClientRect(),k=r.width/LW;
+    if(k>0&&q.width>0){const mx=(q.left-r.left)/k,my=(q.top-r.top)/k,mb=(q.bottom-r.top)/k,hw=(B.hw||40)+6,hh=46;
+      if(mx<hx0+hw&&my<hg0&&mb>hg0-hh){
+        if(mx>LW*.35&&my<hg0-hh*.5)tx=Math.max(Math.round(LW*.4),Math.round(mx-hw-4));   // menu on the right: step to its left
+        else ty=Math.max(84,Math.round(my-3))}}   // menu along the bottom: stand further back, above it
+    B.hcl=[tx,ty]}
+  else if(B.hcl){tx=B.hcl[0];ty=B.hcl[1]}
+  const o=B.hcs||(B.hcs=[hx0,hg0]);o[0]+=(tx-o[0])*.25;o[1]+=(ty-o[1])*.25;return [Math.round(o[0]),Math.round(o[1])]}

@@ -155,6 +155,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (pointer:coarse) and (max-height:460px) and (min-width:700px){#menu{max-height:60%}#menu .list:not(.one){grid-template-columns:1fr 1fr 1fr}
   body.inbat:not(.lkb) #menu{left:53%;right:2%;top:23%;bottom:3%;max-height:none}body.inbat:not(.lkb) #menu .list:not(.one){grid-template-columns:1fr 1fr}
   #title .copy{position:static;margin-top:.4em}}   /* in a fight the menu sits on the right under the HUD, over the hero, so the wekufü and their names stay visible; the © line flows under the help box (Dec 17 QA) */
+@media (pointer:fine) and (min-aspect-ratio:3/2){body.inbat:not(.lkb) #menu{left:55%;right:1.5%;top:20%;bottom:3%;max-height:none}body.inbat:not(.lkb) #menu .list:not(.one){grid-template-columns:1fr 1fr}}   /* Dec 20: on a wide screen too the battle menu stands on the right, so the ground, the wekufü and the hero (who steps left of it) stay in view */
 #qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
 #qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
 #qbox .qt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8d2f0;min-width:0}

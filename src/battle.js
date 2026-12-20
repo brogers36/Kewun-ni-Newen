@@ -1157,7 +1157,7 @@ function drawVerbFx(c){drawSickIcons(c);const V=B&&B.vfx;if(!V)return;V.t++;cons
     c.globalAlpha=a0;return}
   const al=q<.15?q/.15:1-Math.max(0,(q-.6)/.4);c.save();
   const ring=(x,y,R,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(x,y,R,0,6.28);c.stroke()};
-  const hx=Math.round(LW*.86),hy=Math.round(LH*.56);   // where the hero speaks from (the hero stands on the right)
+  const hx=B&&B.hxy?Math.round(B.hxy[0]):Math.round(LW*.86),hy=B&&B.hxy?Math.round(B.hxy[1]):Math.round(LH*.56);   // where the hero speaks from (where the hero stands now: Dec 20)
   /* the blow of the damaging orders (Dec 17): a white star that lands at q≈.3, with sparks flying off */
   const hit=(x,y,col)=>{const u=(q-.22)/.25;if(u<0||u>1)return;const s=5+u*16;c.globalAlpha=Math.max(0,al*(1-u));c.fillStyle='#ffffff';c.beginPath();
     for(let k=0;k<16;k++){const a=k*Math.PI/8+.2,R=k%2?s*.4:s;c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}c.closePath();c.fill();ring(x,y,s*1.3,col,2);
