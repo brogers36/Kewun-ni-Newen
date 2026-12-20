@@ -78,7 +78,14 @@ for sk in SKINS:
 CH={'chests_main':['main_c','main_o','lock_c','lock_o'],'chests_a':['lafken_c','lafken_o','nagche_c','nagche_o'],'chests_b':['pewen_c','pewen_o','wil_c','wil_o'],'chests_c':['puel_c','puel_o','ngoy_c','ngoy_o']}
 for sheet,keys in CH.items():
     if not os.path.exists(os.path.join(SRC,sheet+'.png')): continue
-    cs=cells(sheet,4); sc=2*14/max(c.width for c in cs)   # the widest is a little less than a tile (14 map px); all at one scale, so open lids stand taller
+    cs=cells(sheet,4); sc=2*14/max(c.width for c in cs)
+    if sheet!='chests_c':   # the sheets came as JPEG: purple left from the magenta around the dark wood goes back to grey-brown
+        for c in cs:
+            px=c.load()
+            for y in range(c.height):
+                for x in range(c.width):
+                    r,g,b,a=px[x,y]
+                    if a and r-g>22 and b-g>22: v=(r+g+b)//3; px[x,y]=(v,max(g,v-6),max(g,v-12),a)   # the widest is a little less than a tile (14 map px); all at one scale, so open lids stand taller
     for c,k in zip(cs,keys):
         r=crisp(c.resize((max(2,round(c.width*sc)),max(2,round(c.height*sc))),Image.LANCZOS)); out['o']['chest_'+k]=[uri(r),round(r.width/2,1),round(r.height/2,1)]
     print('chests',sheet)
