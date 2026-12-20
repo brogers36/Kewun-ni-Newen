@@ -2,6 +2,7 @@
 docs/Kewun_Dungeons_Gemini.docx:
   dg_<skin>.png      four objects side by side, in equal shares of the width: two outcrops (c0, c1), two features (i0, i1)
   dgtile_<skin>.png  three seamless squares: floor, wall face, wall top
+  dgdoor_<skin>.png  four doors side by side: konew riddle door (K), locked door (L), carved stone door (E), iron grate (G)
   skins: lafken nagche pewen wil puel ngoy. Magenta background, or green for the skins listed in GREEN (the prompt says which).
 A sheet that has not come yet is skipped: the game keeps painting that one itself.
 Usage: python3 -I tools/dg_art.py"""
@@ -10,7 +11,7 @@ from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 SRC=os.path.join(ROOT,'art','dungeons'); OUT=os.path.join(ROOT,'src','dgart.js')
 SKINS=['lafken','nagche','pewen','wil','puel','ngoy']
-GREEN={'dg_ngoy','dgtile_ngoy'}   # the violet cave of forgetting: keyed on green, not magenta
+GREEN={'dg_ngoy','dgtile_ngoy','dgdoor_ngoy'}   # the violet cave of forgetting: keyed on green, not magenta
 def key(im,green):
     im=im.convert('RGBA'); px=im.load(); w,h=im.size
     for y in range(h):
@@ -62,6 +63,12 @@ for sk in SKINS:
             r=crisp(c.resize((max(2,round(c.width*sc)),max(2,round(c.height*sc))),Image.LANCZOS))
             out['o'][sk+'_'+k]=[uri(r),round(r.width/2,1),round(r.height/2,1)]
         print('objects',sk)
+    f=os.path.join(SRC,'dgdoor_'+sk+'.png')
+    if os.path.exists(f):
+        for c,k in zip(cells('dgdoor_'+sk,4),'KLEG'):   # each fills its tile from side to side (16 map px = 32 at 2x)
+            sc=32/c.width; r=crisp(c.resize((32,max(2,round(c.height*sc))),Image.LANCZOS))
+            out['o'][sk+'_door'+k]=[uri(r),16,round(r.height/2,1)]
+        print('doors',sk)
     f=os.path.join(SRC,'dgtile_'+sk+'.png')
     if os.path.exists(f):
         sq=squares('dgtile_'+sk); assert len(sq)==3,(sk,len(sq))

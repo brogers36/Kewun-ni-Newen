@@ -139,3 +139,8 @@ function dgApply(){const L=typeof DGDECOR!=='undefined'&&DGDECOR[CUR];if(!L||!DG
     const cv=dgObj(sk,kind,v);if(cv._flat)PROPS.push({y:y-.4,cvs:cv,dx:x*16-2,dy:y*16-6,sh:[x*16+8,y*16+14,1,1]});
     else PROPS.push({y:y+.9,cvs:cv,dx:x*16-2,dy:y*16+16-22,sh:[x*16+8,y*16+14,8,2]})}
   return r}}
+/* the doors and the grate in each dungeon's own make (Gemini: dgdoor_<skin>.png -> DGART.o[skin+'_door'+K|L|E|G]):
+   K the konew's riddle door, L the locked door, E the carved stone door a puzzle opens, G the iron grate the plates lift.
+   Drawn standing in their tile with the top reaching up into the wall above; until they come, the game's own small doors. */
+function dgDoor(c,ch,X,Y){const sk=DGSKIN_OF(CUR);if(!sk)return false;const g=DGARTI.o[sk+'_door'+ch];if(!g)return false;
+  c.drawImage(g.im,Math.round(X+8-g.w/2),Math.round(Y+16-g.h),g.w,g.h);return true}
