@@ -153,7 +153,6 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 @media (pointer:coarse){#ui{font-size:calc(7.4px*var(--s))}#qbox .qt{display:none}#qbox{top:24%;font-size:.9em}}
 @media (pointer:coarse) and (max-height:460px){#title{font-size:.82em;gap:.35em;justify-content:safe center;overflow-y:auto}}   /* Dec 17 (evaluation): on a short landscape phone the bigger text pushed the logo off the top */
 @media (pointer:coarse) and (max-height:460px) and (min-width:700px){#menu{max-height:60%}#menu .list:not(.one){grid-template-columns:1fr 1fr 1fr}
-  body.inbat:not(.lkb) #menu{max-height:44%}   /* Dec 20: a lower battle menu, so the hero and the wekufü stay in view above it */
   #title .copy{position:static;margin-top:.4em}}   /* the © line flows under the help box (Dec 17 QA). Dec 20 (Brandon): the battle menu is back along the bottom of the screen; the right-side layout of Dec 17 is gone */
 #qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
 #qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
@@ -254,6 +253,8 @@ body.lkb #menu,body.lkb #dlg{left:49%;right:2%}body.lkb4 #menu,body.lkb4 #dlg{le
 @keyframes spotp{from{box-shadow:0 0 6px 1px rgba(255,216,106,.55)}to{box-shadow:0 0 20px 5px rgba(255,216,106,1)}}
 @keyframes spoth{from{transform:translate(0,6px)}to{transform:translate(0,-2px)}}
 body.spoton #dlg{z-index:35}
+/* Dec 20 (Brandon): the battle menu is consolidated as in Kuyfi Mapu: low along the bottom, two columns, tight rows, each gloss on one line, so the hero and the wekufü stay in view */
+body.inbat:not(.lkb) #menu{max-height:38%}body.inbat:not(.lkb) #menu .list:not(.one){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.inbat:not(.lkb) #menu .list.one{grid-template-columns:minmax(0,1fr)}body.inbat:not(.lkb) #menu .opt{min-width:0;padding-top:.22em;padding-bottom:.22em}body.inbat:not(.lkb) #menu .p{margin-bottom:.2em}body.inbat:not(.lkb) #menu .bchips{margin-bottom:.25em}body.inbat:not(.lkb) #menu .opt .og{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92em}
 </style>
 </head>
 <body class="boot">
