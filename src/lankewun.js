@@ -149,9 +149,9 @@ MAPS.ngoyman.ents.push({id:'lkboat',kind:'npc',look:'kona',x:3,y:9,dir:'right',f
 function lkBoat(back){const en=S.gloss==='en';
   /* Dec 9 (Brandon): the boat's prompts in Mapudungun, with the gloss below (⚠ my Mapudungun, for review) */
   if(back)return choose({m:'Wiñotuaimi?',es:'¿Vuelves a la costa de Ngoyman mapu?',en:'Go back to the coast of Ngoyman mapu?'},
-    [{m:'Wiñotuan',g:en?'I will go back':'Volveré',v:1},{m:'Faw mülean',g:en?'I will stay here':'Me quedaré aquí',v:0}],v=>{if(v){sfx('door');loadMap('ngoyman',4,9)}},true);
+    [{m:'Wiñotuan',g:en?'I will go back':'Volveré',v:1},{m:'Mülekayan faw',g:en?'I will stay here':'Me quedaré aquí',v:0}],v=>{if(v){sfx('door');loadMap('ngoyman',4,9)}},true);
   const n=lkLofsDone();
-  if(S.flags.lk_won)return say([L('Wampofe','Ñami Lan Kewün. Kura müten müley faw.','Desapareció Lan Kewün. Allá solo quedan piedras.','Lan Kewün is gone. Only stones remain over there.')],()=>lkGo());
+  if(S.flags.lk_won)return say([L('Wampofe','Ñami Lan Kewün. Kura müten müley faw.','Desapareció Lan Kewün. Aquí solo quedan piedras.','Lan Kewün is gone. Only stones remain here.')],()=>lkGo());
   if(n<5)return say([N('Un wampo amarrado a la orilla. Desde aquí se ve la torre, al otro lado del agua.','A wampo moored at the shore. From here you can see the tower, across the water.'),
     L('Wampofe','Petu no. Müley mi kelluntukuael kom lof mew ('+n+'/5).','Todavía no. Tienes que ayudar en todos los lof ('+n+'/5).','Not yet. You have to help in every lof ('+n+'/5).')]);
   lkGo();

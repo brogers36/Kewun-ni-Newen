@@ -351,7 +351,7 @@ const STONES={
         {q:L('Kura','Ngillaka- («comprar y vender») + -fe: ___','La persona que vende.','The person who sells.'),o:['ngillakafe','ngillakan','ngillakawe'],a:'ngillakafe'},
         {q:L('Kura','Trutruka + -tu- + -fe: ___','La persona que toca la trutruka.','The person who plays the trutruka.'),o:['trutrukawe','trutrukan','trutrukatufe'],a:'trutrukatufe'}],hq:{q:L('Kura','Küdaw + -fe: ___','La persona que trabaja.','The person who works.'),o:['küdawün','küdawfe','küdawwe'],a:'küdawfe'}},
   fu:{intro:[L('Kura','Mari mari! Kimimi -fu-?','¡Hola! ¿Conoces -fu-?','Hello! Do you know -fu-?'),
-    N('-fu- habla de lo que era antes y ya no es: kümelen «estoy bien» → kümelefun «estaba bien». Tu chillka lo explica en «Kuyfi · -fu-».','-fu- talks about what used to be: kümelen «I am well» → kümelefun «I was well». Your chillka explains it under «Kuyfi · -fu-».')],
+    N('-fu- habla de lo que era o pasaba antes: kümelen «estoy bien» → kümelefun «estaba bien». Tu chillka lo explica en «Kuyfi · -fu-».','-fu- talks about what used to be: kümelen «I am well» → kümelefun «I was well». Your chillka explains it under «Kuyfi · -fu-».')],
     qs:[{q:L('Kura','Kuyfi iñche pichiche ___','Antes yo era niño.'+rh('nge'),'Long ago I was a child.'+rh('nge')),o:['ngen','ngefun','ngefuy'],a:'ngefun'},
         {q:L('Kura','Fey ___','Ella sabía.'+rh('kim'),'She used to know.'+rh('kim')),o:['kimfuy','kimi','kimfun'],a:'kimfuy'},
         {q:L('Kura','Iñchiñ lof mew ___','Nosotros vivíamos en el lof.'+rh('müle'),'We used to live in the lof.'+rh('müle')),o:['müleiñ','mülefuy','mülefuiñ'],a:'mülefuiñ'}],hq:{q:L('Kura','Eymi ___','Tú sabías.'+rh('kim'),'You used to know.'+rh('kim')),o:['kimfun','kimimi','kimfuimi'],a:'kimfuimi'}},
@@ -1081,7 +1081,7 @@ function pLonkoTalk(){
 function pNutramTalk(){
   say([L('Nütramkafe','Mari mari, '+addr(true)+'. Nütramkayaiñ?','Hola. ¿Conversamos?','Hello. Shall we talk?'),
     L('Nütramkafe','Kuyfi, degiñ mew mülefuy kiñe Cherufe.','Hace mucho tiempo, en el volcán había un Cherufe.','Long ago, in the volcano, there was a Cherufe.'),
-    L('Nütramkafe','Kütralngefuy nga ta ka kürangefuy tati.','Era de fuego y era de piedra.','It was made of fire and stone.'),
+    L('Nütramkafe','Kütralngefuy nga ta ka kurangefuy tati.','Era de fuego y era de piedra.','It was made of fire and stone.'),
     L('Nütramkafe','Pu che llükakefuy.','La gente le tenía miedo.','People used to fear it.'),
     N('Dicen que los golpes rebotan en su piedra, y que su fuego quema a quien lo toca. Pero la piedra se quiebra, y el fuego se apaga con el frío.','They say blows bounce off its stone, and its fire burns whoever touches it. But stone cracks, and fire goes out in the cold.')]);
 }
@@ -1481,7 +1481,7 @@ function chChildTalk(){
   if(S.flags.ch_pearl){S.flags.ch2=1;persist();sfx('lvl');
     return gainPiwke([L('Pichi chumpall','Ñi lüq kura! Chaltu may, chaltu may!','¡Mi perla! ¡Gracias, gracias!','My pearl! Thank you, thank you!'),
       N('El pequeño chumpall abraza su perla y da tres volteretas en el agua. De la alegría, suelta algo rojo que llevaba guardado...','The little chumpall hugs his pearl and turns three somersaults in the water. In his joy, he lets go of something red he had been keeping...')]);}
-  if(S.flags.ch2q)return say([L('Pichi chumpall','Llufü mapu mew ñami... kuyum mew.','Se perdió en la fosa... en la arena.','It was lost in the trench... in the sand.'),
+  if(S.flags.ch2q)return say([L('Pichi chumpall','Llufü mapu mew ñami... kuyüm mew.','Se perdió en la fosa... en la arena.','It was lost in the trench... in the sand.'),
     N('«Donde la arena está blanda, entre los dos abismos. Escarba y la encontrarás.»','"Where the sand is soft, between the two chasms. Dig and you will find it."')]);
   S.flags.ch2q=1;persist();
   say([L('Pichi chumpall','Ngümaley... Ñi lüq kura ñami.','(Está llorando.) Se me perdió mi lüq kura, mi piedra blanca.','(He is crying.) I lost my lüq kura, my white stone.'),
@@ -1506,7 +1506,7 @@ function chSingerTalk(){
 }
 function chQueenTalk(){
   const en=S.gloss==='en';
-  if(S.flags.chboss)return say([L('Ñidol chumpall','Taiñ lafken montülngerkey. Eymi iñchiñ rumel wenüyyeayiñ.','Nuestro mar se salvó. Tú y nosotros seremos amigos para siempre.','Our sea has been saved. You and we will be friends forever.'),
+  if(S.flags.chboss)return say([L('Ñidol chumpall','Taiñ lafken montülngerkey. Eymi iñchiñ rumel wenüyyeaiñ.','Nuestro mar se salvó. Tú y nosotros seremos amigos para siempre.','Our sea has been saved. You and we will be friends forever.'),
     N('Los chumpall nadan en círculos a tu alrededor, contentos. La lafkenkura brilla tibia en tu mano.','The chumpall swim circles around you, happy. The lafkenkura glows warm in your hand.')]);
   const ready=S.flags.ch1&&S.flags.ch2&&S.flags.ch3;
   const ls=[L('Ñidol chumpall','Mari mari, wenüy. Iñche ñidol chumpall ngen.','Hola. Yo guío a los chumpall.','Hello. I lead the chumpall.'),

@@ -251,7 +251,7 @@ const SPEAKERS={
    {q:L('Weche','Trawün mew ülkantuan. Küpayaimi?','Voy a cantar en el trawün. ¿Vas a venir?','I will sing at the gathering. Will you come?'),o:['May, küpayan.','May, küpay.','Küpa pingen.'],a:'May, küpayan.'}],
   end:[N('Se saca los audífonos. «Escribo canciones en mapudungun y las canto acá abajo, donde nadie me escucha. Pensé que a nadie le importaba.»','He takes off his headphones. "I write songs in Mapudungun and sing them down here, where nobody hears me. I thought nobody cared."')]}};
 function speakerTalk(n){const D=SPEAKERS[n];
-  if(S.flags['spk'+n])return say([L(D.who,'Trawün mew pewayiñ!','¡Nos vemos en el trawün!','See you at the gathering!')]);
+  if(S.flags['spk'+n])return say([L(D.who,'Trawün mew pewaiñ!','¡Nos vemos en el trawün!','See you at the gathering!')]);
   convo(D.items,()=>{S.flags['spk'+n]=1;swCheck();persist();sfx('lvl');
     const k=['spk1','spk2','spk3'].filter(f=>S.flags[f]).length;
     say(D.end.concat([L(D.who,'Trawüleaiñ!','¡Juntémonos!','Let us gather!'),N('Encontraste '+k+' de 3 hablantes.'+(k===3?' Algo se mueve en las cocheras, al final de la línea: algo que no quiere que se junten.':''),'You have found '+k+' of 3 speakers.'+(k===3?' Something stirs in the depot, at the end of the line: something that does not want them to meet.':''))]))},'hablantes del metro')}

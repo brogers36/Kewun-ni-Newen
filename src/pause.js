@@ -178,7 +178,7 @@ const BOOK={
   pers:{m:'Iñche, eymi, fey...',es:'Personas (presente)',en:'Persons (present)',lines:[
     N('Ejemplo con pe- ("ver"), que termina en vocal:','Example with pe- ("see"), which ends in a vowel:'),
     L('','iñche pen · eymi peimi · fey pey','yo veo · tú ves · él/ella ve','I see · you see · he/she sees'),
-    L('','iñchiu peyu · eymu peimu · feyengu peingu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
+    L('','iñchiw peyu · eymu peimu · feyengu peingu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
     L('','iñchiñ peiñ · eymün peimün · feyengün peingün','nosotros vemos · ustedes ven · ellos ven','we see · you all see · they see'),
     N('Si la raíz termina en consonante, se agrega -i- o -ü-. Ejemplo con kon- ("entrar"):','If the root ends in a consonant, -i- or -ü- is added. Example with kon- ("enter"):'),
     L('','iñche konün · eymi konimi · fey koni','yo entro · tú entras · él/ella entra','I enter · you enter · he/she enters'),
@@ -223,7 +223,7 @@ const BOOK={
     L('','pewü · walüng · rimü · pukem','primavera · verano · otoño · invierno','spring · summer · autumn · winter'),
     N('El año empieza a florecer en pewü; en rimü caen los ngülliw de los pewenes, y en pukem llega la nieve.','The year begins to bloom in pewü; in rimü the nuts fall from the pewen trees, and in pukem the snow arrives.')]},
   fu:{m:'Kuyfi · -fu-',es:'Lo que pasaba antes',en:'What used to happen',lines:[
-    N('En los relatos, -fu- marca algo que pasaba o que había antes, y que ya no es así.','In stories, -fu- marks something that happened or existed before, and is no longer so.'),
+    N('En los relatos, -fu- marca algo que pasaba o que había antes.','In stories, -fu- marks something that happened or existed before.'),
     L('','mülefuy · pefun · konfuy','había, estaba · vi, había visto · entró, había entrado','there was · I saw, had seen · he/she went in, had gone in'),
     N('Con -ke- se dice lo que se solía hacer: pekefun, «yo solía ver».','With -ke- you say what used to be done: pekefun, «I used to see».')]},
   neg:{m:'-la-',es:'Negación',en:'Negation',lines:[
