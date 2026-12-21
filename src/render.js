@@ -893,7 +893,7 @@ function renderBattle(){
     if(B.red===10){B.hurtT=26;battleDust(hx+22,hg2,7,1)}
     if(B.hurtT>0){B.hurtT--;const k=(26-B.hurtT)/26;hx+=Math.round((k<.2?k/.2:1-(k-.2)/.8)*7)}   // knocked back a step, then recovers; feet stay on the ground
     {
-      const hcv=ctCharSpriteBig(heroLook(),'left',hfr);
+      const hcv=typeof kwHbPad==='function'&&HDK===2?kwHbPad(ctCharSpriteBig(heroLook(),'left',hfr)):ctCharSpriteBig(heroLook(),'left',hfr);hx-=(hcv._padL||0)*hsc/2;   // Dec 21: padded so a wide 2x pose is not cut at the frame's edge (src/battle2x.js)
       const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;B.hw=hw;
       ell(c,hx+hw/2,hg2,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,hg2,hw*.3,2,'rgba(0,0,14,.25)');
       c.save();
@@ -1099,7 +1099,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];BUBR=[];
-  setHD(mode==='map'&&M&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY&&HD_ON()?2:1);   // the overworld at twice the resolution (src/hd.js)
+  setHD(((mode==='map'&&M&&HD_ON())||(mode==='battle'&&B))&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY?2:1);   // Dec 21: battles at 2x too (src/battle2x.js)   // the overworld at twice the resolution (src/hd.js)
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);

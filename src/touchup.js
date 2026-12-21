@@ -76,6 +76,7 @@ function sceneTint(src,key){if(!B||!src||!src.width)return src;const base=String
         if(r*.3+g*.59+b*.11<44){r=r*.62+tn.r*.11;g=g*.62+tn.g*.11;b=b*.62+tn.b*.11}}
       d[i]=r;d[i+1]=g;d[i+2]=b;if(!(A(x-1,y)>40&&A(x+1,y)>40&&A(x,y-1)>40&&A(x,y+1)>40))soft.push(i)}
     for(const i of soft)d[i+3]=Math.round(d[i+3]*.74);c.putImageData(id,0,0)}catch(e){return src}
+  if(src._hd2)cv._hd2=()=>{const h=src._hd2();return h?sceneTint(h,key+'@2'):null};   // Dec 21: the 2x battle picture gets the same tint (src/battle2x.js)
   return TINTC[k]=cv}
 (function(){const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const r=_ec.apply(this,arguments);
     return (mode==='battle'&&B&&ET[t]&&size===ET[t].bs)?sceneTint(r,'e'+t+'_'+fr):r};
