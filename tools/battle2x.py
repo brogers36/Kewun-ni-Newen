@@ -14,6 +14,11 @@ SRC = os.path.join(ROOT, 'art', 'battle2x'); OUT = os.path.join(ROOT, 'src', 'bt
 # creatures with purple, pink or magenta in them are drawn on flat green #00FF00 instead (the doc says which)
 GREEN = {'chonchon', 'piwichen', 'piwuchen', 'kalku', 'ngoyman1', 'ngoyman4', 'yewen', 'fillantu'}
 
+# Dec 21 (Brandon: "make sure all sprites are facing the right way in battle"): the battle draws every wekufü mirrored
+# (src/render.js, scale(-1,1)), so a sheet drawn facing left shows facing the hero. These two came out turned to the right
+# (they would turn away from the hero) and are mirrored when cut.
+FLIP = {'ayentufe', 'llufu1'}
+
 def key_out(im, green=False):
     im = im.convert('RGBA'); px = im.load(); w, h = im.size
     for y in range(h):
@@ -68,6 +73,7 @@ def main():
         if k not in H: print('skip (no such wekufü):', k); continue
         fr = cells(Image.open(os.path.join(SRC, f)), k in GREEN)
         if not fr: print('skip (no figures found):', k); continue
+        if k in FLIP: fr = [x.transpose(Image.FLIP_LEFT_RIGHT) for x in fr]
         h = H[k]; fr3 = (fr + [fr[-1]] * 3)[:3]
         # both poses at one scale (the breathing pose may be a little taller or shorter than the standing one)
         sc = h / fr[0].height
