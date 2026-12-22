@@ -346,8 +346,8 @@ w_lafken:{region:'williche',name:'Willi lafken',g:{es:'La costa del sur',en:'The
  ents:[{id:'wfishw',kind:'npc',look:'fisherw',fem:1,x:15,y:9,dir:'down',fixed:1,talk:()=>timeTalk(),bub:['Wiya, fachantü, wüle...']},
    {kind:'enemy',x:10,y:4,party:['kowek','kowek','kowek']},{kind:'enemy',x:20,y:8,party:['mawek','kowek']},{kind:'enemy',x:5,y:5,party:['mawek','mawek','mawek']}]},
 w_wapi:{region:'williche',name:'Wapi',
- pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche mülekelu',i:2}},
-  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche mülekelu (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche mülekelu (what lies beneath).'),
+ pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche lafken',i:2}},
+  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche lafken (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche lafken (what lies beneath).'),
   done:()=>wapiReveal(),reveal:{x:16,y:10,ch:'v'}},g:{es:'La isla del lago',en:'The island in the lake'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{up:{to:'w_lof',x:15,y:12}},chests:{'23,6':'piwke'},stones:{'20,4':'du'},digs:{'12,8':{}},dive:{'16,10':'chumpall'},
  ents:[{id:'kurfe',kind:'npc',look:'cook',fem:1,x:11,y:5,dir:'down',fixed:1,talk:()=>kurantuTalk(),bub:['Kurantu!','Mari mari!']},
@@ -629,7 +629,7 @@ MAPS.d1.signs['18,7']=[L('Kura','Kiñe wirintukungechi kura pi: «Kallfü, lig, 
 MAPS.wd1.signs['5,4']=[L('Kura','Kiñe wirintukungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla kütralwe.','Una piedra tallada en mapudungun: «Karü, chod, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Karü, chod, kurü». Three braziers wait for their fire.')];
 MAPS.g_wil.signs['8,4']=[L('Kura','Kiñe wirintukungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla kütralwe.','Una piedra tallada en mapudungun: «Kelü, lig, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kelü, lig, kurü». Three braziers wait for their fire.')];
 MAPS.p_pewen.pz.hint=N('Pista: en pukem cae la pire; en walüng quema el antü; pewü trae los rayen; en rimü se caen las hojas.','Hint: in pukem the pire falls; in walüng the antü burns; pewü brings the rayen; in rimü the leaves fall.');
-MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche mülekelu es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche mülekelu is what lies beneath everything.');
+MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche lafken es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche lafken is what lies beneath everything.');
 
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
    the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero

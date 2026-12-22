@@ -279,7 +279,7 @@ function konew(x,y,K){
 let PZ={n:0,lit:new Set()};
 function pzSolved(){return !!S.flags['pz:'+CUR]}
 function wapiReveal(){grid[10][16]='v';S.flags.wapiNpz=1;persist();
-  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche mülekelu... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche mülekelu... The lake trembles off the southern beach and the water begins to turn.'),
+  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche lafken... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche lafken... The lake trembles off the southern beach and the water begins to turn.'),
     N('Un remolino hondo se abre entre las olas, cantando bajito. ¡La entrada al Münche lafken, el mundo bajo el lago, apareció!','A deep whirlpool opens among the waves, softly singing. The entrance to Münche lafken, the world beneath the lake, has appeared!'),praise()])}
 function pzOpen(){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='E')grid[y][x]=M.floor}
 function pzTouch(tx,ty){
