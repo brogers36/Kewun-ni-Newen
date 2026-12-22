@@ -28,7 +28,12 @@ function en2x(t,fr,cv){if(typeof GEMI2==='undefined'||!GEMI2.en[t])return null;
   let src=fr>=10?(GEMI2.idl[t]&&GEMI2.idl[t][fr-10]):GEMI2.en[t];if(!src||!src.naturalWidth)return null;
   const w=Math.round(src.naturalWidth*k2),h=Math.round(src.naturalHeight*k2),[o,c]=mk(W,H);c.imageSmoothingEnabled=k2<.9;
   c.drawImage(src,Math.round((W-w)/2),H-h-(fr>=10?6:(fr?2:0)+6),w,h);return E2C[key]=o}
+/* Dec 21: a boss (drawn at 30, the final one at 72, Yewen at 34) or miniboss (22) waiting on the map: its standing
+   drawing (GEMI.mp / GEMI.mm, src/gemini.js) is the new one too, and in the 2x map frame it is drawn at twice the pixels */
+function mp2x(t,size,fr,cv){const src=size===22?GEMI2.mm[t]:GEMI2.mp[t];if(!src||!src.naturalWidth)return null;const key='M'+t+size+'_'+fr;if(E2C[key])return E2C[key];
+  const [o,c]=mk(cv.width*2,cv.height*2);c.imageSmoothingEnabled=false;c.drawImage(src,4,fr?2:4);return E2C[key]=o}
 {const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const cv=_ec.apply(this,arguments);
+  if(cv&&!cv._hd2&&typeof GEMI2!=='undefined'&&GEM_ON&&GEM_READY&&cv===ECACHE['GEMM'+t+size+'_'+fr]&&((size===22?GEMI2.mm:GEMI2.mp)||{})[t])cv._hd2=()=>mp2x(t,size,fr,cv);
   if(cv&&!cv._hd2&&typeof GEMI2!=='undefined'&&GEMI2.en[t]&&GEM_ON&&GEM_READY){
     const bs=(ET[t]&&ET[t].bs)||44,plain=cv===ECACHE['GEMI'+t+'_'+fr]||(t==='ngamlef'&&cv===ECACHE['GEMNG'+fr])||(size===bs&&cv===ECACHE['GEM'+t+size+'_'+fr]);
     if(plain)cv._hd2=()=>en2x(t,fr,cv)}
