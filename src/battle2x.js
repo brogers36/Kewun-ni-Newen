@@ -24,13 +24,13 @@
 const E2C={};
 function en2x(t,fr,cv){if(typeof GEMI2==='undefined'||!GEMI2.en[t])return null;
   const W=cv.width*2,H=cv.height*2,key=t+'_'+fr+'_'+cv.width+'x'+cv.height;if(E2C[key])return E2C[key];
-  const k2=(typeof GEM_SHRINK!=='undefined'&&GEM_SHRINK[t])||1;
+  const k2=t==='ngamlef'&&cv===ECACHE['GEMNG'+fr]?NGK:(typeof GEM_SHRINK!=='undefined'&&GEM_SHRINK[t])||1;   // Ngamleftripael is drawn at four fifths (src/gemini.js)
   let src=fr>=10?(GEMI2.idl[t]&&GEMI2.idl[t][fr-10]):GEMI2.en[t];if(!src||!src.naturalWidth)return null;
   const w=Math.round(src.naturalWidth*k2),h=Math.round(src.naturalHeight*k2),[o,c]=mk(W,H);c.imageSmoothingEnabled=k2<.9;
   c.drawImage(src,Math.round((W-w)/2),H-h-(fr>=10?6:(fr?2:0)+6),w,h);return E2C[key]=o}
 {const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const cv=_ec.apply(this,arguments);
   if(cv&&!cv._hd2&&typeof GEMI2!=='undefined'&&GEMI2.en[t]&&GEM_ON&&GEM_READY){
-    const bs=(ET[t]&&ET[t].bs)||44,plain=cv===ECACHE['GEMI'+t+'_'+fr]||(size===bs&&cv===ECACHE['GEM'+t+size+'_'+fr]);
+    const bs=(ET[t]&&ET[t].bs)||44,plain=cv===ECACHE['GEMI'+t+'_'+fr]||(t==='ngamlef'&&cv===ECACHE['GEMNG'+fr])||(size===bs&&cv===ECACHE['GEM'+t+size+'_'+fr]);
     if(plain)cv._hd2=()=>en2x(t,fr,cv)}
   return cv}}
 
