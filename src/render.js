@@ -224,7 +224,12 @@ function renderMap(){
         for(let k=0;k<4;k++){R(c,Math.round(cxp+Math.sin(frame/7+k*3)*cvs.width*.4),Math.round(cyp+Math.cos(frame/9+k*2)*cvs.height*.3),1,1,'rgba(14,18,8,.85)')}}
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
       {const hd=sz===16&&HDK>1&&typeof enemyCanvasHD==='function'&&!(typeof WALKD!=='undefined'&&WALKD[t]&&!ET[t].fly)?enemyCanvasHD(t,Math.floor(frame/10)%2):null;   // twice the detail, same place and size (src/hd.js)
-        if(hd)c.drawImage(hd,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2),cvs.width,cvs.height);else c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2))}c.globalAlpha=1;
+        /* Dec 21 (Brandon: "check how they face on the map"): a wekufü with no walk cycle turns to face the way it last stepped
+           (its drawing faces left; stepping right, it is mirrored). Walkers already turn (src/walkcyc.js) */
+        const mir=e.wd==='right'&&!(typeof WALKD!=='undefined'&&WALKD[t]&&!ET[t].fly&&(sz===16||sz===22)),ex=Math.round(sx+8-cvs.width/2),ey=Math.round(sy+16-cvs.height-fly+2);
+        if(mir){c.save();c.translate(2*ex+cvs.width,0);c.scale(-1,1)}
+        if(hd)c.drawImage(hd,ex,ey,cvs.width,cvs.height);else c.drawImage(cvs,ex,ey);
+        if(mir)c.restore()}c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
   list.push({y:P.fy+.5,d:()=>{DCMV=!!P.moving;drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0);DCMV=null}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
@@ -235,7 +240,8 @@ function renderMap(){
       const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
-      c.globalAlpha=.5;c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
+      const mir=e.wd==='right'&&!(typeof WALKD!=='undefined'&&WALKD[t]&&!ET[t].fly&&(sz===16||sz===22)),ex=Math.round(sx+8-cvs.width/2);   // Dec 21: turned the same way as the wekufü itself
+      c.globalAlpha=.5;if(mir){c.save();c.translate(2*ex+cvs.width,0);c.scale(-1,1)}c.drawImage(cvs,ex,Math.round(sy+16-cvs.height-fly+2));if(mir)c.restore();c.globalAlpha=1;
     }}
   // the talking stones stand out in front of trees and boulders, glow softly and show a speech mark until their quiz is solved
   if(M.stones)for(const k in M.stones){const [tx,ty]=k.split(',').map(Number),X=tx*T-cx,Y=ty*T-cy+VY;if(X<-24||X>LW+8||Y<VY-30||Y>VY+VH+8)continue;
