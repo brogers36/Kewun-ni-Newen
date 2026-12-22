@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "id": "2026-12-22T04:58:39",
+   "es": "Todos los wekufü y jefes tienen dibujos nuevos, en combate y en el mapa.",
+   "en": "Every wekufü and boss has new art, in battle and on the map.",
+   "pt": "Todos os wekufü e chefões têm desenhos novos, em combate e no mapa."
+  },
+  {
+   "id": "2026-12-22T04:58:19",
+   "es": "Cada caverna tiene ahora sus propios colores, puertas y cofres.",
+   "en": "Each dungeon now has its own colours, doors and chests.",
+   "pt": "Cada caverna agora tem suas próprias cores, portas e baús."
+  },
+  {
    "id": "2026-12-19T01:35:12",
    "es": "Santiago tiene más enemigos en la plaza, la calle y la población.",
    "en": "Santiago has more enemies in the plaza, the street and the población.",
