@@ -884,7 +884,7 @@ def rubble(c, n, box, rmp, seed, f):
         blob(c, rmp, lambda d, x=x, y=y, r=r: d.polygon([(x - r, y), (x, y - r), (x + r, y + 1), (x, y + r)], fill=1), bulge=1.0, lift=.15, name='rubble')
 
 def ngoyman1(f):
-    """Ti Fütra Ngoymatulfe: a stone idol rising from a mound of stopped mouths, arms flung up, a void for a face"""
+    """Fütra Ngoymatulfe: a stone idol rising from a mound of stopped mouths, arms flung up, a void for a face"""
     setsize(128, 96); c = Canvas()
     S_, E = R['stn'], R['ember']
     bob = f

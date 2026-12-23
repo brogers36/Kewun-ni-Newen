@@ -900,3 +900,14 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - (Dec 17) Defeat screen, final fight: «Seguir desde esta forma» button now reads «Wiñoweichayan chew ñi lan mew» (Brandon's wording).
 
 - ⚠ (Dec 18, battle review) New battle names, all drafted by Claude, none checked: «Kiñe dungun» (one word: a single ★ command to all ends an easy fight, offered when the hero is 5+ levels above the land), «Epu dungun» (Newen, 3: two commands in one turn, once per fight), «Ka kiñe dungun: la segunda orden» (the prompt between the two), and Kuku's «Epu dungun!». Please check the names, and whether «Ka kiñe dungun» is natural for "one more word". Epu dungun chains two separate orders; it does not build V1-V2 compounds (those wait for your attested list).
+
+### Tanda del traductor, pestañas 5 a 7 y comienzo de la 8 (23 dic)
+- ✓ 60 líneas corregidas en el juego según la planilla (Puelmapu, Ngoyman y Chumpall, Santiago, relatos). El traductor revisó una copia anterior al 8 de diciembre: sus formas en -ymi/-ayiñ se escribieron con la regla vigente (-imi, -aiñ): Akuimi, Wütreleimi, Konpayafuimi, wenüy-yewaiñ.
+- ✓ Feria: sandía 5500, cilantro 800, kilo de pan 2300, palta a tres lucas (respuestas y glosas también). «waranka» en vez de «warangka» en el precio del pan, como en el resto de la feria.
+- ✓ Ruling (Brandon, 23 dic): **Fütra Ngoymatulfe** sin «Ti» en todo el juego, el manual, el sitio y el portugués.
+- ⚠ Glosas mías que cambiaron con la línea: «Soy quien cuida los luan. Son grandes.»; «Dicen que de noche se dejaba ver.» (Pun ta pewfaluwürkefuy); «nos lo está destruyendo todo» (kom apümñmanieeiñmew); «¡Hay junta! Va a venir toda la gente.»
+- ⚠ «Mapudungulafiñ tañi pu chuchu» (Mañana les voy a hablar): puesto como lo escribió; se lee mapudungu-l-a-fi-ñ, pero la misma forma puede leerse como negación (-la-fi-ñ).
+- ⚠ «Chem pimi?» conserva la glosa «¿Qué quieres?»; literalmente es '¿qué dices?'.
+- ⚠ Sin aplicar, decide Brandon: «Kelluen» (el 2 dic eligió «Kelluaen»); «Taiñ lafken monturkey» (Brandon puso «montülngerkey» el 8 dic); «ngamkülen» y «mapudungukenoel» (son nombres de jefes: Ngamleftripael, Mapudungukenoael fillantü); «Nütramkafuaiñ?» (la fila no calza; ¿por «Nütramkayaiñ?»?); las opciones «Ngen kintupan» (el traductor no veía la pregunta).
+- ⚠ Desglose de «ngoymatulfe»: el parser lo partía ngoymatulf + -e «inverso» y así salía en el juego. Ahora ngoyma-tu-l-fe, sin aprobar: solo se ve en el maestro. Las palabras nuevas de esta tanda todavía no tienen desglose.
+- ⚠ Propuesta del traductor, en estudio: **Fütra Ngoymalchefe** (los tres juegos).

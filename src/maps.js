@@ -416,10 +416,10 @@ e_lof:{region:'puelmapu',name:'Pu puelche ñi lof',g:{es:'La comunidad del este'
    {id:'rewe_puel',kind:'npc',look:'rewe',x:20,y:6,fixed:1,talk:()=>reweTalk()},
    {id:'enutram',kind:'npc',look:'elder2',x:16,y:8,dir:'up',fixed:1,act:'teach',talk:()=>eNutramTalk(),bub:['Kuyfi...','Walichu...']},
    {id:'ek1',kind:'npc',look:'child',x:15,y:6,dir:'down',seated:1,fixed:1,talk:()=>choykeKidTalk(),bub:['Choyke!']},
-   {id:'ek2',kind:'npc',look:'childf',fem:1,x:17,y:6,dir:'down',seated:1,fixed:1,talk:()=>say([[L('Pichi domo','Luan ayükefiñ! Müna kümekengey.','¡Me gustan los luan! Son muy buenos.','I love the guanacos! They are so gentle.')],[L('Pichi domo','Choyke matu lefkey!','¡El choyke corre rápido!','The choyke runs fast!')]][rot('ek2',2)]),bub:['Luan!']},
+   {id:'ek2',kind:'npc',look:'childf',fem:1,x:17,y:6,dir:'down',seated:1,fixed:1,talk:()=>say([[L('Pichi domo','Ayükefiñ luan! Tutelu yengün tati!','¡Me gustan los luan! Son muy buenos.','I love the guanacos! They are so gentle.')],[L('Pichi domo','Choyke matu lefkey!','¡El choyke corre rápido!','The choyke runs fast!')]][rot('ek2',2)]),bub:['Luan!']},
    {id:'emalen',kind:'npc',look:'weaver',fem:1,x:7,y:4,dir:'up',act:'weave',fixed:1,talk:()=>malenTalk(),bub:['Meli witran mapu...']},
    {id:'charkife',kind:'npc',look:'cook',fem:1,x:24,y:8,dir:'up',act:'weave',fixed:1,talk:()=>charkiTalk(),bub:['Charki!','Ilo!']},
-   {id:'eherd',kind:'npc',look:'gatherer',fem:1,x:22,y:6,dir:'up',fixed:1,talk:()=>say([[L('Domo','Luan kuydaken. Pichike kulliñ reke ngeingün.','Cuido los luan. Son como animales de la casa.','I look after the guanacos. They are like animals of the household.')],[L('Domo','Pichi luan choyüy!','¡Nació un guanaquito!','A baby guanaco was born!'),N('Señala un luan chico de patas largas que apenas se tiene en pie.','She points at a long-legged baby guanaco that can barely stand.')]][rot('eherd',2)]),bub:['Luan!']},
+   {id:'eherd',kind:'npc',look:'gatherer',fem:1,x:22,y:6,dir:'up',fixed:1,talk:()=>say([[L('Domo','Luan kamañ iñche. Füchakey engün tati.','Soy quien cuida los luan. Son grandes.','I am the one who looks after the guanacos. They are big.')],[L('Domo','Kiñe pichi luan choyüy!','¡Nació un guanaquito!','A baby guanaco was born!'),N('Señala un luan chico de patas largas que apenas se tiene en pie.','She points at a long-legged baby guanaco that can barely stand.')]][rot('eherd',2)]),bub:['Luan!']},
    {id:'ewood',kind:'npc',look:'walker',x:2,y:10,act:'wood',path:[[2,10],[9,10]],pause:80,talk:()=>walkerTalk(),bub:['Mamüll yelen.']},
    {id:'erun',kind:'npc',look:'child',x:11,y:10,path:[[11,10],[13,10],[13,10],[11,10]],pause:20,spd:10,talk:()=>runnerTalk(),bub:['Ayükülen!']},
    {id:'edog',kind:'npc',look:'dog',x:25,y:10,path:[[25,10],[30,10]],pause:40,talk:()=>dogTalk()},
@@ -487,7 +487,7 @@ ngen5:{region:'puelmapu',ngenmap:1,name:'Ngen-lelfün',g:{es:'El círculo de pie
    say(ls)}}]},
 ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:'La tierra del olvido: el umbral de la niebla',en:'The land of forgetting: the threshold of the fog'},floor:',',bg:'fjord',song:'ngoy',pal:'niebla',trees:'mawida',fog:1,
  edges:{right:{to:'rupu',x:1,y:10},left:{to:'g_lafken',x:30,y:7}},
- signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw müley Ti Fütra Ngoymatulfe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw müley Fütra Ngoymatulfe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
  ents:[{id:'ngoyku',kind:'npc',look:'elder2',fem:1,x:8,y:4,dir:'down',fixed:1,talk:()=>ngoymanTalk(),bub:['...']},
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:'La costa robada',en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
@@ -524,17 +524,17 @@ g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The st
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
  edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
- signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw umawtuley Ti Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw umawtuley Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
  ents:[]},
-g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
+g_ngoyman:{region:'ngoyman',name:'Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
  stairs:{to:'g_wulngin',x:8,y:3},
  ents:[{id:'boss',kind:'enemy',x:8,y:8,party:['ngoyman1'],fixed:1,boss:1,final:1,flag:'bossF',
    pre:[N('Aquí la niebla no flota: se acumula, como siglos. En el centro de la sala respira algo enorme que no tiene forma... o que las tiene todas.','Here the fog does not drift: it piles up, like centuries. In the middle of the hall something enormous breathes, something with no shape... or with all of them.'),
-     L('','Wefi Ti Fütra Ngoymatulfe!','¡Apareció el gran olvido!','The great forgetting appeared!'),
+     L('','Wefi Fütra Ngoymatulfe!','¡Apareció el gran olvido!','The great forgetting appeared!'),
      N('Un velo de niebla lo envuelve por completo. Lo que se esconde... sale cuando se le dice.','A veil of fog wraps it completely. What hides... comes out when it is told to.')]}]},
 u_grotto:{region:'chumpall',name:'Münche lafken wülngiñ',g:{es:'La gruta bajo el lago',en:'The grotto beneath the lake'},floor:'_',bg:'deep',song:'deep',dungeon:1,pal:'munchedeep',under:1,
  edges:{right:{to:'u_garden',x:1,y:7}},stairs:{to:'w_wapi',x:16,y:9},
- signs:{'14,7':[L('','Kiñe iyüdkülechi kura pi: «Faw mülekeiñ, chumpall. Konpange, welu yamnieaiñ».','Una piedra pulida dice: «Aquí vivimos, los chumpall. Entra, pero con respeto».','A polished stone says: «Here we live, the chumpall. Enter, but with respect».')]},
+ signs:{'14,7':[L('','Kiñe iyudelchi kura pi: «Faw mülekeiñ, chumpall. Konpange, welu yamniemuaiñ».','Una piedra pulida dice: «Aquí vivimos, los chumpall. Entra, pero con respeto».','A polished stone says: «Here we live, the chumpall. Enter, but with respect».')]},
  ents:[]},
 u_garden:{region:'chumpall',name:'Chumpall ñi tukukawe',g:{es:'Los jardines de los chumpall',en:'The chumpall gardens'},floor:'.',bg:'deep',song:'deep',pal:'munche',trees:'kelp',under:1,
  edges:{left:{to:'u_grotto',x:18,y:5},right:{to:'u_deep',x:1,y:7}},chests:{'27,2':'piwke'},
@@ -570,7 +570,7 @@ s_poblacion:{region:'santiago',name:'Santiago · población',g:{es:'La població
  edges:{left:{to:'s_calle',x:38,y:3}},
  ents:[{id:'steen',kind:'npc',look:'kona',x:21,y:6,dir:'down',fixed:1,talk:()=>stTeenTalk(),bub:['...','¿y si me equivoco?']},
    {id:'svecina',kind:'npc',look:'cook',fem:1,x:12,y:9,dir:'down',fixed:1,talk:()=>say([L('Vecina','Mari mari! ...¿así se dice, cierto?','¡Mari mari! ...¿así se dice, cierto?','Mari mari! ...that is how you say it, right?'),N('Se ríe, orgullosa. «Lo aprendí en la ruka del centro cultural. Vamos todos los jueves.»','She laughs, proud. "I learned it at the cultural center\'s ruka. We all go on Thursdays."')]),bub:['Mari mari!']},
-   {id:'swood',kind:'npc',look:'walker',x:2,y:6,act:'wood',path:[[2,6],[30,6]],pause:80,talk:()=>say([L('Wentru','Küdawkülen. Welu pichin pichin kimnierpuken.','Ando trabajando. Pero de a poquito voy aprendiendo.','I am working. But little by little I am learning.')]),bub:['Pichin pichin...']},
+   {id:'swood',kind:'npc',look:'walker',x:2,y:6,act:'wood',path:[[2,6],[30,6]],pause:80,talk:()=>say([L('Wentru','Küdawkiyawün. Welu femngen femngen doy kimnierpuken.','Ando trabajando. Pero de a poquito voy aprendiendo.','I am working. But little by little I am learning.')]),bub:['Pichin pichin...']},
    {id:'skids',kind:'npc',look:'child',x:26,y:10,path:[[26,10],[30,10],[30,8],[22,8]],pause:30,flag:'st_all',talk:()=>say([L('Pichiche','Mari mari! Acá jugamos todos los días.','¡Mari mari! Acá jugamos todos los días.','Mari mari! We play here every day.')]),bub:['Gol!']},
    {id:'yewen',kind:'npc',look:'yewen',x:25,y:9,dir:'down',fixed:1,req:'st_all',flag:'yewen_won',talk:()=>yewenTalk(),bub:['...','Shhh.']}]},
 s_centro:{region:'santiago',name:'Ruka urbana',g:{es:'La ruka del centro cultural',en:'The cultural center ruka'},floor:'_',bg:'field',song:'waria',pal:'rukain',wall:'ruka',interior:1,
@@ -633,18 +633,18 @@ MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te
 
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
    the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero
-   has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
-const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+   has already beaten, which Fütra Ngoymatulfe keeps in its fog. ---- */
+const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amutukey; kiñeke mew füchay, kiñeke mew pichiyi. Chem am tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
 const FD_PRE={
-  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trülke-wekufü... pero gris, hecho de olvido. Ti Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trülke-wekufü... but grey, made of forgetting. Ti Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
+  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trülke-wekufü... pero gris, hecho de olvido. Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trülke-wekufü... but grey, made of forgetting. Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
   switra:[N('Una sombra alta y flaca se endereza frente a la escalera: el Witranalwe, hecho de niebla. No te reconoce. Ya no recuerda haber perdido.','A tall, thin shade straightens up in front of the stairs: the Witranalwe, made of fog. It does not know you. It no longer remembers losing.')],
   scherufe:[N('La niebla se calienta y se agrieta como roca: la sombra del Cherufe te espera, con brasas grises en vez de lava.','The fog grows hot and cracks like rock: the shade of the Cherufe waits for you, with grey embers instead of lava.')],
   skaleuche:[N('Entre la niebla se oyen velas que crujen. La sombra del Kalewche flota frente a la escalera, sin mar debajo.','Through the fog you hear sails creaking. The shade of the Kalewche floats in front of the stairs, with no sea beneath it.')],
   swalichu:[N('Frente a la última escalera duerme de pie la sombra del Walichu. Detrás de ella, el olvido respira.','In front of the last stairs the shade of the Walichu sleeps on its feet. Behind it, the forgetting breathes.')]};
-const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke ngey; trawün mew dungukey, welu kewün ngelay. Chem am tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
+const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke tati; trawün mew dungukey, welu kewün nielay. Chem am tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
   opts:[{m:'kultrung',es:'tambor ceremonial',en:'ceremonial drum',ok:1},{m:'trutruka',es:'trompeta larga',en:'long horn'},{m:'pifilka',es:'flauta',en:'flute'},{m:'kaskawilla',es:'cascabeles',en:'bells'}]};
-const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
+const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew miyawkey. Chem am tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'kütral',es:'fuego',en:'fire'},{m:'wangülen',es:'estrella',en:'star'}]};
 Object.assign(MAPS,{
 fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd1',wall:'ngoyvio',fog:1,

@@ -30,7 +30,7 @@ function newState(hero){if(!HEROES[hero])hero='llanka';const fem=!!HEROES[hero].
   pw:{speed:0,pewen:0,gold:0},save:{map:'rupu',x:1,y:6}}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(slotKey(SLOT),JSON.stringify(S))}catch(e){}}
 function loadSave(n){try{const t=localStorage.getItem(slotKey(n||SLOT));return t?JSON.parse(t):null}catch(e){return null}}
-/* hero mode (new game after beating Ti Fütra Ngoymatulfe): kimün and things carry over, enemies and trials scale up */
+/* hero mode (new game after beating Fütra Ngoymatulfe): kimün and things carry over, enemies and trials scale up */
 const heroMul=()=>Math.min(2.75,1.6+.25*((S.hm||1)-1));
 function heroExp(){const k=progK(),L=[2,7,12,17,21,25,29][Math.min(6,k)];
   return{atk:L+4+(k>=2?3:0),def:1+Math.floor(L/2)+(k>=1?2:0),hp:24+HPQ*(L-1)+4*k+(k>=1?4:0)+4*Math.floor(k*.8)}}
@@ -155,13 +155,13 @@ const ET={
   epunamun:{name:'Epunamun',hp:240,atk:14,xp:220,gold:[300,300],boss:true,bs:100,spres:1,seals:['umawtu','nepe','tranakil']},
   ngoyam:{name:'ngoyman püllü',hp:34,atk:12,xp:22,gold:[12,16],bs:46},
   kalku:{name:'Fütra Kalku',hp:250,atk:18,xp:260,gold:[350,350],boss:true,bs:92,spres:1,seals:['llüka','wüñotreka','ñamkil']},
-  // shades (am) of the five ngen bosses that Ti Fütra Ngoymatulfe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
+  // shades (am) of the five ngen bosses that Fütra Ngoymatulfe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
   strelke:{name:'Trülke-wekufü ñi püllü',hp:110,atk:15,xp:50,gold:[26,32],bs:80,mini:1,art:'trelke'},
   switra:{name:'Witranalwe ñi püllü',hp:100,atk:15,xp:50,gold:[26,32],bs:84,mini:1,art:'witranalwe'},
   scherufe:{name:'Cherufe ñi püllü',hp:105,atk:16,xp:52,gold:[26,32],bs:84,mini:1,armor:1,fire:1,art:'cherrufe'},
   skaleuche:{name:'Kalewche ñi püllü',hp:110,atk:16,xp:54,gold:[28,34],bs:86,mini:1,hide:1,art:'kaleuche'},
   swalichu:{name:'Walichu ñi püllü',hp:115,atk:17,xp:56,gold:[28,34],bs:86,mini:1,dream:1,art:'walichu'},
-  ngoyman1:{name:'Ti Fütra Ngoymatulfe',hp:175,atk:13,xp:0,gold:[0,0],boss:true,bs:104},
+  ngoyman1:{name:'Fütra Ngoymatulfe',hp:175,atk:13,xp:0,gold:[0,0],boss:true,bs:104},
   ngoyman2:{name:'Fütra Ngoymatulfe',hp:185,atk:14,xp:0,gold:[0,0],boss:true,bs:122,spres:1,thick:1},
   ngoyman3:{name:'Ngoymatulfe ñi piwke',hp:205,atk:16,xp:0,gold:[0,0],boss:true,bs:112,armor:1,spres:1},
   ngoyman4:{name:'Füta Dumiñ',hp:235,atk:18,xp:0,gold:[0,0],boss:true,bs:134,armor:1,spres:1},

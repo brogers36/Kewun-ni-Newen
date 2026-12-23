@@ -2,7 +2,7 @@
 
 *Kewün Newen* ("the strength of the language") is a retro action RPG for learning Mapudungun. It is drawn in the style of *A Link to the Past*, *EarthBound* and *Final Fantasy*.
 
-The player is a young wariache: Millaray, Ayelen, Llanka or Kallfürüngi, chosen on the title screen. They travel the Mapuche lands to wake the ngen, who have been silenced by forgetting. Mapudungun grammar is the battle system: you build commands from verb roots and person endings, and they act on wekufü taken from Mapuche folklore. Each region's boss drops a trokiñ (piece) of an ancient trariwe. The five pieces together let you pass through the fog of **Ti Fütra Ngoyman**, the great forgetting, to the final boss.
+The player is a young wariache: Millaray, Ayelen, Llanka or Kallfürüngi, chosen on the title screen. They travel the Mapuche lands to wake the ngen, who have been silenced by forgetting. Mapudungun grammar is the battle system: you build commands from verb roots and person endings, and they act on wekufü taken from Mapuche folklore. Each region's boss drops a trokiñ (piece) of an ancient trariwe. The five pieces together let you pass through the fog of **Fütra Ngoyman**, the great forgetting, to the final boss.
 
 ## Status
 
@@ -13,7 +13,7 @@ The player is a young wariache: Millaray, Ayelen, Llanka or Kallfürüngi, chose
 | Pewenche (mountains) | Playable: 5 overworld maps, a 3-floor lair inside the volcano, the Cherufe, Ngen-pewen |
 | Williche (south) | Playable: 5 overworld maps, a 3-floor sea cave, the Kaleuche, Ngen-kürüf |
 | Puelmapu (east, the pampa) | Playable: 7 overworld maps, a 3-floor chenque, the Walichu, Ngen-lelfün |
-| Ngoyman (finale) | Playable: five stolen-biome areas with captive-freeing quests and puzzles, extended metal soundtrack with guitar solos, visible light barriers, the Fütra Kalku, the three-stage Ti Fütra Ngoyman (summons, barriers, Rüf form) and an ending cutscene |
+| Ngoyman (finale) | Playable: five stolen-biome areas with captive-freeing quests and puzzles, extended metal soundtrack with guitar solos, visible light barriers, the Fütra Kalku, the three-stage Fütra Ngoyman (summons, barriers, Rüf form) and an ending cutscene |
 | Münche lafken (secret) | Playable: the chumpall realm under the Williche lake; three aid quests and the five-form Millalobo (king of the sea in Williche tradition), calmed with the chumpall singing beside you |
 | Santiago (secret) | Playable after all secrets: the portal back to the waria; five language-and-culture recovery quests with the wariache |
 | Upewtuwün mapu (secret) | Playable once every secret is done, Yewen included: your shadow walks into a grey crack on the sea road; grey copies of the first places get their colour back word by word, then you fight your shadow, which asks the questions you missed most. Reward: the title *kimche* |

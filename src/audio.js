@@ -339,7 +339,7 @@ const SONGS={
   {w:'square',v:.032,t:'E4 G#4 B4 E5 B4 G#4 E4 G#4 | F4 A4 C5 F5 C5 A4 F4 A4 | C4 E4 G4 C5 G4 E4 C4 E4 | B3 D#4 F#4 B4 F#4 D#4 B3 D#4'},
   {w:'sine',v:.12,t:'E6 - - - - - - - | F6 - - - - - - - | E6 - - - - - - - | D#6 - - - - - - -'},
   {d:1,v:.6,t:'k k s k k k s k | k k s k k s s s | k k s k k k s k | k k s k k k s k | k k s k k k s k | k k s k k s s s | k k s k k k s k | k s k s s s s s'}]}),
- // the heart of the fog, in front of Ti Fütra Ngoymatulfe: a tritone riff that grinds, an organ of fifths a half step apart,
+ // the heart of the fog, in front of Fütra Ngoymatulfe: a tritone riff that grinds, an organ of fifths a half step apart,
  // a slow lead that falls by half steps, and drums that hammer in double time
  ngoyHeart:mkSong({bpm:150,loop:1,ch:[
   {w:'sawtooth',v:.10,dist:1,t:'E2 E2 E2 E2 Bb2 Bb2 E2 E2 | E2 E2 E2 E2 A2 A2 Bb2 A2 | F2 F2 F2 F2 B2 B2 F2 F2 | E2 E2 Eb2 E2 Bb1 Bb1 B1 B1 | E2 E2 E2 E2 Bb2 Bb2 E2 E2 | G2 G2 G2 G2 Db3 Db3 G2 G2 | F2 F2 E2 E2 Eb2 Eb2 D2 D2 | Db2 Db2 C2 C2 B1 B1 Bb1 B1 | E2 E2 Bb2 E2 E2 Bb2 E2 E2 | E2 Bb2 E2 Bb2 F2 B2 F2 B2 | C3 C3 C3 C3 F#2 F#2 C3 C3 | B2 B2 Bb2 Bb2 A2 A2 G#2 G#2 | E2 E2 E2 E2 Bb2 Bb2 E2 E2 | Eb2 Eb2 Eb2 Eb2 A2 A2 Eb2 Eb2 | D2 D2 Eb2 Eb2 E2 E2 F2 F2 | Bb1 Bb1 B1 B1 E2 E2 E2 E2'},

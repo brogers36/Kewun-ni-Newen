@@ -1,5 +1,5 @@
 /* ======================================================================
-   THE SANTIAGO ACT (Waria mew): opens right after Ti Fütra Ngoymatulfe.
+   THE SANTIAGO ACT (Waria mew): opens right after Fütra Ngoymatulfe.
    Three pressures wear the language down in the city, each with a district,
    its puzzles and a warden; then Yewen, in the población cancha.
      · ngoyngoyün (noise): the feria and the community radio
@@ -69,11 +69,11 @@ function nameSpot(spot,back){
   const start=()=>choose({m:'___ ___',es:'Primera palabra del nombre:',en:'First word of the name:'},NW1.map(w=>({m:w,g:en?NW[w].en:NW[w].es,v:w})),a=>{
     choose({m:a.replace(/-$/,'')+' ___',es:'Segunda palabra (o -we, «lugar para»):',en:'Second word (or -we, "place for"):'},NW2.map(w=>({m:w,g:w==='-we'?(en?'place for…':'lugar para…'):(en?NW[w].en:NW[w].es),v:w})),b=>{
       const r=nameCheck(a,b);track('nombres de lugares',!!r.ok);
-      if(!r.ok){sfx('bad');return say([N(r.why[0],r.why[1])],()=>choose({es:'¿Otra vez?',en:'Try again?'},[{m:'May',v:1},{m:'Wüla müten',v:0}],v=>v?start():back&&back(),true,true))}
+      if(!r.ok){sfx('bad');return say([N(r.why[0],r.why[1])],()=>choose({es:'¿Otra vez?',en:'Try again?'},[{m:'May',v:1},{m:'Fey wüla müten',v:0}],v=>v?start():back&&back(),true,true))}
       sfx('lvl');S.names[spot]={m:r.m,es:r.es,en:r.en};persist();
       say([L('',r.m,'«'+r.es+'». Es un nombre bien formado: desde hoy este lugar se llama así.','"'+r.en+'". It is a well-formed name: from today this place is called that.')],back)},true)},true);
   if(cur)return say([L('',cur.m,'Este lugar ya se llama «'+cur.m+'» ('+(en?cur.en:cur.es)+').','This place is already called "'+cur.m+'" ('+(en?cur.en:cur.es)+').')],()=>
-    choose({es:'¿Cambiar el nombre?',en:'Change the name?'},[{m:'May',g:en?'Build a new one':'Armar otro',v:1},{m:'Wüla müten',v:0}],v=>{if(v)start()},true,true));
+    choose({es:'¿Cambiar el nombre?',en:'Change the name?'},[{m:'May',g:en?'Build a new one':'Armar otro',v:1},{m:'Fey wüla müten',v:0}],v=>{if(v)start()},true,true));
   say([N('Un letrero en blanco. Aquí nadie recuerda cómo se llamaba este lugar. Arma un nombre con palabras que conoces: lo que describe va antes («kallfü ko», agua azul), y -we se pega a un verbo para decir «lugar para» («trawüwe»).','A blank sign. Nobody here remembers what this place was called. Build a name with words you know: the describing word goes first ("kallfü ko", blue water), and -we attaches to a verb to mean "place for" ("trawüwe").')],start)}
 function placeGloss(id){const M2=MAPS[id],n=S.names&&S.names[M2&&M2.spot];return n?{es:'«'+n.es+'»',en:'+n.en+'}:M2.g}
 function placeName(id){const n=S.names&&S.names[MAPS[id]&&MAPS[id].spot];return n?(MAPS[id].metroName?'Metro · ':'')+n.m:MAPS[id].name}
@@ -141,7 +141,7 @@ addMap('s_blocks',Object.assign({},WARIA,{bg:'blocks',name:'Santiago · los bloc
 addMap('s_depto',Object.assign({},DEPTO,{name:'Santiago · departamento',g:{es:'El departamento de una familia',en:'A family\'s flat'},
  edges:{down:{to:'s_blocks',x:12,y:3}},
  ents:[{id:'dnuke',kind:'npc',look:'cook',fem:1,x:3,y:3,dir:'right',fixed:1,talk:()=>dinnerTalk(),bub:['¿Cómo era...?','Küpa... ¿küpamu?']},
-   {id:'dchaw',kind:'npc',look:'walker',x:10,y:3,dir:'left',fixed:1,talk:()=>say([L('Chaw','Iñche ka kimnierpuken.','Yo también voy aprendiendo.','I am learning too.'),N('«En la pega todo es en castellano. Pero en la casa... en la casa podríamos.»','"At work everything is in Spanish. But at home... at home we could."')]),bub:['Iñche ka...']},
+   {id:'dchaw',kind:'npc',look:'walker',x:10,y:3,dir:'left',fixed:1,talk:()=>say([L('Chaw','Iñche ka doy kimnierpuken.','Yo también voy aprendiendo.','I am learning too.'),N('«En la pega todo es en castellano. Pero en la casa... en la casa podríamos.»','"At work everything is in Spanish. But at home... at home we could."')]),bub:['Iñche ka...']},
    {id:'dmesa',kind:'npc',obj:'mesa',x:6,y:3,fixed:1,talk:()=>say([N(S.flags.cena_ok?'La mesa está puesta. Huele a cazuela.':'La mesa está a medio poner. La cena se enfría.',S.flags.cena_ok?'The table is set. It smells of cazuela.':'The table is half set. Dinner is getting cold.')])},
    {id:'dk1',kind:'npc',look:'child',x:4,y:5,path:[[4,5],[9,5]],pause:30,talk:()=>say([L('Pichiche','¡Estoy jugando!','¡Estoy jugando!','I am playing!')]),bub:['¡Estoy jugando!']},
    {id:'dk2',kind:'npc',look:'childf',fem:1,x:10,y:5,dir:'left',fixed:1,talk:()=>say([L('Pichi domo','¿Qué hay de comer?','¿Qué hay de comer?','What is for dinner?')]),bub:['¿Qué hay?']}]}));
@@ -167,22 +167,22 @@ for(const [m,x,y,p] of [['s_plaza',24,9,['dewu','wirarun']],['s_plaza',8,13,['dr
 /* ---------- district 1: the feria and the radio (ngoyngoyün) ---------- */
 function noiseTalk(i){const en=S.gloss==='en';
   if(S.flags.sw1)return say([[L('Feriante','Mari mari! Kiñe kilo poñü fali kechu pataka peso.','¡Hola! Un kilo de papas, quinientos pesos.','Hello! A kilo of potatoes, five hundred pesos.')],[L('Feriante','Kümey!','¡Bien!','Good!')],
-    [L('Chachay','Mari mari! Fewla allkütungey.','¡Hola! Ahora sí se escucha.','Hello! Now it can be heard.'),N('La abuela se ríe: alguien, por fin, le devolvió el saludo.','The grandmother laughs: someone, at last, returned her greeting.')],[L('Pichiche','Mari mari!','¡Hola!','Hello!')]][i]);
-  say([[L('Feriante','¡A luca, a luca, a luca la palta!','¡A luca, a luca, a luca la palta!','A luca, a luca, avocados for a luca!'),N('No te escucha: grita por encima de todos los demás.','He does not hear you: he shouts over everyone else.')],
+    [L('Chachay','Mari mari! Fewla allkütun-ngey.','¡Hola! Ahora sí se escucha.','Hello! Now it can be heard.'),N('La abuela se ríe: alguien, por fin, le devolvió el saludo.','The grandmother laughs: someone, at last, returned her greeting.')],[L('Pichiche','Mari mari!','¡Hola!','Hello!')]][i]);
+  say([[L('Feriante','¡A tres lucas, a tres lucas, a tres lucas la palta!','¡A tres lucas, a tres lucas, a tres lucas la palta!','Three lucas, three lucas, avocados for three lucas!'),N('No te escucha: grita por encima de todos los demás.','He does not hear you: he shouts over everyone else.')],
     [L('Feriante','¡Pasen, pasen! ¡Lleve tres, pague dos!','¡Pasen, pasen! ¡Lleve tres, pague dos!','Come in, come in! Take three, pay for two!'),N('Su voz se mezcla con la radio, la bocina de una micro y un parlante con cumbia.','His voice mixes with the radio, a bus horn and a speaker playing cumbia.')],
     [L('Kuku','Mari mari... mari mari...','Hola... hola...','Hello... hello...'),N('Saluda en mapudungun a cada persona que pasa. Nadie la oye. «Antes, en esta feria, se escuchaba el mapudungun en cada puesto», te dice, «ahora el ruido se lo come todo».','She greets each passer-by in Mapudungun. Nobody hears her. "Before, in this market, you heard Mapudungun at every stall," she tells you, "now the noise swallows everything."')],
     [L('Pichiche','¿Qué? ¡No te escucho!','¿Qué? ¡No te escucho!','What? I cannot hear you!')]][i])}
 const FERIA_Q=[
   {q:L('Casera','Kiñe kilo poñü: kechu pataka peso fali.','¿Cuánto cuesta el kilo de papas?','How much is a kilo of potatoes?'),o:['500','5000','105'],a:'500'},
   {q:L('Casera','Kiñe kilo tomate: kiñe waranka peso fali.','¿Cuánto cuesta el kilo de tomates?','How much is a kilo of tomatoes?'),o:['1000','100','10'],a:'1000'},
-  {q:L('Casera','Epu sandia: epu waranka kechu pataka peso fali.','¿Cuánto cuestan las dos sandías?','How much are the two watermelons?'),o:['2500','2050','5200'],a:'2500'},
-  {q:L('Casera','Kiñe atado kulantro: küla pataka peso fali.','¿Cuánto cuesta el atado de cilantro?','How much is the bunch of coriander?'),o:['300','30','3000'],a:'300'},
-  {q:L('Casera','Kiñe kofke: pataka mari peso fali.','¿Cuánto cuesta un pan?','How much is one bread roll?'),o:['110','1010','200'],a:'110'}];
+  {q:L('Casera','Epu sandia: kechu waranka kechu pataka peso fali.','¿Cuánto cuestan las dos sandías?','How much are the two watermelons?'),o:['5500','5050','550'],a:'5500'},
+  {q:L('Casera','Kiñe kütrüng kulantro: pura pataka peso fali.','¿Cuánto cuesta el atado de cilantro?','How much is the bunch of coriander?'),o:['800','80','8000'],a:'800'},
+  {q:L('Casera','Kiñe kilo kofke: epu waranka küla pataka peso fali.','¿Cuánto cuesta el kilo de pan?','How much is a kilo of bread?'),o:['2300','2030','3200'],a:'2300'}];
 function feriaTalk(){const en=S.gloss==='en';
   if(S.flags.feria_ok)return say([L('Casera','Chaltu may, '+nm()+'.','Gracias, '+nm()+'.','Thank you, '+nm()+'.'),
     N(S.flags.sw1?'«Desde que se calmó el ruido, la mitad de la feria cobra en mapudungun. ¡Y la otra mitad está aprendiendo!»':S.flags.radio_ok?'«¿Sientes cómo se amontona el ruido en medio de la calle? Algo se está juntando ahí.»':'«Si quieres que se escuche el mapudungun, ve a la radio de la ruka, ahí arriba. Hace días que no se le entiende nada.»',
       S.flags.sw1?'"Since the noise calmed down, half the market charges in Mapudungun. And the other half is learning!"':S.flags.radio_ok?'"Can you feel the noise piling up in the middle of the street? Something is gathering there."':'"If you want Mapudungun to be heard, go to the ruka\'s radio, up there. For days nobody has understood a word of it."')]);
-  say([L('Casera','Mari mari! Chem ayüimi?','¡Hola! ¿Qué quieres?','Hello! What would you like?'),
+  say([L('Casera','Mari mari! Chem pimi?','¡Hola! ¿Qué quieres?','Hello! What would you like?'),
     N('«Yo quiero cobrar en mapudungun, como mi abuela. Pero con este ruido nadie me entiende los números... ¿Tú sí? A ver: te digo el precio y tú me dices cuánto es.»','"I want to charge in Mapudungun, like my grandmother. But with this noise nobody understands my numbers... Do you? Let us see: I say the price and you tell me how much it is."'),
     N('pataka es cien y waranka es mil. Se multiplica hacia la izquierda y se suma hacia la derecha: epu waranka kechu pataka = 2 × 1000 + 5 × 100.','pataka is a hundred and waranka is a thousand. You multiply to the left and add to the right: epu waranka kechu pataka = 2 × 1000 + 5 × 100.')],()=>{
     let ok=0;const qs=shuf(FERIA_Q).slice(0,4);
@@ -204,7 +204,7 @@ function llakoPapay(){if(S.roots.includes('llako'))return[];S.roots.push('llako'
 function radioTalk(){
   if(S.flags.radio_ok&&!S.roots.includes('llako'))return say([L('Radio','Mari mari kom pu che!','¡Hola a todos!','Hello, everyone!')].concat(llakoRadio()));
   if(S.flags.radio_ok)return say([L('Radio','Mari mari kom pu che!','¡Hola a todos!','Hello, everyone!'),N(S.flags.sw1?'«La señal llega a toda la ciudad. Cada mañana, un rato en mapudungun.»':'«Ya tenemos señal... pero allá abajo el ruido se está juntando. Si alguien lo calma, nos van a escuchar.»',S.flags.sw1?'"The signal reaches the whole city. Every morning, a while in Mapudungun."':'"We have signal now... but down there the noise is gathering. If someone calms it, they will hear us."')]);
-  say([L('Radio','Mari mari, '+addr(true)+'. Allkütuimi?','Hola. ¿Me escuchas?','Hello. Can you hear me?'),
+  say([L('Radio','Mari mari, '+addr(true)+'. Allkütuen?','Hola. ¿Me escuchas?','Hello. Can you hear me?'),
     N('«Esta es la radio de la ruka urbana. Transmitimos en mapudungun... o transmitíamos. Con tanto ruido la señal se pierde, y en el dial solo se oyen frases a medias.»','"This is the urban ruka\'s radio. We broadcast in Mapudungun... or we used to. With so much noise the signal gets lost, and on the dial you only hear half-formed sentences."'),
     N('«Ayúdame a sintonizar: en cada vuelta, solo una estación dice bien la frase. Esa es la nuestra. Usa la consola.»','"Help me tune in: on each turn, only one station says the sentence right. That one is ours. Use the console."')])}
 const RADIO_R=[
@@ -259,7 +259,7 @@ function speakerTalk(n){const D=SPEAKERS[n];
 /* ---------- district 3: the blocks (pu che ñi mapudungukenoael fillantü) ---------- */
 function blocksTalk(i){
   if(S.flags.sw3)return say([[L('Ñuke','Küpamün, pu pichikeche!','¡Vengan, niños!','Come, children!'),N('Ahora la mamá llama a sus hijos en mapudungun. Ellos todavía contestan en castellano... pero vienen.','Now the mother calls her children in Mapudungun. They still answer in Spanish... but they come.')],
-    [L('Weche domo','Mari mari! Ka iñche kimnierpuken.','¡Hola! Yo también voy aprendiendo.','Hello! I am learning too.')],[L('Pichikeche','Kiñe, epu, küla!','¡Uno, dos, tres!','One, two, three!')],[L('Chachay','Fillantü, fillantü.','Todos los días, todos los días.','Every day, every day.'),N('«Así se aprende: un poquito, todos los días.»','"That is how you learn: a little, every day."')]][i]);
+    [L('Weche domo','Mari mari! Iñche ka kimnierpuken.','¡Hola! Yo también voy aprendiendo.','Hello! I am learning too.')],[L('Pichikeche','Kiñe, epu, küla!','¡Uno, dos, tres!','One, two, three!')],[L('Chachay','Fillantü, fillantü.','Todos los días, todos los días.','Every day, every day.'),N('«Así se aprende: un poquito, todos los días.»','"That is how you learn: a little, every day."')]][i]);
   say([[L('Mamá','¡Apúrate, que llegamos tarde! Después, después...','¡Apúrate, que llegamos tarde! Después, después...','Hurry up, we are late! Later, later...'),N('Pasa corriendo con dos bolsas y un niño de la mano.','She runs past with two bags and a child by the hand.')],
     [L('Weche domo','Mi abuela me habla en mapudungun y yo le entiendo todo... pero le contesto en castellano. No sé por qué.','Mi abuela me habla en mapudungun y yo le entiendo todo... pero le contesto en castellano. No sé por qué.','My grandmother speaks to me in Mapudungun and I understand everything... but I answer in Spanish. I do not know why.')],
     [L('Pichiche','¡Pásamela, pásamela!','¡Pásamela, pásamela!','Pass it, pass it!')],
@@ -278,7 +278,7 @@ function dinnerTalk(){
       say([N('Los niños se ríen y repiten «küpamu, anümu» toda la cena, mandándose entre ellos. La mamá te guiña un ojo.','The children laugh and repeat "küpamu, anümu" all through dinner, bossing each other around. The mother winks at you.'),
         L('Ñuke','Fillantü!','¡Todos los días!','Every day!')].concat(S.flags.tel_ok?[N('Abajo, en el patio, algo enorme y gris se acomoda y bosteza.','Down in the courtyard, something huge and grey settles in and yawns.')]:[]))},'cena en mapudungun'))}
 function chuchuTalk(){
-  if(S.flags.tel_ok)return say([L('Chuchu','Kümelen, '+nm()+'. Fillantü mapudungun mew nütramkakeiñ tañi pu yall iñchiñ.','Estoy bien. Todos los días conversamos en mapudungun, mis nietos y yo.','I am well. Every day my grandchildren and I talk in Mapudungun.')]);
+  if(S.flags.tel_ok)return say([L('Chuchu','Kümelen, '+nm()+'. Fillantü mapudungun mew nütramkakeiñ tañi pu chuchu iñchiñ.','Estoy bien. Todos los días conversamos en mapudungun, mis nietos y yo.','I am well. Every day my grandchildren and I talk in Mapudungun.')]);
   say([L('Chuchu','Mari mari, pichi weche.','Hola, jovencito.','Hello, young one.'),
     N('«Mis nietos viven al lado y casi no me hablan en mapudungun. Yo tampoco insisto: pienso que les da vergüenza, o que no les sirve. ¿Me ayudas a llamar a alguien que todavía lo habla todos los días? El teléfono está ahí.»','"My grandchildren live next door and hardly ever speak Mapudungun to me. I do not insist either: I think they feel ashamed, or that it is no use to them. Will you help me call someone who still speaks it every day? The phone is right there."')])}
 function phoneTalk(){
@@ -289,7 +289,7 @@ function phoneTalk(){
     {q:L('Kuku','Mapudungukeimi waria mew?','¿Hablas mapudungun en la ciudad?','Do you speak Mapudungun in the city?'),o:['May, fillantü mapudungukeiñ!','May, mapudungukey.','Mapudungun pingen.'],a:'May, fillantü mapudungukeiñ!'}],()=>{
     S.flags.tel_ok=1;swCheck();persist();sfx('lvl');
     say([N('La chuchu te pide el teléfono con las manos temblando. Y entonces pasa algo: dos abuelas que nunca se han visto, una en Santiago y otra junto al mar, conversan en mapudungun como si se conocieran de toda la vida.','The chuchu asks for the phone with trembling hands. And then it happens: two grandmothers who have never met, one in Santiago and one by the sea, talk in Mapudungun as if they had known each other all their lives.'),
-      L('Chuchu','Wüle, tañi pu yall mew mapudungun mew nütramkayan. Fillantü.','Mañana les voy a hablar en mapudungun a mis nietos. Todos los días.','Tomorrow I will talk to my grandchildren in Mapudungun. Every day.')].concat(S.flags.cena_ok?[N('Abajo, en el patio, algo enorme y gris se acomoda y bosteza.','Down in the courtyard, something huge and grey settles in and yawns.')]:[]))},'teléfono con la kuku'))}
+      L('Chuchu','Wüle mapudungulafiñ tañi pu chuchu. Fillantü.','Mañana les voy a hablar en mapudungun a mis nietos. Todos los días.','Tomorrow I will talk to my grandchildren in Mapudungun. Every day.')].concat(S.flags.cena_ok?[N('Abajo, en el patio, algo enorme y gris se acomoda y bosteza.','Down in the courtyard, something huge and grey settles in and yawns.')]:[]))},'teléfono con la kuku'))}
 
 /* ---------- the wardens fall ---------- */
 function postWarden(n){S.flags['sw'+n]=1;swCheck();persist();sfx('lvl');

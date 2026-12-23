@@ -1,6 +1,6 @@
 /* ======================================================================
    UPEWTUWÜN MAPU, the secret level (opens once every secret is done:
-   the six hidden wekufü, Münche lafken, Ti Fütra Ngoymatulfe, the
+   the six hidden wekufü, Münche lafken, Fütra Ngoymatulfe, the
    Epunamun and the Yewen). Your shadow walks away from you on the sea
    road and into a grey crack: inside is the land where everything you
    forgot goes. Its places are grey copies of the first ones (the sea
@@ -132,7 +132,7 @@ function ngKid(){
 function crackTalk(){const en=S.gloss==='en';
   say([N(S.flags.llaw_won?'La grieta sigue ahí, pero ya no es gris: adentro se ve el color del camino y del lof.':'Una grieta gris en el aire, del alto de una persona. Por ella se fue tu sombra. Adentro no hay color, y las palabras flotan como ceniza.',
     S.flags.llaw_won?'The crack is still there, but it is no longer grey: inside you can see the colours of the road and the lof.':'A grey crack in the air, the height of a person. Your shadow went through it. Inside there is no colour, and words drift like ash.')],()=>
-    choose({m:'Upewtuwün mapu',es:'¿Entras?',en:'Go in?'},[{m:en?'Go in':'Entrar',v:1},{m:en?'Not yet':'Todavía no',v:0}],v=>{
+    choose({m:'Konpayafuimi?',es:'¿Entras?',en:'Go in?'},[{m:en?'Go in':'Entrar',v:1},{m:en?'Not yet':'Todavía no',v:0}],v=>{
       if(!v)return;sfx('swirl');loadMap('y_rupu',1,6)},true,true))}
 function llawIntro(){
   S.flags.llaw_seen=1;persist();
@@ -164,7 +164,7 @@ function llawTalk(){const en=S.gloss==='en',lw=llawName();
     N('«Aquí guardé todo lo que se te olvidó en el camino: cada palabra que se te escapó, cada respuesta que fallaste. Las fui juntando una por una mientras tú seguías caminando.»','"Here I kept everything you forgot along the way: every word that slipped away, every answer you missed. I gathered them one by one while you kept walking."'),
     N('«No soy un wekufü. Soy lo que todavía te falta aprender. Si quieres que vuelva contigo, demuéstrame que ya no me necesitas para acordarte.»','"I am not a wekufü. I am what you still have to learn. If you want me back with you, show me you no longer need me to remember."')],()=>
     choose(L(lw,'Weychayayu?','¿Peleamos tú y yo?','Shall we fight, you and I?'),
-      [{m:'May, weychayayu!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':(GA('Todavía no estoy preparado','Todavía no estoy preparada')),v:0}],v=>{
+      [{m:'Weychayu may!',g:en?'Yes, let us fight!':'¡Sí, peleemos!',v:1},{m:'Pepikawkülelan petu',g:en?'I am not prepared yet':(GA('Todavía no estoy preparado','Todavía no estoy preparada')),v:0}],v=>{
       if(!v)return say([N('Tu sombra se vuelve a sentar junto al fuego apagado. «Aquí voy a estar», dice. «Siempre estoy.»','Your shadow sits back down by the dead fire. "I will be here," it says. "I always am."')]);
       ET.llawfen.name=lw;
       say([N('Tu sombra levanta los brazos igual que tú. A su alrededor se encienden tres sellos de luz: tus propias palabras.','Your shadow raises its arms just as you do. Three seals of light kindle around it: your own words.')],()=>{
@@ -220,7 +220,7 @@ function llawWon(){const lw=llawName();
   S.flags.llaw_won=1;S.flags.kimche=1;persist();sfx('lvl');KIMCHE=undefined;
   const sh=ents.find(e=>e.id==='yllaw');
   say([N('Te mira un largo rato, respirando a tu mismo ritmo... y por primera vez sonríe.','It looks at you for a long while, breathing at your own pace... and for the first time it smiles.'),
-    L(lw,'Ka iñche eymi.','Yo también soy tú.','I am you, too.'),
+    L(lw,'Iñche eymingen kafey.','Yo también soy tú.','I am you, too.'),
     L(S.name,'Amuayu, tañi llawfeñ.','Vámonos los dos, sombra mía.','Let us go, the two of us, my shadow.'),
     N('Le tiendes la mano.','You hold out your hand.')],()=>{
     // the shadow fades slowly, drifts across the floor as a wisp of dark, and settles back at your feet

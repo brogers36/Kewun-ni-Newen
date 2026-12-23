@@ -93,6 +93,12 @@ def scan(src, ctx=''):
             tail = src[end:end + 220]; am = re.match(r"\s*,\s*a:\s*('(?:[^'\\]|\\.)*'|\d+)", tail)
             ans = next(iter(okset)) if okset else None
             if am and ans is None: ans = read_str(am.group(1), 0)[0] if am.group(1)[0] == "'" else (opts[int(am.group(1))] if int(am.group(1)) < len(opts) else None)
+            if ans is None:                                       # the answer written en?'..':'..'
+                at = re.match(r"\s*,\s*a:\s*((?:en|S\.gloss==='en')\s*\?\s*'(?:[^'\\]|\\.)*'\s*:\s*'(?:[^'\\]|\\.)*')", tail)
+                if at: ans = text(at.group(1))
+            if ans is None:                                       # the answer written before the options (ngoyun.js)
+                ab = re.search(r"\ba:\s*'((?:[^'\\]|\\.)*)'\s*,\s*$", src[max(0, m.start() - 160):m.start()])
+                if ab and ab.group(1) in opts: ans = ab.group(1)
             rows.append(('(opciones)', '  ·  '.join(('✓ ' if o == ans else '') + o for o in opts), 'opciones de respuesta; ✓ = la correcta', ctx))
         else:
             # {m:'...', es:'...'} or {m:'...', g: en?'..':'..'}

@@ -140,7 +140,7 @@ def breakdown_bg():
         yy = np.mgrid[0:H, 0:W][0]; out *= (1 - (yy / H) * .45)[..., None]
         _bdbg = out.astype(np.uint8)
     return _bdbg
-NG_NAMES = {'ngoyman1': 'Ti Fütra Ngoymatulfe', 'ngoyman2': 'Fütra Ngoymatulfe', 'ngoyman3': 'Ngoymatulfe ñi piwke', 'ngoyman4': 'Füta Dumiñ', 'ngoyman5': 'Rüf Fütra Ngoymatulfe'}
+NG_NAMES = {'ngoyman1': 'Fütra Ngoymatulfe', 'ngoyman2': 'Fütra Ngoymatulfe', 'ngoyman3': 'Ngoymatulfe ñi piwke', 'ngoyman4': 'Füta Dumiñ', 'ngoyman5': 'Rüf Fütra Ngoymatulfe'}
 def ngshot(form, big=1.0, dim=False):
     def f(i, n):
         base = Image.fromarray(breakdown_bg()).convert('RGBA')
