@@ -11,7 +11,7 @@ EV=$(node -e "console.log(require('$WORK/node_modules/electron/package.json').ve
 rm -rf "$WORK/src" && mkdir -p "$WORK/src/app"
 cp "$ROOT/desktop/package.json" "$ROOT/desktop/main.js" "$ROOT/desktop/preload.js" "$ROOT/desktop/icon.png" "$WORK/src/"
 # the game: everything in www/ except the web-only service workers and install files
-(cd "$ROOT/www" && cp index.html ending.mp4 icon-512.png "$WORK/src/app/")
+(cd "$ROOT/www" && cp -r index.html a ending.mp4 icon-512.png "$WORK/src/app/")
 for P in win32:x64 darwin:x64 darwin:arm64 linux:x64; do
   PL=${P%%:*}; AR=${P##*:}
   (cd "$WORK" && npx --no-install electron-packager src KewunNewen --platform=$PL --arch=$AR --electron-version=$EV \

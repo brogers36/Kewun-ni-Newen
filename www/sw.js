@@ -35,12 +35,12 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(self.clients.claim());
-  carry();
+  e.waitUntil(moveOver());
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  if (req.url.indexOf('version.txt') >= 0) return; // always straight to the network
+  if (/version\.txt|build\.txt/.test(req.url)) return; // always straight to the network
   if (/\/novedades\.json$/.test(new URL(req.url).pathname)) return; // always from the network: novedades.js compares it with what the player has seen
   if (/\.mp4(\?|$)/.test(req.url)) return; // the films stream from the network (range requests), never cached
   const nav = req.mode === 'navigate' || req.url.indexOf('/index.html') >= 0;
@@ -49,31 +49,72 @@ self.addEventListener('fetch', e => {
        the game is one large page, and it used to be fetched from the network first on every launch, falling back to the saved
        copy only once the network gave up: on a weak connection that meant a long wait, or nothing. Now the saved copy opens at
        once, with or without a connection. A new build is downloaded in the background only when the page asks for it
-       (it reads version.txt), and the page switches to it once the whole file is saved, so a cut download never breaks the game. */
+       (it reads build.txt), and the page switches to it once the whole file is saved, so a cut download never breaks the game. */
     e.respondWith(savedPage().then(r => r || fetch(req).then(f => {
       if (f && f.ok) { const copy = f.clone(); caches.open(CACHE).then(c => { c.put('./', copy.clone()); c.put('index.html', copy); }); }
       return f;
     })));
-    e.waitUntil(carry());
+    e.waitUntil(moveOver());
   } else {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(f => {
-      const copy = f.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      if (f && f.ok) { const copy = f.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return f;
     })));
   }
 });
 
-/* the page found a newer build in version.txt: download it whole, save it, then tell the page it can switch */
-self.addEventListener('message', e => {
-  const d = e.data || {};
-  if (d.t !== 'kyupd') return;
-  const src = e.source;
-  e.waitUntil(fetch('index.html', { cache: 'no-store' }).then(r => {
+/* Dec 23 (Brandon: split the art into separate files): the page is now about 5 MB and the pictures are in a/<hash>.js, named after their
+   contents. A new build is saved in this order: the art files this phone does not have yet, each kept as soon as it arrives (a cut
+   download goes on where it stopped), and the page last. So the saved copy is always a whole game, the old one or the new one. */
+const artOf = t => Array.from(new Set((t.match(/src="a\/[0-9a-f]{12}\.js"/g) || []).map(x => x.slice(5, -1))));
+function saveArt(c, list) {   // four at a time
+  let i = 0;
+  const next = () => {
+    if (i >= list.length) return Promise.resolve();
+    const u = list[i++];
+    return c.match(u).then(h => (h && h.ok) ? null : fetch(u).then(r => {
+      if (!r.ok) throw 0;
+      return r.blob().then(b => c.put(u, new Response(b, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } })));
+    })).then(next);
+  };
+  return Promise.all([next(), next(), next(), next()]);
+}
+function prune(c, list) {   // art no longer used by the saved page
+  const ok = new Set(list.map(u => new URL(u, self.registration.scope).href));
+  return c.keys().then(ks => Promise.all(ks.filter(k => /\/a\/[0-9a-f]{12}\.js$/.test(k.url) && !ok.has(k.url)).map(k => c.delete(k))));
+}
+let job = Promise.resolve();   // one at a time
+const queue = f => { const p = job.then(f, f); job = p.catch(() => null); return p; };
+function takeNew() {
+  return fetch('index.html', { cache: 'no-store' }).then(r => {
     if (!r.ok) throw 0;
-    return r.blob().then(b => {   // read to the end first: a dropped connection fails here, before the saved copy is touched
-      const h = { 'Content-Type': 'text/html; charset=utf-8' };
-      return caches.open(CACHE).then(c => Promise.all([c.put('./', new Response(b, { headers: h })), c.put('index.html', new Response(b, { headers: h }))]));
-    });
-  }).then(() => { if (src) src.postMessage({ t: 'kyupd-ok', v: d.v }); }).catch(() => { if (src) src.postMessage({ t: 'kyupd-fail', v: d.v }); }));
+    return r.blob();   // read to the end first: a dropped connection fails here, before the saved copy is touched
+  }).then(b => b.text().then(t => {
+    if (t.indexOf('</html>') < 0) throw 0;
+    const list = artOf(t);
+    return caches.open(CACHE).then(c => saveArt(c, list)
+      .then(() => Promise.all([c.put('./', new Response(b, { headers: HTML })), c.put('index.html', new Response(b, { headers: HTML }))]))
+      .then(() => prune(c, list))).then(() => (t.match(/KEWUN_BUILD='([^']+)'/) || [])[1]);
+  }));
+}
+function keepWhole() {   // the page asks after each start: is the saved game complete?
+  return caches.open(CACHE).then(c => c.match('./').then(r => r ? r.text().then(t => saveArt(c, artOf(t))) : (carrying || Promise.resolve()).then(() => c.match('./')).then(x => x ? null : takeNew())));
+}
+
+/* A game saved before Dec 23 is one 34 MB page. Its replacement is fetched here, art first and page last, at each start until it is whole;
+   then the open page is told it can switch. Those old pages never ask for it themselves (version.txt is empty now). */
+let moving = null;
+function moveOver() {
+  if (moving) return moving;
+  moving = Promise.resolve(carry()).then(() => caches.open(CACHE)).then(c => c.match('./')).then(r => r ? r.blob() : null)
+    .then(b => (b && b.size > 2e7) ? queue(takeNew).then(v => self.clients.matchAll({ includeUncontrolled: true, type: 'window' }).then(ws => ws.forEach(w => w.postMessage({ t: 'kyupd-ok', v })))) : null)
+    .catch(() => null).then(() => { moving = null; });
+  return moving;
+}
+
+/* the page found a newer build in build.txt: save it whole, then tell the page it can switch */
+self.addEventListener('message', e => {
+  const d = e.data || {}, src = e.source;
+  if (d.t === 'kykeep') e.waitUntil(queue(keepWhole).catch(() => null));
+  if (d.t === 'kyupd') e.waitUntil(queue(takeNew).then(() => { if (src) src.postMessage({ t: 'kyupd-ok', v: d.v }); }).catch(() => { if (src) src.postMessage({ t: 'kyupd-fail', v: d.v }); }));
 });

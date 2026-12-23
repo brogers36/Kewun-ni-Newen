@@ -20,7 +20,7 @@ The player is a young wariache: Millaray, Ayelen, Llanka or Kallfürüngi, chose
 
 ## Play
 
-Open `www/index.html` in any modern browser. It is one self-contained file and needs no server or internet connection. Progress is saved in the browser's localStorage.
+Open `www/index.html` in any modern browser. The code is in that page and the pictures are in `www/a/`; keep them together. It needs no server or internet connection. Progress is saved in the browser's localStorage.
 
 Controls: arrow keys or WASD to move; Z, Space or Enter for A (talk, confirm); X, Escape or Backspace for B (back); M for the menu; N to mute. On a phone there are no on-screen buttons: tap to talk, confirm or advance speech; hold a finger down and drag to walk (keep holding to keep walking, lift to stop); swipe to scroll a menu; two-finger tap to go back; long-press for the pause menu. The phone app runs in landscape.
 
@@ -54,7 +54,10 @@ src/            game source (edit these)
 tools/maps.py   map editor source: edit the tile grids here, then run it
 tools/sprites2.py  pixel templates for the animals and the Witranalwe; regenerates src/spr2.js
 build.py        builds www/index.html from src/ (or master/index.html with --master)
-www/index.html  the built game (commit it after every build)
+www/index.html  the built game: the code (commit it after every build, with www/a/)
+www/a/          the pictures, in files named after their contents, so an update downloads only what changed
+www/build.txt   the build number (www/version.txt stays empty on purpose: see build.py)
+tools/update.js tests installing, updating, cut downloads and playing without a connection
 index.html      the official website (the game itself is www/); manual/ is the player's manual
 ```
 
