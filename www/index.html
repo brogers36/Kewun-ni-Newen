@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>window.KEWUN_BUILD='041c619-202612231326'</script>
+<script>window.KEWUN_BUILD='7c226d6-202612231342'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Kewün Newen"><meta name="application-name" content="Kewün Newen">
@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KEWUN_BUILD='041c619-202612231326';
+window.KEWUN_BUILD='7c226d6-202612231342';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -13411,7 +13411,7 @@ const lkHN=()=>[1,2,3].filter(k=>S.flags['lkh'+k]).length;
 function lkPapay(){const F=S.flags;
   if(F.lkq_nag)return say([L('Papay','Kom kelluwiñ.',__pt('Todos nos ayudamos.'),'We all helped each other.')]);
   if(!F.lkn_ask){lkSet('lkn_ask');
-    return say([L('Papay','Kisu küdawün.',__pt('He trabajado sola.'),'I have worked alone.'),
+    return say([L('Papay','Kisu küdawken.',__pt('Trabajo sola.'),'I work alone.'),
       N(__pt('«La kachilla ya está lista, pero mis hijos se fueron a la ciudad y los vecinos dicen que están ocupados. Si no la corto pronto, se pierde. Antes la cosecha era de todos: nos ayudábamos un día en cada casa.»'),'"The kachilla is ready, but my children went to the city and the neighbours say they are busy. If I don\'t cut it soon, it will be lost. The harvest used to belong to everyone: we helped one day at each house."'),
       N(__pt('Tres jóvenes del lof andan cerca. Quizás si les hablas...'),'Three young people of the lof are nearby. Maybe if you speak to them...')])}
   if(lkHN()<3)return say([N(__pt('«¿Vendrá alguien? (')+__pt(lkHN())+'/3)»','"Will anyone come? ('+lkHN()+'/3)"')]);
