@@ -158,7 +158,11 @@ STAGES = [('0 Apertura', 'La escena inicial, la kuku, el camino al lof'),
           ('9 Piedras y tablillas', 'Las piedras que preguntan, las tablillas de lectura, las preguntas de la machi'),
           ('10 Batalla', 'Sistema de batalla: órdenes, formas generadas, enemigos, diálogos de jefe'),
           ('11 Menús y aprendizaje', 'Pausa, menús, práctica, palin, cofres, tienda, textos comunes'),
-          ('12 Vocabulario', 'Raíces, objetos, enemigos, lugares, palabras para nombrar, clima')]
+          ('12 Vocabulario', 'Raíces, objetos, enemigos, lugares, palabras para nombrar, clima'),
+          ('13 Lan Kewün', 'Las misiones de los cinco lof, la torre y Langümkewünfe'),
+          ('14 Quintreman', 'Las misiones de Nicolasa y Berta Quintremán'),
+          ('15 Kimün test y familia', 'La prueba de kimün, el Kuyfi lawal (parentesco), las puertas de piedra, el kütral'),
+          ('16 Nemülwe y otros', 'Las palabras de cada lof, el muro de palabras, el Weichawe, el choñchoñ, Adümkan, sonidos, variantes')]
 BUCKET = {n: [] for n, _ in STAGES}
 
 maps_src = FILES['maps.js']
@@ -205,12 +209,30 @@ if 'ngoyun.js' in FILES: BUCKET['6 Ngoyman y Shumpall'] += scan(FILES['ngoyun.js
 BUCKET['10 Batalla'] += scan(FILES['battle.js'], 'battle')
 for f in ('learn.js', 'pause.js', 'ui.js', 'maplogic.js', 'mapstate.js', 'boot.js', 'weather.js', 'cutart.js'):
     if f in FILES: BUCKET['11 Menús y aprendizaje'] += scan(FILES[f], f.replace('.js', ''))
+# ---- tabs 13-16 (Dec 23): files the book used to skip. master.js stays out: only the teacher sees its menu.
+WHO = {'{NQ}': 'Nicolasa Quintremán', '{BQ}': 'Berta Quintremán'}
+def clean(t):
+    t = re.sub(r"\{enL\(\)\?\}.*?\{:\}", '', t)                       # English shown first, Spanish after
+    t = re.sub(r"\{ok>=[^}]*\?\}(.*?)\{:\}", r'\1 / ', t)              # one line or the other, by score
+    t = re.sub(r"\{\(?(?:kt|n|ok|q|en|newly|V|v|kt\?)[^{}]*\?.*$", '', t) if '?' in t and '{' in t else t
+    return t.strip()
+def later(f, ctx, who=None):
+    out = []
+    for w, m, e, c in scan(FILES[f + '.js'], ctx):
+        if w == '(opciones)' and '✓' not in m: continue               # its options are listed one by one, each with its gloss
+        out.append((WHO.get(w, who if w == '{nm}' and who else w), clean(m), clean(e), c))
+    return out
+BUCKET['13 Lan Kewün'] = later('lankewun', 'misiones y torre', 'Lan Kewün')
+BUCKET['14 Quintreman'] = later('quintreman', 'misión Quintremán')
+BUCKET['15 Kimün test y familia'] = [r_ for r_ in later('practica', 'práctica') if r_[2] and not r_[2].startswith('¿Qué ') or r_[1][0].isupper() and r_[2] and not r_[2].startswith('¿Qué ')]
+BUCKET['16 Nemülwe y otros'] = [x for f, c in (('nemulwe', 'nemülwe'), ('ngwall', 'muro de palabras'), ('arena', 'Weichawe y palin'), ('kch', 'choñchoñ de repaso'), ('hub', 'Adümkan'),
+                                                ('variantes', 'variantes'), ('sonidos', 'sonidos'), ('chaway', 'chaway')) for x in later(f, c)]
 
 # ---------------------------------------------------------------- data the game builds or keeps in tables (read from the built game)
 probe = r"""
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const p=await b.newPage();await p.goto('file://'+process.argv[2]);await p.waitForTimeout(700);
-const d=await p.evaluate(()=>{const o={roots:[],items:[],ets:[],maps:[],nw:[],wx:[]};
+const d=await p.evaluate(()=>{const o={roots:[],items:[],ets:[],maps:[],nw:[],wx:[],kt:[],kin:[],nem:[],kon:[],vr:[]};
  for(const r in ROOTS){const R0=ROOTS[r],v=VG[r]||{};const st=R0.m.replace('-','');
    ['nge','mu','mün'].forEach((e,i)=>{o.roots.push([st+e,(v.es||[])[i]||R0.es,r]);o.roots.push([st+'kil'+e,(v.nes||[])[i]||('no: '+R0.es),r])});
    o.items.push(['raíz',R0.m,R0.es])}
@@ -219,6 +241,13 @@ const d=await p.evaluate(()=>{const o={roots:[],items:[],ets:[],maps:[],nw:[],wx
  for(const k in MAPS)o.maps.push([MAPS[k].name||k,MAPS[k].g?MAPS[k].g.es:'',k]);
  if(typeof NW!=='undefined')for(const k in NW)o.nw.push([k,NW[k].es,NW[k].k]);
  if(typeof WXL!=='undefined')for(const k in WXL)o.wx.push([WXL[k][0],WXL[k][1],k,(WXB[k]||[]).join(' · ')]);
+ for(const [id,ty,q,a] of KT_ITEMS)o.kt.push([id,ty,q.m||'',q.es||'',ty==='mc'?a.map(x=>x[0]):a]);
+ for(const k in KIN_NODES)if(k!=='müna2')o.kin.push([k,KIN_NODES[k][3],'árbol de la familia']);
+ for(const x of KIN_POSS)o.kin.push([x.p+' '+x.k,x.es,'posesivos']);for(const x of KIN_INLAW)o.kin.push([x[0],x[1],'familia política']);
+ for(const x of FIREW)if(!Object.values(NEMW).some(l=>l.some(y=>y[0]===x[0])))o.kin.push([x[0],x[1],'preguntas junto al kütral']);
+ for(const k in NEMW)for(const x of NEMW[k])o.nem.push([x[0],x[1],MAPS[k].name]);
+ for(const k in KONTRA){const x=KONTRA[k];o.kon.push([x[0],x[1],'el wekufü contesta']);o.kon.push([x[3][0],x[3][1],'respuesta correcta a «'+x[0]+'»']);x[4].forEach(y=>o.kon.push([y[0],y[1],'respuesta incorrecta a «'+x[0]+'»']))}
+ for(const v of VARIANTS)o.vr.push([v[1].join(' / '),v[2],v[4]==='g'?'variantes: otro grafemario':'variantes: según el territorio']);
  return o});console.log(JSON.stringify(d));await b.close()})();
 """
 open('/tmp/_probe.js', 'w').write(probe)
@@ -232,7 +261,24 @@ V += [('Lugar', n, g, k) for n, g, k in D['maps']]
 V += [('Palabra para nombrar (' + {'mod': 'color/tamaño', 'n': 'sustantivo', 'v': 'verbo'}.get(k, k) + ')', w, es, 'Santiago, nombrar lugares') for w, es, k in D['nw']]
 V += [('Clima', w, es, 'saludo: ' + b) for w, es, k, b in D['wx']]
 BUCKET['12 Vocabulario'] = V
+KT = []
+for id_, ty, m, es, a in D['kt']:
+    if ty == 'mc': KT.append(('(pregunta de la prueba)', m, (es + ' ' if es else '') + '✓ ' + a[0] + ('  ·  ' + '  ·  '.join(a[1:]) if a[1:] else ''), 'kimün test ' + id_))
+    elif ty == 'num': KT.append(('(pregunta de la prueba)', m, '✓ ' + a[0], 'kimün test ' + id_))
+    else: KT.append(('(respuestas aceptadas)', (m + ' → ' if m else '') + '  ·  '.join(a), es, 'kimün test ' + id_))
+BUCKET['15 Kimün test y familia'] += KT + [('(palabra)' if not re.search('[.?]$', m) else '(frase)', m, es, c) for m, es, c in D['kin']]
+BUCKET['16 Nemülwe y otros'] += [('(palabra)', m, es, 'nemülwe: ' + str(c)) for m, es, c in D['nem']] + [('Wekufü' if 'contesta' in c else '(opción)', m, es, c) for m, es, c in D['kon']]
+BUCKET['16 Nemülwe y otros'] += [('(variantes)', m, es, c) for m, es, c in D['vr']]
 
+NUM = {'50': 'kechu mari', '60': 'kayu mari'}
+def tidy(t):
+    t = re.sub(r"\{numW\((\d+)\)\}", lambda m: NUM.get(m.group(1), m.group(1)), str(t)); t = re.sub(r"\{numP\((\d+)\)\}", r'\1', t)
+    t = t.replace('({n}/', '(1/')
+    return re.sub(r"\{.*\}", '…', t) if re.search(r"\{[^{}]*\{", t) else re.sub(r"\{[^{}]*\}", '…', t)
+for name in list(BUCKET):
+    if int(name.split()[0]) < 13: continue
+    rows = [(w, tidy(m), tidy(e), c) for w, m, e, c in BUCKET[name]]
+    BUCKET[name] = [r_ for r_ in rows if '…' not in r_[1].replace('Tue…', '').replace('tue…', '') and r_[2].strip() not in ('', '…') and not (r_[0].startswith('(menú') and '___' in r_[1])]
 def norm(t, apertura=False):
     t = '' if t is None else str(t)
     t = re.sub(r'(^|[\s«"¡¿(])@(?=[\s.,!?»")]|$)', r'\1[nombre]', t)
@@ -273,7 +319,15 @@ if len(sys.argv) > 1:
             for key in keys:        # by line and gloss, and by line alone (fill-ins: by their hint); a reviewed tab wins over an unreviewed one
                 if key not in prev or (reviewed and not prev[key][4]): prev[key] = (st, fix, note, ws.title, reviewed, r[2])
             if fix: corr.append((_k(fix), r[2], ws.title))
+    old_tabs = {ws.title for ws in old.worksheets}
     for name, desc, rows in FINAL:
+        if name[:31] not in old_tabs:                                 # a new tab: nothing is marked OK by resemblance
+            for who, mm, es, ctx in rows:
+                p_ = prev.get(_k(mm))
+                if mm == 'Nawel iñchiw challwakeyu.':
+                    MARKS[(name, mm)] = ('Duda', '', 'Nawel dice «Ayelen iñchiw challwakeyu» = «pescamos». Aquí la misma forma va como «pescábamos»: ¿challwakefuyu?'); continue
+                if p_ and p_[0] == 'OK': MARKS[(name, mm)] = ('', '', 'La misma línea ya está OK en «' + p_[3] + '», con otra glosa.')
+            continue
         for who, mm, es, ctx in rows:
             if any(w in str(mm) + str(es) for w in ('ngülliwtukeyngün', 'kawelltukeymi', 'Kawelltuken', '(ngülliwtu-)', '(kawelltu-)')) or str(mm).startswith('Chem am ta "'):
                 MARKS[(name, mm)] = ('OK', '', 'Tu forma (24 nov).'); continue
