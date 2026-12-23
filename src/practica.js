@@ -16,7 +16,7 @@ function enL(){return S&&S.gloss==='en'}
 /* ---------- 1. stones ---------- */
 const STONE_RULE={
   conj:['La terminación dice quién lo hace: -n yo, -imi tú, -y él o ella (después de consonante: -ün, -imi, -i; -imi no cambia).','The ending says who does it: -n I, -imi you, -y he or she (after a consonant: -ün, -imi, -i; -imi does not change).'],
-  neg:['-la- niega el verbo: amun «voy» → amulan «no voy».','-la- negates the verb: amun "I go" → amulan "I do not go".'],
+  neg:['-la- niega el verbo: amun «fui» → amulan «no fui».','-la- negates the verb: amun "I went" → amulan "I did not go".'],
   poss:['tañi = mi (o su, según el contexto), tami = tu, ñi = su; para «nuestro» de muchos, tayiñ.','tañi = my (or his / her, by context), tami = your, ñi = his or her; for "our" (many), tayiñ.'],
   kin:['Lado del papá: laku (su papá) y kuku (su mamá). Lado de la mamá: cheche (su papá) y chuchu (su mamá).','Father\'s side: laku (his father) and kuku (his mother). Mother\'s side: cheche (her father) and chuchu (her mother).'],
   negfut:['No + futuro: -la- + -a- = -laya-. amulayan «no iré».','Not + future: -la- + -a- = -laya-. amulayan "I will not go".'],
@@ -112,7 +112,7 @@ function ktDue(){if(!S||!S.flags||S.flags.ktOff)return null;const done=s=>(S.kte
   if(S.flags.won&&!done('final'))return 'final';if(S.flags.ngen&&!done('lafkenche'))return 'lafkenche';if(S.flags.intro&&!done('inicio'))return 'inicio';return null}
 fireSave=function(){
   S.hp=maxHP();S.sp=SPMAX;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');
-  const ls=[L('','Kütral mew ürkütuimi.','Descansas junto al kütral. Tus piwke y tu newen especial se recuperan por completo, y tu camino queda guardado.','You rest by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
+  const ls=[L('','Kütral mew ürkütuimi.','Descansaste junto al kütral. Tus piwke y tu newen especial se recuperaron por completo, y tu camino quedó guardado.','You rested by the fire. Your hearts and your special newen are fully restored, and your journey is saved.')];
   S.fireN=(S.fireN||0)+1;const n=S.fireN,due=n>=(S.ktAt||0)?ktDue():null;   /* review and test offers come every 6th rest, not every rest (Brandon) */
   say(ls,()=>{
     if(due)return choose({es:'Junto al fuego: ¿haces la prueba de kimün? Son 38 preguntas, unos 10 minutos. Sirve para ver cuánto aprendes.',en:'By the fire: do you take the kimün test? It is 38 questions, about 10 minutes. It shows how much you are learning.'},
@@ -134,8 +134,8 @@ const KT_ITEMS=[
   ['B4','tx',{es:'No voy a ir.',en:'I will not go.'},['amulayan','iñche amulayan']],['B5','tx',{es:'¡No vayas! (a una persona)',en:"Don't go! (to one person)"},['amukilnge']],
   ['B6','tx',{es:'Dame pan.',en:'Give me bread.'},['elumuen kofke','kofke elumuen']],['B7','tx',{es:'¡Vengan! (a dos personas)',en:'Come! (to two people)'},['küpamu']],
   ['B8','tx',{es:'Tengo veinte años.',en:'I am twenty years old.'},['epu mari tripantu nien','iñche epu mari tripantu nien']],
-  ['C1','tx',{m:'Pu wentru ___ (amu-)',es:'Los hombres van.',en:'The men go.'},['amuingün']],['C2','tx',{m:'Epu domo ___ (küpa-)',es:'Dos mujeres vienen.',en:'Two women come.'},['küpaingu']],
-  ['C3','tx',{m:'Iñchiw ___ (küdaw-)',es:'Nosotros dos trabajamos.',en:'We two work.'},['küdawiyu']],['C4','tx',{m:'Iñchiñ ___ (amu-)',es:'Nosotros (tres o más) vamos.',en:'We (three or more) go.'},['amuiñ']],
+  ['C1','tx',{m:'Pu wentru ___ (amu-)',es:'Los hombres fueron.',en:'The men went.'},['amuingün']],['C2','tx',{m:'Epu domo ___ (küpa-)',es:'Dos mujeres vinieron.',en:'Two women came.'},['küpaingu']],
+  ['C3','tx',{m:'Iñchiw ___ (küdaw-)',es:'Nosotros dos trabajamos (ayer).',en:'We two worked.'},['küdawiyu']],['C4','tx',{m:'Iñchiñ ___ (amu-)',es:'Nosotros (tres o más) fuimos.',en:'We (three or more) went.'},['amuiñ']],
   ['C5','tx',{m:'___ (umawtu-)',es:'Ella está durmiendo.',en:'She is sleeping.'},['umawtuley']],['C6','tx',{m:'___ (mapudungu-)',es:'Antes hablaba mapudungun.',en:'I used to speak Mapudungun.'},['mapudungukefun']],
   ['D1','mc',{m:'amuy → amurkey',es:'¿Qué agrega -rke-?',en:'What does -rke- add?'},[['dicen que / resulta que','they say / it turns out'],['futuro','future'],['negación','negation'],['costumbre','habit']]],
   ['D2','mc',{m:'-me-',es:'¿Qué agrega -me- a un verbo?',en:'What does -me- add to a verb?'},[['ir allá a hacer algo','go over there to do something'],['venir acá a hacer algo','come here to do something'],['negación','negation'],['dos personas','two people']]],

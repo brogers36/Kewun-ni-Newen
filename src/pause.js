@@ -154,8 +154,8 @@ function mapaLines(){
   const ng=['ngen','ngen2','ngen3','ngen4','ngen5'].filter(k=>F[k]).length;
   const sbs=['sb1','sb2','sb3','sb4','sb5','sb6'].filter(k=>F[k]).length;
   ls.push(L('','Mapu',
-    'Ngen despiertos '+ng+'/5 · Llum wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':''),
-    'Ngen awakened '+ng+'/5 · Hidden wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':'')));
+    'Ngen despiertos '+ng+'/5 · Llum wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Ngoymatuchi nemül mapu':''),
+    'Ngen awakened '+ng+'/5 · Hidden wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Ngoymatuchi nemül mapu':'')));
   if(S.hm)ls.push(L('','Weichafe'+(S.hm>1?' ×'+S.hm:''),'Modo héroe: conservas tu kimün y tus cosas, pero los wekufü crecen contigo y las pruebas no dan pistas.','Hero mode: you keep your kimün and your things, but the wekufü grow with you and the trials give no hints.'));
   return ls}
 /* ---------- vocabulary unlocked outside battle roots ---------- */
@@ -175,14 +175,14 @@ function vocabLines(){
   return ls}
 /* ---------- Chillka: conjugation book ---------- */
 const BOOK={
-  pers:{m:'Iñche, eymi, fey...',es:'Personas (presente)',en:'Persons (present)',lines:[
+  pers:{m:'Iñche, eymi, fey...',es:'Personas (sin otra marca)',en:'Persons (no other mark)',lines:[
     N('Ejemplo con pe- ("ver"), que termina en vocal:','Example with pe- ("see"), which ends in a vowel:'),
-    L('','iñche pen · eymi peimi · fey pey','yo veo · tú ves · él/ella ve','I see · you see · he/she sees'),
-    L('','iñchiw peyu · eymu peimu · feyengu peingu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
-    L('','iñchiñ peiñ · eymün peimün · feyengün peingün','nosotros vemos · ustedes ven · ellos ven','we see · you all see · they see'),
+    L('','iñche pen · eymi peimi · fey pey','yo vi · tú viste · él/ella vio','I saw · you saw · he/she saw'),
+    L('','iñchiw peyu · eymu peimu · feyengu peingu','nosotros dos vimos · ustedes dos vieron · ellos dos vieron','we two saw · you two saw · they two saw'),
+    L('','iñchiñ peiñ · eymün peimün · feyengün peingün','nosotros vimos · ustedes vieron · ellos vieron','we saw · you all saw · they saw'),
     N('Si la raíz termina en consonante, se agrega -i- o -ü-. Ejemplo con kon- ("entrar"):','If the root ends in a consonant, -i- or -ü- is added. Example with kon- ("enter"):'),
-    L('','iñche konün · eymi konimi · fey koni','yo entro · tú entras · él/ella entra','I enter · you enter · he/she enters'),
-    L('','feyengu koningu · feyengün koningün','ellos dos entran · ellos entran','they two enter · they enter')]},
+    L('','iñche konün · eymi konimi · fey koni','yo entré · tú entraste · él/ella entró','I went in · you went in · he/she went in'),
+    L('','feyengu koningu · feyengün koningün','ellos dos entraron · ellos entraron','they two went in · they went in')]},
   poss:{m:'Tañi, tami, ñi',es:'¿De quién es?',en:'Whose is it?',lines:[
     N('Estas palabras van antes del sustantivo y dicen de quién es.','These words go before the noun and say whose it is.'),
     L('','tañi chillka · tami chillka · ñi chillka','mi libro · tu libro · su libro (de él o de ella)','my book · your book · his / her book'),
@@ -192,7 +192,7 @@ const BOOK={
     N('pu va antes del sustantivo cuando son muchas personas o animales.','pu goes before the noun when there are many people or animals.'),
     L('','pu che · pu domo · pu kawellu','la gente · las mujeres · los caballos','the people · the women · the horses'),
     N('Y el verbo cambia: -ngu para dos, -ngün para tres o más. Ejemplo con pe- ("ver"):','And the verb changes: -ngu for two, -ngün for three or more. Example with pe- ("see"):'),
-    L('','epu wentru peingu · pu wentru peingün','dos hombres ven · los hombres ven','two men see · the men see')]},
+    L('','epu wentru peingu · pu wentru peingün','dos hombres vieron · los hombres vieron','two men saw · the men saw')]},
   dir:{m:'Pikun, puel...',es:'Los rumbos',en:'Directions',lines:[
     N('Los cuatro rumbos. Con püle se dice «hacia»: pikun püle, «hacia el norte».','The four directions. With püle you say «toward»: pikun püle, «toward the north».'),
     L('','pikun · willi · puel · ngulu','norte · sur · este · oeste (en la costa el oeste también es lafken, el mar)','north · south · east · west (on the coast the west is also lafken, the sea)'),
@@ -204,7 +204,7 @@ const BOOK={
     N('Con tañi y ñi se dice de quién: tañi chaw ñi ñuke, «la mamá de mi papá».','With tañi and ñi you say whose: tañi chaw ñi ñuke, «my father\'s mother».')]},
   time:{m:'Wiya, fachantü, wüle',es:'Ayer, hoy, mañana',en:'Yesterday, today, tomorrow',lines:[
     L('','wiya · fachantü · wüle','ayer · hoy · mañana','yesterday · today · tomorrow'),
-    N('Sin -a-, el verbo puede contar lo que pasa o lo que ya pasó; con -a-, lo que todavía no pasa.','Without -a-, the verb can tell what happens or what already happened; with -a-, what has not happened yet.')]},
+    N('Sin -a-, un verbo de acción cuenta lo que ya pasó (amun, fui) y uno de estado, lo que pasa ahora (nien, tengo); con -a-, lo que todavía no pasa.','Without -a-, an action verb tells what already happened (amun, I went) and a state verb what is so now (nien, I have); with -a-, what has not happened yet.')]},
   quest:{m:'Chem, iney, chew...',es:'Preguntas',en:'Questions',lines:[
     L('','chem · iney · chew · chumül · chunten','qué · quién · dónde · cuándo · cuánto','what · who · where · when · how much'),
     L('','Chem pimi? · Iney am ta eymi? · Chew amuaimi?','¿Qué dijiste? · ¿Quién eres? · ¿A dónde irás?','What did you say? · Who are you? · Where will you go?')]},
@@ -228,8 +228,8 @@ const BOOK={
     N('Con -ke- se dice lo que se solía hacer: pekefun, «yo solía ver».','With -ke- you say what used to be done: pekefun, «I used to see».')]},
   neg:{m:'-la-',es:'Negación',en:'Negation',lines:[
     N('-la- va antes de la terminación de persona y niega el verbo.','-la- goes before the person ending and negates the verb.'),
-    L('','pelan · pelaimi · pelay','no veo · no ves · no ve','I do not see · you do not see · he/she does not see'),
-    L('','konlan · konlaimi · konlay','no entro · no entras · no entra','I do not enter · you do not enter · he/she does not enter')]},
+    L('','pelan · pelaimi · pelay','no vi · no viste · no vio','I did not see · you did not see · he/she did not see'),
+    L('','konlan · konlaimi · konlay','no entré · no entraste · no entró','I did not go in · you did not go in · he/she did not go in')]},
   fut:{m:'-a-',es:'Futuro',en:'Future',lines:[
     N('-a- marca lo que todavía no pasa: lo que vas a hacer.','-a- marks what has not happened yet: what you are going to do.'),
     L('','pean · peaimi · peay','veré · verás · verá','I will see · you will see · he/she will see'),

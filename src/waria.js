@@ -69,11 +69,11 @@ function nameSpot(spot,back){
   const start=()=>choose({m:'___ ___',es:'Primera palabra del nombre:',en:'First word of the name:'},NW1.map(w=>({m:w,g:en?NW[w].en:NW[w].es,v:w})),a=>{
     choose({m:a.replace(/-$/,'')+' ___',es:'Segunda palabra (o -we, «lugar para»):',en:'Second word (or -we, "place for"):'},NW2.map(w=>({m:w,g:w==='-we'?(en?'place for…':'lugar para…'):(en?NW[w].en:NW[w].es),v:w})),b=>{
       const r=nameCheck(a,b);track('nombres de lugares',!!r.ok);
-      if(!r.ok){sfx('bad');return say([N(r.why[0],r.why[1])],()=>choose({es:'¿Otra vez?',en:'Try again?'},[{m:'May',v:1},{m:'Müchay wüla',v:0}],v=>v?start():back&&back(),true,true))}
+      if(!r.ok){sfx('bad');return say([N(r.why[0],r.why[1])],()=>choose({es:'¿Otra vez?',en:'Try again?'},[{m:'May',v:1},{m:'Fey wüla müten',v:0}],v=>v?start():back&&back(),true,true))}
       sfx('lvl');S.names[spot]={m:r.m,es:r.es,en:r.en};persist();
       say([L('',r.m,'«'+r.es+'». Es un nombre bien formado: desde hoy este lugar se llama así.','"'+r.en+'". It is a well-formed name: from today this place is called that.')],back)},true)},true);
   if(cur)return say([L('',cur.m,'Este lugar ya se llama «'+cur.m+'» ('+(en?cur.en:cur.es)+').','This place is already called "'+cur.m+'" ('+(en?cur.en:cur.es)+').')],()=>
-    choose({es:'¿Cambiar el nombre?',en:'Change the name?'},[{m:'May',g:en?'Build a new one':'Armar otro',v:1},{m:'Müchay wüla',v:0}],v=>{if(v)start()},true,true));
+    choose({es:'¿Cambiar el nombre?',en:'Change the name?'},[{m:'May',g:en?'Build a new one':'Armar otro',v:1},{m:'Fey wüla müten',v:0}],v=>{if(v)start()},true,true));
   say([N('Un letrero en blanco. Aquí nadie recuerda cómo se llamaba este lugar. Arma un nombre con palabras que conoces: lo que describe va antes («kallfü ko», agua azul), y -we se pega a un verbo para decir «lugar para» («trawüwe»).','A blank sign. Nobody here remembers what this place was called. Build a name with words you know: the describing word goes first ("kallfü ko", blue water), and -we attaches to a verb to mean "place for" ("trawüwe").')],start)}
 function placeGloss(id){const M2=MAPS[id],n=S.names&&S.names[M2&&M2.spot];return n?{es:'«'+n.es+'»',en:'+n.en+'}:M2.g}
 function placeName(id){const n=S.names&&S.names[MAPS[id]&&MAPS[id].spot];return n?(MAPS[id].metroName?'Metro · ':'')+n.m:MAPS[id].name}
@@ -208,7 +208,7 @@ function radioTalk(){
     N('«Esta es la radio de la ruka urbana. Transmitimos en mapudungun... o transmitíamos. Con tanto ruido la señal se pierde, y en el dial solo se oyen frases a medias.»','"This is the urban ruka\'s radio. We broadcast in Mapudungun... or we used to. With so much noise the signal gets lost, and on the dial you only hear half-formed sentences."'),
     N('«Ayúdame a sintonizar: en cada vuelta, solo una estación dice bien la frase. Esa es la nuestra. Usa la consola.»','"Help me tune in: on each turn, only one station says the sentence right. That one is ours. Use the console."')])}
 const RADIO_R=[
-  {es:'Busca la estación que dice «yo voy».',en:'Find the station that says "I go".',o:['88.1 · Iñche amun.','94.5 · Iñche amuimi.','101.3 · Iñche amuy.'],a:'88.1 · Iñche amun.'},
+  {es:'Busca la estación que dice «yo fui».',en:'Find the station that says "I went".',o:['88.1 · Iñche amun.','94.5 · Iñche amuimi.','101.3 · Iñche amuy.'],a:'88.1 · Iñche amun.'},
   {es:'Busca: «no iré».',en:'Find: "I will not go".',o:['90.3 · Amulan.','97.7 · Amulayan.','104.9 · Amuan.'],a:'97.7 · Amulayan.'},
   {es:'Busca: «¡vengan!» (a muchos).',en:'Find: "come!" (to many).',o:['89.9 · Küpange!','93.1 · Küpamu!','99.5 · Küpamün!'],a:'99.5 · Küpamün!'},
   {es:'Busca: «ella está durmiendo».',en:'Find: "she is sleeping".',o:['91.7 · Umawtuy.','95.3 · Umawtuley.','102.1 · Umawtulen.'],a:'95.3 · Umawtuley.'}];
@@ -224,7 +224,7 @@ function radioTune(){
 
 /* ---------- district 2: the Metro (pu mapuche ñi ngamkülen) ---------- */
 function metroWorkerTalk(){
-  if(S.flags.sw2)return say([L('Trabajador','Mari mari! Kiñekiñe akuingün.','¡Hola! Van llegando de a uno.','Hello! They keep arriving one by one.'),N('«Los jueves, en la ruka urbana, se juntan los que encontraste. Y cada semana llega uno más.»','"On Thursdays, at the urban ruka, the people you found get together. And every week one more arrives."')]);
+  if(S.flags.sw2)return say([L('Trabajador','Mari mari! Kiñekiñe akuingün.','¡Hola! Llegaron de a uno.','Hello! They arrived one by one.'),N('«Los jueves, en la ruka urbana, se juntan los que encontraste. Y cada semana llega uno más.»','"On Thursdays, at the urban ruka, the people you found get together. And every week one more arrives."')]);
   say([L('Trabajador','Mari mari, '+addr(false)+'.','Hola.','Hello.'),
     N('«Trabajo en el metro hace treinta años. Por aquí pasa media ciudad, y en media ciudad hay gente que habla mapudungun. Pero cada uno cree que es el único.»','"I have worked in the metro for thirty years. Half the city passes through here, and in half the city there are people who speak Mapudungun. But each one believes they are the only one."'),
     N('«Allá abajo, en los andenes y en la línea vieja, hay hablantes perdidos entre la gente. Encuéntralos. Y si puedes, ponle nombre a las estaciones: aquí se nos olvidó cómo se llamaban.»','"Down there, on the platforms and the old line, there are speakers lost among the crowd. Find them. And if you can, name the stations: here we forgot what they were called."')])}

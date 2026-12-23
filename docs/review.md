@@ -920,3 +920,9 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ «Müchay wüla» contradice su propia planilla («Fey wüla müten»): usé la lista general.
 - ⚠ Sin aplicar: **Ngoymatun mapu** por Upewtuwün mapu (casi igual a Ngoyman mapu, otra región); **(ta)ñi, (ta)mi, (ta)iñ, (ta)mün** (el ta- es opcional, no un error).
 - ✓ Película de créditos y capturas del sitio con los nombres nuevos (tools/film/rename_villain.py).
+
+### Tiempo de los verbos sin marca y lista del traductor en los tres juegos (23 dic, tarde)
+- ✓ Ruling (Brandon): «Fey wüla müten» para 'después' (menús y lección del tiempo); el mapa secreto es **Ngoymatuchi nemül mapu** (antes Upewtuwün mapu). ⚠ Siguen con el nombre viejo sus tres lugares («Upewtuwün rüpü», «Ti Upewtuwün ñi lof», «Upewtuwün ruka») y el ataque «Upewtuwün!».
+- ✓ Regla del traductor aplicada a las glosas: sin otra marca, los verbos de acción van en pasado (amun 'fui', küdawün 'trabajé', pen 'vi') y los de estado en presente (nien, kimün, mülen, ayün). Cambiaron las lecciones de los trawün, las piedras, las tablas de la chillka, el constructor, la radio, la prueba de kimün, el jefe final y nueve líneas sueltas, en es/en/pt. Las formas en mapudungun no cambiaron.
+- ⚠ Se quedan en presente a propósito: «elueyu» 'te doy' (al entregar) y «kimeltueyu» 'te enseño'; «petu» + -n ('estoy tejiendo'); los duales sin -a- con sentido de invitación («Weychayu?», «Dewmayu kurantu?», «Küpayu!»).
+- ⚠ «Kisu küdawün» (Papay, misión de Lan Kewün) ahora se glosa 'He trabajado sola'; si debe ser 'trabajo sola', quizá la forma sea otra (¿küdawken?).

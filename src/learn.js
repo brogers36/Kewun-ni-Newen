@@ -49,11 +49,11 @@ function buildVerb(Bq,cb){   // Bq: {q:{es,en}, slots:[[ {m,v} ...]...], target,
 
 /* ---------- 4. Wiñochillkatun: a 10-question practice built from the player's own misses ---------- */
 const BUILDERS=[
-  {q:{es:'Arma «tú trabajas».',en:'Build "you work".'},slots:[[{m:'küdaw-',v:'küdaw'},{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'-n',v:'n'},{m:'-imi',v:'imi'},{m:'-y',v:'y'}]],target:'küdawimi'},
-  {q:{es:'Arma «ellos dos van».',en:'Build "the two of them go".'},slots:[[{m:'amu-',v:'amu'},{m:'küdaw-',v:'küdaw'}],[{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-imu',v:'imu'},{m:'-ingu',v:'ingu'},{m:'-ingün',v:'ingün'}]],target:'amuingu'},
+  {q:{es:'Arma «tú trabajaste».',en:'Build "you worked".'},slots:[[{m:'küdaw-',v:'küdaw'},{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'-n',v:'n'},{m:'-imi',v:'imi'},{m:'-y',v:'y'}]],target:'küdawimi'},
+  {q:{es:'Arma «ellos dos fueron».',en:'Build "the two of them went".'},slots:[[{m:'amu-',v:'amu'},{m:'küdaw-',v:'küdaw'}],[{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-imu',v:'imu'},{m:'-ingu',v:'ingu'},{m:'-ingün',v:'ingün'}]],target:'amuingu'},
   {q:{es:'Arma «no iré».',en:'Build "I will not go".'},slots:[[{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-imi',v:'imi'},{m:'-y',v:'y'}]],target:'amulayan'},
   {q:{es:'Arma «tú sueles ir».',en:'Build "you usually go".'},slots:[[{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'—',g:'nada',v:''},{m:'-ke-',g:'costumbre',v:'ke'}],[{m:'-n',v:'n'},{m:'-imi',v:'imi'},{m:'-y',v:'y'}]],target:'amukeimi'},
-  {q:{es:'Arma «no comemos (muchos)».',en:'Build "we (many) do not eat".'},slots:[[{m:'i-',v:'i'},{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'-iñ',v:'iñ'},{m:'-yu',v:'yu'},{m:'-imün',v:'imün'}]],target:'ilaiñ'},
+  {q:{es:'Arma «no comimos (muchos)».',en:'Build "we (many) did not eat".'},slots:[[{m:'i-',v:'i'},{m:'amu-',v:'amu'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'-iñ',v:'iñ'},{m:'-yu',v:'yu'},{m:'-imün',v:'imün'}]],target:'ilaiñ'},
   {q:{es:'Arma la pregunta «¿cuándo vas a ir?».',en:'Build the question "when will you go?".'},words:1,slots:[[{m:'Chumül',v:'Chumül'},{m:'Chew',v:'Chew'},{m:'Iney',v:'Iney'}],[{m:'amuaimi?',v:'amuaimi?'},{m:'amuan?',v:'amuan?'},{m:'müleimi?',v:'müleimi?'}]],target:'Chumül amuaimi?'}];
 function practice(back){
   if(typeof KCH!=='undefined')KCH_REV=!!KCH;
@@ -179,7 +179,7 @@ const PALIN_OPTS=['Pikun püle!','Willi püle!','Puel püle!','Lafken püle!','L
 function palinTalk(){
   const en=S.gloss==='en';
   say([L('Palife','Mari mari! Palintuaiñ?','¡Hola! ¿Jugamos palin? Nos falta una persona en el equipo.','Hello! Shall we play palin? Our team is one player short.')],()=>
-    choose({m:'Palintukeimi am?',es:'¿Juegas palin?',en:'Play palin?'},[{m:'May',g:en?'Play a match':'Jugar un partido',v:1}].concat(S.flags.palin_won?[{m:'Füta palin',g:en?'The tournament between the lofs':'El torneo entre los lof',v:2}]:[]).concat([{m:'Müchay wüla',g:en?'Later':'Después',v:0}]),v=>{if(!v)return;if(v===2)return palinTourTalk();
+    choose({m:'Palintukeimi am?',es:'¿Juegas palin?',en:'Play palin?'},[{m:'May',g:en?'Play a match':'Jugar un partido',v:1}].concat(S.flags.palin_won?[{m:'Füta palin',g:en?'The tournament between the lofs':'El torneo entre los lof',v:2}]:[]).concat([{m:'Fey wüla müten',g:en?'Later':'Después',v:0}]),v=>{if(!v)return;if(v===2)return palinTourTalk();
       say([N('El palin se juega con el wiño (el palo curvo) y la pali (la bola). Tu equipo empuja la pali hacia el puel, el este; el otro equipo, hacia el lafken, el oeste. Si la pali cruza la raya del fondo, es tripal o raya. Tres ganan.','Palin is played with the wiño (the curved stick) and the pali (the ball). Your team drives the pali toward the puel, the east; the other team toward the lafken, the west. When the pali crosses the end line it is a tripal, or raya. Three win.'),
         N('Muévete con las flechas. Cuando alcanzas la pali, la golpeas sola (o con Z o Espacio). De vez en cuando el juego se detiene: grita la jugada a tu equipo en mapudungun. Si aciertas, te ayudan.','Move with the arrows. When you reach the pali you strike it automatically (or press Z or Space). Every so often play stops: shout the call to your team in Mapudungun. Call it right and they help you.')],palinStart)},true,true));
 }
@@ -342,8 +342,8 @@ function trafkintuTalk(){
     offer()})}
 
 /* builder steps added to the five trawün lessons */
-[['lof',0,'-imi quiere decir «tú»: küdaw-imi, küdawimi, tú trabajas. Igual después de vocal: amu-imi, amuimi.','-imi means "you": küdaw-imi, küdawimi, you work. The same after a vowel: amu-imi, amuimi.'],
- ['n_lof',1,'-ingu: ellos dos. Amuingu, ellos dos van.','-ingu: the two of them. Amuingu, the two of them go.'],
+[['lof',0,'-imi quiere decir «tú»: küdaw-imi, küdawimi, tú trabajaste. Igual después de vocal: amu-imi, amuimi.','-imi means "you": küdaw-imi, küdawimi, you worked. The same after a vowel: amu-imi, amuimi.'],
+ ['n_lof',1,'-ingu: ellos dos. Amuingu, ellos dos fueron.','-ingu: the two of them. Amuingu, the two of them went.'],
  ['p_lof',2,'Primero -la- (no), después -a- (futuro): amu-la-a-n. Entre las dos a aparece una y: amulayan.','First -la- (not), then -a- (future): amu-la-a-n. Between the two a\'s a y appears: amulayan.'],
  ['w_lof',5,'Chumül pregunta «cuándo», y amuaimi es «irás»: Chumül amuaimi?','Chumül asks "when", and amuaimi is "you will go": Chumül amuaimi?'],
  ['e_lof',3,'-ke- va justo antes de la persona: amu-ke-imi, amukeimi.','-ke- goes right before the person: amu-ke-imi, amukeimi.']].forEach(([id,k,es,en])=>{

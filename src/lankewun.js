@@ -264,7 +264,7 @@ const lkHN=()=>[1,2,3].filter(k=>S.flags['lkh'+k]).length;
 function lkPapay(){const F=S.flags;
   if(F.lkq_nag)return say([L('Papay','Kom kelluwiñ.','Todos nos ayudamos.','We all helped each other.')]);
   if(!F.lkn_ask){lkSet('lkn_ask');
-    return say([L('Papay','Kisu küdawün.','Trabajo sola.','I work alone.'),
+    return say([L('Papay','Kisu küdawün.','He trabajado sola.','I have worked alone.'),
       N('«La kachilla ya está lista, pero mis hijos se fueron a la ciudad y los vecinos dicen que están ocupados. Si no la corto pronto, se pierde. Antes la cosecha era de todos: nos ayudábamos un día en cada casa.»','"The kachilla is ready, but my children went to the city and the neighbours say they are busy. If I don\'t cut it soon, it will be lost. The harvest used to belong to everyone: we helped one day at each house."'),
       N('Tres jóvenes del lof andan cerca. Quizás si les hablas...','Three young people of the lof are nearby. Maybe if you speak to them...')])}
   if(lkHN()<3)return say([N('«¿Vendrá alguien? ('+lkHN()+'/3)»','"Will anyone come? ('+lkHN()+'/3)"')]);

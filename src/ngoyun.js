@@ -146,7 +146,7 @@ loadMap=function(id){const r=_ngLoadMap.apply(this,arguments);
   if(id==='rupu'&&allSecrets()&&!S.flags.llaw_seen)setTimeout(()=>{if(!active&&mode==='map'&&CUR==='rupu')llawIntro()},700);
   if(MAPS[id]&&MAPS[id].ngoyun&&!S.flags['ng_in:'+id]){S.flags['ng_in:'+id]=1;persist();
     const T={y_rupu:[N('Todo es gris. El mar no se mueve, el fuego no da calor. Es el camino del mar, el primero... pero alguien le borró los colores y las letras.','Everything is grey. The sea does not move, the fire gives no warmth. It is the sea road, the very first one... but someone has erased its colours and its letters.'),
-        N('Por el aire flotan letras sueltas, como ceniza. Estás en Upewtuwün mapu: aquí viene a parar todo lo que se olvida.','Loose letters drift through the air like ash. You are in Upewtuwün mapu: everything that is forgotten ends up here.')],
+        N('Por el aire flotan letras sueltas, como ceniza. Estás en Ngoymatuchi nemül mapu: aquí viene a parar todo lo que se olvida.','Loose letters drift through the air like ash. You are in Ngoymatuchi nemül mapu: everything that is forgotten ends up here.')],
       y_lof:[N('El lof de siempre, en gris. La gente está en sus lugares, pero quieta, con la boca abierta a medio decir algo. A cada uno le falta una palabra.','The same old lof, in grey. The people are in their places, but still, their mouths open halfway through saying something. Each of them is missing a word.')],
       y_ruka:[]}[id];
     if(T&&T.length)setTimeout(()=>{if(!active&&mode==='map')say(T)},650)}
