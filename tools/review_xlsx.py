@@ -145,14 +145,14 @@ def blocks(src, pat):
 # ---------------------------------------------------------------- where each piece of text lives
 FILES = {f: SRC(f) for f in os.listdir(os.path.join(ROOT, 'src')) if f.endswith('.js')}
 REG_NAMES = {'lafkenche': '1 Lafkenche', 'nagche': '2 Nagche', 'pewenche': '3 Pewenche', 'williche': '4 Williche', 'puelmapu': '5 Puelmapu',
-             'ngoyman': '6 Ngoyman y Chumpall', 'chumpall': '6 Ngoyman y Chumpall', 'santiago': '7 Santiago'}
+             'ngoyman': '6 Ngoyman y Shumpall', 'chumpall': '6 Ngoyman y Shumpall', 'santiago': '7 Santiago'}
 STAGES = [('0 Apertura', 'La escena inicial, la kuku, el camino al lof'),
           ('1 Lafkenche', 'El lof lafkenche, la costa, el primer ngen'),
           ('2 Nagche', 'Tierra nagche: el lof, el río, Witranalwe'),
           ('3 Pewenche', 'Tierra pewenche: pewen, nieve, Cherufe'),
           ('4 Williche', 'Tierra williche: el mar del sur, Kaleuche'),
           ('5 Puelmapu', 'Al otro lado de la cordillera: Walichu'),
-          ('6 Ngoyman y Chumpall', 'El gran olvido, el reino de Chumpall, el final, Upewtuwün mapu (el nivel secreto)'),
+          ('6 Ngoyman y Shumpall', 'El gran olvido, el reino de Shumpall, el final, Upewtuwün mapu (el nivel secreto)'),
           ('7 Santiago', 'La waria: plaza, feria, radio, Metro, blocks, los tres guardianes'),
           ('8 Trawün y nütram', 'Lecciones de gramática (trawün) y conversaciones (nütram)'),
           ('9 Piedras y tablillas', 'Las piedras que preguntan, las tablillas de lectura, las preguntas de la machi'),
@@ -201,7 +201,7 @@ if 'kompa.js' in FILES:
     for n, body in blocks(FILES['kompa.js'], r"^(?:function |const |MAPS\.)([A-Za-z_0-9]+)"):
         tab = '1 Lafkenche' if n.startswith('nico') else '2 Nagche' if n.startswith('seba') else '4 Williche' if n.startswith('carmen') or n == 'CARMEN' else '7 Santiago' if n.startswith('nacho') else None
         if tab: BUCKET[tab] += scan(body, n)
-if 'ngoyun.js' in FILES: BUCKET['6 Ngoyman y Chumpall'] += scan(FILES['ngoyun.js'], 'upewtuwün (nivel secreto)')
+if 'ngoyun.js' in FILES: BUCKET['6 Ngoyman y Shumpall'] += scan(FILES['ngoyun.js'], 'upewtuwün (nivel secreto)')
 BUCKET['10 Batalla'] += scan(FILES['battle.js'], 'battle')
 for f in ('learn.js', 'pause.js', 'ui.js', 'maplogic.js', 'mapstate.js', 'boot.js', 'weather.js', 'cutart.js'):
     if f in FILES: BUCKET['11 Menús y aprendizaje'] += scan(FILES[f], f.replace('.js', ''))

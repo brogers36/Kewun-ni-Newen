@@ -12,7 +12,7 @@
     c.globalCompositeOperation='destination-in';c.drawImage(base,0,0);c.globalCompositeOperation='source-over';
     return ECACHE[key]=cv}})();
 
-/* the forms of Fütra Ngoymatulfe are drawn a little larger in battle (by 15%) */
+/* the forms of Fütra Ngoymalchefe are drawn a little larger in battle (by 15%) */
 (function(){const _ec=enemyCanvas,K=1.15;
   enemyCanvas=function(t,size,fr){if(!/^ngoyman[1-5]$/.test(t)||size!==((ET[t]&&ET[t].bs)||0))return _ec.apply(this,arguments);
     const key='NGOYK:'+t+'_'+fr;if(ECACHE[key])return ECACHE[key];const b=_ec(t,size,fr),[cv,c]=mk(Math.round(b.width*K),Math.round(b.height*K));

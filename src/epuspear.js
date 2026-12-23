@@ -2,7 +2,7 @@
 function epuLook(){const h=heroLook();return (typeof EPU_ART!=='undefined'&&EPU_ART[h])?h:((HEROES[h]&&HEROES[h].proxy)||'llanka')}
 /* ======================================================================
    Epunamun's spear (Nov 29): in the last form of the final battle, if you beat the Epunamun, his second spear flies in
-   from the upper right (the hero's side), trailing light, and runs Rüf Fütra Ngoymatulfe through: the head drives into
+   from the upper right (the hero's side), trailing light, and runs Rüf Fütra Ngoymalchefe through: the head drives into
    the body and comes out the far side, the part inside the body is hidden by it (masked with the boss's own silhouette),
    with dark wounds where it goes in and out. Flash, shake, a big damage number; it quivers and fades.
    Damage is 15% of the form's newen (was a flat 15).

@@ -17,7 +17,7 @@ C.F_SONG = mono(38); C.F_SUB = mono(30); C.F_COPY = mono(17)
 
 def draw_text(img, items):
     """title-screen lettering: black halo, brown drop shadow 3/40 of the size below, then the fill.
-    Big text turns gold, small labels take the title screen's pale blue; a red name (Ngoymatulfe) keeps its red."""
+    Big text turns gold, small labels take the title screen's pale blue; a red name (Ngoymalchefe) keeps its red."""
     if not items: return img
     base = Image.fromarray(img).convert('RGBA')
     for (xy, text, font, rgb, al, anc) in items:
@@ -59,9 +59,9 @@ SEG.append((0, C.fr(6.4), C.cutshot('c_e0', 0, fin=40, text=C.song_text)))
 BOSSES = [(32, 33.6, 'trelke', 'Trelke-wekufü'), (33.6, 35.2, 'witranalwe', 'Witranalwe'), (35.2, 36.8333, 'cherrufe', 'Cherufe'), (36.8333, 38.4333, 'kaleuche', 'Kaleuche'),
           (38.4333, 40, 'walichu', 'Walichu'), (40, 41.6, 'chadikura', 'Elëngasëm'), (41.6, 43.2, 'chinifilu', 'Chiñifilu'), (43.2, 44.8333, 'piwuchen', 'Piwüchen'),
           (64, 65.6, 'wallipen', 'Wallepeñ'), (65.6, 67.2, 'trawko', 'Trawko'), (67.2, 68.8, 'epunamun', 'Epunamun'), (68.8, 70.4, 'kalku', 'Fütra Kalku'), (70.4, 72, 'llufu5', 'Millalobo'),
-          (72, 73.6, 'ngoyngoyun', 'Ngoyngoyün'), (73.6, 75.2, 'ngamlef', 'Ngamleftripael'), (75.2, 76.8, 'yewen', 'Yewen')]
+          (72, 73.6, 'ngoyngoyun', 'Ngoyngoyün'), (73.6, 75.2, 'ngamlef', 'Ngamkülen'), (75.2, 76.8, 'yewen', 'Yewen')]
 for (t0, t1, b, lab) in BOSSES: SEG.append((C.fr(t0), C.fr(t1), C.bossshot(b, lab, -34 if b == 'llufu5' else 0)))
-SEG += [s for s in C.SEG if C.fr(76.8) <= s[0] < C.fr(86.4)]          # Ngoymatulfe breakdown names
+SEG += [s for s in C.SEG if C.fr(76.8) <= s[0] < C.fr(86.4)]          # Ngoymalchefe breakdown names
 SEG += M.SEG                                                            # the map credits
 SEG.append((C.fr(54.3), C.fr(56.4333), C.cutshot('m_feria', 0, 1.0, 1.04, text=M.credit(848, 'Lugares secretos', ['Münche lafken', 'Santiago']))))
 SEG.append((C.fr(56.4333), C.fr(57.6), C.cutshot('m_dark', 0, 1.0, 1.04, text=M.credit(76, 'Kewün Newen', ['la fuerza de la lengua']))))

@@ -3,8 +3,8 @@
 Status: proposal only, nothing built. All Mapudungun names below marked ⚠ are placeholders for Brandon to replace or confirm.
 
 ## Where it sits in the story
-- Today: after Fütra Ngoymatulfe **and** all secrets, the kuku opens the wülngiñ to Santiago: 4 maps, five small favours (st1–st5), then Yewen in the población cancha.
-- Proposal: open the portal right after Fütra Ngoymatulfe (secrets stay optional), so most players reach Santiago. The kuku's line changes from "now you know it all" to "the road does not end here".
+- Today: after Fütra Ngoymalchefe **and** all secrets, the kuku opens the wülngiñ to Santiago: 4 maps, five small favours (st1–st5), then Yewen in the población cancha.
+- Proposal: open the portal right after Fütra Ngoymalchefe (secrets stay optional), so most players reach Santiago. The kuku's line changes from "now you know it all" to "the road does not end here".
 - The act ends with Yewen, as now. Yewen still summons the final-act sorrows (wenangkun, illkun, llukalfe, ayentufe, profe).
 
 ## The idea
@@ -51,13 +51,13 @@ Plus the existing plaza, calle, población and urban ruka.
 - Your review load: roughly 150–250 new Mapudungun lines, delivered in tandas by district.
 
 ## Decisions for Brandon
-1. Open Santiago right after Ngoymatulfe, or keep it behind all the secrets?
+1. Open Santiago right after Ngoymalchefe, or keep it behind all the secrets?
 2. Are the three pressures (noise, erasure of names, no time at home) the right ones? Any to swap?
 3. Mapudungun names for the three wardens and the act title.
 4. Which place names go in the Metro, with their etymologies.
 
 ## Brandon's answers (Nov 23)
-1. Open Santiago right after Fütra Ngoymatulfe. Brandon will design a separate new level for "all secrets".
+1. Open Santiago right after Fütra Ngoymalchefe. Brandon will design a separate new level for "all secrets".
 2. Noise is kept: **ngoyngoyün** ('hacer ruido confuso, p. ej. mucha gente reunida'). Erasure and "no time at home" are out; replacements proposed below.
 3. Warden names and act title: Brandon, once the other two pressures are settled.
 4. Place names: no fixed etymologies. The player **builds names** from words learned in Santiago; if the name is grammatically sound, it sticks (shows on signs and banners in that save).
@@ -73,4 +73,4 @@ Plus the existing plaza, calle, población and urban ruka.
 - A checker accepts or rejects by Brandon's rules; accepted names are saved and appear on that place's sign, banner and in the quest log.
 
 ## Build status (Nov 23)
-Built and live: s_feria, s_radio, s_metro, s_m1, s_m2, s_m3, s_blocks, s_depto, s_chuchu; wirarün and dewü; the three wardens (working names = the pressure names); the naming checker; Yewen now waits for the five favours and the three wardens. Portal opens after Fütra Ngoymatulfe. Pending from Brandon: warden names, act title, review of Tanda 25.
+Built and live: s_feria, s_radio, s_metro, s_m1, s_m2, s_m3, s_blocks, s_depto, s_chuchu; wirarün and dewü; the three wardens (working names = the pressure names); the naming checker; Yewen now waits for the five favours and the three wardens. Portal opens after Fütra Ngoymalchefe. Pending from Brandon: warden names, act title, review of Tanda 25.

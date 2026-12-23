@@ -91,7 +91,7 @@ function atRegions(){const F=S.flags,pcs=S.pieces||[],en=S.gloss==='en',sr=S.see
     {id:'ngoyun',name:'Ti Upewtuwün ñi lof',g:en?'The community of forgetting':'La comunidad del olvido',x:37,y:68,seen:!!(sr.ngoyun||F.llaw_seen),
       rows:[bx(F.llaw_won)+' '+(typeof llawName==='function'?llawName():'llawfeñ')]},
     {id:'ngoyman',name:'Ngoyman mapu',g:en?'The land of forgetting':'La tierra del olvido',x:17,y:207,seen:!!(sr.ngoyman||F.won||F.bossF),
-      rows:[bx(F.won||F.bossF)+' Fütra Ngoymatulfe',bx(F.epu_won)+' Epunamun',bx(F.sb6)+' '+enm('kalku')]}];
+      rows:[bx(F.won||F.bossF)+' Fütra Ngoymalchefe',bx(F.epu_won)+' Epunamun',bx(F.sb6)+' '+enm('kalku')]}];
   return R}
 function atRegionNow(){const r=M&&M.region;return r==='lafkenche'||r==='nagche'||r==='pewenche'||r==='williche'||r==='puelmapu'||r==='santiago'||r==='chumpall'||r==='ngoyun'||r==='ngoyman'?r:null}
 function openAtlas(back){const en=S.gloss==='en';

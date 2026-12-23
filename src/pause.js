@@ -32,7 +32,7 @@ function openPause(){
       N('Más piwke: subir de nivel, juntar 4 pedazos de piwke, el trariwe y la ayuda de cada ngen. Más fuerza: subir de nivel y los wiño. Más defensa: subir de nivel y el makuñ.','More hearts: level up, collect 4 heart pieces, the trariwe and the help of each ngen. More strength: level up and the wiño sticks. More defense: level up and the makuñ.')])
     else if(v==='trariwe'){const R5=[['lafkenche','Lafkenche'],['nagche','Nagche'],['pewenche','Pewenche'],['williche','Williche'],['puelche','Puelmapu']];
       say([L('','Trariwe trokiñ · '+(S.pieces||[]).length+'/5',R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   '),R5.map(([k,n])=>((S.pieces||[]).includes(k)?'■ ':'□ ')+n).join('   ')),
-        N('Con los cinco trokiñ, el trariwe completo podrá atravesar la niebla de Fütra Ngoymatulfe, al oeste del camino del mar.','With all five trokiñ, the complete trariwe will be able to pass through the fog of Fütra Ngoymatulfe, west of the sea road.')])}
+        N('Con los cinco trokiñ, el trariwe completo podrá atravesar la niebla de Fütra Ngoymalchefe, al oeste del camino del mar.','With all five trokiñ, the complete trariwe will be able to pass through the fog of Fütra Ngoymalchefe, west of the sea road.')])}
     else if(v==='kudaw')openKudaw(openPause,true);
     else if(v==='mapa')openAtlas(()=>openPause());
     else if(v==='cfg')openCfg();
@@ -88,7 +88,7 @@ function questLines(){
   if(F.sbAll&&!F.epu_won)Q('Epunamun',0,'El Epunamun espera a quien venció a los cinco males escondidos de las cinco tierras: un kona de dos caras, en el umbral de la niebla (Ngoyman mapu, junto a la piedra tallada).','The Epunamun awaits the one who defeated the five hidden evils of the five lands: a two-faced warrior at the threshold of the fog (Ngoyman mapu, by the carved stone).');
   if(F.pentukun&&!F.won){
     if(pcs<5)Q('Trariwe trokiñ '+pcs+'/5',0,'Reúne los cinco trokiñ del trariwe antiguo, uno por cada tierra.','Gather the five trokiñ of the ancient sash, one from each land.');
-    else Q('Fütra Ngoymatulfe',0,'Con el trariwe completo, cruza la niebla al oeste del camino del mar.','With the complete sash, cross the fog west of the sea road.');
+    else Q('Fütra Ngoymalchefe',0,'Con el trariwe completo, cruza la niebla al oeste del camino del mar.','With the complete sash, cross the fog west of the sea road.');
   }else{
     const sbs=['sb1','sb2','sb3','sb4','sb5','sb6'].filter(k=>F[k]).length;
     if(!F.chboss)Q('Münche lafken',0,'Una voz débil suena bajo el islote de las piedras del agua, en Willi mapu.','A faint voice sounds beneath the islet of the water stones, in Willi mapu.');
@@ -96,8 +96,8 @@ function questLines(){
     if(F.stgo_call&&!F.stgo_seen)Q('Kuku ñi ruka',0,'Tu kuku te llama desde su ruka, en el lof lafkenche. Allí te espera una puerta de luz.','Your kuku calls you from her ruka, in the Lafkenche lof. A door of light awaits you there.');
     if(F.stgo_seen&&!F.stgo_done){
       {const r=F.feria_ok&&F.radio_ok;Q('Ngoyngoyün',!!F.sw1,r?'El ruido se amontona en medio de la feria. Cálmalo.':'En la feria, al oeste de la plaza: ayuda a la casera con los precios y a la radio de la ruka con la señal.',r?'The noise is piling up in the middle of the market. Calm it.':'In the market, west of the plaza: help the stallholder with prices and the ruka radio with its signal.')}
-      Q('Ngamleftripael',!!F.sw2,F.spk_all?'Los tres hablantes se encontraron. Algo los separa en las cocheras.':'En el metro (entrada en la calle): encuentra a los hablantes perdidos ('+['spk1','spk2','spk3'].filter(k=>F[k]).length+'/3).',F.spk_all?'The three speakers have found each other. Something keeps them apart in the depot.':'In the metro (entrance on the street): find the lost speakers ('+['spk1','spk2','spk3'].filter(k=>F[k]).length+'/3).');
-      {const r=F.cena_ok&&F.tel_ok;Q('Mapudungukenoael fillantü',!!F.sw3,r?'Algo gris bosteza en el patio de los blocks.':'En los blocks, al este de la población: ayuda a una familia en la cena y a una chuchu con el teléfono.',r?'Something grey is yawning in the courtyard of the blocks.':'In the blocks, east of the población: help a family at dinner and a chuchu with the phone.')}
+      Q('Ngamkülen',!!F.sw2,F.spk_all?'Los tres hablantes se encontraron. Algo los separa en las cocheras.':'En el metro (entrada en la calle): encuentra a los hablantes perdidos ('+['spk1','spk2','spk3'].filter(k=>F[k]).length+'/3).',F.spk_all?'The three speakers have found each other. Something keeps them apart in the depot.':'In the metro (entrance on the street): find the lost speakers ('+['spk1','spk2','spk3'].filter(k=>F[k]).length+'/3).');
+      {const r=F.cena_ok&&F.tel_ok;Q('Mapudungukenoel fillantü',!!F.sw3,r?'Algo gris bosteza en el patio de los blocks.':'En los blocks, al este de la población: ayuda a una familia en la cena y a una chuchu con el teléfono.',r?'Something grey is yawning in the courtyard of the blocks.':'In the blocks, east of the población: help a family at dinner and a chuchu with the phone.')}
       if(F.wen_met&&!F.wen_done)Q('Papay Wentelao',0,F.wen_kaset?'Lleva el casete a la papay, en los blocks.':'En la feria venden casetes viejos: busca el que tiene la letra de la mamá de la papay.',F.wen_kaset?'Take the cassette to the papay, in the blocks.':'Old cassettes are sold at the feria: find the one with the papay\'s mother\'s handwriting.');
       Q('Santiago waria',0,'Ayuda a los wariache a hablar sin vergüenza ('+['st1','st2','st3','st4','st5'].filter(k=>F[k]).length+'/5). Cuando caigan los tres silencios, enfrenta al Yewen.','Help the wariache speak without shame ('+['st1','st2','st3','st4','st5'].filter(k=>F[k]).length+'/5). When the three silences fall, face the Yewen.')}
     if(F.llaw_seen&&!F.llaw_won)Q('Llawfeñ',0,'Tu sombra ya no te sigue: se metió en una grieta gris en el camino del mar, donde empezó tu viaje.','Your shadow no longer follows you: it stepped into a grey crack on the sea road, where your journey began.');
@@ -154,8 +154,8 @@ function mapaLines(){
   const ng=['ngen','ngen2','ngen3','ngen4','ngen5'].filter(k=>F[k]).length;
   const sbs=['sb1','sb2','sb3','sb4','sb5','sb6'].filter(k=>F[k]).length;
   ls.push(L('','Mapu',
-    'Ngen despiertos '+ng+'/5 · Llum wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymatulfe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':''),
-    'Ngen awakened '+ng+'/5 · Hidden wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymatulfe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':'')));
+    'Ngen despiertos '+ng+'/5 · Llum wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':''),
+    'Ngen awakened '+ng+'/5 · Hidden wekufü '+sbs+'/6 · '+(F.chboss?'■':'□')+' Münche lafken · '+(F.won?'■':'□')+' Fütra Ngoymalchefe · '+(F.epu_won?'■':'□')+' Epunamun · '+(F.yewen_won?'■':'□')+' Yewen'+(F.llaw_seen?' · '+(F.llaw_won?'■':'□')+' Upewtuwün mapu':'')));
   if(S.hm)ls.push(L('','Weichafe'+(S.hm>1?' ×'+S.hm:''),'Modo héroe: conservas tu kimün y tus cosas, pero los wekufü crecen contigo y las pruebas no dan pistas.','Hero mode: you keep your kimün and your things, but the wekufü grow with you and the trials give no hints.'));
   return ls}
 /* ---------- vocabulary unlocked outside battle roots ---------- */

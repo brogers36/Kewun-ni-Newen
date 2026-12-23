@@ -1279,7 +1279,7 @@ function animPainted(c,a){const G2=PAINTBG[a].geo||{},ox=Math.round((LW-400)/2),
 /* little puffs of dust kicked up in battle */
 function battleDust(x,y,n,dir){if(!B)return;B.dust=B.dust||[];for(let k=0;k<n;k++){const sp=(Math.random()*.6+.3)*(dir||(k%2?1:-1));B.dust.push({x:x+(Math.random()-.5)*10,y:y-Math.random()*2,vx:sp,r:1.5+Math.random()*1.5,t:0,life:22+Math.floor(Math.random()*10)})}}
 
-/* lan kewün: Fütra Ngoymatulfe raises its arms, a portal opens above it and the words of the land are cast into it */
+/* lan kewün: Fütra Ngoymalchefe raises its arms, a portal opens above it and the words of the land are cast into it */
 const LANW=['mari mari','chaltu may','kimün','newen','mapu','lof','kewün','piwke','küme','ngen','lafken','kütral','ruka','wiño'];
 function lanRaise(f){return Math.min(1,f.t/40)*(f.cast>0&&f.cast>150?Math.max(0,1-(f.cast-150)/30):1)}
 function drawLanPortal(c,f,cx,y,cvs){
@@ -1314,7 +1314,7 @@ function drawArmsUp(c,cvs,x,y,a){   // the cloak-arms swing up around the should
 /* idle loop for enemies with Gemini's idle frames: rest, breathe in, rest, the small movement (blink, tail, wings), each enemy on its own beat */
 function idleFr(i){const p=(frame+i*53)%150;return p<50?0:p<84?1:p<128?0:2}
 
-/* Ngamleftripael hangs from above on a strand of barbed web that comes out of its abdomen */
+/* Ngamkülen hangs from above on a strand of barbed web that comes out of its abdomen */
 const NGT={};
 function ngamThread(c,cx,y,cvs){let q=NGT[cvs.width+'x'+cvs.height];
   if(!q){const g=cvs.getContext('2d'),d=g.getImageData(0,0,cvs.width,cvs.height).data;let top=-1;

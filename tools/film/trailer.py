@@ -53,9 +53,9 @@ def explore(i):
     return title_text(img, CAPS[k], al, 600 if len(CAPS[k]) == 1 else 580, 56, GOLD)
 SC.append((fb(8), explore))
 # bosses: bars 12-22, 19 cuts of half a bar, then the count
-BOSS = [('trelke', 'Trülke-wekufü', 0), ('witranalwe', 'Witranalwe', 0), ('cherrufe', 'Cherufe', 0), ('kaleuche', 'Kalewche', 0), ('walichu', 'Walichu', 0), ('ngoyman1', 'Ngoymatulfe', 0),
+BOSS = [('trelke', 'Trülke-wekufü', 0), ('witranalwe', 'Witranalwe', 0), ('cherrufe', 'Cherufe', 0), ('kaleuche', 'Kalewche', 0), ('walichu', 'Walichu', 0), ('ngoyman1', 'Ngoymalchefe', 0),
         ('chinifilu', 'Chiñifilu', 1), ('piwuchen', 'Piwüchen', 1), ('wallipen', 'Wallepeñ', 1), ('trawko', 'Trawko', 1), ('chadikura', 'Elëngasëm', 1), ('kalku', 'Fütra Kalku', 1), ('epunamun', 'Epunamun', 1), ('llawfen', 'Llawfeñ', 1),
-        ('ngoyngoyun', 'Ngoyngoyün', 2), ('ngamlef', 'Ngamleftripael', 2), ('fillantu', 'Mapudungukenoael fillantü', 2), ('yewen', 'Yewen', 2), ('llufu5', 'Millalobo', 2)]
+        ('ngoyngoyun', 'Ngoyngoyün', 2), ('ngamlef', 'Ngamkülen', 2), ('fillantu', 'Mapudungukenoel fillantü', 2), ('yewen', 'Yewen', 2), ('llufu5', 'Millalobo', 2)]
 GRP = ['LOS 6 JEFES DE LA HISTORIA', 'LOS 8 WEKUFÜ SECRETOS', 'LOS 5 DE LOS LUGARES SECRETOS']
 HB = fb(.5)
 F_TAG = big(26); F_CNT = big(30)

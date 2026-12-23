@@ -1,4 +1,4 @@
-"""Post-credits stinger: Fütra Ngoymatulfe in a neon future city raises its arms and casts the lan kewün into a portal."""
+"""Post-credits stinger: Fütra Ngoymalchefe in a neon future city raises its arms and casts the lan kewün into a portal."""
 import numpy as np, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W,H,FPS=1280,720,30
@@ -36,7 +36,7 @@ def city():
     for (cx,cy,s,c) in [(330,250,18,(255,60,200)),(950,230,16,(60,220,255))]:
         g.polygon([(cx,cy-s),(cx+s,cy),(cx,cy+s),(cx-s,cy)],outline=c,width=3);g.polygon([(cx,cy-s//2),(cx+s//2,cy),(cx,cy+s//2),(cx-s//2,cy)],outline=c)
     bg=Image.fromarray(np.clip(np.asarray(bg,float)+np.asarray(glow.filter(ImageFilter.GaussianBlur(9)),float)*1.6+np.asarray(glow,float),0,255).astype(np.uint8))
-    # the rooftop Ngoymatulfe stands over
+    # the rooftop Ngoymalchefe stands over
     d=ImageDraw.Draw(bg);d.polygon([(420,600),(860,600),(900,720),(380,720)],fill=(8,4,16));d.line([(420,600),(860,600)],fill=(255,60,200),width=2)
     return bg
 BG=np.asarray(city(),float)

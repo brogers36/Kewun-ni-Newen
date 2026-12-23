@@ -104,9 +104,9 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
       if((M&&M.region==='ngoyman')||F.gm1||F.gm2||F.gm3||F.gm4||F.gm5){
         const C=[['gm1','g_lafken','el niño','the child'],['gm2','g_nag','el pescador','the fisherman'],['gm3','g_pewen','la recolectora','the gatherer'],['gm4','g_wil','la pescadora','the fisherwoman'],['gm5','g_puel','el werken','the werken']];
         const c=C.find(x=>!F[x[0]]&&MAPS[x[1]]);
-        if(c)return{map:c[1],q:'Fütra Ngoymatulfe',es:'En la tierra robada de '+GR(MAPS[c[1]].name)+', la niebla tiene '+(/^la /.test(c[2])?'presa a ':'preso a')+(/^el /.test(c[2])?'l '+c[2].slice(3):/^la /.test(c[2])?c[2]:' '+c[2])+'.',en:'In the stolen land of '+GR(MAPS[c[1]].name)+', the fog holds '+c[3]+' captive.'};
-        if(MAPS.g_ngoyman)return{map:'g_ngoyman',q:'Fütra Ngoymatulfe',es:'Los cinco cautivos volvieron a sus tierras: la puerta del gran olvido está abierta. Baja por la cueva hasta el fondo.',en:'The five captives have gone home: the gate of the great forgetting is open. Go down through the cave to the very bottom.'}}
-      return{map:'rupu',dir:'left',q:'Fütra Ngoymatulfe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}}
+        if(c)return{map:c[1],q:'Fütra Ngoymalchefe',es:'En la tierra robada de '+GR(MAPS[c[1]].name)+', la niebla tiene '+(/^la /.test(c[2])?'presa a ':'preso a')+(/^el /.test(c[2])?'l '+c[2].slice(3):/^la /.test(c[2])?c[2]:' '+c[2])+'.',en:'In the stolen land of '+GR(MAPS[c[1]].name)+', the fog holds '+c[3]+' captive.'};
+        if(MAPS.g_ngoyman)return{map:'g_ngoyman',q:'Fütra Ngoymalchefe',es:'Los cinco cautivos volvieron a sus tierras: la puerta del gran olvido está abierta. Baja por la cueva hasta el fondo.',en:'The five captives have gone home: the gate of the great forgetting is open. Go down through the cave to the very bottom.'}}
+      return{map:'rupu',dir:'left',q:'Fütra Ngoymalchefe',es:'La niebla está al oeste del camino del mar.',en:'The fog is west of the sea road.'}}}
   /* Dec 17 (Brandon): arrows in Santiago too: kuku's ruka, then each district's errands and its silence, then the Yewen */
   if(F.won&&F.stgo_seen&&!F.stgo_done&&M&&M.region!=='santiago'&&MAPS.l_ruka2)return{map:'l_ruka2',q:'Santiago waria',es:'La puerta de luz de tu kuku, en su ruka del lof lafkenche, te lleva de vuelta a Santiago.',en:'Your kuku\'s door of light, in her ruka in the Lafkenche lof, takes you back to Santiago.'};   // Dec 17: the way back
   if(F.won&&F.stgo_call&&!F.stgo_seen&&MAPS.l_ruka2)return{map:'l_ruka2',q:'Kuku ñi ruka',es:'Tu kuku te llama desde su ruka, en el lof lafkenche. Allí te espera una puerta de luz.',en:'Your kuku calls you from her ruka, in the Lafkenche lof. A door of light awaits you there.'};
@@ -114,11 +114,11 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
     if(!F.sw1){if(!F.feria_ok)return{map:'s_feria',q:'Ngoyngoyün',es:'En la feria, al oeste de la plaza: ayuda a la casera con los precios.',en:'In the market, west of the plaza: help the stallholder with the prices.'};
       if(!F.radio_ok)return{map:'s_radio',q:'Ngoyngoyün',es:'La radio de la ruka, en la feria, no encuentra su señal.',en:'The ruka radio, in the market, cannot find its signal.'};
       return{map:'s_feria',q:'Ngoyngoyün',es:'El ruido se amontona en medio de la feria. Cálmalo.',en:'The noise is piling up in the middle of the market. Calm it.'}}
-    if(!F.sw2){if(!F.spk_all)return{map:'s_metro',q:'Ngamleftripael',es:'En el metro (entrada en la calle): encuentra a los hablantes perdidos.',en:'In the metro (entrance on the street): find the lost speakers.'};
-      return{map:'s_m3',q:'Ngamleftripael',es:'Los tres hablantes se encontraron. Algo los separa en las cocheras.',en:'The three speakers have found each other. Something keeps them apart in the depot.'}}
-    if(!F.sw3){if(!F.cena_ok)return{map:'s_depto',q:'Mapudungukenoael fillantü',es:'En los blocks: ayuda a una familia en la cena.',en:'In the blocks: help a family at dinner.'};
-      if(!F.tel_ok)return{map:'s_chuchu',q:'Mapudungukenoael fillantü',es:'En los blocks: ayuda a una chuchu con el teléfono.',en:'In the blocks: help a chuchu with the phone.'};
-      return{map:'s_blocks',q:'Mapudungukenoael fillantü',es:'Algo gris bosteza en el patio de los blocks.',en:'Something grey is yawning in the courtyard of the blocks.'}}
+    if(!F.sw2){if(!F.spk_all)return{map:'s_metro',q:'Ngamkülen',es:'En el metro (entrada en la calle): encuentra a los hablantes perdidos.',en:'In the metro (entrance on the street): find the lost speakers.'};
+      return{map:'s_m3',q:'Ngamkülen',es:'Los tres hablantes se encontraron. Algo los separa en las cocheras.',en:'The three speakers have found each other. Something keeps them apart in the depot.'}}
+    if(!F.sw3){if(!F.cena_ok)return{map:'s_depto',q:'Mapudungukenoel fillantü',es:'En los blocks: ayuda a una familia en la cena.',en:'In the blocks: help a family at dinner.'};
+      if(!F.tel_ok)return{map:'s_chuchu',q:'Mapudungukenoel fillantü',es:'En los blocks: ayuda a una chuchu con el teléfono.',en:'In the blocks: help a chuchu with the phone.'};
+      return{map:'s_blocks',q:'Mapudungukenoel fillantü',es:'Algo gris bosteza en el patio de los blocks.',en:'Something grey is yawning in the courtyard of the blocks.'}}
     return{map:'s_poblacion',q:'Santiago waria',es:'Cayeron los tres silencios: en la población te espera el Yewen.',en:'The three silences have fallen: the Yewen awaits you in the población.'}}
   return null}
 /* Dec 17 (Brandon): optional quests get purple arrows (main quest gold). For now the Santiago side quests: Papay

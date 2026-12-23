@@ -99,7 +99,7 @@ Se dejaron fuera los pares que son palabras distintas a propósito (pe-/pi-: *pe
 | weich | weichan |
 | weicha | weichafe |
 | wenüyye | wenüyyeayiñ |
-| weycha | weychafe, weychan, weychayafiyiñ, weychayayu |
+| weycha | weychafe, weychan, weychayafiyiñ, weychayu |
 | weñan | weñankülen |
 | weñim | weñimkefiñ |
 | wüñolof | wüñoloftuan |

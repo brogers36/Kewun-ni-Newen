@@ -911,3 +911,12 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ Sin aplicar, decide Brandon: «Kelluen» (el 2 dic eligió «Kelluaen»); «Taiñ lafken monturkey» (Brandon puso «montülngerkey» el 8 dic); «ngamkülen» y «mapudungukenoel» (son nombres de jefes: Ngamleftripael, Mapudungukenoael fillantü); «Nütramkafuaiñ?» (la fila no calza; ¿por «Nütramkayaiñ?»?); las opciones «Ngen kintupan» (el traductor no veía la pregunta).
 - ⚠ Desglose de «ngoymatulfe»: el parser lo partía ngoymatulf + -e «inverso» y así salía en el juego. Ahora ngoyma-tu-l-fe, sin aprobar: solo se ve en el maestro. Las palabras nuevas de esta tanda todavía no tienen desglose.
 - ⚠ Propuesta del traductor, en estudio: **Fütra Ngoymalchefe** (los tres juegos).
+
+### Nombre nuevo del jefe final y lista general del traductor (23 dic, más tarde)
+- ✓ Ruling (Brandon): **Fütra Ngoymalchefe** en los tres juegos (Ngoymalchefe ñi piwke, Rüf Fütra Ngoymalchefe). «Ngoyman» sigue siendo el olvido mismo (Ngoyman mapu).
+- ✓ Brandon: jefes de Santiago **Ngamkülen** y **Mapudungukenoel fillantü**; **monturkey** (3 líneas, antes montülngerkey); «mapudungulafiñ» = mapudungu-l-a-fiñ, correcto; «Nütramkayaiñ» se queda por ahora; kelluen y kelluaen son variantes aceptables (kelluaen, más bien 'me ayudarás'): «Kelluen» en las dos líneas que corrigió el traductor, «Kelluaen» en el resto.
+- ✓ Lista general (Original_2.docx), aplicada en Kewün: ngen- con minúscula dentro de la frase (mayúscula solo al comienzo o como nombre de quien habla); Shumpall; frasero → kütralwe; Weychayu; Santiago · Trawün waria; miyaw-; müleimi (antes mülimi); pu liwen; pun; Müchay wüla; Trawüaiñ (sin -y-, regla -aiñ).
+- ⚠ Glosas mías: «müchay wüla» = 'más rato' en la lección del tiempo; «Amun» = 'Fui' (antes 'Voy') por su nota de que los verbos de acción sin marca son pasado. No revisé las demás glosas del juego con esa regla.
+- ⚠ «Müchay wüla» contradice su propia planilla («Fey wüla müten»): usé la lista general.
+- ⚠ Sin aplicar: **Ngoymatun mapu** por Upewtuwün mapu (casi igual a Ngoyman mapu, otra región); **(ta)ñi, (ta)mi, (ta)iñ, (ta)mün** (el ta- es opcional, no un error).
+- ✓ Película de créditos y capturas del sitio con los nombres nuevos (tools/film/rename_villain.py).

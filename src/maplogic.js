@@ -89,7 +89,7 @@ function edge(d){
   const E=M.edges&&M.edges[d];if(!E)return;
   if(E.need){const n=(S.pieces||[]).length;
     if(n<E.need){if(P.bump)return;P.bump=1;
-      return say([N('Una niebla gris y espesa cubre el camino hacia el oeste. Ahí las palabras se borran: es la niebla de Fütra Ngoymatulfe, el gran olvido.','A thick grey fog covers the road west. Words fade inside it: it is the fog of Fütra Ngoymatulfe, the great forgetting.'),
+      return say([N('Una niebla gris y espesa cubre el camino hacia el oeste. Ahí las palabras se borran: es la niebla de Fütra Ngoymalchefe, el gran olvido.','A thick grey fog covers the road west. Words fade inside it: it is the fog of Fütra Ngoymalchefe, the great forgetting.'),
         L('','Trariwe trokiñ: '+n+'/'+E.need,'Solo un trariwe completo puede atravesarla. Tienes '+n+' de '+E.need+' trokiñ: uno por cada tierra (Lafkenche, Nagche, Pewenche, Williche, Puelmapu).','Only a complete trariwe can pass through it. You have '+n+' of '+E.need+' trokiñ: one for each land (Lafkenche, Nagche, Pewenche, Williche, Puelmapu).')])}
     if(!S.flags.ngoy_open){S.flags.ngoy_open=1;persist();
       return say([N('Te pones el trariwe completo. Los cinco trokiñ brillan a la vez... y la niebla gris se abre ante ti como una cortina.','You put on the completed trariwe. The five trokiñ glow all at once... and the grey fog parts before you like a curtain.')],()=>loadMap(E.to,E.x,E.y))}}
@@ -143,23 +143,23 @@ function interact(){
     N('Abajo hay una tabla con todas las letras y cómo suenan.','Below it there is a chart of every letter and how it sounds.')],()=>{if(typeof openSounds==='function')openSounds()});
   if(c==='Z')return say([L('','Witral','Un witral, el telar mapuche. El tejido muestra figuras escalonadas en rojo, negro y blanco.','A witral, the Mapuche loom. The weaving shows stepped figures in red, black and white.')]);
   if(c==='U')return say([L('','Iyael','La olla hierve sobre el fuego. Huele a comida.','The pot simmers over the fire. It smells like food.')]);
-  if(c==='^')return say([N('Un montón de nieve dura te cierra el paso. Necesitas el newen de Ngen-pewen.','A heap of hard snow blocks your way. You need the newen of Ngen-pewen.')]);
-  if(c==='Ñ')return say([N('Un zarzal lleno de espinas te cierra el paso. Necesitas el newen de Ngen-mawida.','A bramble full of thorns blocks your way. You need the newen of Ngen-mawida.')]);
-  if(c==='D')return say([N('Un cerco de espino seco, duro como el fierro, te cierra el paso. Necesitas el newen de Ngen-lelfün.','A fence of dry thorn, hard as iron, blocks your way. You need the newen of Ngen-lelfün.')]);
+  if(c==='^')return say([N('Un montón de nieve dura te cierra el paso. Necesitas el newen de ngen-pewen.','A heap of hard snow blocks your way. You need the newen of ngen-pewen.')]);
+  if(c==='Ñ')return say([N('Un zarzal lleno de espinas te cierra el paso. Necesitas el newen de ngen-mawida.','A bramble full of thorns blocks your way. You need the newen of ngen-mawida.')]);
+  if(c==='D')return say([N('Un cerco de espino seco, duro como el fierro, te cierra el paso. Necesitas el newen de ngen-lelfün.','A fence of dry thorn, hard as iron, blocks your way. You need the newen of ngen-lelfün.')]);
   if(c==='M')return kulonBush(tx,ty);
   if(c==='x')return pickSpot(tx,ty);
   if(c==='W')return say([L('','Kachilla','Un campo de kachilla (trigo) dorado, listo para cosechar.','A field of golden kachilla (wheat), ready for harvest.')]);
   if(c==='f')return say([N('Una cerca de palos.','A wooden fence.')]);
   if(c==='Y')return say([N('El paliwe, la cancha de palin. Mejor no interrumpir el partido.','The paliwe, the palin field. Better not interrupt the game.')]);
-  if(c==='X')return say([N('Un remolino de viento te empuja hacia atrás. Necesitas el newen de Ngen-kürüf'+(M.region==='williche'?'.':' (otra región).'),'A whirl of wind pushes you back. You need the newen of Ngen-kürüf'+(M.region==='williche'?'.':' (another region).'))]);
+  if(c==='X')return say([N('Un remolino de viento te empuja hacia atrás. Necesitas el newen de ngen-kürüf'+(M.region==='williche'?'.':' (otra región).'),'A whirl of wind pushes you back. You need the newen of ngen-kürüf'+(M.region==='williche'?'.':' (another region).'))]);
   if(c==='v'){const what=M.dive&&M.dive[k];
     if(what==='chumpall'){
       if(!S.flags.won)return say([N('Un remolino quieto y muy hondo. Desde el fondo sube un canto bajito... pero el agua todavía no te deja entrar.','A still, very deep whirlpool. From the bottom rises a soft singing... but the water will not let you in yet.')]);
-      return say([N('El remolino canta. Con el newen de Ngen-lafken te sumerges, bajas y bajas... y el lago se abre en un mundo de luz verde: Münche lafken, la tierra de los chumpall.','The whirlpool sings. With the newen of Ngen-lafken you dive, down and down... and the lake opens into a world of green light: Münche lafken, the land of the chumpall.')],()=>{sfx('cast');loadMap('u_grotto',5,3)});}
+      return say([N('El remolino canta. Con el newen de ngen-lafken te sumerges, bajas y bajas... y el lago se abre en un mundo de luz verde: Münche lafken, la tierra de los shumpall.','The whirlpool sings. With the newen of ngen-lafken you dive, down and down... and the lake opens into a world of green light: Münche lafken, the land of the shumpall.')],()=>{sfx('cast');loadMap('u_grotto',5,3)});}
     if(!S.flags.dive)return say([N('Un remolino oscuro en el agua. Es muy profundo para bajar... por ahora.','A dark whirlpool in the water. It is too deep to go down... for now.')]);
     if(S.flags['dive:'+CUR])return say([N('El agua está tranquila.','The water is calm.')]);
     S.flags['dive:'+CUR]=1;persist();
-    const pre=[N('Con el newen de Ngen-lafken te sumerges en el remolino...','With the newen of Ngen-lafken you dive into the whirlpool...')];
+    const pre=[N('Con el newen de ngen-lafken te sumerges en el remolino...','With the newen of ngen-lafken you dive into the whirlpool...')];
     if(what==='piwke')return gainPiwke(pre);
     S.gold+=50;sfx('lvl');return say(pre.concat([L('','Pefimi kechu mari ngülliw!','Encontraste un tesoro escondido: kechu mari (50) ngülliw.','You found a hidden treasure: kechu mari (50) ngülliw.')]))}
 }

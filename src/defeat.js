@@ -12,7 +12,7 @@ const DEFEAT={
   // Ngoyngoyün: feedback, the speaker-eye bursts, cracks run over the hull, the legs crumple, the hull slams down
   // and breaks apart, and from inside comes warm light, music and voices speaking Mapudungun
   ngoyngoyun:{T:380,base:()=>tplCanvas('ngoyngoyun@b',0,1),eye:[78,58],stacks:[[57,22],[97,22]],legY:104},
-  // Ngamleftripael: the legs break off at the joints one by one, the body crashes down,
+  // Ngamkülen: the legs break off at the joints one by one, the body crashes down,
   // and the carapace and the skull crack open and crumble
   ngamlef:{T:360,base:()=>tplCanvas('ngamlef@b',0,1),head:[75,80,23,23],abd:[121,62,31,39],eyes:[[64,74],[86,74]]},
   // Yewen: the people of Santiago come in and call it away, piece by piece, until an ordinary person stands there
@@ -212,7 +212,7 @@ function drawNgoy(c,A,D){const Q=A.Q,t=A.t,al=dFade(A);
   if(t>=230&&t<330){const w=t<280?'Mari mari':'Pewkayael',tt=(t-230)%50,wa=Math.min(1,tt/10)*Math.max(0,1-(tt-34)/16);
     OV.push(()=>{ctx.save();ctx.globalAlpha=wa*al;txt(w,A.x0+Q.W/2+(t<280?-16:16),A.gy-44-tt*.35,'#fff6d8',12,'center');ctx.restore()})}}
 
-/* ---------- Ngamleftripael ---------- */
+/* ---------- Ngamkülen ---------- */
 function setNgam(A,D){const Q=A.Q,U=Q.MX,[hx,hy,hr,hr2]=D.head,[bx,by,brx,bry]=D.abd;
   const inBody=(x,y)=>{const ux=U(x);return ((ux-hx)/hr)**2+((y-hy)/hr2)**2<1||((ux-bx)/brx)**2+((y-by)/bry)**2<1};
   A.cx=U((D.c||[88,74])[0]);A.cy=(D.c||[88,74])[1];

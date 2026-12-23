@@ -56,7 +56,7 @@ function drawSeq(c,A){const e=A.e,D=A.D,P=A.P,ng=e.t==='ngamlef'&&typeof NGK!=='
   if(D.v&&s<26){const q=s/26,gx=(e._cx||72);c.save();c.globalCompositeOperation='lighter';const w=A.W*(.35+.4*q);
     const g=c.createLinearGradient(gx-w,0,gx+w,0);g.addColorStop(0,'rgba('+col+',0)');g.addColorStop(.5,'rgba(255,255,255,'+(.85*(1-q)).toFixed(2)+')');g.addColorStop(1,'rgba('+col+',0)');
     c.fillStyle=g;c.fillRect(gx-w,0,w*2,A.gy);c.restore()}
-  // Ngamleftripael hangs on its strand until it snaps at the third frame, then drops to the floor
+  // Ngamkülen hangs on its strand until it snaps at the third frame, then drops to the floor
   if(e.t==='ngamlef'){if(k<2&&typeof ngamThread==='function')ngamThread(c,e._cx,A.top,A.cvs);
     else if(s<84){const q=(s-68)/16,ax=e._cx||72;c.strokeStyle='rgba(60,58,64,'+(1-q).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.moveTo(ax,0);c.lineTo(ax+Math.sin(s)*2,Math.max(2,A.top*(1-q)));c.stroke();c.lineWidth=1}}
   const sc=ng,fw=Math.round(F.im.width*sc),fh=Math.round(F.im.height*sc);

@@ -15,7 +15,7 @@ def credit(x, label, lines):
 TX = {'m_A': credit(848, 'Wariache', ['Millaray', 'Ayelen', 'Llanka', 'Kallfürüngi']),
       'm_C': credit(76, 'Ngen', ['Ngen-lafken · Ngen-mawida', 'Ngen-pewen · Ngen-kürüf', 'Ngen-lelfün']),
       'm_D': credit(848, 'Wallmapu', ['Lafkenche · Nagche', 'Pewenche · Williche', 'Puelmapu']),
-      'm_E': credit(76, 'Fütra Ngoymatulfe', ['el gran olvido']), 'm_F': credit(76, 'Fütra Ngoymatulfe', ['el gran olvido']),
+      'm_E': credit(76, 'Fütra Ngoymalchefe', ['el gran olvido']), 'm_F': credit(76, 'Fütra Ngoymalchefe', ['el gran olvido']),
       'm_G': credit(848, 'Tema de cierre', ['Kelluaeyu'])}
 SH = [('m_A', 12.8, 14.9667), ('m_B', 14.9667, 16.4), ('m_C', 16.4, 19.2), ('m_D', 19.2, 22.6), ('m_E', 22.6, 25.6),
       ('m_F', 44.8333, 47.1), ('m_G', 47.1, 51.6), ('m_H', 51.6, 54.3),

@@ -1118,7 +1118,7 @@ g[3][4]='F'
 carve0(g,18,5,2,1)
 g[7][14]='I'
 E_['u_grotto']=[''.join(r) for r in g]
-# u_garden: the chumpall gardens
+# u_garden: the shumpall gardens
 c=C(32,13,'.')
 for y in range(1,12):
     for x in range(1,31):
@@ -1146,7 +1146,7 @@ c.r(4,4,4,3,'.')
 c.r(26,9,4,3,'.');c.p(27,10,'C')
 c.r(2,9,3,2,'.');c.p(3,9,'F')
 E_['u_deep']=c.rows()
-# u_throne: the chumpall hall
+# u_throne: the shumpall hall
 g=[['%']*24 for _ in range(12)]
 carve0(g,3,2,18,8)
 carve0(g,0,7,3,1)
@@ -1224,7 +1224,7 @@ g[2][3]='Z';g[2][12]='V';g[5][11]='U';g[1][7]='F'
 carve0(g,7,8,2,1)
 carve0(g,7,9,2,1)
 E_['s_centro']=[''.join(r) for r in g]
-# ---- the Santiago act: feria + radio (ngoyngoyün), Metro (ngamleftripael), blocks (fillantü)
+# ---- the Santiago act: feria + radio (ngoyngoyün), Metro (ngamkülen), blocks (fillantü)
 # s_feria: the big street market, west of the plaza; the radio station is on the top row
 c=U(40,14)
 blocks(c,0,3,[(0,6),(7,7),(15,5),(21,8),(30,4),(35,5)])

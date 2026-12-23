@@ -1,10 +1,10 @@
 /* ============================================================
    THE TWO ENDINGS (Dec 10, Brandon)
-   Normal ending (after Ngoymatulfe): the old shots, then two new ones of the lof celebrating, then the fireside with the
-   kuku, where a faint Ngoymatulfe now rises over the far hills ("¿AFPUY?"). No credits film any more: the game goes on,
+   Normal ending (after Ngoymalchefe): the old shots, then two new ones of the lof celebrating, then the fireside with the
+   kuku, where a faint Ngoymalchefe now rises over the far hills ("¿AFPUY?"). No credits film any more: the game goes on,
    and Lan Kewün rises.
    True ending (the first win against Langümkewünfe): the air over the island tears open; the player looks in and sees
-   Fütra Ngoymatulfe, wounded, floating over a Santiago of the future; it turns and looks straight at the player; glitch,
+   Fütra Ngoymalchefe, wounded, floating over a Santiago of the future; it turns and looks straight at the player; glitch,
    black, and then the credits film.
    ============================================================ */
 function finCover(c,im,dark){if(!im||!im.complete||!im.naturalWidth){R(c,0,0,LW,LH,'#0a0814');return}
@@ -82,7 +82,7 @@ function startTrueEnd(){S.flags.lk_true=1;persist();TCUT={st:'rift',t:0,m:CUR,x:
 function finStrip(c,S0,i,x,y,sc){const im=S0.im;if(!im.complete||!im.naturalWidth)return;const w=S0.w*(sc||1),h=S0.h*(sc||1);c.drawImage(im,i*S0.w,0,S0.w,S0.h,Math.round(x-w/2),Math.round(y),Math.round(w),Math.round(h))}
 function finRain(c,n,a){c.fillStyle='rgba(190,205,240,'+a+')';for(let k=0;k<n;k++){const x=((k*53+frame*6)%(LW+40))-20,y=((k*97+frame*9)%(LH+20))-10;for(let j=0;j<5;j++)c.fillRect(x-j,y+j*2,1,2)}}
 /* Dec 10 (Brandon): music for looking through the rift. riftEerie: a low drone rubbing against its tritone, a slow heartbeat,
-   a music box and a thin high voice, all far apart. riftDread: from the moment Ngoymatulfe turns and looks at the player,
+   a music box and a thin high voice, all far apart. riftDread: from the moment Ngoymalchefe turns and looks at the player,
    a driving distorted pedal on D, tritone stabs and a falling lament. */
 if(typeof SONGS!=='undefined'&&typeof mkSong==='function'){
 SONGS.riftEerie=mkSong({bpm:60,loop:1,ch:[
@@ -116,7 +116,7 @@ function renderTrue(){const q=TCUT,t=++q.t,c=lx;
     for(const [r,al] of [[70,.07],[48,.10],[30,.14]])ell(c,fx,fy+70,r*.7,r,'rgba(150,60,200,'+al+')');
     finStrip(c,FIN.ngw,i,fx,fy);
     if(q.st==='beyond'&&t===24&&!q.s3){q.s3=1;say([N('Al otro lado hay una ciudad que no conoces... y sin embargo la reconoces: es Santiago, pero de otro tiempo.','On the other side is a city you do not know... and yet you recognize it: it is Santiago, but from another time.'),
-      N('Sobre las torres flota Fütra Ngoymatulfe, herido, juntando los pedazos de su sombra.','Above the towers floats Fütra Ngoymatulfe, wounded, gathering the pieces of its shadow.')],()=>{q.st='turn';q.t=0})}
+      N('Sobre las torres flota Fütra Ngoymalchefe, herido, juntando los pedazos de su sombra.','Above the towers floats Fütra Ngoymalchefe, wounded, gathering the pieces of its shadow.')],()=>{q.st='turn';q.t=0})}
     if(q.st==='turn'){if(t===40){sfx('enc');q.fl=6;if(typeof playSong==='function')playSong('riftDread')}if(t>=95){q.st='eyes';q.t=0}}}
   else if(q.st==='eyes'){
     R(c,0,0,LW,LH,'#05030a');const S0=FIN.ngclose,z=1+Math.min(t,60)/300;
@@ -135,13 +135,13 @@ function endTrue(){const q=TCUT;TCUT=null;$('ui').classList.remove('cutm');dlg.s
     setTimeout(()=>{if(!active)say([N('Chaltu may por jugar Kewün Newen.','Chaltu may for playing Kewün Newen.'),L('','Küpalelu dewma epulechi troy "Kuyfi Mapu" pingey...','¡Ya se viene el segundo capítulo: "Kuyfi Mapu"!','The second chapter is coming: "Kuyfi Mapu"!')])},400)})}
 
 /* Dec 10 (Brandon): once the five hidden evils (sb1-sb5) have fallen, the Epunamun calls the player himself, as a voice from
-   nowhere, and says where to find him (Ngoyman mapu, by the carved stone), whether or not Ngoymatulfe has been beaten yet.
-   Once only; the Küdaw list keeps the directions. Reuses his own «Weychayayu?»; the rest is narration. */
+   nowhere, and says where to find him (Ngoyman mapu, by the carved stone), whether or not Ngoymalchefe has been beaten yet.
+   Once only; the Küdaw list keeps the directions. Reuses his own «Weychayu?»; the rest is narration. */
 (function(){const _um=updateMap;updateMap=function(){_um.apply(this,arguments);
   if(!S||!S.flags||mode!=='map'||active||S.flags.epu_call||S.flags.epu_won)return;
   if(!['sb1','sb2','sb3','sb4','sb5'].every(f=>S.flags[f]))return;
   S.flags.epu_call=1;S.flags.sbAll=1;if(typeof persist==='function')persist();
   if(typeof sfx==='function')sfx('enc');
   say([N('De pronto todo se queda en silencio. Una voz grave, que parece salir de dos bocas a la vez, te habla desde ninguna parte:','Suddenly everything goes silent. A deep voice, which seems to come from two mouths at once, speaks to you from nowhere:'),
-    L('???','Weychayayu?','¿Peleamos tú y yo?','Shall we fight, you and I?'),
+    L('???','Weychayu?','¿Peleamos tú y yo?','Shall we fight, you and I?'),
     N('Venciste a los cinco males escondidos de las cinco tierras, y alguien lo ha notado. Sin saber cómo, sabes adónde te llama la voz: a Ngoyman mapu, el umbral de la niebla. Junto a la piedra tallada, un poco más abajo, te espera un kona de dos caras.','You defeated the five hidden evils of the five lands, and someone has noticed. Without knowing how, you know where the voice is calling you: to Ngoyman mapu, the threshold of the fog. By the carved stone, a little further down, a warrior with two faces is waiting for you.')])}})();

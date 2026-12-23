@@ -30,7 +30,7 @@ function newState(hero){if(!HEROES[hero])hero='llanka';const fem=!!HEROES[hero].
   pw:{speed:0,pewen:0,gold:0},save:{map:'rupu',x:1,y:6}}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(slotKey(SLOT),JSON.stringify(S))}catch(e){}}
 function loadSave(n){try{const t=localStorage.getItem(slotKey(n||SLOT));return t?JSON.parse(t):null}catch(e){return null}}
-/* hero mode (new game after beating Fütra Ngoymatulfe): kimün and things carry over, enemies and trials scale up */
+/* hero mode (new game after beating Fütra Ngoymalchefe): kimün and things carry over, enemies and trials scale up */
 const heroMul=()=>Math.min(2.75,1.6+.25*((S.hm||1)-1));
 function heroExp(){const k=progK(),L=[2,7,12,17,21,25,29][Math.min(6,k)];
   return{atk:L+4+(k>=2?3:0),def:1+Math.floor(L/2)+(k>=1?2:0),hp:24+HPQ*(L-1)+4*k+(k>=1?4:0)+4*Math.floor(k*.8)}}
@@ -143,29 +143,29 @@ const ET={
   illkun:{name:'illkun',hp:38,atk:11,xp:22,gold:[12,16],bs:62,mini:1,fire:true,twice:true},
   llukalfe:{name:'llükalfe',hp:36,atk:12,xp:24,gold:[12,16],bs:64,mini:1,tower:true},
   ayentufe:{name:'wesa ayentufe',hp:30,atk:10,xp:20,gold:[10,14],bs:58,mini:1,curse:true,hide:true},
-  ngoysum:{name:'Fütra Ngoymatulfe',hp:70,atk:14,xp:40,gold:[20,30],bs:64,mini:1},
+  ngoysum:{name:'Fütra Ngoymalchefe',hp:70,atk:14,xp:40,gold:[20,30],bs:64,mini:1},
   profe:{name:'illamtufe kimeltulelu',hp:44,atk:12,xp:26,gold:[14,18],bs:64,mini:1,armor:true},
   yewen:{name:'Yewen',hp:300,atk:23,xp:300,gold:[400,400],boss:true,bs:100,spres:1,seals:['tripa','llükakil','ñamkil']},
   wirarun:{name:'wirarün',hp:40,atk:13,xp:24,gold:[12,16],bs:52},
   drone:{name:'pañilwe üñüm',hp:30,atk:13,xp:22,gold:[11,15],bs:40,fly:true},
   dewu:{name:'dewü',hp:34,atk:12,xp:22,gold:[11,15],bs:44,twice:1},
   ngoyngoyun:{name:'Ngoyngoyün',hp:230,atk:18,xp:220,gold:[250,250],boss:true,bs:140,spres:1,seals:['llako','umawtu','amutu']},
-  ngamlef:{name:'Ngamleftripael',hp:250,atk:19,xp:240,gold:[260,260],boss:true,bs:132,spres:1,seals:['küpa','tripa','wüñotrekakil']},
-  fillantu:{name:'Mapudungukenoael fillantü',hp:270,atk:20,xp:260,gold:[280,280],boss:true,bs:138,fly:true,spres:1,seals:['nepe','tripa','umawtukil']},
+  ngamlef:{name:'Ngamkülen',hp:250,atk:19,xp:240,gold:[260,260],boss:true,bs:132,spres:1,seals:['küpa','tripa','wüñotrekakil']},
+  fillantu:{name:'Mapudungukenoel fillantü',hp:270,atk:20,xp:260,gold:[280,280],boss:true,bs:138,fly:true,spres:1,seals:['nepe','tripa','umawtukil']},
   epunamun:{name:'Epunamun',hp:240,atk:14,xp:220,gold:[300,300],boss:true,bs:100,spres:1,seals:['umawtu','nepe','tranakil']},
   ngoyam:{name:'ngoyman püllü',hp:34,atk:12,xp:22,gold:[12,16],bs:46},
   kalku:{name:'Fütra Kalku',hp:250,atk:18,xp:260,gold:[350,350],boss:true,bs:92,spres:1,seals:['llüka','wüñotreka','ñamkil']},
-  // shades (am) of the five ngen bosses that Fütra Ngoymatulfe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
+  // shades (am) of the five ngen bosses that Fütra Ngoymalchefe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
   strelke:{name:'Trülke-wekufü ñi püllü',hp:110,atk:15,xp:50,gold:[26,32],bs:80,mini:1,art:'trelke'},
   switra:{name:'Witranalwe ñi püllü',hp:100,atk:15,xp:50,gold:[26,32],bs:84,mini:1,art:'witranalwe'},
   scherufe:{name:'Cherufe ñi püllü',hp:105,atk:16,xp:52,gold:[26,32],bs:84,mini:1,armor:1,fire:1,art:'cherrufe'},
   skaleuche:{name:'Kalewche ñi püllü',hp:110,atk:16,xp:54,gold:[28,34],bs:86,mini:1,hide:1,art:'kaleuche'},
   swalichu:{name:'Walichu ñi püllü',hp:115,atk:17,xp:56,gold:[28,34],bs:86,mini:1,dream:1,art:'walichu'},
-  ngoyman1:{name:'Fütra Ngoymatulfe',hp:175,atk:13,xp:0,gold:[0,0],boss:true,bs:104},
-  ngoyman2:{name:'Fütra Ngoymatulfe',hp:185,atk:14,xp:0,gold:[0,0],boss:true,bs:122,spres:1,thick:1},
-  ngoyman3:{name:'Ngoymatulfe ñi piwke',hp:205,atk:16,xp:0,gold:[0,0],boss:true,bs:112,armor:1,spres:1},
+  ngoyman1:{name:'Fütra Ngoymalchefe',hp:175,atk:13,xp:0,gold:[0,0],boss:true,bs:104},
+  ngoyman2:{name:'Fütra Ngoymalchefe',hp:185,atk:14,xp:0,gold:[0,0],boss:true,bs:122,spres:1,thick:1},
+  ngoyman3:{name:'Ngoymalchefe ñi piwke',hp:205,atk:16,xp:0,gold:[0,0],boss:true,bs:112,armor:1,spres:1},
   ngoyman4:{name:'Füta Dumiñ',hp:235,atk:18,xp:0,gold:[0,0],boss:true,bs:134,armor:1,spres:1},
-  ngoyman5:{name:'Rüf Fütra Ngoymatulfe',hp:265,atk:20,xp:400,gold:[500,500],boss:true,bs:146,spres:1,thick:1},
+  ngoyman5:{name:'Rüf Fütra Ngoymalchefe',hp:265,atk:20,xp:400,gold:[500,500],boss:true,bs:146,spres:1,thick:1},
   llufu1:{name:'Millalobo',hp:140,atk:14,xp:0,gold:[0,0],boss:true,bs:104},
   llufu2:{name:'Millalobo ñi foro',hp:150,atk:14,xp:0,gold:[0,0],boss:true,bs:106,armor:1},
   llufu3:{name:'Müpükülechi Millalobo',hp:160,atk:15,xp:0,gold:[0,0],boss:true,bs:108,twice:1},
@@ -190,7 +190,7 @@ const GEAR={
   newenwino:{m:'newen wiño',es:'el wiño de los campeones del füta palin: fuerza +6 (reemplaza al fütra wiño)',en:'the füta palin champions\' stick: strength +6 (replaces the fütra wiño)',p:0,hide:1},
   waiki:{m:'Epunamun ñi waiki',es:'la lanza del Epunamun: fuerza +2',en:"Epunamun's spear: strength +2",p:0,hide:1},
   trarilongko:{m:'trarilongko',es:'el trarilongko de las kuyfi chillka: defensa +3',en:'the trarilongko of the kuyfi chillka: defense +3',p:0,hide:1},
-  lafkenkura:{m:'lafkenkura',es:'la piedra del mar de los chumpall: recuperas 2 de newen cada turno de pelea',en:'the chumpall sea stone: you recover 2 newen every battle turn',p:0,hide:1}};
+  lafkenkura:{m:'lafkenkura',es:'la piedra del mar de los shumpall: recuperas 2 de newen cada turno de pelea',en:'the shumpall sea stone: you recover 2 newen every battle turn',p:0,hide:1}};
 function useItem(id){
   const it=ITEMS[id];if(!S.items[id])return null;S.items[id]--;const mx=maxHP();
   if(id==='kulon')S.hp=Math.min(mx,S.hp+8);

@@ -1,5 +1,5 @@
-"""Dec 10 (Brandon): the last shot of the credits film (Ngoymatulfe over a neon city) now happens over his cyberpunk
-Santiago, with the wounded Ngoymatulfe from the true ending looking out of the screen. The original's own fade in/out is
+"""Dec 10 (Brandon): the last shot of the credits film (Ngoymalchefe over a neon city) now happens over his cyberpunk
+Santiago, with the wounded Ngoymalchefe from the true ending looking out of the screen. The original's own fade in/out is
 kept by measuring each original frame's brightness against the shot's brightest frame.
 usage: python3 tail_cyber.py src.mp4 out.mp4 [preview_seconds ...]"""
 import numpy as np, subprocess, sys, math
@@ -34,7 +34,7 @@ def fig_at(t):   # 120.6 lift the arm, 121.0 rising, 121.4 pointing straight at 
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 20)   # title-screen lettering
 WORDS = ['lafken', 'mapu', 'kewün', 'newen', 'chaltu may', 'küme', 'mari mari', 'kimün', 'nütram', 'pewen', 'ruka', 'lof']
 # Dec 10 (Brandon): the ring of stolen words, after his Gemini sheet (a lavender ribbon of mist with crimson wisps and glowing plates),
-# redrawn here in pixels so that it can really spin: ribbon, wisps and the 12 plates turn around Ngoymatulfe once every 12 s,
+# redrawn here in pixels so that it can really spin: ribbon, wisps and the 12 plates turn around Ngoymalchefe once every 12 s,
 # each plate carrying its word (title-screen lettering). Back half behind the figure and dimmer, front half in front.
 import cv2
 MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'

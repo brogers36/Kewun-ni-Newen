@@ -1,7 +1,7 @@
 """The wekufü of the Santiago act, built with the same method as tools/kin_paint.py (per-part masks with
 their own colour ramps, height-field light from the upper left, ordered dithering, selective outlines).
 Two street wekufü (wirarün, dewü) and the three wardens of the city: ngoyngoyün (noise),
-ngamleftripael (dispersion) and mapudungukenoael fillantü (no everyday use).
+ngamkülen (dispersion) and mapudungukenoel fillantü (no everyday use).
 Output: tools/waria.json (battle sprite + half-size sprite, two frames each)."""
 import json, math, os
 import numpy as np
@@ -280,7 +280,7 @@ def ngoyngoyun(f):
                       ('thigh', 'hull'), ('shin', 'thigh'), ('foot', 'shin'), ('piston', 'shin')],
                   rim=(255, 170, 90), rimparts=('hull', 'armR', 'thigh', 'shin', 'stack', 'visor'))
 
-# ------------------------------------------------------------------ ngamleftripael: a carapaced spider of the lines, every leg pulling away
+# ------------------------------------------------------------------ ngamkülen: a carapaced spider of the lines, every leg pulling away
 def ngamlef(f):
     setsize(156, 132); c = Canvas()
     LC = [(214, 52, 46), (236, 190, 40), (54, 160, 76), (58, 112, 210), (150, 78, 196)]
@@ -378,7 +378,7 @@ R.update({k: [hx(c) for c in v] for k, v in {
     'clock': ['#2a2014', '#4a3a24', '#6e5a3a', '#94805a', '#bcaa82', '#e2d4ae', '#fbf2d8'],
     'cold':  ['#06181e', '#0c3038', '#145058', '#24787e', '#4aa4a8', '#8ad4d2', '#d8fbf6']}.items()})
 
-# ------------------------------------------------------------------ mapudungukenoael fillantü: a floating figure with wings of crossed-out days
+# ------------------------------------------------------------------ mapudungukenoel fillantü: a floating figure with wings of crossed-out days
 R.update({k: [hx(c) for c in v] for k, v in {
     'muse':  ['#09060b', '#130d17', '#1e1524', '#2a1e33', '#382844', '#483456', '#5c446a', '#745a82', '#90769c'],
     'robe':  ['#050307', '#0a060d', '#110a15', '#18101e', '#211628', '#2b1d34', '#372642', '#463152'],

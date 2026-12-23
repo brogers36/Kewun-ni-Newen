@@ -1,9 +1,9 @@
 /* ============================================================
    MAPS (Lafkenche region)
    ============================================================ */
-const K1={q:L('Konew','Wenu mew müley; pun mew ngelay. Chem am tatey?','Está arriba; de noche no está. ¿Qué será?','It is up above; at night it is not there. What could it be?'),
+const K1={q:L('Konew','Wenu mew müley; pun ngelay. Chem am tatey?','Está arriba; de noche no está. ¿Qué será?','It is up above; at night it is not there. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'lafken',es:'mar',en:'sea'},{m:'kütral',es:'fuego',en:'fire'}]};
-const K2={reward:'piwke',q:L('Konew','Pun mew wenu mew müley; antü mew ngelay. Chem am tatey?','De noche está arriba; de día no está. ¿Qué será?','At night it is up above; by day it is not there. What could it be?'),
+const K2={reward:'piwke',q:L('Konew','Pun wenu mew müley; antü mew ngelay. Chem am tatey?','De noche está arriba; de día no está. ¿Qué será?','At night it is up above; by day it is not there. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'mawida',es:'monte',en:'forest'},{m:'ko',es:'agua',en:'water'}]};
 const K13={reward:'piwke',q:L('Konew','Antü mew iñchiw trekakeyu, welu newen nielay, dungulay. Chem am tatey?','Camina conmigo bajo el sol, pero no tiene fuerza y no habla. ¿Qué será?','It walks with me under the sun, but it has no strength and does not speak. What could it be?'),
   opts:[{m:'llawfeñ',es:'sombra',en:'shadow',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'trewa',es:'perro',en:'dog'},{m:'pichiche',es:'niño',en:'child'}]};
@@ -40,7 +40,7 @@ lof:{name:'Pu lafkenche ñi lof',g:{es:'La comunidad',en:'The community'},floor:
 kuyum:{name:'Kuyüm',g:{es:'Las dunas',en:'The dunes'},floor:'.',bg:'coast',song:'coast',
  tablets:{'2,5':'saludo'},
  edges:{left:{to:'lof',x:32,y:9},right:{to:'mawida',x:1,y:7},down:{to:'l_wapi',x:8,y:1}},digs:{'6,8':{what:'piwke'},'7,3':{what:'pali',req:'laf_paliq'}},
- signs:{'25,11':[L('Kura','Kiñe wirintukungechi kura pi: Kiñe, epu, küla, meli. Pengey meli rakiñ wirintukungechi kura mew faw püle.','Una piedra tallada dice: «uno, dos, tres, cuatro». Hay cuatro piedras con números en las dunas.','A carved stone says: «one, two, three, four». There are four numbered stones in the dunes.')],'20,5':[N('Un viento fuerte y frío cierra el paso. Solo el don de Ngen-kürüf, el ngen del viento, podría abrirlo (otra región).','A strong, cold wind blocks the way. Only the gift of Ngen-kürüf, the wind ngen, could open it (another region).')]},
+ signs:{'25,11':[L('Kura','Kiñe wirintukungechi kura pi: Kiñe, epu, küla, meli. Pengey meli rakiñ wirintukungechi kura mew faw püle.','Una piedra tallada dice: «uno, dos, tres, cuatro». Hay cuatro piedras con números en las dunas.','A carved stone says: «one, two, three, four». There are four numbered stones in the dunes.')],'20,5':[N('Un viento fuerte y frío cierra el paso. Solo el don de ngen-kürüf, el ngen del viento, podría abrirlo (otra región).','A strong, cold wind blocks the way. Only the gift of ngen-kürüf, the wind ngen, could open it (another region).')]},
  chests:{'23,5':'locked','29,10':'numgift'},dive:{'17,3':'piwke'},
  pz:{kind:'N',tiles:{'12,10':{lab:'kiñe',i:0},'28,4':{lab:'epu',i:1},'6,4':{lab:'küla',i:2},'20,8':{lab:'meli',i:3}}},
  ents:[{id:'pescadora',kind:'npc',look:'fisherw',fem:1,x:3,y:6,talk:()=>pescadoraTalk()},
@@ -101,19 +101,19 @@ l_ruka1:{name:'Kallfüray ñi ruka',g:{es:'La ruka de la papay Kallfüray',en:"P
  ents:[{id:'kallfuray',kind:'npc',look:'weaver',fem:1,x:4,y:3,dir:'up',act:'weave',fixed:1,talk:()=>kallfurayTalk(),bub:['Ngürekan...']}]},
 l_trawun:{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},floor:'_',bg:'coast',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'lof',x:29,y:4}},
- ents:[{id:'kimeltuchefe',kind:'npc',look:'lonko',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('lof'),bub:['Trawüleaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('lof',0)},{kind:'npc',look:'fisher',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('lof',1)},{kind:'npc',look:'child',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',2)},{kind:'npc',look:'fisherw',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',3)},]},
+ ents:[{id:'kimeltuchefe',kind:'npc',look:'lonko',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('lof'),bub:['Trawüaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('lof',0)},{kind:'npc',look:'fisher',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('lof',1)},{kind:'npc',look:'child',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',2)},{kind:'npc',look:'fisherw',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',3)},]},
 n_trawun:{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},floor:'_',bg:'field',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'n_lof',x:10,y:7}},
- ents:[{id:'kimeltuchefe',kind:'npc',look:'kuku',fem:1,x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('n_lof'),bub:['Trawüleaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'elder',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('n_lof',0)},{kind:'npc',look:'childf',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('n_lof',1)},{kind:'npc',look:'walker',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('n_lof',2)},{kind:'npc',look:'gatherer',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('n_lof',3)},]},
+ ents:[{id:'kimeltuchefe',kind:'npc',look:'kuku',fem:1,x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('n_lof'),bub:['Trawüaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'elder',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('n_lof',0)},{kind:'npc',look:'childf',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('n_lof',1)},{kind:'npc',look:'walker',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('n_lof',2)},{kind:'npc',look:'gatherer',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('n_lof',3)},]},
 p_trawun:{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},floor:'_',bg:'mount',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'p_lof',x:10,y:7}},
- ents:[{id:'kimeltuchefe',kind:'npc',look:'elder',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('p_lof'),bub:['Trawüleaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('p_lof',0)},{kind:'npc',look:'child',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('p_lof',1)},{kind:'npc',look:'kona',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('p_lof',2)},{kind:'npc',look:'cook',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('p_lof',3)},]},
+ ents:[{id:'kimeltuchefe',kind:'npc',look:'elder',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('p_lof'),bub:['Trawüaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('p_lof',0)},{kind:'npc',look:'child',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('p_lof',1)},{kind:'npc',look:'kona',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('p_lof',2)},{kind:'npc',look:'cook',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('p_lof',3)},]},
 w_trawun:{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},floor:'_',bg:'rainforest',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'w_lof',x:10,y:7}},
- ents:[{id:'kimeltuchefe',kind:'npc',look:'weaver',fem:1,x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('w_lof'),bub:['Trawüleaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'elder',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('w_lof',0)},{kind:'npc',look:'childf',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('w_lof',1)},{kind:'npc',look:'fisher',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('w_lof',2)},{kind:'npc',look:'kona',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('w_lof',3)},]},
+ ents:[{id:'kimeltuchefe',kind:'npc',look:'weaver',fem:1,x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('w_lof'),bub:['Trawüaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'elder',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('w_lof',0)},{kind:'npc',look:'childf',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('w_lof',1)},{kind:'npc',look:'fisher',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('w_lof',2)},{kind:'npc',look:'kona',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('w_lof',3)},]},
 e_trawun:{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},floor:'_',bg:'pampa',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'e_lof',x:10,y:7}},
- ents:[{id:'kimeltuchefe',kind:'npc',look:'lonko',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('e_lof'),bub:['Trawüleaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('e_lof',0)},{kind:'npc',look:'child',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('e_lof',1)},{kind:'npc',look:'seller',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('e_lof',2)},{kind:'npc',look:'cook',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('e_lof',3)},]},
+ ents:[{id:'kimeltuchefe',kind:'npc',look:'lonko',x:7,y:2,dir:'down',fixed:1,talk:()=>trawunTalk('e_lof'),bub:['Trawüaiñ!','Kimerpuaiñ...']},{kind:'npc',look:'kuku',x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('e_lof',0)},{kind:'npc',look:'child',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('e_lof',1)},{kind:'npc',look:'seller',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('e_lof',2)},{kind:'npc',look:'cook',x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('e_lof',3)},]},
 l_ruka2:{name:'Kuku ñi ruka',g:{es:'La ruka de tu kuku',en:"Your kuku's ruka"},floor:'_',bg:'coast',song:'lof',pal:'rukain',wall:'ruka',interior:1,
  edges:{down:{to:'lof',x:3,y:9}},
  ents:[{id:'kukuhome',kind:'npc',look:'kuku',fem:1,x:9,y:4,dir:'left',seated:1,fixed:1,req:'stgo_call',talk:()=>kukuHome(),bub:['Küpange...','Konpange!']}]},
@@ -209,7 +209,7 @@ ngen2:{region:'nagche',ngenmap:1,name:'Ngen-mawida',g:{es:'El claro del bosque',
 /* ---------- PEWENCHE ---------- */
 const K5={reward:'piwke',q:L('Konew','Pewen mew tripakey; pukem mew ikeiñ. Chem am tatey?','Sale del pewen; en invierno lo comemos. ¿Qué será?','It comes from the pewen; in winter we eat it. What could it be?'),
   opts:[{m:'ngülliw',es:'piñón',en:'pewen nut',ok:1},{m:'kofke',es:'pan',en:'bread'},{m:'ilo',es:'carne',en:'meat'},{m:'poñü',es:'papa',en:'potato'}]};
-const K6={q:L('Konew','Pun mew pengekey; antü mew ñamkey. Chem am tatey?','De noche se ve; de día desaparece. ¿Qué será?','At night it is seen; by day it disappears. What could it be?'),
+const K6={q:L('Konew','Pun pengekey; antü mew ñamkey. Chem am tatey?','De noche se ve; de día desaparece. ¿Qué será?','At night it is seen; by day it disappears. What could it be?'),
   opts:[{m:'wangülen',es:'estrella',en:'star',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'kürüf',es:'viento',en:'wind'},{m:'mawün',es:'lluvia',en:'rain'}]};
 const K7={reward:'piwke',q:L('Konew','Kütral ñi püñeñ; wenu püle amukey, ñamkey. Chem am tatey?','Hijo del fuego; se va hacia arriba y desaparece. ¿Qué será?','Child of the fire; it goes upward and disappears. What could it be?'),
   opts:[{m:'fitruñ',es:'humo',en:'smoke',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'ko',es:'agua',en:'water'},{m:'kura',es:'piedra',en:'stone'}]};
@@ -487,7 +487,7 @@ ngen5:{region:'puelmapu',ngenmap:1,name:'Ngen-lelfün',g:{es:'El círculo de pie
    say(ls)}}]},
 ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:'La tierra del olvido: el umbral de la niebla',en:'The land of forgetting: the threshold of the fog'},floor:',',bg:'fjord',song:'ngoy',pal:'niebla',trees:'mawida',fog:1,
  edges:{right:{to:'rupu',x:1,y:10},left:{to:'g_lafken',x:30,y:7}},
- signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw müley Fütra Ngoymatulfe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw müley Fütra Ngoymalchefe ñi wülngiñ».','Una piedra tallada dice: «Aquí está el umbral del gran olvido».','A carved stone says: «Here is the threshold of the great forgetting».')]},
  ents:[{id:'ngoyku',kind:'npc',look:'elder2',fem:1,x:8,y:4,dir:'down',fixed:1,talk:()=>ngoymanTalk(),bub:['...']},
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:'La costa robada',en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
@@ -524,19 +524,19 @@ g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The st
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
  edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
- signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw umawtuley Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
+ signs:{'8,5':[L('','Kiñe wirintukungechi kura pi: «Faw umawtuley Fütra Ngoymalchefe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
  ents:[]},
-g_ngoyman:{region:'ngoyman',name:'Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
+g_ngoyman:{region:'ngoyman',name:'Fütra Ngoymalchefe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
  stairs:{to:'g_wulngin',x:8,y:3},
  ents:[{id:'boss',kind:'enemy',x:8,y:8,party:['ngoyman1'],fixed:1,boss:1,final:1,flag:'bossF',
    pre:[N('Aquí la niebla no flota: se acumula, como siglos. En el centro de la sala respira algo enorme que no tiene forma... o que las tiene todas.','Here the fog does not drift: it piles up, like centuries. In the middle of the hall something enormous breathes, something with no shape... or with all of them.'),
-     L('','Wefi Fütra Ngoymatulfe!','¡Apareció el gran olvido!','The great forgetting appeared!'),
+     L('','Wefi Fütra Ngoymalchefe!','¡Apareció el gran olvido!','The great forgetting appeared!'),
      N('Un velo de niebla lo envuelve por completo. Lo que se esconde... sale cuando se le dice.','A veil of fog wraps it completely. What hides... comes out when it is told to.')]}]},
 u_grotto:{region:'chumpall',name:'Münche lafken wülngiñ',g:{es:'La gruta bajo el lago',en:'The grotto beneath the lake'},floor:'_',bg:'deep',song:'deep',dungeon:1,pal:'munchedeep',under:1,
  edges:{right:{to:'u_garden',x:1,y:7}},stairs:{to:'w_wapi',x:16,y:9},
- signs:{'14,7':[L('','Kiñe iyudelchi kura pi: «Faw mülekeiñ, chumpall. Konpange, welu yamniemuaiñ».','Una piedra pulida dice: «Aquí vivimos, los chumpall. Entra, pero con respeto».','A polished stone says: «Here we live, the chumpall. Enter, but with respect».')]},
+ signs:{'14,7':[L('','Kiñe iyudelchi kura pi: «Faw mülekeiñ, shumpall. Konpange, welu yamniemuaiñ».','Una piedra pulida dice: «Aquí vivimos, los shumpall. Entra, pero con respeto».','A polished stone says: «Here we live, the shumpall. Enter, but with respect».')]},
  ents:[]},
-u_garden:{region:'chumpall',name:'Chumpall ñi tukukawe',g:{es:'Los jardines de los chumpall',en:'The chumpall gardens'},floor:'.',bg:'deep',song:'deep',pal:'munche',trees:'kelp',under:1,
+u_garden:{region:'chumpall',name:'Shumpall ñi tukukawe',g:{es:'Los jardines de los shumpall',en:'The shumpall gardens'},floor:'.',bg:'deep',song:'deep',pal:'munche',trees:'kelp',under:1,
  edges:{left:{to:'u_grotto',x:18,y:5},right:{to:'u_deep',x:1,y:7}},chests:{'27,2':'piwke'},
  ents:[{id:'chgard',kind:'npc',look:'chumpall',fem:1,x:11,y:4,dir:'down',fixed:1,talk:()=>chGardenTalk(),bub:['Mari mari...','Ko...']},
    {id:'chkid',kind:'npc',look:'chumpallm',x:19,y:9,dir:'down',fixed:1,talk:()=>chChildTalk(),bub:['Ñi lüq kura...']},
@@ -545,12 +545,12 @@ u_deep:{region:'chumpall',name:'Llufü mapu',g:{es:'La fosa profunda (zona difí
  edges:{left:{to:'u_garden',x:30,y:7},right:{to:'u_throne',x:1,y:7}},chests:{'27,10':'puelgift'},digs:{'17,9':{what:'pearl',req:'ch2q'},'5,5':{}},
  ents:[{id:'chsing',kind:'npc',look:'chumpall',fem:1,x:6,y:5,dir:'down',fixed:1,talk:()=>chSingerTalk(),bub:['Ül...','Lafken ül...']},
    {kind:'enemy',x:11,y:3,party:['kamawetu','basilisko']},{kind:'enemy',x:24,y:5,party:['basilisko','basilisko','kowek']},{kind:'enemy',x:10,y:10,party:['kamawetu','kamawetu','mawek']}]},
-u_throne:{region:'chumpall',name:'Chumpall ñi ruka',g:{es:'El salón de los chumpall',en:'The hall of the chumpall'},floor:'_',bg:'deep',song:'deep',dungeon:1,pal:'munchedeep',under:1,
+u_throne:{region:'chumpall',name:'Shumpall ñi ruka',g:{es:'El salón de los shumpall',en:'The hall of the shumpall'},floor:'_',bg:'deep',song:'deep',dungeon:1,pal:'munchedeep',under:1,
  edges:{left:{to:'u_deep',x:30,y:7}},
  ents:[{id:'chqueen',kind:'npc',look:'chumpall',fem:1,x:11,y:4,dir:'down',fixed:1,talk:()=>chQueenTalk(),bub:['Millalobo...','Kellumuyiñ!']}]},
-s_plaza:{region:'santiago',name:'Santiago · Plaza Wallmapu',g:{es:'Una plaza de la waria',en:'A plaza in the city'},floor:',',bg:'waria',song:'waria',pal:'stgo',urban:1,trees:'koyam',seed:3,
+s_plaza:{region:'santiago',name:'Santiago · Trawün waria',g:{es:'Una plaza de la waria',en:'A plaza in the city'},floor:',',bg:'waria',song:'waria',pal:'stgo',urban:1,trees:'koyam',seed:3,
  edges:{right:{to:'s_calle',x:1,y:3}},bld:{'18,0':{mural:1},'6,0':{shop:1,door:3},'26,0':{shop:1,door:2},'0,14':{shop:1,door:2},'12,14':{shop:1,door:2},'24,14':{shop:1,door:3}},
- signs:{'24,10':[L('','Plaza Wallmapu','Un letrero nuevo, pintado a mano: «Plaza Wallmapu». Debajo, más chico: «mari mari, compita».','A new, hand-painted sign: «Plaza Wallmapu». Below, smaller: «mari mari, compita».')]},
+ signs:{'24,10':[L('','Trawün waria','Un letrero nuevo, pintado a mano: «Plaza Wallmapu». Debajo, más chico: «mari mari, compita».','A new, hand-painted sign: «Plaza Wallmapu». Below, smaller: «mari mari, compita».')]},
  ents:[{id:'sk1',kind:'npc',look:'child',x:7,y:10,dir:'down',fixed:1,talk:()=>stKidsTalk(),bub:['Kiñe, epu...','¿y después?']},
    {id:'sk2',kind:'npc',look:'childf',fem:1,x:8,y:11,dir:'down',fixed:1,talk:()=>stKidsTalk(),bub:['Küla!']},
    {id:'smural',kind:'npc',look:'weaver',fem:1,x:21,y:3,dir:'up',fixed:1,talk:()=>stMuralTalk(),bub:['Mapu...','¿cómo se escribe?']},
@@ -579,20 +579,20 @@ s_centro:{region:'santiago',name:'Ruka urbana',g:{es:'La ruka del centro cultura
    {id:'slider',kind:'npc',look:'lonko2',x:11,y:3,dir:'down',fixed:1,talk:()=>stLiderTalk(),bub:['Trawün!','Mari mari kom pu che!']}]}
 });
 for(const k in MAPS){const m=MAPS[k];if(!m.region)m.region='lafkenche';m.rows=MAPROWS[k];m.w=MAPROWS[k][0].length;m.h=MAPROWS[k].length}
-MAPS.inaltu.edges.right={to:'n_rupu',x:1,y:7,req:'ngen',reqMsg:[N('El camino hacia el este, a las tierras nagche, está cubierto de niebla. Primero despierta a Ngen-lafken.','The road east, to the Nagche lands, is covered in fog. First wake Ngen-lafken.')]};
+MAPS.inaltu.edges.right={to:'n_rupu',x:1,y:7,req:'ngen',reqMsg:[N('El camino hacia el este, a las tierras nagche, está cubierto de niebla. Primero despierta a ngen-lafken.','The road east, to the Nagche lands, is covered in fog. First wake ngen-lafken.')]};
 MAPS.ngen.ngenmap=1;
 for(const k of ['n_rupu','n_lof','n_kullin','n_lewfu']){MAPS[k].pal='nagche';MAPS[k].trees='koyam'}
 for(const k of ['n_mawida','ngen2']){MAPS[k].pal='nagforest';MAPS[k].trees='mawida'}
 for(const k of ['nd1','nd2','nd3']){MAPS[k].pal='nagcave';MAPS[k].bg='cave2'}
-MAPS.n_mawida.edges.right={to:'p_rupu',x:1,y:7,req:'ngen2',reqMsg:[N('Hacia el este el camino sube a la cordillera, pero una niebla espesa lo cubre. Primero despierta a Ngen-mawida.','To the east the road climbs into the mountains, but a thick fog covers it. First wake Ngen-mawida.')]};
-MAPS.n_lewfu.edges.down={to:'w_rupu',x:4,y:1,req:'ngen3',reqMsg:[N('Hacia el sur el camino se pierde en una niebla espesa y húmeda. Primero despierta a Ngen-pewen.','To the south the road disappears into a thick, damp fog. First wake Ngen-pewen.')]};
+MAPS.n_mawida.edges.right={to:'p_rupu',x:1,y:7,req:'ngen2',reqMsg:[N('Hacia el este el camino sube a la cordillera, pero una niebla espesa lo cubre. Primero despierta a ngen-mawida.','To the east the road climbs into the mountains, but a thick fog covers it. First wake ngen-mawida.')]};
+MAPS.n_lewfu.edges.down={to:'w_rupu',x:4,y:1,req:'ngen3',reqMsg:[N('Hacia el sur el camino se pierde en una niebla espesa y húmeda. Primero despierta a ngen-pewen.','To the south the road disappears into a thick, damp fog. First wake ngen-pewen.')]};
 MAPS.wd1.pz.hint=N('Pista: lee la piedra tallada. Karü = verde, chod = amarillo, kurü = negro.','Hint: read the carved stone. Karü = green, chod = yellow, kurü = black.');
 MAPS.pd1.pz.hint=N('Pista: de lo menor a lo mayor. kechu mari (50), pataka (100), epu pataka (200).','Hint: from smallest to largest. kechu mari (50), pataka (100), epu pataka (200).');
 MAPS.p_pewen.pz.hint=N('Pista: pewü (primavera), walüng (verano), rimü (otoño), pukem (invierno).','Hint: pewü (spring), walüng (summer), rimü (autumn), pukem (winter).');
 MAPS.n_kullin.ents.forEach(e=>{if(e.herd&&e.look!=='ofisa')e.flag='hd_'+e.id});
 MAPS.nd1.pz.hint=N('Pista: de lo menor a lo mayor. meli (4), mari kechu (15), epu mari meli (24).','Hint: from smallest to largest. meli (4), mari kechu (15), epu mari meli (24).');
 
-MAPS.p_degin.edges.right={to:'e_rupu',x:1,y:7,req:'ngen4',reqMsg:[N('Hacia el este, el camino baja al otro lado de la cordillera: Puelmapu. Pero una niebla espesa lo cubre. Primero despierta a Ngen-kürüf.','To the east the road goes down the far side of the mountains: Puelmapu. But a thick fog covers it. First wake Ngen-kürüf.')]};
+MAPS.p_degin.edges.right={to:'e_rupu',x:1,y:7,req:'ngen4',reqMsg:[N('Hacia el este, el camino baja al otro lado de la cordillera: Puelmapu. Pero una niebla espesa lo cubre. Primero despierta a ngen-kürüf.','To the east the road goes down the far side of the mountains: Puelmapu. But a thick fog covers it. First wake ngen-kürüf.')]};
 MAPS.rupu.edges.left={to:'ngoyman',x:16,y:6,need:5};
 MAPS.ed1.pz.hint=N('Pista: de lo menor a lo mayor. pataka (100), kechu pataka (500), warangka (1000).','Hint: from smallest to largest. pataka (100), kechu pataka (500), warangka (1000).');
 
@@ -633,18 +633,18 @@ MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te
 
 /* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
    the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero
-   has already beaten, which Fütra Ngoymatulfe keeps in its fog. ---- */
-const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amutukey; kiñeke mew füchay, kiñeke mew pichiyi. Chem am tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+   has already beaten, which Fütra Ngoymalchefe keeps in its fog. ---- */
+const KF={reward:'piwke',q:L('Konew','Pun küpakey, antü mew amutukey; kiñeke mew füchay, kiñeke mew pichiyi. Chem am tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
 const FD_PRE={
-  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trülke-wekufü... pero gris, hecho de olvido. Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trülke-wekufü... but grey, made of forgetting. Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
+  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trülke-wekufü... pero gris, hecho de olvido. Fütra Ngoymalchefe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trülke-wekufü... but grey, made of forgetting. Fütra Ngoymalchefe keeps here the shade of everything you defeated.')],
   switra:[N('Una sombra alta y flaca se endereza frente a la escalera: el Witranalwe, hecho de niebla. No te reconoce. Ya no recuerda haber perdido.','A tall, thin shade straightens up in front of the stairs: the Witranalwe, made of fog. It does not know you. It no longer remembers losing.')],
   scherufe:[N('La niebla se calienta y se agrieta como roca: la sombra del Cherufe te espera, con brasas grises en vez de lava.','The fog grows hot and cracks like rock: the shade of the Cherufe waits for you, with grey embers instead of lava.')],
   skaleuche:[N('Entre la niebla se oyen velas que crujen. La sombra del Kalewche flota frente a la escalera, sin mar debajo.','Through the fog you hear sails creaking. The shade of the Kalewche floats in front of the stairs, with no sea beneath it.')],
   swalichu:[N('Frente a la última escalera duerme de pie la sombra del Walichu. Detrás de ella, el olvido respira.','In front of the last stairs the shade of the Walichu sleeps on its feet. Behind it, the forgetting breathes.')]};
 const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke tati; trawün mew dungukey, welu kewün nielay. Chem am tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
   opts:[{m:'kultrung',es:'tambor ceremonial',en:'ceremonial drum',ok:1},{m:'trutruka',es:'trompeta larga',en:'long horn'},{m:'pifilka',es:'flauta',en:'flute'},{m:'kaskawilla',es:'cascabeles',en:'bells'}]};
-const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew miyawkey. Chem am tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
+const KF5={reward:'piwke',q:L('Konew','Pu liwen tripakey, pun ñamkey; kütral reke, welu wenu mew miyawkey. Chem am tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
   opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'kütral',es:'fuego',en:'fire'},{m:'wangülen',es:'estrella',en:'star'}]};
 Object.assign(MAPS,{
 fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd1',wall:'ngoyvio',fog:1,
@@ -663,7 +663,7 @@ fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (p
 fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd3',wall:'ngoywine',fog:1,
  edges:{left:{to:'fd2',x:20,y:9}},stairs:{to:'fd4',x:1,y:2},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'9,3':KF},
- signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
+ signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli kütralwe.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
  pz:{kind:'J',tiles:{'3,2':{lab:'chod',col:'#f0d020',i:2},'7,2':{lab:'kurü',col:'#303030',i:0},'2,4':{lab:'kelü',col:'#e83030',i:3},'6,4':{lab:'kallfü',col:'#3c78f0',i:1}},
   hint:N('Pista: los colores se aprenden mirando. Chod es el color del antü (el sol) cuando ya baja; kelü, el del mollfüñ (la sangre); kurü, el de la pun (la noche); kallfü, el del wenu (el cielo) en un día claro.','Hint: colours are learned by looking. Chod is the colour of the antü (the sun) as it goes down; kelü, of the mollfüñ (the blood); kurü, of the pun (the night); kallfü, of the wenu (the sky) on a clear day.')},
  ents:[{kind:'enemy',x:4,y:2,party:['ngoyam','fmewlen']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:12,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:4,y:8,party:['ngoyam','ngoyam','ngoyam']},
@@ -679,7 +679,7 @@ fd4:{region:'ngoyman',name:'Ngoyman ñi lolo · 4',g:{es:'La cueva del olvido (p
 fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (piso 5)',en:'The cave of forgetting (floor 5)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd5',wall:'ngoyblood',fog:1,
  edges:{left:{to:'fd4',x:20,y:9}},stairs:{to:'g_ngoyman',x:8,y:10},
  chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'20,6':KF5},
- signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu frasero.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
+ signs:{'8,5':[L('Kura','Kiñe wirintukungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu kütralwe.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
  pz:{kind:'J',tiles:{'2,2':{lab:'kallfü',col:'#3c78f0',i:3},'5,2':{lab:'lig',col:'#f8f8f8',i:0},'8,2':{lab:'karü',col:'#30c040',i:2},'3,4':{lab:'kelü',col:'#e83030',i:4},'6,4':{lab:'chod',col:'#f0d020',i:1}},
   hint:N('Pista: los colores se aprenden mirando. Kelü es el color del mollfüñ (la sangre); karü, el del kachu (el pasto) nuevo; lig, el de la pire (la nieve); kallfü, el del wenu (el cielo) en un día claro; chod, el del antü (el sol) cuando ya baja.','Hint: colours are learned by looking. Kelü is the colour of the mollfüñ (the blood); karü, of new kachu (grass); lig, of the pire (the snow); kallfü, of the wenu (the sky) on a clear day; chod, of the antü (the sun) as it goes down.')},
  ents:[{kind:'enemy',x:5,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:20,y:2,party:['kurutoro','fmewlen','ngoyam']},{kind:'enemy',x:13,y:8,party:['fmewlen','ngoyam','ngoyam']},

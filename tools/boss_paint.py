@@ -858,7 +858,7 @@ def kalku(f):
     return finish(c, [('mask', 'hood'), ('hood', 'robe'), ('sleeve', 'robe'), ('hand', 'sleeve'), ('hand', 'staff'), ('skullS', 'staff')],
                   rim=(170, 110, 230), rimparts=('robe', 'hood', 'sleeve', 'mask', 'staff'))
 
-# =========================================================== the Fütra Ngoymatulfe: five forms of the great forgetting
+# =========================================================== the Fütra Ngoymalchefe: five forms of the great forgetting
 R.update({k: [hx(c) for c in v] for k, v in {
     'stn':   ['#0a0c0e', '#14181c', '#20262c', '#2e363e', '#3e4852', '#505c68', '#66727e', '#7e8a96', '#9aa6b0'],
     'void':  ['#020204', '#06060a', '#0c0c12', '#14141c'],
@@ -884,7 +884,7 @@ def rubble(c, n, box, rmp, seed, f):
         blob(c, rmp, lambda d, x=x, y=y, r=r: d.polygon([(x - r, y), (x, y - r), (x + r, y + 1), (x, y + r)], fill=1), bulge=1.0, lift=.15, name='rubble')
 
 def ngoyman1(f):
-    """Fütra Ngoymatulfe: a stone idol rising from a mound of stopped mouths, arms flung up, a void for a face"""
+    """Fütra Ngoymalchefe: a stone idol rising from a mound of stopped mouths, arms flung up, a void for a face"""
     setsize(128, 96); c = Canvas()
     S_, E = R['stn'], R['ember']
     bob = f
@@ -930,7 +930,7 @@ def ngoyman1(f):
                   rim=(140, 200, 120), rimparts=('head', 'trunk', 'arm', 'mound', 'horn'))
 
 def ngoyman2(f):
-    """Ngoymatulfe ñi piwke: its heart, a stone heart bound in roots, green veins of the forgotten words pulsing"""
+    """Ngoymalchefe ñi piwke: its heart, a stone heart bound in roots, green veins of the forgotten words pulsing"""
     setsize(80, 100); c = Canvas()
     S_, G = R['oxblood'], R['fgreen']
     p = 1 if f else 0
@@ -990,7 +990,7 @@ def moss_on(c, part, rmp, seed, amount=.3):
     ys, xs = np.nonzero(grow)
     c.rgb[ys, xs] = np.array(rmp)[np.clip((c.rgb[ys, xs].mean(1) / 255 * len(rmp) * 1.6).astype(int), 0, len(rmp) - 1)]
 def ngoyman3(f):
-    """Fütra Ngoymatulfe: a golem of rough-hewn sandstone, the blocks held together by the forgetting's own light"""
+    """Fütra Ngoymalchefe: a golem of rough-hewn sandstone, the blocks held together by the forgetting's own light"""
     setsize(96, 124); c = Canvas()
     S_, Y_ = R['sand'], R['yglow']
     bob = f
@@ -1145,7 +1145,7 @@ def ngoyman4(f):
     return out
 
 def ngoyman5(f):
-    """Rüf Fütra Ngoymatulfe: the true form, a colossus of the forgetting whose stone body is splitting open,
+    """Rüf Fütra Ngoymalchefe: the true form, a colossus of the forgetting whose stone body is splitting open,
     the words it swallowed breaking out of it in gold"""
     setsize(144, 208); c = Canvas()
     S_, Y_, E = R['stn'], R['yglow'], R['ember']
@@ -1831,7 +1831,7 @@ def llufu5(f):
         if 0 <= y < yp.H and 0 <= x < yp.W and not c.a[y, x]: c.px(x, y, R['gglow2'][3] if kk % 2 else R['gglow2'][4]); c.part[y, x] = 'spark'
     return mfinish(c, [('mray', 'mhair')])
 
-# =========================================================== polishing straight from the pixel art (Ngoymatulfe forms 1 and 5):
+# =========================================================== polishing straight from the pixel art (Ngoymalchefe forms 1 and 5):
 # the original sprite is the drawing; every pixel keeps its place and its role, only the light, the form and the finish change
 def _s2x(rows):
     h = len(rows); w = len(rows[0]); out = [['.'] * (w * 2) for _ in range(h * 2)]

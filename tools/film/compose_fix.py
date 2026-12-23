@@ -1,4 +1,4 @@
-"""Re-render only the shots whose sprites changed (boss battle shots, the Ngoymatulfe close-up and breakdown),
+"""Re-render only the shots whose sprites changed (boss battle shots, the Ngoymalchefe close-up and breakdown),
 passing every other frame of the current film through untouched (titles, heroes, the post-credits stinger, the music).
 usage: python3 compose_fix.py out.mp4 [preview_frame ...]"""
 import sys, subprocess, numpy as np

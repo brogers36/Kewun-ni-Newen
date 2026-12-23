@@ -20,7 +20,7 @@
     window.dynCanvas=function(ch,f){if(!DYNP.has(ch))return fdyn(ch,f);const k=ch+'|'+f;if(DC[k])return DC[k];return DC[k]=repaintSmall(fdyn(ch,f),{amp:.85,capG:5,capP:4})}}
 })();
 
-/* the Yewen can call the Fütra Ngoymatulfe as a minion: borrow its first form's sprite */
+/* the Yewen can call the Fütra Ngoymalchefe as a minion: borrow its first form's sprite */
 if(typeof SPR2!=='undefined'&&SPR2.ngoyman1){SPR2.ngoysum=SPR2.ngoyman1;if(SPR2['ngoyman1@b'])SPR2['ngoysum@b']=SPR2['ngoyman1@b']}
 {const _ec=enemyCanvas,NSC={};enemyCanvas=function(t,size,fr){if(t!=='ngoysum')return _ec(t,size,fr);
   const k='n'+fr;if(NSC[k])return NSC[k];const src=_ec('ngoyman1',104,fr),w=Math.round(src.width*.7),h=Math.round(src.height*.7);
