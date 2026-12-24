@@ -279,7 +279,7 @@ function konew(x,y,K){
 let PZ={n:0,lit:new Set()};
 function pzSolved(){return !!S.flags['pz:'+CUR]}
 function wapiReveal(){grid[10][16]='v';S.flags.wapiNpz=1;persist();
-  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche mülekelu... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche mülekelu... The lake trembles off the southern beach and the water begins to turn.'),
+  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche lafken... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche lafken... The lake trembles off the southern beach and the water begins to turn.'),
     N('Un remolino hondo se abre entre las olas, cantando bajito. ¡La entrada al Münche lafken, el mundo bajo el lago, apareció!','A deep whirlpool opens among the waves, softly singing. The entrance to Münche lafken, the world beneath the lake, has appeared!'),praise()])}
 function pzOpen(){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='E')grid[y][x]=M.floor}
 function pzTouch(tx,ty){
@@ -1548,9 +1548,9 @@ function portalMenu(){
 function lienReveal(next){const en=S.gloss==='en';
   say([L('Kuku','Petu kiñe dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.'),
     N('La kuku deja el telar. «En Santiago te anotaron Carmen. Pero cuando naciste, tu ñuke y yo te dimos otro nombre, y en la waria lo guardamos, por vergüenza.»','Your kuku sets down her loom. "In Santiago they registered you as Carmen. But when you were born, your ñuke and I gave you another name, and in the city we kept it hidden, out of shame."'),
-    L('Kuku','Eymi Lienkura pingeymi.','«Tu nombre es Lienkura.» Lien es plata; kura es piedra: piedra de plata.','"Your name is Lienkura." Lien is silver; kura is stone: silver stone.'),
+    L('Kuku','Eymi Lienkura pingeimi.','«Tu nombre es Lienkura.» Lien es plata; kura es piedra: piedra de plata.','"Your name is Lienkura." Lien is silver; kura is stone: silver stone.'),
     N('«Ahora que vuelves a la waria, tú decides con qué nombre caminas.»','"Now that you are going back to the city, you decide which name you walk with."')],
-  ()=>choose({m:'Chem pingeymi?',es:'¿Cómo te llamas?',en:'What is your name?'},
+  ()=>choose({m:'Chem pingeimi?',es:'¿Cómo te llamas?',en:'What is your name?'},
     [{m:'Carmen pingen.',g:en?'Keep going by Carmen':'Seguir llamándome Carmen',v:'c'},{m:'Lienkura pingen.',g:en?'Go by Lienkura':'Llamarme Lienkura',v:'l'}],v=>{
     S.flags.lienrev=v;
     if(v==='l'){S.name='Lienkura';S.baseAtk+=2;persist();sfx('lvl');

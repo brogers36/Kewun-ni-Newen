@@ -338,7 +338,7 @@ function wentelaoTalk(){const F=S.flags,mine=S.hero==='lienkura';
   say([N('Le pasas el casete. Lo pone en una radio vieja. Entre el ruido de la cinta se oye una voz de mujer cantando un ül, despacio. La papay cierra los ojos.','You hand her the cassette. She puts it in an old radio. Through the hiss of the tape comes a woman\'s voice singing an ül, slowly. The papay closes her eyes.'),
     N('Cuando termina, te mira y te habla en mapudungun, despacio, como quien prueba la voz después de muchos años.','When it ends, she looks at you and speaks to you in Mapudungun, slowly, like someone trying out her voice after many years.')],
   ()=>convo([
-    {q:N('«Chem pingeymi?»','"Chem pingeymi?"'),o:[nm()+' pingen.',nm()+' pingeymi.',nm()+' pingey.'],a:nm()+' pingen.',hint:['Hablas de ti mismo: «me llamo», con -n.','You are talking about yourself: "my name is", with -n.']},
+    {q:N('«Chem pingeimi?»','"Chem pingeimi?"'),o:[nm()+' pingen.',nm()+' pingeimi.',nm()+' pingey.'],a:nm()+' pingen.',hint:['Hablas de ti mismo: «me llamo», con -n.','You are talking about yourself: "my name is", with -n.']},
     {q:N('«¿Y quién es tu chuchu?»','"And who is your chuchu?"'),o:['Tañi ñuke ñi ñuke.','Tañi chaw ñi ñuke.','Tañi ñuke ñi chaw.'],a:'Tañi ñuke ñi ñuke.',hint:['La chuchu es la mamá de tu mamá.','Your chuchu is your mother\'s mother.']},
     {q:N('«¿Y tu kuku?»','"And your kuku?"'),o:['Tañi chaw ñi ñuke.','Tañi ñuke ñi ñuke.','Tañi chaw ñi chaw.'],a:'Tañi chaw ñi ñuke.',hint:['La kuku es la mamá de tu papá.','Your kuku is your father\'s mother.']}],()=>{
     F.wen_done=1;S.xp+=10;sfx('lvl');persist();

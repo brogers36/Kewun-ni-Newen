@@ -1,7 +1,7 @@
 /* ============================================================
    DEFEAT SCREEN (Dec 10, Brandon)
    Losing a fight now has weight but costs no progress: the battle freezes under a dark fade, a sting plays,
-   «Newe ta newentuwelaymi...» (Te quedas sin fuerzas...), the answers that slipped away in that fight are listed,
+   «Newe ta newentuwelaimi...» (Te quedas sin fuerzas...), the answers that slipped away in that fight are listed,
    and the player chooses «Ka rupa weichayan» (fight again, at full strength) or «Inaltu kütral mew wiñotuan»
    (back to the fire, as before). Only weichafe mode still loses a quarter of the ngülliw. Arena losses keep their own flow.
    ============================================================ */
@@ -58,7 +58,7 @@ function defeat(){
     '<div class="bt"><button class="opt" data-k="r"><span class="om">'+esc(GR('Ka rupa weichayan'))+'</span><span class="og">'+esc(goT('Reintentar la pelea','Fight again'))+'</span></button>'+
     (ngF?'<button class="opt" data-k="f"><span class="om">'+esc(GR('Wiñoweichayan chew ñi lan mew'))+'</span><span class="og">'+esc(goT('Seguir desde esta forma ('+ngF+' de 5)','Continue from this form ('+ngF+' of 5)'))+'</span></button>':'')+
     '<button class="opt" data-k="k"><span class="om">'+esc(GR('Inaltu kütral mew wiñotuan'))+'</span><span class="og">'+esc(goT('Volver al kütral','Back to the fire'))+'</span></button></div></div>';
-  {const t1=el.querySelector('.t1'),cv=wovenText(GR('Newe ta newentuwelaymi...'),true);cv.className='wov';cv.setAttribute('role','img');cv.setAttribute('aria-label',GR('Newe ta newentuwelaymi...'));
+  {const t1=el.querySelector('.t1'),cv=wovenText(GR('Newe ta newentuwelaimi...'),true);cv.className='wov';cv.setAttribute('role','img');cv.setAttribute('aria-label',GR('Newe ta newentuwelaimi...'));
     cv.style.width='min(88vw,'+Math.round(cv.width*2.4)+'px)';t1.appendChild(cv)}
   el.style.display='flex';requestAnimationFrame(()=>el.classList.add('on'));
   const bs=[...el.querySelectorAll('button')];let sel=ngF?1:0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
