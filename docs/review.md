@@ -927,3 +927,7 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ Se quedan en presente a propósito: «elueyu» 'te doy' (al entregar) y «kimeltueyu» 'te enseño'; «petu» + -n ('estoy tejiendo'); los duales sin -a- con sentido de invitación («Weychayu?», «Dewmayu kurantu?», «Küpayu!»).
 - ✓ (Brandon, 23 dic) Papay, misión de Lan Kewün: «Kisu küdawken.» 'Trabajo sola' (antes «Kisu küdawün»). ✓ Los demás nombres con Upewtuwün (rüpü, lof, ruka, ataque) se quedan por ahora.
 - ⚠ (23 dic) Libro de revisión: cuatro pestañas nuevas (13 Lan Kewün, 14 Quintreman, 15 Kimün test y familia, 16 Nemülwe y otros) con el texto que el libro no recogía. Duda: «Nawel iñchiw challwakeyu» va como 'pescábamos' y «Ayelen iñchiw challwakeyu» como 'pescamos' (¿challwakefuyu?).
+
+### Revisión para el lanzamiento (23 dic, noche)
+- ✓ La historia completa, en orden y siguiendo solo las flechas (tools/story.js): los cinco territorios, la niebla, los tres silencios de Santiago y el Yewen. Sin errores.
+- ✓ Corregido: con los tres silencios vencidos pero sin haber ayudado a los cinco wariache, la flecha decía que el Yewen esperaba en la población, y ahí no había nadie. Ahora dice que faltan wariache por ayudar y lleva hasta ellos (es/en/pt).
