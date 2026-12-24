@@ -119,6 +119,9 @@ function guideTarget(){const F=S.flags,pcs=S.pieces||[];
     if(!F.sw3){if(!F.cena_ok)return{map:'s_depto',q:'Mapudungukenoel fillantü',es:'En los blocks: ayuda a una familia en la cena.',en:'In the blocks: help a family at dinner.'};
       if(!F.tel_ok)return{map:'s_chuchu',q:'Mapudungukenoel fillantü',es:'En los blocks: ayuda a una chuchu con el teléfono.',en:'In the blocks: help a chuchu with the phone.'};
       return{map:'s_blocks',q:'Mapudungukenoel fillantü',es:'Algo gris bosteza en el patio de los blocks.',en:'Something grey is yawning in the courtyard of the blocks.'}}
+    /* Dec 23 (release check): the Yewen only comes once the five wariache have been helped too; the arrow sent players to an empty cancha */
+    if(!F.st_all){const w=[['st1','s_plaza'],['st3','s_plaza'],['st2','s_centro'],['st4','s_centro'],['st5','s_poblacion']].find(x=>!F[x[0]]);
+      if(w)return{map:w[1],q:'Santiago waria',es:'Cayeron los tres silencios, pero el Yewen no sale mientras haya wariache con vergüenza. Ayuda a los que faltan: las flechas moradas los marcan.',en:'The three silences have fallen, but the Yewen will not come out while there are wariache who feel ashamed. Help the ones who are left: the purple arrows mark them.'}}
     return{map:'s_poblacion',q:'Santiago waria',es:'Cayeron los tres silencios: en la población te espera el Yewen.',en:'The three silences have fallen: the Yewen awaits you in the población.'}}
   return null}
 /* Dec 17 (Brandon): optional quests get purple arrows (main quest gold). For now the Santiago side quests: Papay
