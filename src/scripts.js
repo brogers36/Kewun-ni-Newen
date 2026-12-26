@@ -396,7 +396,7 @@ function lofWarpMenu(){
   const en=S.gloss==='en',opts=[];
   for(const r of lofsOpen()){if(LOFS[r]===CUR)continue;const w=WARPS[r].find(x=>x.to[0]===LOFS[r])||WARPS[r][1];opts.push({m:w.m,g:G(w),v:[LOFS[r],20,9]})}
   opts.push({m:'Mülekayan faw',g:en?'Stay here':'Quedarme aquí',v:'x'});
-  choose(L('','Chew lof mew amuaimi?','¿A qué lof vas? El anillo de los ngen une los lof que ya despertaste.','Which lof will you go to? The ngen ring links the lofs you have already awakened.'),opts,v=>{if(!v||v==='x')return;sfx('cast');loadMap(v[0],v[1],v[2])},true,true);
+  choose(L('','Chem lof mew amuaimi?','¿A qué lof vas? El anillo de los ngen une los lof que ya despertaste.','Which lof will you go to? The ngen ring links the lofs you have already awakened.'),opts,v=>{if(!v||v==='x')return;sfx('cast');loadMap(v[0],v[1],v[2])},true,true);
 }
 function lofWarpIntro(){if(S.flags.lofwarp_seen||!LOFIDS.includes(CUR)||lofsOpen().length<2||!awake(M.region))return;S.flags.lofwarp_seen=1;persist();
   say([N('Junto al camino del lof brilla un anillo nuevo. Los ngen que despertaste unieron sus tierras: desde aquí puedes ir a cualquier lof que ya haya despertado, y volver.','By the lof road a new ring glows. The ngen you awakened have joined their lands: from here you can travel to any lof that has already awakened, and back.')])}
@@ -768,7 +768,7 @@ function lawenfeTalk(){
   if(S.flags.n_lawq&&pickCount('n_menoko')>=3){S.flags.n_lawd=1;S.items.lawen+=2;persist();sfx('lvl');
     return say([L('Lawentuchefe','Küme lawen! Chaltu may!','¡Buenas hierbas! ¡Gracias!','Good herbs! Thank you!'),
       N('Prepara dos lawen y te los regala.','She prepares two lawen and gives them to you.')],()=>gainPiwke([N('Y del fondo de su chaiwe saca algo rojo que encontró en el menoko...','And from the bottom of her basket she takes something red she found in the menoko...')]));}
-  if(S.flags.n_lawq)return say([L('Lawentuchefe','Küla lawen kachu küpalaen!','¡Tráeme tres matas de lawen!','Bring me three lawen plants!'),
+  if(S.flags.n_lawq)return say([L('Lawentuchefe','Küla lawen kachu küpalelaen!','¡Tráeme tres matas de lawen!','Bring me three lawen plants!'),
     N('Crecen al borde de las aguas del menoko.','They grow at the edge of the menoko waters.')]);
   S.flags.n_lawq=1;persist();
   say([L('Lawentuchefe','Mari mari. Iñche lawentuchefe.','Hola. Yo sano con lawen (remedios de plantas).','Hello. I heal with lawen (plant remedies).'),
@@ -1721,10 +1721,10 @@ const TABLETS={
        {q:N('¿Cómo se dice «puma»?','How do you say «puma»?'),o:['pangi','luan','trewa'],a:'pangi'}]},
   rakizuam:{t:N('Cómo te sientes: -le-, -külen','How you feel: -le-, -külen'),lines:[
     N('-le- y -külen dicen cómo estás ahora mismo.','-le- and -külen say how you are right now.'),
-    L('','Kümelen. · Ayiwkülen. · Weñankülen.','Estoy bien. · Estoy feliz. · Estoy triste.','I am well. · I am happy. · I am sad.'),
+    L('','Kümelen. · Ayüwkülen. · Weñankülen.','Estoy bien. · Estoy feliz. · Estoy triste.','I am well. · I am happy. · I am sad.'),
     N('El olvido se alimenta de la tristeza callada: decir cómo te sientes también es newen.','The forgetting feeds on silent sorrow: saying how you feel is newen too.')],
-   qs:[{q:L('','Ayiwkülen.','¿Qué significa?','What does it mean?'),o:['Estoy triste.','Estoy feliz.','Tengo sueño.'],a:'Estoy feliz.'},
-       {q:N('¿Cómo se dice «estoy triste»?','How do you say «I am sad»?'),o:['Weñankülen.','Kümelen.','Ayiwkülen.'],a:'Weñankülen.'}]}};
+   qs:[{q:L('','Ayüwkülen.','¿Qué significa?','What does it mean?'),o:['Estoy triste.','Estoy feliz.','Tengo sueño.'],a:'Estoy feliz.'},
+       {q:N('¿Cómo se dice «estoy triste»?','How do you say «I am sad»?'),o:['Weñankülen.','Kümelen.','Ayüwkülen.'],a:'Weñankülen.'}]}};
 const TAB_IDS=Object.keys(TABLETS);
 const tabCount=()=>TAB_IDS.filter(t=>S.flags['tab_'+t]).length;
 function tabletTalk(id){
@@ -1880,7 +1880,7 @@ const TRAWUN={
   N('Y se pueden juntar, siempre en el mismo orden: primero -la-, después -a-.','And they combine, always in the same order: first -la-, then -a-.'),
   L('@','Amulayan.','No iré.','I will not go.'),
   {q:N('¿Cómo se dice «no iré»?','How do you say "I will not go"?'),o:['amualan','amulayan','amulan'],a:'amulayan',why:N('Primero -la-, después -a-: amu-la-ya-n.','First -la-, then -a-: amu-la-ya-n.')},
-  N('El Ngoymalchefe quiere que digas «kimlan», no sé. El trawün enseña a decir «kimuan»: lo sabré.','The Ngoymalchefe wants you to say "kimlan", I do not know. The trawün teaches you to say "kimuan": I will know.'),
+  N('El Ngoymalchefe quiere que digas «kimlan», no sé. El trawün enseña a decir «kiman»: lo sabré.','The Ngoymalchefe wants you to say "kimlan", I do not know. The trawün teaches you to say "kiman": I will know.'),
   N('Ojo: -la- dice lo que no pasa o no pasó. Para pedir que alguien NO haga algo se usa otra pieza, -kil-, la misma de tus órdenes en las peleas.','Careful: -la- says what does not or did not happen. To ask someone NOT to do something you use another piece, -kil-, the same one from your battle commands.'),
   L('@','Amukilnge!','¡No vayas! (a una persona)','Do not go! (to one person)'),
   L('Pu che','Amukilnge! Amukilmu! Amukilmün!','(Todos repiten: a uno, a dos, a muchos.)','(Everyone repeats: to one, to two, to many.)'),
@@ -2019,7 +2019,7 @@ function trawunTalk(id){
   const sub=l=>l&&l.who==='@'?Object.assign({},l,{who:who}):l;
   const tf=TRW_F[id],ad=addr(tf),fp=S.fem?'a':'o';
   say([done?L(who,'Mari mari, '+ad+'! Kimerpuaiñ.','¡Volviste! ¿Qué aprendemos hoy?','You came back! What shall we learn today?')
-     :L(who,'Küme akunkonpayami fachi trawün mew, '+ad+'.','Bienvenid'+fp+' a este trawün, '+(ad==='peñi'?'hermano':S.fem?'hermana':'hermano')+'. Siéntate junto al kütral: hoy aprendemos juntos.','Welcome to this trawün, '+(S.fem?'sister':'brother')+'. Sit by the kütral: today we learn together.')],()=>
+     :L(who,'Küme akunkonpayaimi fachi trawün mew, '+ad+'.','Bienvenid'+fp+' a este trawün, '+(ad==='peñi'?'hermano':S.fem?'hermana':'hermano')+'. Siéntate junto al kütral: hoy aprendemos juntos.','Welcome to this trawün, '+(S.fem?'sister':'brother')+'. Sit by the kütral: today we learn together.')],()=>
     !done?choose(Object.assign({},D.t,{m:'Trawüaiñ?'}),[{m:'May',g:en?'Take the lesson (about 4 minutes)':'Tomar la lección (unos 4 minutos)',v:1},{m:'Fey wüla müten',g:en?'Later':'Después',v:0}],v=>{if(v)run(0)},true,true)
     :choose({m:'Trawüaiñ?',es:'¿Qué lección tomas?',en:'Which lesson do you take?'},[
       {m:'Kiñe ✓',g:G(D.t),v:1},{m:'Epu'+(done2?' ✓':''),g:G(D2.t)+(done2?'':(en?' (new)':' (nueva)')),v:2},{m:'Fey wüla müten',g:en?'Later':'Después',v:0}],v=>{

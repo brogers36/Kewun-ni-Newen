@@ -931,3 +931,22 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 ### Revisión para el lanzamiento (23 dic, noche)
 - ✓ La historia completa, en orden y siguiendo solo las flechas (tools/story.js): los cinco territorios, la niebla, los tres silencios de Santiago y el Yewen. Sin errores.
 - ✓ Corregido: con los tres silencios vencidos pero sin haber ayudado a los cinco wariache, la flecha decía que el Yewen esperaba en la población, y ahí no había nadie. Ahora dice que faltan wariache por ayudar y lleva hasta ellos (es/en/pt).
+
+## Dec 25: Brandon's answers after the parser check (**B**)
+
+| Form | Ruling |
+|---|---|
+| elueyu / eluaeyu | I gave you or I give you / I will give you, so "te doy" stays |
+| Küpamu! Tami ñuke kintuleeymew. | was kintuenew |
+| Pun akuy. Konpange. | was Konpaimi |
+| ketran mapu | sown fields; was kellu mapu |
+| kuñoll | purple; was kolü. "Küla kolü" (three colours) still waits for an answer |
+| Rumel amulekey. | the river that never stops; was "Rumel amukey, welu turpu witralay" |
+| afi | the ending of an epew: Epew ñi afi wiñotuy |
+| warangka | was waranka in the market |
+| chuchuwen | what a chuchu calls her grandchildren. yall is what a man calls his children |
+| kimnieyu | I know you |
+| trawatrawngekey | "les pegan": fine for now, ⚑ review |
+| Kom rüpü kachüyey | ⚑ waiting: the giant coypu eats all the plants on the river banks |
+
+The corrections made in Ñampulkafe the same day (list at the end of its docs/review.md) were applied here wherever the same line exists.
