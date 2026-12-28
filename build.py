@@ -67,6 +67,7 @@ one=os.path.join(out,'index.html')
 if not MASTER:
     import tempfile
     one=os.path.join(tempfile.mkdtemp(),'index.html');open(one,'w',encoding='utf-8').write(ONE)
+if not MASTER:subprocess.run([sys.executable,os.path.join(ROOT,'tools','csp.py')],check=True)   # Dec 27: the browser runs only this page's own scripts
 # split copy for publishing as a Claude artifact (images moved into a/NN.js; see tools/artsplit.py)
 subprocess.run([sys.executable,os.path.join(ROOT,'tools','artsplit.py'),one,os.path.join(ROOT,'art','master' if MASTER else 'player')],check=True,capture_output=True)
 # version.txt stays empty for good: copies installed before Dec 23 read it, and would have their old worker save the new page without its art.

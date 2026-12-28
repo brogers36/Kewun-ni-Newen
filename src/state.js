@@ -29,7 +29,15 @@ function newState(hero){if(!HEROES[hero])hero='llanka';const fem=!!HEROES[hero].
   items:{kulon:2,diwen:0,kofke:0,lawen:0,mate:0},gear:{},roots:['amutu'],runes:[],flags:{},piwke:0,keys:0,sp:0,curse:0,hints:true,
   pw:{speed:0,pewen:0,gold:0},save:{map:'rupu',x:1,y:6}}}
 function persist(){try{if(M){S.map=CUR;S.x=P.x;S.y=P.y}localStorage.setItem(slotKey(SLOT),JSON.stringify(S))}catch(e){}}
-function loadSave(n){try{const t=localStorage.getItem(slotKey(n||SLOT));return t?JSON.parse(t):null}catch(e){return null}}
+function loadSave(n){try{const t=localStorage.getItem(slotKey(n||SLOT));return t?fixSave(JSON.parse(t)):null}catch(e){return null}}
+/* Dec 27: a save is data from outside the game. Anything that is not a save counts as an empty slot; in a real one, each field whose type
+   is wrong goes back to its starting value, so a damaged save opens instead of stopping the game */
+function fixSave(o){const kd=v=>v===null?'null':Array.isArray(v)?'array':typeof v;if(kd(o)!=='object'||!Object.keys(o).length)return null;
+  const mend=(v,b)=>{for(const k in b){if(v[k]===undefined)continue;if(kd(v[k])!==kd(b[k])){v[k]=b[k]}else if(typeof v[k]==='number'&&!isFinite(v[k]))v[k]=b[k];else if(kd(b[k])==='object')mend(v[k],b[k])}return v};
+  if(o.hero!==undefined&&!Object.prototype.hasOwnProperty.call(HEROES,o.hero))o.hero='llanka';
+  const b=newState(o.hero||'llanka');delete b.gear;mend(o,b);
+  for(const k of ['acc','miss','beaten','names','seen'])if(o[k]!==undefined&&(o[k]===null||typeof o[k]!=='object'))delete o[k];
+  if(o.name!==undefined)o.name=String(o.name).replace(/[<>&"]/g,'').slice(0,24)||b.name;return o}
 /* hero mode (new game after beating Fütra Ngoymalchefe): kimün and things carry over, enemies and trials scale up */
 const heroMul=()=>Math.min(2.75,1.6+.25*((S.hm||1)-1));
 function heroExp(){const k=progK(),L=[2,7,12,17,21,25,29][Math.min(6,k)];

@@ -102,9 +102,13 @@ The game is installable on phones two ways, both fed by this repo:
 
 > <https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk>
 
-Android users download it from the [Releases page](https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android) and allow installing from that source once. The APK is a thin shell that loads the live GitHub Pages build, so installed copies pick up every pushed update automatically on their next online launch (first launch needs internet; after that the service worker keeps it playable offline). Re-downloading the APK is only needed if the shell itself changes. The APK is signed with a private release key held in two repository secrets (`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`); if either is missing the workflow stops before publishing, so the APK at the link stays in place. The earlier public key (`android-signing/`) was retired on 2026-11-24: copies installed before then must be uninstalled once before installing the new APK. Keep an offline backup of the keystore; without it no future build can update installed copies.
+Android users download it from the [Releases page](https://github.com/brogers36/Kewun-ni-Newen/releases/tag/android) and allow installing from that source once. The APK is a thin shell that loads the live GitHub Pages build, so installed copies pick up every pushed update automatically on their next online launch (first launch needs internet; after that the service worker keeps it playable offline). Re-downloading the APK is only needed if the shell itself changes. The APK is signed with a private release key held in two repository secrets (`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`); if either is missing the workflow stops before publishing, so nothing is published. **Paused since 2026-12-27:** the last APK was signed with the old public key and was taken down; the download returns, signed with the private key, when the two secrets are set. The earlier public key (`android-signing/`) was retired on 2026-11-24: copies installed before then must be uninstalled once before installing the new APK. Keep an offline backup of the keystore; without it no future build can update installed copies.
 
 The build master strips the PWA tags (`build.py --master`), so only the player copy registers the service worker.
+
+## Security
+
+`tools/csp.py` writes a Content Security Policy into every public page (the browser runs only the scripts that were in the page when it was built); `build.py` runs it for all pages, and after editing a script in `index.html` or `manual/index.html` by hand, run `python3 tools/csp.py`, or that script stops working. `fixSave` (src/state.js) repairs damaged saves. `tools/seccheck.py` looks for keys and passwords in the repository. `.github/workflows/security.yml` runs these checks and `npm audit` on every push and every Monday.
 
 ## Update notices · Novedades
 

@@ -1,0 +1,26 @@
+# Security checks on every push and once a week: keys or passwords in the repository, the pages' content policy, known holes in the build tools.
+name: Security
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Keys, passwords, outside scripts, saves
+        run: python3 tools/seccheck.py
+      - name: Content policy of the pages
+        if: always()
+        run: python3 tools/csp.py --check
+      - name: Known holes in the build tools
+        if: always()
+        run: npm audit --audit-level=high

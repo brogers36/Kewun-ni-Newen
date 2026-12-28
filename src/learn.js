@@ -168,7 +168,7 @@ function openReport(back){
   const close=()=>{ov.style.display='none';active=null;back&&back()};
   bs[0].onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{bs[0].textContent='✓'},()=>{const r=document.createRange();r.selectNodeContents(ov.querySelector('pre'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r)})};
   bs[1].onclick=()=>{const w=window.open('','_blank');if(!w){bs[1].textContent='✗';return}
-    w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>Kimün report</title><pre style="font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap">'+esc(t)+'</pre><script>print()<\/script>');w.document.close()};
+    w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>Kimün report</title><pre style="font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap">'+esc(t)+'</pre>');w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},200)};
   bs[2].onclick=close}
 
 /* ---------- 7. palin: a real match on its own field. You run and strike the pali with your wiño;
