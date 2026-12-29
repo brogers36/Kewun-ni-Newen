@@ -7,5 +7,6 @@
   },
   "server": {
     "url": "https://brogers36.github.io/Kewun-ni-Newen/www/"
-  }
+  },
+  "appendUserAgent": "KewunApp/2"
 }
